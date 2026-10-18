@@ -90,13 +90,21 @@ function stubFetch(responses) {
     (await new BachsConnector({ secret: 's', fetchImpl: stubFetch([]) }).verifyCharge({ reference: 'X' })).successful === false);
 
   // ── refund ───────────────────────────────────────────────────────────────
-  const f5 = stubFetch([{ status: 201, json: { refund_id: 'ref_1', status: 'processing' } }]);
+  const cardPayment = { status: 200, json: { payment_id: 'pay_1', status: 'succeeded', is_refundable: true, payment_method: 'NGN_CARD' } };
+  const f5 = stubFetch([cardPayment, { status: 201, json: { refund_id: 'ref_1', status: 'processing' } }]);
   const rf = await new BachsConnector({ secret: 's', fetchImpl: f5 }).refund({ providerTxId: 'pay_1', reference: 'FBM-9' }, { amount: 500, currency: 'NGN' });
-  check('refund: partial amount as decimal string', f5.calls[0].body.amount === '500.00' && f5.calls[0].body.charge_id === 'pay_1');
+  check('refund: checks the payment first', f5.calls[0].url.endsWith('/v1/payments/pay_1'));
+  check('refund: partial amount as decimal string', f5.calls[1].body.amount === '500.00' && f5.calls[1].body.charge_id === 'pay_1');
   check('refund: processing counts as accepted', rf.accepted === true && rf.providerTransferId === 'ref_1');
-  const f6 = stubFetch([{ status: 201, json: { refund_id: 'ref_2', status: 'processing' } }]);
+  const f6 = stubFetch([cardPayment, { status: 201, json: { refund_id: 'ref_2', status: 'processing' } }]);
   await new BachsConnector({ secret: 's', fetchImpl: f6 }).refund({ providerTxId: 'pay_1', reference: 'FBM-9' }, { amount: 500 });
-  check('refund: no currency means full refund (no amount sent)', f6.calls[0].body.amount === undefined);
+  check('refund: no currency means full refund (no amount sent)', f6.calls[1].body.amount === undefined);
+  const f7 = stubFetch([{ status: 200, json: { payment_id: 'pay_2', status: 'succeeded', is_refundable: true, payment_method: 'NGN_BANK_TRANSFER' } }]);
+  const rf7 = await new BachsConnector({ secret: 's', fetchImpl: f7 }).refund({ providerTxId: 'pay_2', reference: 'R' }, { amount: 500, currency: 'NGN' });
+  check('refund: NGN bank transfer refused as NOT_REFUNDABLE, no refund call', rf7.accepted === false && rf7.code === 'NOT_REFUNDABLE' && f7.calls.length === 1);
+  const f8 = stubFetch([{ status: 200, json: { payment_id: 'pay_3', status: 'partially_refunded', is_refundable: false, payment_method: 'NGN_CARD' } }]);
+  const rf8 = await new BachsConnector({ secret: 's', fetchImpl: f8 }).refund({ providerTxId: 'pay_3', reference: 'R' }, {});
+  check('refund: already-refunded payment refused (one refund per payment)', rf8.code === 'NOT_REFUNDABLE' && f8.calls.length === 1);
 
   // ── orchestrator routing ─────────────────────────────────────────────────
   const rows = new Map();

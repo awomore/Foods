@@ -3,6 +3,8 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { roleGuard } = require('../middleware/roleGuard');
 const { orchestrator } = require('../payments/orchestrator');
+const { creditWallet } = require('../payments/walletCredit');
+const { toMinor } = require('../payments/money');
 
 const { sql } = require('../supabase/db');
 
@@ -273,13 +275,24 @@ router.post('/orders/:id/refund', ...guard, async (req, res) => {
         { providerTxId: String(flwTxId), reference: order.payment_tx_ref },
         { amount: amount ?? undefined, currency: order.currency_code ?? 'NGN' },
       );
-      if (!refund.accepted) {
+      if (!refund.accepted && refund.code === 'NOT_REFUNDABLE') {
+        // The gateway can't return this payment (e.g. a Bachs NGN bank transfer,
+        // or one already refunded once): credit the customer's wallet instead.
+        const currency = order.currency_code ?? 'NGN';
+        const wallet = await creditWallet(sql, {
+          userId: order.customer_id, amountMinor: toMinor(amount ?? order.total_amount, currency), currency,
+          ref: `order-refund:${order.id}`, description: 'Order refunded',
+        });
+        if (!wallet.credited) return res.status(502).json({ error: 'Refund failed', detail: `${refund.failureReason}; ${wallet.reason}` });
+        fwResult = { accepted: true, refundedTo: 'wallet' };
+      } else if (!refund.accepted) {
         return res.status(502).json({
           error: 'Refund failed',
           detail: refund.failureReason ?? 'Unknown error',
         });
+      } else {
+        fwResult = refund.devMode ? null : refund;
       }
-      fwResult = refund.devMode ? null : refund;
     }
 
     const [updated] = await sql`

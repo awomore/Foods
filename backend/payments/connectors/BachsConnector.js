@@ -161,8 +161,23 @@ class BachsConnector extends PaymentConnector {
   }
 
   /** @param {{providerTxId:string,reference:string}} charge @param {{amount?:number,currency?:string}} money */
+  // Bachs refunds a payment ONCE (a partial refund closes it), and cannot refund
+  // NGN bank transfers at all; is_refundable says which. A refusal comes back as
+  // code NOT_REFUNDABLE so the caller can return the money another way (wallet).
   async refund(charge, money = {}) {
     if (!charge.providerTxId) return { accepted: false, failureReason: 'No Bachs payment id for this charge' };
+    try {
+      const p = await this._request('GET', `/v1/payments/${encodeURIComponent(charge.providerTxId)}`);
+      // Bachs' docs say NGN bank transfers can't be refunded, but the sandbox
+      // reported is_refundable:true for one and then failed the refund with a
+      // 500 (2026-10-18). Trust the documented rule.
+      if (p.is_refundable === false || /BANK_TRANSFER/i.test(String(p.payment_method ?? ''))) {
+        return { accepted: false, code: 'NOT_REFUNDABLE', failureReason: `Bachs cannot refund this payment (${p.payment_method ?? 'method'}, ${p.status})` };
+      }
+    } catch (err) {
+      if (err.status === 404) return { accepted: false, failureReason: 'Bachs has no such payment' };
+      // Any other lookup error: let the refund call itself decide.
+    }
     const body = {
       charge_id: charge.providerTxId,
       reference: `RF-${charge.reference ?? charge.providerTxId}-${Date.now()}`,

@@ -5,6 +5,7 @@ const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claim
 const { orchestrator } = require('../payments/orchestrator');
 const { fromMinor } = require('../payments/money');
 const { normalizeCurrency } = require('../utils/currency');
+const { creditWallet } = require('../payments/walletCredit');
 
 /**
  * Database side of vendor meal plans: plan validation, quoting against live
@@ -214,19 +215,11 @@ async function cancelPlan(sql, { userId, orderId, now = new Date() }) {
     let refundedTo = null;
     if (refundMinor > 0) {
       const currency = order.currency_code;
-      const [wallet] = await sql`SELECT balance_minor, currency FROM wallet_balances WHERE customer_id = ${userId}`;
-      const walletFits = !wallet || wallet.currency === currency || Number(wallet.balance_minor) === 0;
-      if (walletFits) {
-        await sql`
-          INSERT INTO wallet_balances (customer_id, balance_minor, currency)
-          VALUES (${userId}, ${refundMinor}, ${currency})
-          ON CONFLICT (customer_id) DO UPDATE
-          SET balance_minor = wallet_balances.balance_minor + ${refundMinor}, currency = ${currency}, updated_at = NOW()
-        `;
-        await sql`
-          INSERT INTO wallet_transactions (customer_id, type, amount_minor, description, ref, currency)
-          VALUES (${userId}, 'refund', ${refundMinor}, ${'Meal plan cancelled'}, ${`meal-plan-refund:${order.id}`}, ${currency})
-        `;
+      const wallet = await creditWallet(sql, {
+        userId, amountMinor: refundMinor, currency,
+        ref: `meal-plan-refund:${order.id}`, description: 'Meal plan cancelled',
+      });
+      if (wallet.credited) {
         refundedTo = 'wallet';
       } else {
         const status = await orchestrator.verifyCharge({ reference: order.tx_ref });

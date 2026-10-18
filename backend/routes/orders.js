@@ -13,6 +13,7 @@ const { toMinor } = require('../payments/money');
 const { postOrderCapture } = require('../payments/orderCapture');
 const { PaymentError, consumeClaim } = require('../payments/claims');
 const { recordPaidTip, recordCheckoutTip, settleCheckoutTips } = require('../payments/tips');
+const { creditWallet } = require('../payments/walletCredit');
 const ledger = require('../payments/ledger');
 const crypto = require('crypto');
 
@@ -1039,7 +1040,18 @@ router.post('/:id/refund', authenticate, async (req, res) => {
         { providerTxId: String(order.flutterwave_tx_id), reference: order.payment_tx_ref ?? order.flutterwave_tx_ref ?? null },
         { amount: refundAmount, currency: order.currency_code ?? 'NGN' },
       );
-      if (!refund.accepted) {
+      if (!refund.accepted && refund.code === 'NOT_REFUNDABLE') {
+        // The gateway can't return this payment (e.g. a Bachs NGN bank transfer,
+        // or one already refunded once): credit the customer's wallet instead.
+        const currency = order.currency_code ?? 'NGN';
+        const wallet = await creditWallet(sql, {
+          userId: order.customer_id, amountMinor: toMinor(refundAmount, currency), currency,
+          ref: `order-refund:${order.id}`, description: 'Order refunded',
+        });
+        if (!wallet.credited) {
+          return res.status(502).json({ error: 'Refund failed', detail: `${refund.failureReason}; ${wallet.reason}` });
+        }
+      } else if (!refund.accepted) {
         console.error('Refund error:', refund.failureReason);
         return res.status(502).json({ error: 'Refund failed', detail: refund.failureReason });
       }

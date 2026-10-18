@@ -5,7 +5,7 @@ const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
 const { orchestrator } = require('../payments/orchestrator');
 const ledger = require('../payments/ledger');
-const { toMinor } = require('../payments/money');
+const { toMinor, fromMinor } = require('../payments/money');
 const crypto = require('crypto');
 
 // ── GET /api/earnings ────────────────────────────────────────────────────────
@@ -202,18 +202,24 @@ router.post('/payout', authenticate, async (req, res) => {
           throw err;
         }
 
-        // Calculate pending payout (orders + tips)
-        const [pendingOrders, pendingTips] = await Promise.all([
+        // Calculate pending payout (orders + tips + delivered meal-plan meals
+        // whose 24-hour complaint window has passed, in the cook's currency)
+        const [pendingOrders, pendingTips, pendingMeals] = await Promise.all([
           sql`SELECT COALESCE(SUM(cook_payout), 0) AS amount,
                      COALESCE(SUM(cook_payout_minor), 0) AS amount_minor
               FROM orders WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
           sql`SELECT COALESCE(SUM(amount), 0) AS amount
               FROM tips WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
+          sql`SELECT COALESCE(SUM(payout_minor), 0) AS amount_minor
+              FROM meal_plan_meals WHERE cook_id = ${cook.id} AND payout_status = 'pending'
+                AND status = 'delivered' AND delivered_at < NOW() - INTERVAL '24 hours'
+                AND currency_code = ${cook.currency_code ?? 'NGN'}`,
         ]);
         const ordersAmount = parseFloat(pendingOrders[0]?.amount ?? 0);
         const tipsAmount   = parseFloat(pendingTips[0]?.amount ?? 0);
+        const mealsAmount  = fromMinor(Number(pendingMeals[0]?.amount_minor ?? 0), cook.currency_code ?? 'NGN');
         ordersAmountMinor  = Number(pendingOrders[0]?.amount_minor ?? 0);
-        amount = ordersAmount + tipsAmount;
+        amount = ordersAmount + tipsAmount + mealsAmount;
         instant_fee = type === 'instant' ? Math.min(amount * 0.01, 500) : 0;
 
         if (amount < 1000) {
@@ -239,6 +245,9 @@ router.post('/payout', authenticate, async (req, res) => {
               WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
           sql`UPDATE tips SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}
               WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
+          sql`UPDATE meal_plan_meals SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}
+              WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'
+                AND delivered_at < NOW() - INTERVAL '24 hours' AND currency_code = ${cook.currency_code ?? 'NGN'}`,
         ]);
       });
     } catch (txErr) {
@@ -326,6 +335,11 @@ router.post('/payout', authenticate, async (req, res) => {
         `.catch(() => {});
         await sql`
           UPDATE tips
+          SET payout_status = 'pending', payout_batch_id = NULL
+          WHERE payout_batch_id = ${String(payout[0].id)}
+        `.catch(() => {});
+        await sql`
+          UPDATE meal_plan_meals
           SET payout_status = 'pending', payout_batch_id = NULL
           WHERE payout_batch_id = ${String(payout[0].id)}
         `.catch(() => {});

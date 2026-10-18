@@ -106,6 +106,7 @@ app.use('/api/custom-requests', require('./routes/customRequests'));
 app.use('/api/private-chef', require('./routes/privateChef'));
 app.use('/api/bulk-requests', require('./routes/bulkRequests'));
 app.use('/api/gifting', require('./routes/gifting'));
+app.use('/api/meal-plans', require('./routes/mealPlans'));
 app.use('/api/loyalty', require('./routes/loyalty'));
 app.use('/api/earnings', require('./routes/earnings'));
 app.use('/api/notifications', require('./routes/notifications'));

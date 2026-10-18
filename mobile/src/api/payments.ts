@@ -30,7 +30,8 @@ export const paymentsApi = {
       try {
         return await api.post<VerifyResult>('/payments/verify', data);
       } catch (e: any) {
-        if (i >= attempts || e?.error !== 'Payment not successful') throw e;
+        // The client puts the server's `error` in e.message (src/api/client.ts).
+        if (i >= attempts || (e?.message ?? e?.error) !== 'Payment not successful') throw e;
         await sleep(2000 * i);
       }
     }

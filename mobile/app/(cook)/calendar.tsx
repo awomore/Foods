@@ -284,7 +284,7 @@ export default function ChefCalendarScreen() {
           {[
             { color: '#15803D', bg: '#DCFCE7', label: t('cook_calendar.legend_available') },
             { color: '#DC2626', bg: '#FEE2E2', label: t('cook_calendar.legend_blocked') },
-            { color: C.spice,   bg: C.spice,   label: t('cook_calendar.legend_selected'), text: '#FFF' },
+            { color: C.spiceText,   bg: C.spice,   label: t('cook_calendar.legend_selected'), text: '#FFF' },
           ].map(({ color, bg, label, text }) => (
             <View key={label} style={styles.legendItem}>
               <View style={[styles.legendSwatch, { backgroundColor: bg, borderColor: color }]}>
@@ -366,7 +366,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   backBtn:    { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   title:      { fontFamily: Fonts.sansMedium, fontSize: 18, color: C.ink },
   savingChip: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: C.honey, borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 6 },
-  savingText: { fontFamily: Fonts.sans, fontSize: 12, color: C.spice },
+  savingText: { fontFamily: Fonts.sans, fontSize: 12, color: C.spiceText },
 
   content: { padding: Spacing.lg, gap: 18, paddingBottom: 60 },
 

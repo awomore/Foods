@@ -504,7 +504,7 @@ function makeStyles(C: AppColors) {
     },
     tabLabelActive: {
       fontFamily: Fonts.sansMedium,
-      color: C.spice,
+      color: C.spiceText,
     },
     content: { padding: Spacing.md, paddingBottom: 60 },
     sectionTitle: {

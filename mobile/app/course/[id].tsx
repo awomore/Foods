@@ -404,7 +404,7 @@ function makeStyles(C: AppColors) {
       flexDirection: 'row', alignItems: 'center', gap: 8,
       backgroundColor: C.honey, borderRadius: Radius.md, padding: 12,
     },
-    previewNoticeText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spice },
+    previewNoticeText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spiceText },
     lessonRow: {
       flexDirection: 'row', alignItems: 'flex-start', gap: 12,
       paddingVertical: 12, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm,
@@ -418,7 +418,7 @@ function makeStyles(C: AppColors) {
     lessonMeta: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft, marginTop: 2 },
     lessonDesc: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body, lineHeight: 20, marginTop: 6 },
     previewPill: { backgroundColor: C.honey, borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 3 },
-    previewPillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spice },
+    previewPillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spiceText },
     stickyFooter: {
       position: 'absolute', bottom: 0, left: 0, right: 0,
       backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm,

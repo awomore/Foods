@@ -174,7 +174,7 @@ export default function InvoiceDetailScreen() {
           {invoice.tax_amount > 0 && <Row label={t('invoice.detail.tax')} value={fmtCurrency(invoice.tax_amount, invoice.currency)} C={C} />}
           <View style={[styles.row, { borderTopWidth: 0.5, borderTopColor: C.borderWarm, marginTop: 4, paddingTop: 8 }]}>
             <Text style={[styles.rowLabel, { fontFamily: Fonts.sansMedium, color: C.textInk }]}>{t('invoice.detail.total')}</Text>
-            <Text style={[styles.rowValue, { fontFamily: Fonts.serif, fontSize: 18, color: C.spice }]}>{fmtCurrency(invoice.total, invoice.currency)}</Text>
+            <Text style={[styles.rowValue, { fontFamily: Fonts.serif, fontSize: 18, color: C.spiceText }]}>{fmtCurrency(invoice.total, invoice.currency)}</Text>
           </View>
         </View>
 
@@ -236,7 +236,7 @@ function makeStyles(C: AppColors) {
     lineRow:       { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     lineDesc:      { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk },
     lineSub:       { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 2 },
-    lineAmount:    { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    lineAmount:    { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
     actions:       { gap: 10, marginTop: 16 },
     actionBtn:     { borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
     primaryBtn:    { backgroundColor: C.spice },

@@ -259,7 +259,7 @@ export default function CustomerHealthPlansScreen() {
       <View style={styles.tabsRow}>
         {(['browse', 'mine', 'consent'] as Tab[]).map(tabKey => (
           <TouchableOpacity key={tabKey} style={[styles.tabBtn, tab === tabKey && styles.tabBtnActive]} onPress={() => setTab(tabKey)}>
-            <Text style={[styles.tabText, tab === tabKey && { color: C.spice }]}>
+            <Text style={[styles.tabText, tab === tabKey && { color: C.spiceText }]}>
               {tabKey === 'browse'
                 ? t('customer_health_plans.tab_browse')
                 : tabKey === 'mine'
@@ -428,7 +428,7 @@ function makeStyles(C: AppColors) {
     planCard:           { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card, gap: 8 },
     planTitle:          { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk },
     planCreator:        { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
-    planPrice:          { fontFamily: Fonts.serif, fontSize: 16, color: C.spice },
+    planPrice:          { fontFamily: Fonts.serif, fontSize: 16, color: C.spiceText },
     planDesc:           { fontFamily: Fonts.sans, fontSize: 13, color: C.body, lineHeight: 18 },
     planMeta:           { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
     condPill:           { backgroundColor: C.warnBg, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 4 },
@@ -439,13 +439,13 @@ function makeStyles(C: AppColors) {
     card:               { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm },
     creatorCard:        { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm },
     creatorName:        { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk },
-    condLabel:          { fontFamily: Fonts.sans, fontSize: 12, color: C.spice },
+    condLabel:          { fontFamily: Fonts.sans, fontSize: 12, color: C.spiceText },
     verifiedBadge:      { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: C.successBg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
     verifiedText:       { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.successFg, textTransform: 'capitalize' },
     consentNotice:      { flexDirection: 'row', gap: 10, backgroundColor: C.warnBg, borderRadius: Radius.md, padding: 12, alignItems: 'flex-start' },
     consentText:        { fontFamily: Fonts.sans, fontSize: 12, color: C.warnFg, flex: 1, lineHeight: 18 },
     dayCard:            { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 12, borderWidth: 0.5, borderColor: C.borderWarm, gap: 8 },
-    dayLabel:           { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice, textTransform: 'uppercase', letterSpacing: 0.4 },
+    dayLabel:           { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText, textTransform: 'uppercase', letterSpacing: 0.4 },
     mealRow:            { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     mealTypePill:       { backgroundColor: C.warnBg, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 4, marginTop: 2 },
     mealTypePillText:   { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.ember, textTransform: 'capitalize' },

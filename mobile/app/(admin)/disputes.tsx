@@ -131,7 +131,7 @@ function makeStyles(C: AppColors) {
     disputeReason: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body, lineHeight: 20 },
     disputeMeta: { flexDirection: 'row', justifyContent: 'space-between' },
     disputeParty: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft },
-    disputeAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spice },
+    disputeAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spiceText },
     disputeFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     statusPill: { borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 4 },
     statusPillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs },

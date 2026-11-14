@@ -327,7 +327,7 @@ export default function TrackingScreen() {
       <View style={[S.root, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
         <Text style={{ fontFamily: Fonts.sans, fontSize: 15, color: C.bodySoft }}>{t('tracking.order_not_found')}</Text>
         <TouchableOpacity onPress={() => router.back()} style={{ marginTop: 16 }}>
-          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice }}>{t('common.back')}</Text>
+          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText }}>{t('common.back')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -468,7 +468,7 @@ export default function TrackingScreen() {
                     accessibilityRole="button"
                   >
                     <Ionicons name="call-outline" size={16} color={C.spice} />
-                    <Text style={[S.callText, { color: C.spice }]}>{t('common.call')}</Text>
+                    <Text style={[S.callText, { color: C.spiceText }]}>{t('common.call')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -492,7 +492,7 @@ export default function TrackingScreen() {
                     accessibilityRole="button"
                   >
                     <Ionicons name="call-outline" size={16} color={C.spice} />
-                    <Text style={[S.callText, { color: C.spice }]}>{t('common.call')}</Text>
+                    <Text style={[S.callText, { color: C.spiceText }]}>{t('common.call')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -543,7 +543,7 @@ export default function TrackingScreen() {
                   activeOpacity={0.7}
                 >
                   <Ionicons name="navigate-outline" size={14} color={C.spice} />
-                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice }}>{t('tracking.track_your_rider')}</Text>
+                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText }}>{t('tracking.track_your_rider')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -622,7 +622,7 @@ export default function TrackingScreen() {
               <DishPhoto uri={(order as any).item_photo_url ?? null} label={dishTitle} height={60} width={60} radius={10} />
               <View style={{ flex: 1 }}>
                 <Text style={[S.dishTitle, { color: C.textInk }]} numberOfLines={2}>{dishTitle}</Text>
-                <Text style={[S.dishPrice, { color: C.spice }]}>{fmtCurrency(order.total_amount, order.currency_code)}</Text>
+                <Text style={[S.dishPrice, { color: C.spiceText }]}>{fmtCurrency(order.total_amount, order.currency_code)}</Text>
               </View>
             </View>
           </View>

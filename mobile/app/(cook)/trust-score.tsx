@@ -189,7 +189,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   },
   tierBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 40, marginBottom: 6 },
   tierLabel: { fontFamily: Fonts.sansMedium, fontSize: 13 },
-  scoreNum: { fontFamily: Fonts.serif, fontSize: 64, color: C.spice, lineHeight: 72 },
+  scoreNum: { fontFamily: Fonts.serif, fontSize: 64, color: C.spiceText, lineHeight: 72 },
   scoreLabel: { fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft },
   progressBar: { width: '100%', height: 8, backgroundColor: C.bgCook, borderRadius: 4, overflow: 'hidden', marginTop: 6 },
   progressFill: { height: '100%', backgroundColor: C.spice, borderRadius: 4 },
@@ -209,7 +209,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     borderWidth: 0.5, borderColor: C.borderWarm, marginBottom: 8,
   },
   factorLabel: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk },
-  factorWeight: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+  factorWeight: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
   factorDesc: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 3, lineHeight: 18 },
 
   tipsCard: { backgroundColor: C.honey, borderRadius: Radius.xl, padding: 16, gap: 12 },

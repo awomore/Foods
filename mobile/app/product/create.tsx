@@ -238,10 +238,10 @@ function makeStyles(C: AppColors) {
     typePillText:    { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.bodySoft },
     typePillTextActive: { color: C.canvas },
     filePickBtn:     { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 1.5, borderColor: C.spice + '60', paddingHorizontal: 14, paddingVertical: 16 },
-    filePickBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    filePickBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
     actionRow:       { flexDirection: 'row', gap: 10, marginTop: 28 },
     draftBtn:        { flex: 1, borderWidth: 1.5, borderColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
-    draftBtnText:    { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice },
+    draftBtnText:    { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText },
     publishBtn:      { flex: 1, backgroundColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
     publishBtnText:  { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
   });

@@ -169,7 +169,7 @@ function CravingCard({
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft }}>
                   {t('user_profile.gifted_by')}{' '}
-                  <Text style={{ fontFamily: Fonts.sansMedium, color: C.spice }}>
+                  <Text style={{ fontFamily: Fonts.sansMedium, color: C.spiceText }}>
                     {craving.fulfilled_by_username ? `@${craving.fulfilled_by_username}` : craving.fulfilled_by_name}
                   </Text>
                 </Text>
@@ -181,7 +181,7 @@ function CravingCard({
                       borderWidth: 0.5, borderColor: C.borderWarm }}
                   >
                     <Ionicons name="person-add-outline" size={11} color={C.spice} />
-                    <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spice }}>{t('user_profile.connect')}</Text>
+                    <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spiceText }}>{t('user_profile.connect')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -438,11 +438,11 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.bgCook, alignItems: 'center', justifyContent: 'center' },
     pageTitle: { fontFamily: Fonts.serif, fontSize: 22, color: C.textInk, flex: 1 },
     shareAllBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 40, backgroundColor: C.bgCard, borderWidth: 0.5, borderColor: C.borderWarm },
-    shareAllText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    shareAllText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
     profileHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 14, backgroundColor: C.bgCard, borderRadius: Radius.xl, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
     profileName: { fontFamily: Fonts.sansMedium, fontSize: 17, color: C.textInk },
-    profileUsername: { fontFamily: Fonts.sans, fontSize: 13, color: C.spice },
+    profileUsername: { fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText },
     countsRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
     countItem: { flexDirection: 'row', alignItems: 'baseline', gap: 3 },
     countNum: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk },
@@ -467,7 +467,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
 
     cravingInfo: { padding: 10, gap: 5 },
     cravingTitle: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk, lineHeight: 18 },
-    cravingPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spice },
+    cravingPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spiceText },
     cravingNotes: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, fontStyle: 'italic', lineHeight: 16 },
 
     privateBadge: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 2 },
@@ -478,7 +478,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     orderBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: C.ink, borderRadius: Radius.md, paddingVertical: 7, marginTop: 4 },
     orderBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.canvas },
     shareBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderWidth: 1, borderColor: C.spice, borderRadius: Radius.md, paddingVertical: 7, marginTop: 4 },
-    shareBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    shareBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     fulfilledBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
     fulfilledText: { fontFamily: Fonts.sans, fontSize: 11, color: C.successFg },
 

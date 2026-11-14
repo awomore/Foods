@@ -146,7 +146,7 @@ function PostCard({ post, rank, highlight, C, styles }: {
       <View style={{ marginTop: 10, gap: 4 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ fontFamily: Fonts.sans, fontSize: 10, color: C.bodySoft }}>{t('content_insights.engagement_score')}</Text>
-          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spice }}>{fmtK(score)}</Text>
+          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spiceText }}>{fmtK(score)}</Text>
         </View>
         <View style={{ height: 3, backgroundColor: C.borderWarm, borderRadius: 2, overflow: 'hidden' }}>
           <View style={{
@@ -418,7 +418,7 @@ function makeStyles(C: AppColors) {
       paddingHorizontal: Spacing.lg, paddingTop: 12, paddingBottom: 10,
     },
     headerTitle: { flex: 1, fontFamily: Fonts.serif, fontSize: 20, color: C.textInk },
-    linkText:    { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    linkText:    { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
 
     card: {
       backgroundColor: C.bgCard, borderRadius: Radius.lg,

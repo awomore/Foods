@@ -227,7 +227,7 @@ function makeStyles(C: AppColors) {
       paddingVertical: 13, borderRadius: Radius.full,
       borderWidth: 1, borderColor: C.spice,
     },
-    copyBtnText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    copyBtnText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
     cancelBtn: { alignItems: 'center', paddingVertical: 10 },
     cancelText: { fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft },
   });

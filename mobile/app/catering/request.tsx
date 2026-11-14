@@ -260,7 +260,7 @@ function makeStyles(C: AppColors) {
     },
     eventTypeCardSelected: { borderColor: C.spice, backgroundColor: C.honey },
     eventTypeLabel: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.body, textAlign: 'center' },
-    eventTypeLabelSelected: { color: C.spice, fontFamily: Fonts.sansMedium },
+    eventTypeLabelSelected: { color: C.spiceText, fontFamily: Fonts.sansMedium },
     fieldGroup: { backgroundColor: C.bgCard, borderRadius: Radius.lg, ...Shadow.card, overflow: 'visible' },
     field: { padding: Spacing.md, borderBottomWidth: 1, borderBottomColor: C.borderWarm },
     fieldLabel: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.body, marginBottom: 6 },

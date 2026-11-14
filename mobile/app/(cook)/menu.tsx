@@ -182,7 +182,7 @@ export default function CookMenuScreen() {
             onPress={() => setShowBroadcastModal(true)}
           >
             <Ionicons name="megaphone-outline" size={14} color={C.spice} />
-            <Text style={[styles.addBtnText, { color: C.spice }]}>{tl('cook_menu.notify')}</Text>
+            <Text style={[styles.addBtnText, { color: C.spiceText }]}>{tl('cook_menu.notify')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.addBtn} onPress={() => router.push('/cook/dish-form' as any)}>
             <Ionicons name="add" size={20} color={C.canvas} />
@@ -327,7 +327,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   liveText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.successFg },
   featuredTitle: { fontFamily: Fonts.sans, fontSize: 14, color: C.textInk, lineHeight: 20 },
   featuredMeta: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  featuredPrice: { fontFamily: Fonts.serif, fontSize: 18, color: C.spice },
+  featuredPrice: { fontFamily: Fonts.serif, fontSize: 18, color: C.spiceText },
   slotPill: { backgroundColor: C.honey, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 40 },
   slotText: { fontFamily: Fonts.sans, fontSize: 11, color: C.warnFg },
 
@@ -335,7 +335,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   dishThumb: { width: 52, height: 52, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   dishThumbLabel: { fontFamily: Fonts.serifItalic, fontSize: 10, color: 'rgba(255, 255, 255,0.75)', textAlign: 'center', padding: 2 },
   dishTitle: { fontFamily: Fonts.sans, fontSize: 13, color: C.textInk, lineHeight: 18 },
-  dishPrice: { fontFamily: Fonts.serif, fontSize: 15, color: C.spice },
+  dishPrice: { fontFamily: Fonts.serif, fontSize: 15, color: C.spiceText },
   dishDesc: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, lineHeight: 18, marginTop: 6 },
   slotMini: { backgroundColor: C.cream, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 40 },
   slotMiniText: { fontFamily: Fonts.sans, fontSize: 10, color: C.bodySoft },

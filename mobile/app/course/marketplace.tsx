@@ -145,7 +145,7 @@ export default function CourseMarketplace() {
               style={[styles.sortChip, sort === s.key && styles.sortChipActive]}
             >
               {sort === s.key && <Ionicons name="checkmark" size={12} color={C.spice} />}
-              <Text style={[styles.sortText, sort === s.key && { color: C.spice }]}>{s.label}</Text>
+              <Text style={[styles.sortText, sort === s.key && { color: C.spiceText }]}>{s.label}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -263,7 +263,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   cookName:     { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.body },
   cookMeta:     { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
   dot:          { color: C.bodySoft },
-  price:        { fontFamily: Fonts.serif, fontSize: 18, color: C.spice },
+  price:        { fontFamily: Fonts.serif, fontSize: 18, color: C.spiceText },
 
   empty:        { alignItems: 'center', paddingTop: 60, gap: 12 },
   emptyText:    { fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk },

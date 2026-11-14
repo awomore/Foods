@@ -76,7 +76,7 @@ export function makeMealPlanStyles(C: AppColors) {
     sumRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 3, gap: 12 },
     sumLabel: { fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, flex: 1 },
     sumValue: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk, textAlign: 'right' },
-    totalValue: { fontFamily: Fonts.serif, fontSize: 22, color: C.spice },
+    totalValue: { fontFamily: Fonts.serif, fontSize: 22, color: C.spiceText },
 
     modalHeader: { flexDirection: 'row', alignItems: 'center', padding: Spacing.md, gap: 12 },
     modalBack: {

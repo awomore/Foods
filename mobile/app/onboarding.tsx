@@ -393,7 +393,7 @@ function makeStyles(C: AppColors) {
     },
     nearbyCookName:  { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk },
     nearbyCookSub:   { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
-    nearbyCookPrice: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    nearbyCookPrice: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     liveChip: {
       flexDirection: 'row',
       alignItems: 'center',

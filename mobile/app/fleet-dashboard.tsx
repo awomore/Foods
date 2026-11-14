@@ -41,7 +41,7 @@ function makeStyles(C: AppColors) {
     },
     kpiValue: { fontFamily: Fonts.semiBold, fontSize: 22, color: C.ink },
     kpiLabel: { fontFamily: Fonts.regular, fontSize: FontSize.xs, color: C.bodySoft, marginTop: 2 },
-    kpiSub: { fontFamily: Fonts.regular, fontSize: FontSize.xs, color: C.spice, marginTop: 1 },
+    kpiSub: { fontFamily: Fonts.regular, fontSize: FontSize.xs, color: C.spiceText, marginTop: 1 },
     riderCard: {
       backgroundColor: C.bgCard, borderRadius: Radius.md,
       padding: Spacing.md, marginBottom: Spacing.sm, ...Shadow.card,
@@ -85,7 +85,7 @@ function makeStyles(C: AppColors) {
       borderWidth: 1.5, borderColor: C.spice, borderStyle: 'dashed',
       justifyContent: 'center',
     },
-    addRiderText: { fontFamily: Fonts.semiBold, fontSize: FontSize.sm, color: C.spice },
+    addRiderText: { fontFamily: Fonts.semiBold, fontSize: FontSize.sm, color: C.spiceText },
   });
 }
 

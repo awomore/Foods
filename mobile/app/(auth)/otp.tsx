@@ -267,7 +267,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   btnDisabled: { opacity: 0.4 },
   btnText:     { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
   resend:      { alignItems: 'center', paddingVertical: Spacing.sm },
-  resendText:  { fontFamily: Fonts.sans, fontSize: 13, color: C.spice },
+  resendText:  { fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText },
   resendDisabled: { opacity: 0.4, color: C.bodySoft },
   note: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textAlign: 'center', lineHeight: 18, marginTop: Spacing.sm },
 }); }

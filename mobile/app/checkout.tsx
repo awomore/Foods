@@ -158,7 +158,7 @@ window.onload=function(){FlutterwaveCheckout({
             <Ionicons name={icon as any} size={30} color={C.spice} />
           </View>
           <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 17, color: C.textInk, textAlign: 'center' }} numberOfLines={3}>{title}</Text>
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spice }}>{fmtCurrency(orderTotal, curr)}</Text>
+          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtCurrency(orderTotal, curr)}</Text>
         </View>
 
         <View style={{ backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm }}>
@@ -175,7 +175,7 @@ window.onload=function(){FlutterwaveCheckout({
           <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.borderWarm, marginVertical: 8 }} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk }}>{t('checkout.total')}</Text>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtCurrency(chargeAmount, curr)}</Text>
           </View>
         </View>
       </ScrollView>
@@ -321,7 +321,7 @@ window.onload=function(){FlutterwaveCheckout({
             <Ionicons name={isCatering ? 'restaurant-outline' : 'person-outline'} size={30} color={C.spice} />
           </View>
           {title ? <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 17, color: C.textInk, textAlign: 'center' }} numberOfLines={2}>{title}</Text> : null}
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spice }}>{fmtCurrency(depositAmount, curr)}</Text>
+          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtCurrency(depositAmount, curr)}</Text>
           <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textAlign: 'center' }}>
             {isCatering ? t('checkout.catering_deposit_note') : t('checkout.booking_deposit_note')}
           </Text>
@@ -339,7 +339,7 @@ window.onload=function(){FlutterwaveCheckout({
           <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.borderWarm }} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk }}>{t('checkout.total_now')}</Text>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtCurrency(chargeAmount, curr)}</Text>
           </View>
         </View>
 
@@ -959,7 +959,7 @@ window.onload=function(){FlutterwaveCheckout({
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
                       <Ionicons name={opt.icon} size={16} color={deliveryFeeMethod === opt.id ? C.spice : C.bodySoft} />
                       <View style={{ flex: 1 }}>
-                        <Text style={[styles.slotLabel, deliveryFeeMethod === opt.id && { color: C.spice }]}>{opt.label}</Text>
+                        <Text style={[styles.slotLabel, deliveryFeeMethod === opt.id && { color: C.spiceText }]}>{opt.label}</Text>
                         <Text style={styles.slotDesc}>{opt.sub}</Text>
                       </View>
                     </View>
@@ -1395,13 +1395,13 @@ function makeStyles(C: AppColors) {
 
     card: { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
     cookLabel: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
-    cookLabelText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    cookLabelText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
     itemRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
     itemThumb: { width: 40, height: 40, borderRadius: 8, flexShrink: 0 },
     itemTitle: { fontFamily: Fonts.sans, fontSize: 13, color: C.textInk, lineHeight: 18 },
     itemMeta: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 2 },
-    itemPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spice, flexShrink: 0 },
+    itemPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spiceText, flexShrink: 0 },
     deleteBtn: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
 
     qtyStepper: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: C.bgCook, borderRadius: 20, paddingHorizontal: 4, paddingVertical: 3 },
@@ -1442,7 +1442,7 @@ function makeStyles(C: AppColors) {
     summaryVal: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk },
     totalRow: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 12, borderTopWidth: 0.5, borderTopColor: C.borderWarm },
     totalLabel: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk },
-    totalVal: { fontFamily: Fonts.serif, fontSize: 22, color: C.spice },
+    totalVal: { fontFamily: Fonts.serif, fontSize: 22, color: C.spiceText },
 
     errorBox: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: C.errorBg, borderRadius: Radius.md, padding: 12 },
     errorText: { fontFamily: Fonts.sans, fontSize: 13, color: C.errorFg, flex: 1, lineHeight: 18 },
@@ -1508,7 +1508,7 @@ function makeStyles(C: AppColors) {
 
     emptyText: { fontFamily: Fonts.sans, fontSize: 15, color: C.bodySoft },
     backLink: { marginTop: 16 },
-    backLinkText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    backLinkText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
 
     fwHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm },
     fwTitle: { fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk },

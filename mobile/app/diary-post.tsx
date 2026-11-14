@@ -164,6 +164,6 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     borderTopWidth: 0.5, borderTopColor: C.borderWarm,
   },
   toolBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingHorizontal: 4 },
-  toolBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+  toolBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
   charCount: { fontFamily: Fonts.sans, fontSize: 12, color: C.stone },
 }); }

@@ -280,7 +280,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   cookArea: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
   dishTitle: { fontFamily: Fonts.serif, fontSize: 18, color: C.textInk, lineHeight: 24, marginBottom: 8 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
-  dishPrice: { fontFamily: Fonts.serif, fontSize: 20, color: C.spice },
+  dishPrice: { fontFamily: Fonts.serif, fontSize: 20, color: C.spiceText },
   slotPill: { backgroundColor: C.honey, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 40 },
   slotText: { fontFamily: Fonts.sans, fontSize: 11, color: C.warnFg },
 
@@ -290,7 +290,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     paddingVertical: 11, borderRadius: Radius.md,
     borderWidth: 1, borderColor: C.borderWarm,
   },
-  spinAgainLabel: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+  spinAgainLabel: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
   addBtn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     paddingVertical: 11, borderRadius: Radius.md, backgroundColor: C.ink,

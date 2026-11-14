@@ -208,7 +208,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   card:         { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card, gap: 12 },
   thumbPlaceholder: { width: 72, height: 72, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   typePill:     { alignSelf: 'flex-start', backgroundColor: C.honey, borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
-  typeText:     { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spice },
+  typeText:     { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spiceText },
   productTitle: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk, lineHeight: 19 },
   cookName:     { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
   purchasedDate:{ fontFamily: Fonts.sans, fontSize: 11, color: C.stone },

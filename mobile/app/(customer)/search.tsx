@@ -378,7 +378,7 @@ export default function SearchScreen() {
             onPress={() => setShowCreatorTypeFilter(v => !v)}
           >
             <Ionicons name="funnel-outline" size={13} color={C.spice} />
-            <Text style={[styles.filterTabText, { color: C.spice }]}>
+            <Text style={[styles.filterTabText, { color: C.spiceText }]}>
               {creatorTypeFilter === 'all' ? t('search.type_filter') : CREATOR_TYPE_LABELS[creatorTypeFilter as CreatorType]}
             </Text>
           </TouchableOpacity>
@@ -482,7 +482,7 @@ export default function SearchScreen() {
                       onPress={() => handleTrendingPress(trend.query)}
                       activeOpacity={0.8}
                     >
-                      <Text style={[styles.trendingRank, i < 3 && { color: C.spice }]}>
+                      <Text style={[styles.trendingRank, i < 3 && { color: C.spiceText }]}>
                         #{i + 1}
                       </Text>
                       <Text style={styles.trendingCardText} numberOfLines={2}>{trend.query}</Text>
@@ -772,7 +772,7 @@ function makeStyles(C: AppColors) {
     section: { paddingHorizontal: Spacing.lg, paddingTop: 20 },
     sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
     sectionTitle: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.ink },
-    clearBtn: { fontFamily: Fonts.sans, fontSize: 13, color: C.spice },
+    clearBtn: { fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText },
     recentRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm },
     recentText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, flex: 1 },
     // Browse filters
@@ -839,13 +839,13 @@ function makeStyles(C: AppColors) {
     resultName: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.ink },
     resultMeta: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft, marginTop: 2 },
     resultDesc: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body, lineHeight: 18 },
-    resultPrice: { fontFamily: Fonts.sansMedium, fontSize: FontSize.md, color: C.spice, marginTop: 3 },
+    resultPrice: { fontFamily: Fonts.sansMedium, fontSize: FontSize.md, color: C.spiceText, marginTop: 3 },
     resultTag: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft },
     dietTag: { backgroundColor: C.healthBg, borderRadius: Radius.full, paddingHorizontal: 7, paddingVertical: 2 },
     dietTagText: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.healthFg },
     freePill: { backgroundColor: C.successBg, borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 2 },
     freePillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.successFg },
     servicePill: { backgroundColor: C.honey, borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 2 },
-    servicePillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spice },
+    servicePillText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spiceText },
   });
 }

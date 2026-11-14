@@ -24,7 +24,7 @@ export default function Text({ variant = 'body', color, italic, style, children,
     small:   { fontFamily: Fonts.sans,        fontSize: 12, color: C.bodySoft },
     note:    { fontFamily: Fonts.sans,        fontSize: 12, color: C.bodySoft, fontStyle: 'italic' },
     caps:    { fontFamily: Fonts.sansMedium,  fontSize: 10, color: C.caps, letterSpacing: 1.2, textTransform: 'uppercase' },
-    price:   { fontFamily: Fonts.serif,       fontSize: 20, color: C.spice },
+    price:   { fontFamily: Fonts.serif,       fontSize: 20, color: C.spiceText },
   };
 
   return (

@@ -281,7 +281,7 @@ export default function FollowerAnalytics() {
             style={{ backgroundColor: C.cream, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginRight: 8, flexDirection: 'row', alignItems: 'center', gap: 4 }}
           >
             <Ionicons name="megaphone-outline" size={14} color={C.spice} />
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice }}>{t('cook_followers.message')}</Text>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText }}>{t('cook_followers.message')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => router.push('/(cook)/analytics' as any)}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
@@ -506,7 +506,7 @@ function makeStyles(C: AppColors) {
       paddingHorizontal: Spacing.lg, paddingTop: 12, paddingBottom: 10,
     },
     headerTitle: { flex: 1, fontFamily: Fonts.serif, fontSize: 20, color: C.textInk },
-    linkText:    { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    linkText:    { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
 
     periodRow:       { flexDirection: 'row', gap: 8, paddingHorizontal: Spacing.lg, paddingBottom: 10 },
     periodBtn:       { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 20, backgroundColor: C.borderWarm },

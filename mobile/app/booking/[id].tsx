@@ -304,7 +304,7 @@ function makeStyles(C: AppColors) {
     noteText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, lineHeight: 22 },
     quoteCard: { backgroundColor: C.honey, borderRadius: Radius.lg, padding: Spacing.md, gap: 10 },
     quoteHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    quoteTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spice },
+    quoteTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spiceText },
     quoteAmount: { fontFamily: Fonts.serif, fontSize: 32, color: C.ink },
     quoteMessage: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, fontStyle: 'italic', lineHeight: 22 },
     quoteBreakdown: { backgroundColor: 'rgba(255,255,255,0.5)', borderRadius: Radius.md, padding: 12, gap: 8 },

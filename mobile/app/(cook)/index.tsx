@@ -246,7 +246,7 @@ export default function CookStudio() {
           <View style={{ backgroundColor: C.bgCard, borderRadius: 24, padding: 32, alignItems: 'center', gap: 12, width: '100%' }}>
             <Ionicons name={(milestone?.icon ?? 'trophy-outline') as any} size={52} color={C.spice} />
             <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.textInk, textAlign: 'center' }}>{milestone?.count} {t('cook_home.orders_exclaim')}</Text>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: C.spice, textAlign: 'center' }}>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: C.spiceText, textAlign: 'center' }}>
               {t('cook_home.youre_now')} {milestone?.level}
             </Text>
             <Text style={{ fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, textAlign: 'center', lineHeight: 20 }}>
@@ -619,7 +619,7 @@ export default function CookStudio() {
                 <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk }} numberOfLines={1}>
                   {topDish.title}
                 </Text>
-                <Text style={{ fontFamily: Fonts.serif, fontSize: 16, color: C.spice }}>
+                <Text style={{ fontFamily: Fonts.serif, fontSize: 16, color: C.spiceText }}>
                   {fmtCurrency(topDish.unit_price, currency)}
                 </Text>
                 <View style={{ flexDirection: 'row', gap: 14, marginTop: 2 }}>
@@ -713,7 +713,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 5,
     backgroundColor: C.warnBg,
   },
-  mealActionText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice },
+  mealActionText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText },
 
   section: { marginBottom: 32 },
   sectionCap: {
@@ -724,7 +724,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     flexDirection: 'row', alignItems: 'center',
     justifyContent: 'space-between', marginBottom: 12,
   },
-  seeAll: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+  seeAll: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
 
   // Pulse
   pulseCard: {
@@ -744,7 +744,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   mealSwatch: { width: 48, height: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mealSwatchText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
   mealTitle: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk, flex: 1, marginRight: 8 },
-  mealPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spice },
+  mealPrice: { fontFamily: Fonts.serif, fontSize: 14, color: C.spiceText },
   mealBar: { height: 4, borderRadius: 2, backgroundColor: C.borderWarm, overflow: 'hidden' },
   mealBarFill: { height: '100%', borderRadius: 2 },
   mealStats: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
@@ -782,7 +782,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     paddingHorizontal: 12, paddingVertical: 8,
     borderRadius: Radius.md, borderWidth: 1, borderColor: C.spice,
   },
-  kitchenCalText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+  kitchenCalText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
   // Card shell
   card: {

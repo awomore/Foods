@@ -251,7 +251,7 @@ export default function ItemDetailScreen() {
       <View style={[styles.root, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
         <Text style={{ fontFamily: Fonts.serif, fontSize: 20, color: C.textInk }}>{t('item_detail.dish_not_found')}</Text>
         <TouchableOpacity onPress={() => router.back()} style={{ marginTop: 16 }}>
-          <Text style={{ fontFamily: Fonts.sans, color: C.spice }}>{t('common.back')}</Text>
+          <Text style={{ fontFamily: Fonts.sans, color: C.spiceText }}>{t('common.back')}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -505,7 +505,7 @@ export default function ItemDetailScreen() {
                     activeOpacity={0.75}
                   >
                     <Ionicons name="time-outline" size={15} color={selectedWindow === slot ? C.spice : C.bodySoft} />
-                    <Text style={[styles.slotRowText, selectedWindow === slot && { color: C.spice }]}>{slot}</Text>
+                    <Text style={[styles.slotRowText, selectedWindow === slot && { color: C.spiceText }]}>{slot}</Text>
                     {selectedWindow === slot && <Ionicons name="checkmark-circle" size={16} color={C.spice} />}
                   </TouchableOpacity>
                 ))}
@@ -540,7 +540,7 @@ export default function ItemDetailScreen() {
               ? <ActivityIndicator size="small" color={craved ? C.spice : C.canvas} />
               : <>
                   <Ionicons name={craved ? 'bookmark' : 'bookmark-outline'} size={15} color={craved ? C.spice : C.canvas} />
-                  <Text style={[styles.craveBtnText, craved && { color: C.spice }]}>
+                  <Text style={[styles.craveBtnText, craved && { color: C.spiceText }]}>
                     {craved ? t('item_detail.craved') : t('item_detail.crave')}
                   </Text>
                 </>}
@@ -596,7 +596,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   cookLink: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, flex: 1 },
   titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },
   title: { fontFamily: Fonts.serif, fontSize: 22, color: C.textInk, lineHeight: 28, flex: 1 },
-  price: { fontFamily: Fonts.serif, fontSize: 24, color: C.spice, flexShrink: 0 },
+  price: { fontFamily: Fonts.serif, fontSize: 24, color: C.spiceText, flexShrink: 0 },
   slotPill: { backgroundColor: C.honey, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 40 },
   slotPillLow: { backgroundColor: C.errorBg },
   slotText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: '#5C3B16' },
@@ -621,7 +621,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   qtyControls: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   qtyBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.bgCook, borderWidth: 0.5, borderColor: C.borderWarm, alignItems: 'center', justifyContent: 'center' },
   qtyBtnActive: { backgroundColor: C.ink, borderWidth: 0 },
-  qtyNum: { fontFamily: Fonts.serif, fontSize: 22, color: C.spice, minWidth: 22, textAlign: 'center' },
+  qtyNum: { fontFamily: Fonts.serif, fontSize: 22, color: C.spiceText, minWidth: 22, textAlign: 'center' },
   stickyBar: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 16, paddingBottom: 36, backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm, gap: 10 },
   stickyActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   craveBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.ink, borderRadius: 40, paddingHorizontal: 16, paddingVertical: 9 },

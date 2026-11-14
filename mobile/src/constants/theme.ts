@@ -3,7 +3,8 @@ export const Colors = {
   ink: '#111827',           // secondary accent / dark surfaces — near-black, neutral
   canvas: '#FFFFFF',        // light text/elements on dark surfaces
   ember: '#FF8A5C',         // lighter orange highlight (sparingly)
-  spice: '#FF6B35',         // primary accent
+  spice: '#FF6B35',         // primary accent — fills, icons, borders (2.8:1 on white: too light for text)
+  spiceText: '#C2410C',     // accent as TEXT on white/light surfaces (5.2:1, passes WCAG AA)
 
   // Backgrounds — elevation via surface, not warmth
   bg: '#FFFFFF',            // primary background

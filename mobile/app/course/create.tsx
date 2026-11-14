@@ -112,7 +112,7 @@ export default function CourseCreateScreen() {
 
         <TouchableOpacity style={styles.freeToggle} onPress={() => setIsFree(v => !v)}>
           <Ionicons name={isFree ? 'checkbox' : 'square-outline'} size={20} color={isFree ? C.spice : C.bodySoft} />
-          <Text style={[styles.freeLabel, isFree && { color: C.spice }]}>{t('course.create.free_course')}</Text>
+          <Text style={[styles.freeLabel, isFree && { color: C.spiceText }]}>{t('course.create.free_course')}</Text>
         </TouchableOpacity>
 
         {!isFree && (
@@ -163,7 +163,7 @@ function makeStyles(C: AppColors) {
     freeLabel:       { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.bodySoft },
     actionRow:       { flexDirection: 'row', gap: 10, marginTop: 28 },
     draftBtn:        { flex: 1, borderWidth: 1.5, borderColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
-    draftBtnText:    { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice },
+    draftBtnText:    { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText },
     publishBtn:      { flex: 1, backgroundColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
     publishBtnText:  { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
   });

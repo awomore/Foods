@@ -277,7 +277,7 @@ export default function QuoteCreateScreen() {
           </View>
           <View style={[styles.totalRow, { borderTopWidth: 0.5, borderTopColor: C.borderWarm, marginTop: 4, paddingTop: 8 }]}>
             <Text style={[styles.totalLabel, { fontFamily: Fonts.sansMedium, color: C.textInk }]}>{t('quote.create.total')}</Text>
-            <Text style={[styles.totalValue, { color: C.spice, fontFamily: Fonts.serif, fontSize: 18 }]}>{fmtCurrency(total, cookCurrency)}</Text>
+            <Text style={[styles.totalValue, { color: C.spiceText, fontFamily: Fonts.serif, fontSize: 18 }]}>{fmtCurrency(total, cookCurrency)}</Text>
           </View>
         </View>
 
@@ -389,9 +389,9 @@ function makeStyles(C: AppColors) {
     itemNum:       { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.bodySoft },
     itemNumRow:    { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
     miniLabel:     { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginBottom: 4 },
-    itemAmount:    { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice, marginTop: 8 },
+    itemAmount:    { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText, marginTop: 8 },
     addItemBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, justifyContent: 'center' },
-    addItemText:   { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    addItemText:   { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
     totalsCard:    { backgroundColor: C.bgCard, borderRadius: Radius.md, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, gap: 8, marginTop: 8 },
     totalRow:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     totalLabel:    { fontFamily: Fonts.sans, fontSize: 14, color: C.body },
@@ -399,7 +399,7 @@ function makeStyles(C: AppColors) {
     totalInput:    { fontFamily: Fonts.sans, fontSize: 14, color: C.textInk, textAlign: 'right', minWidth: 80, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm, paddingVertical: 2 },
     actionRow:     { flexDirection: 'row', gap: 10, marginTop: 24 },
     draftBtn:      { flex: 1, borderWidth: 1.5, borderColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
-    draftBtnText:  { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice },
+    draftBtnText:  { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText },
     sendBtn:       { flex: 1, backgroundColor: C.spice, borderRadius: Radius.md, paddingVertical: 14, alignItems: 'center' },
     sendBtnText:   { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
 
@@ -414,6 +414,6 @@ function makeStyles(C: AppColors) {
     contactItem:        { paddingVertical: 10, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm },
     contactName:        { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk, marginBottom: 4 },
     contactPhone:       { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4, paddingHorizontal: 8, backgroundColor: C.bgCard, borderRadius: Radius.sm, marginBottom: 4, alignSelf: 'flex-start' },
-    contactPhoneText:   { fontFamily: Fonts.sans, fontSize: 13, color: C.spice },
+    contactPhoneText:   { fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText },
   });
 }

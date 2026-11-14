@@ -18,11 +18,11 @@ export default function NotificationsScreen() {
   const styles = useMemo(() => makeStyles(C), [C]);
 
   const TYPE_ICON = useMemo(() => ({
-    order_status:   { name: 'receipt-outline',            color: C.spice,     bg: C.cream },
+    order_status:   { name: 'receipt-outline',            color: C.spiceText,     bg: C.cream },
     payment:        { name: 'card-outline',               color: C.successFg, bg: C.successBg },
     booking_quoted: { name: 'calendar-outline',           color: C.infoFg,   bg: C.infoBg },
     review_reply:   { name: 'chatbubble-outline',         color: C.ember,    bg: C.warnBg },
-    new_dish:       { name: 'restaurant-outline',         color: C.spice,    bg: C.cream },
+    new_dish:       { name: 'restaurant-outline',         color: C.spiceText,    bg: C.cream },
     system:         { name: 'information-circle-outline', color: C.bodySoft, bg: C.bgCook },
   }), [C]);
 

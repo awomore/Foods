@@ -165,7 +165,7 @@ const styles = (C: ReturnType<typeof useColors>) => StyleSheet.create({
   secondaryText: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 2 },
   manualConfirm: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12,
     backgroundColor: C.bgCook, borderRadius: Radius.md, borderWidth: 0.5, borderColor: C.borderWarm },
-  manualConfirmText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice, flex: 1 },
+  manualConfirmText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText, flex: 1 },
   cancelBtn: { alignItems: 'center', paddingVertical: 10 },
   cancelText: { fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft },
 });

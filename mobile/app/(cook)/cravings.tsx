@@ -550,7 +550,7 @@ function makeStyles(C: AppColors) {
     actionPrimary: { backgroundColor: C.ink },
     actionPrimaryText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.canvas },
     actionGhost: { borderWidth: 0.5, borderColor: C.borderWarm },
-    actionGhostText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice },
+    actionGhostText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText },
     actionDimmed: { borderColor: C.borderWarm + '60', opacity: 0.6 },
 
     // Demand this week

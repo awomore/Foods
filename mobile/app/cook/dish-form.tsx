@@ -225,7 +225,7 @@ function TimePickerModal({
                 <Ionicons name="chevron-up" size={28} color={C.spice} />
               </TouchableOpacity>
               <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: C.bgCard, borderWidth: 1.5, borderColor: C.spice, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 34, color: C.spice }}>{pad(hours)}</Text>
+                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 34, color: C.spiceText }}>{pad(hours)}</Text>
               </View>
               <TouchableOpacity onPress={decHour} style={{ padding: 8 }}>
                 <Ionicons name="chevron-down" size={28} color={C.spice} />
@@ -239,7 +239,7 @@ function TimePickerModal({
                 <Ionicons name="chevron-up" size={28} color={C.spice} />
               </TouchableOpacity>
               <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: C.bgCard, borderWidth: 1.5, borderColor: C.spice, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 34, color: C.spice }}>{pad(minutes)}</Text>
+                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 34, color: C.spiceText }}>{pad(minutes)}</Text>
               </View>
               <TouchableOpacity onPress={() => setMinutes(m => (m - 5 + 60) % 60)} style={{ padding: 8 }}>
                 <Ionicons name="chevron-down" size={28} color={C.spice} />
@@ -941,7 +941,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   photoPrimaryBadge: { position: 'absolute', bottom: 4, left: 4, backgroundColor: C.spice, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2 },
   photoPrimaryText: { fontFamily: Fonts.sansMedium, fontSize: 9, color: C.canvas },
   photoAddBtn: { width: 90, height: 90, borderRadius: Radius.md, borderWidth: 1.5, borderColor: C.spice, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
-  photoAddText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice },
+  photoAddText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText },
 
   labelGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
   labelChip: {
@@ -960,7 +960,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   addSideWrap: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   optToggle: { paddingHorizontal: 10, paddingVertical: 9, borderRadius: Radius.md, borderWidth: 0.5, borderColor: C.borderWarm },
   optToggleActive: { backgroundColor: C.spice, borderColor: C.spice },
-  optToggleText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice },
+  optToggleText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText },
   addSideBtn: { width: 38, height: 38, borderRadius: Radius.md, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' },
 
   discountHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

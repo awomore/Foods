@@ -146,7 +146,7 @@ function makeStyles(C: AppColors) {
     reviewMeta: { flexDirection: 'row', justifyContent: 'space-between' },
     starRating: { color: C.ember, fontSize: FontSize.body },
     reviewTime: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft },
-    cookLabel: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spice },
+    cookLabel: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spiceText },
     reviewText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, lineHeight: 22 },
     flagReason: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.errorBg, borderRadius: Radius.sm, padding: 8 },
     flagReasonText: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.errorFg },

@@ -316,7 +316,7 @@ const makeStyles = (C: AppColors) => StyleSheet.create({
   connectBtnDisabledText: { color: C.bodySoft },
   connectBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.canvas },
   reconnectBtn: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.spice },
-  reconnectBtnText: { color: C.spice },
+  reconnectBtnText: { color: C.spiceText },
 
   footnote: {
     fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft,

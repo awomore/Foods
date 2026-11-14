@@ -595,7 +595,7 @@ function CravingsSection({ data, C, styles, router }: {
                   </View>
                 </View>
                 {suggestedRevenue > 0 && (
-                  <Text style={{ fontFamily: Fonts.serif, fontSize: 13, color: C.spice }}>
+                  <Text style={{ fontFamily: Fonts.serif, fontSize: 13, color: C.spiceText }}>
                     {fmtCurrency(suggestedRevenue, cookCurrency)}
                   </Text>
                 )}
@@ -956,7 +956,7 @@ function RevenueSection({ data, days, C, styles }: {
                         {t('analytics.cohort_customers', { total: c.total_customers, returning: c.repeat_customers })}
                       </Text>
                     </View>
-                    <Text style={{ fontFamily: Fonts.serif, fontSize: 15, color: C.spice }}>
+                    <Text style={{ fontFamily: Fonts.serif, fontSize: 15, color: C.spiceText }}>
                       {fmtCurrency(c.cohort_revenue, cookCurrency)}
                     </Text>
                   </View>
@@ -988,7 +988,7 @@ function RevenueSection({ data, days, C, styles }: {
                       </View>
                       <Text style={styles.customerMeta}>{t('analytics.orders_count', { count: c.order_count })}</Text>
                     </View>
-                    <Text style={{ fontFamily: Fonts.serif, fontSize: 14, color: C.spice }}>
+                    <Text style={{ fontFamily: Fonts.serif, fontSize: 14, color: C.spiceText }}>
                       {fmtCurrency(c.total_spent, cookCurrency)}
                     </Text>
                   </View>
@@ -1201,7 +1201,7 @@ function makeStyles(C: AppColors) {
     miniStatVal:   { fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk },
     miniStatLabel: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
 
-    seeAll: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    seeAll: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
     filterChip: {
       paddingHorizontal: 12, paddingVertical: 7,
@@ -1235,7 +1235,7 @@ function makeStyles(C: AppColors) {
       paddingVertical: 7, paddingHorizontal: 14,
       borderRadius: 20, borderWidth: 1, borderColor: C.spice,
     },
-    cookCtaText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    cookCtaText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
     pulseCard: {
       backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14,

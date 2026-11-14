@@ -304,7 +304,7 @@ function makeStyles(C: AppColors) {
     tierCard:        { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
     tierCardHeader:  { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     tierName:        { fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk },
-    tierPrice:       { fontFamily: Fonts.sans, fontSize: 13, color: C.spice, marginTop: 2 },
+    tierPrice:       { fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText, marginTop: 2 },
     activePill:      { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 40 },
     activePillText:  { fontFamily: Fonts.sansMedium, fontSize: 11 },
     benefitRow:      { flexDirection: 'row', alignItems: 'center', gap: 5 },

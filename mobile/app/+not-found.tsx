@@ -11,7 +11,7 @@ export default function NotFoundScreen() {
       <View style={[styles.container, { backgroundColor: C.canvas }]}>
         <AppText style={[styles.title, { color: C.ink }]}>This screen doesn't exist.</AppText>
         <Link href="/" style={styles.link}>
-          <AppText style={[styles.linkText, { color: C.spice }]}>Go to home screen</AppText>
+          <AppText style={[styles.linkText, { color: C.spiceText }]}>Go to home screen</AppText>
         </Link>
       </View>
     </>

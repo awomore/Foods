@@ -75,7 +75,7 @@ export default function RoleScreen() {
                     <Ionicons name={o.icon as any} size={22} color={active ? C.spice : C.bodySoft} />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.optTitle, active && { color: C.spice }]}>{o.title}</Text>
+                    <Text style={[styles.optTitle, active && { color: C.spiceText }]}>{o.title}</Text>
                     <Text style={styles.optDesc}>{o.desc}</Text>
                   </View>
                   <View style={[styles.radio, active && styles.radioSelected]}>

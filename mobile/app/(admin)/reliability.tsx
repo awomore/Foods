@@ -243,7 +243,7 @@ function makeStyles(C: AppColors) {
     tab: { flex: 1, paddingVertical: 12, alignItems: 'center' },
     tabActive: { borderBottomWidth: 2, borderBottomColor: C.spice },
     tabLabel: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft },
-    tabLabelActive: { fontFamily: Fonts.sansMedium, color: C.spice },
+    tabLabelActive: { fontFamily: Fonts.sansMedium, color: C.spiceText },
     loadingState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     content: { padding: Spacing.lg, gap: Spacing.lg, paddingBottom: 40 },
     roleRow: { flexDirection: 'row', gap: 8 },

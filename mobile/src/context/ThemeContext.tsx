@@ -101,13 +101,43 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const ACCENT_KEY = '@app_theme_accent';
 const BRAND_COLOR_KEY = '@brand_primary_color';
 
+// --- Readable accent text ---
+// Accent fills (buttons, icons) can be light, but accent-coloured TEXT on a white
+// surface needs WCAG AA contrast (4.5:1). Darken the accent just until it passes,
+// keeping its hue, so creator brand colours get a readable variant too.
+const AA_TEXT_CONTRAST = 4.5;
+
+function channelLuminance(c: number): number {
+  const s = c / 255;
+  return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+}
+
+function contrastOnWhite(r: number, g: number, b: number): number {
+  const L = 0.2126 * channelLuminance(r) + 0.7152 * channelLuminance(g) + 0.0722 * channelLuminance(b);
+  return 1.05 / (L + 0.05);
+}
+
+export function readableTextOnWhite(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return LightColors.textInk;
+  const n = parseInt(m[1], 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  for (let i = 0; i < 40 && contrastOnWhite(r, g, b) < AA_TEXT_CONTRAST; i++) {
+    r = Math.round(r * 0.95); g = Math.round(g * 0.95); b = Math.round(b * 0.95);
+  }
+  return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
 function buildColorsWithBrand(accent: ThemeAccent, brandPrimary: string | null): AppColors {
   const spice = brandPrimary ?? accent.spice;
   const ember = brandPrimary ?? accent.ember;
+  // The default orange uses the hand-picked orange-700; anything else is derived.
+  const spiceText = spice.toUpperCase() === LightColors.spice ? LightColors.spiceText : readableTextOnWhite(spice);
   return {
     ...LightColors,
     ember,
     spice,
+    spiceText,
     primary: spice,
     leaf: accent.leaf,
     honey: accent.honey,

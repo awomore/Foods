@@ -357,7 +357,7 @@ export default function CreatePostScreen() {
                 size={16}
                 color={isScheduled ? C.spice : C.bodySoft}
               />
-              <Text style={[styles.scheduleLabel, isScheduled && { color: C.spice }]}>
+              <Text style={[styles.scheduleLabel, isScheduled && { color: C.spiceText }]}>
                 {t('create_post.schedule_for_later')}
               </Text>
               <View style={[styles.toggleDot, isScheduled && styles.toggleDotActive]} />
@@ -415,7 +415,7 @@ export default function CreatePostScreen() {
               disabled={busy}
             >
               <Ionicons name="cart-outline" size={22} color={linkedItemId ? C.spice : C.bodySoft} />
-              <Text style={[styles.toolBtnText, linkedItemId && { color: C.spice }]}>{t('create_post.tag_dish')}</Text>
+              <Text style={[styles.toolBtnText, linkedItemId && { color: C.spiceText }]}>{t('create_post.tag_dish')}</Text>
             </TouchableOpacity>
             <Text style={styles.charCount}>{body.length}/1000</Text>
           </View>
@@ -534,7 +534,7 @@ function makeStyles(C: AppColors) {
       borderTopWidth: 0.5, borderTopColor: C.borderWarm,
     },
     linkItemBtn: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    linkItemText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    linkItemText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
     linkedItem: {
       flexDirection: 'row', alignItems: 'center', gap: 8,
       backgroundColor: C.bgCard, borderRadius: Radius.md,
@@ -568,7 +568,7 @@ function makeStyles(C: AppColors) {
       borderTopWidth: 0.5, borderTopColor: C.borderWarm,
     },
     toolBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingRight: 14 },
-    toolBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    toolBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     charCount: { marginLeft: 'auto', fontFamily: Fonts.sans, fontSize: 12, color: C.stone },
 
     // Item picker modal

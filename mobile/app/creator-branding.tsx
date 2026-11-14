@@ -597,7 +597,7 @@ function makeStyles(C: AppColors) {
       borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 8,
     },
     coverPreviewBg: { ...StyleSheet.absoluteFillObject, backgroundColor: C.honey, borderRadius: Radius.lg },
-    coverPickerText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    coverPickerText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
     logoPicker: {
       width: 80, height: 80, borderRadius: Radius.lg,
       backgroundColor: C.bgCard, borderWidth: 1, borderColor: C.borderWarm,
@@ -641,7 +641,7 @@ function makeStyles(C: AppColors) {
     },
     themeRowActive: { borderColor: C.spice },
     themeLabel: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.ink },
-    themeLabelActive: { color: C.spice },
+    themeLabelActive: { color: C.spiceText },
     themeDesc: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 2 },
     // Slug
     slugRow: {
@@ -665,9 +665,9 @@ function makeStyles(C: AppColors) {
       padding: Spacing.md, gap: 10,
     },
     currentUrlLabel: { fontFamily: Fonts.sans, fontSize: 11, color: C.caps, textTransform: 'uppercase', letterSpacing: 0.8 },
-    currentUrlValue: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    currentUrlValue: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
     copyBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
-    copyBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    copyBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
     errorPill: {
       flexDirection: 'row', alignItems: 'center', gap: 6,
       backgroundColor: C.errorBg, borderRadius: Radius.md, padding: 10,
@@ -683,7 +683,7 @@ function makeStyles(C: AppColors) {
       borderWidth: 1.5, borderColor: C.spice, borderRadius: Radius.full,
       paddingVertical: 14,
     },
-    copyLinkText: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice },
+    copyLinkText: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText },
     nativeShareBtn: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
       backgroundColor: C.ink, borderRadius: Radius.full, paddingVertical: 14,
@@ -707,7 +707,7 @@ function makeStyles(C: AppColors) {
       backgroundColor: C.honey, paddingHorizontal: 16, paddingVertical: 10,
       justifyContent: 'center',
     },
-    qrFooterText: { fontFamily: Fonts.sans, fontSize: 11, color: C.spice },
+    qrFooterText: { fontFamily: Fonts.sans, fontSize: 11, color: C.spiceText },
     qrPlaceholder: {
       alignItems: 'center', gap: 8, padding: 32,
       backgroundColor: C.bgCard, borderRadius: Radius.lg,

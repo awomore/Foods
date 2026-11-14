@@ -72,7 +72,7 @@ function PostRow({ post, onDelete, onPublish }: {
   const feedback = useFeedback();
   const { t } = useTranslation();
   const POST_TYPE_META = usePostTypeMeta(t);
-  const meta = POST_TYPE_META[post.post_type] ?? { label: post.post_type, color: C.spice };
+  const meta = POST_TYPE_META[post.post_type] ?? { label: post.post_type, color: C.spiceText };
   const thumb = post.photo_urls?.[0] ?? post.photo_url;
 
   function promptActions() {

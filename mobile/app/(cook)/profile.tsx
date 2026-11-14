@@ -620,7 +620,7 @@ function makeStyles(C: AppColors) {
       borderWidth: 1.5, borderColor: C.spice, borderRadius: Radius.full,
       paddingHorizontal: 12, paddingVertical: 7,
     },
-    storefrontBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    storefrontBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     brandingBtn: {
       flexDirection: 'row', alignItems: 'center', gap: 5,
       backgroundColor: C.ink, borderRadius: Radius.full,
@@ -630,11 +630,11 @@ function makeStyles(C: AppColors) {
     // Name section
     nameSection: { paddingHorizontal: Spacing.lg, gap: 3, marginBottom: 16 },
     displayName: { fontFamily: Fonts.serif, fontSize: 22, color: C.ink },
-    creatorType: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice, letterSpacing: 0.2 },
+    creatorType: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText, letterSpacing: 0.2 },
     locationRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 2 },
     locationText: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
     bio: { fontFamily: Fonts.sans, fontSize: 14, color: C.body, lineHeight: 20, marginTop: 6 },
-    addBioPrompt: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice, marginTop: 4 },
+    addBioPrompt: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText, marginTop: 4 },
     // Stats
     statsRow: {
       flexDirection: 'row', alignItems: 'center',
@@ -704,7 +704,7 @@ function makeStyles(C: AppColors) {
       flexDirection: 'row', alignItems: 'center', gap: Spacing.lg,
       backgroundColor: C.honey, borderRadius: Radius.lg, padding: Spacing.md,
     },
-    ratingBig: { fontFamily: Fonts.serif, fontSize: 40, color: C.spice },
+    ratingBig: { fontFamily: Fonts.serif, fontSize: 40, color: C.spiceText },
     ratingStars: { fontSize: 18, color: C.ember },
     ratingCount: { fontFamily: Fonts.sans, fontSize: 13, color: C.body, marginTop: 2 },
     reviewCard: { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: Spacing.md, ...Shadow.card },
@@ -713,7 +713,7 @@ function makeStyles(C: AppColors) {
     reviewStars: { fontSize: 13, color: C.ember },
     reviewComment: { fontFamily: Fonts.sans, fontSize: 13, color: C.body, lineHeight: 19 },
     replyBox: { backgroundColor: C.bgCook, borderRadius: Radius.md, padding: 10, marginTop: 8, borderLeftWidth: 2, borderLeftColor: C.spice },
-    replyLabel: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice, marginBottom: 2 },
+    replyLabel: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText, marginBottom: 2 },
     replyText: { fontFamily: Fonts.sans, fontSize: 12, color: C.body },
     // Manage section
     manageToggle: {

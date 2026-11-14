@@ -323,7 +323,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
 
   statsRow:   { flexDirection: 'row', gap: 10 },
   statCard:   { flex: 1, backgroundColor: C.bgCard, borderRadius: Radius.md, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card, alignItems: 'center' },
-  statValue:  { fontFamily: Fonts.serif, fontSize: 18, color: C.spice },
+  statValue:  { fontFamily: Fonts.serif, fontSize: 18, color: C.spiceText },
   statLabel:  { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 3, textAlign: 'center' },
 
   publishRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bgCard, borderRadius: Radius.md, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
@@ -336,12 +336,12 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   fieldHint:    { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 3 },
   input:        { backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 1, borderColor: C.borderWarm, paddingHorizontal: 14, paddingVertical: 12, fontFamily: Fonts.sans, fontSize: 14, color: C.textInk },
   filePickBtn:  { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 1, borderColor: C.spice + '60', paddingHorizontal: 14, paddingVertical: 14 },
-  filePickBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+  filePickBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
 
   buyerRow:     { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm },
   buyerName:    { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk },
   buyerDate:    { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 1 },
-  buyerAmount:  { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+  buyerAmount:  { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
 
   emptyBuyers:  { alignItems: 'center', paddingVertical: 24, gap: 10 },
   emptyText:    { fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, textAlign: 'center' },

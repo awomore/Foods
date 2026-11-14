@@ -369,6 +369,6 @@ function makeStyles(C: AppColors) {
     nextBtnDisabled: { opacity: 0.4 },
     nextBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.canvas },
     prevBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: Spacing.sm, paddingVertical: 16 },
-    prevBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spice },
+    prevBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spiceText },
   });
 }

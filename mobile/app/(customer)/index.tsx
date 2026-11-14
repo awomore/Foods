@@ -318,7 +318,7 @@ export default function HomeScreen() {
           <View>
             <View style={styles.greeting}>
               <Text style={styles.greetTitle}>
-                {greeting}, <Text style={{ color: C.spice }}>{firstName}</Text>.
+                {greeting}, <Text style={{ color: C.spiceText }}>{firstName}</Text>.
               </Text>
               <Text style={styles.greetSub}>{t('home.tagline')}</Text>
             </View>
@@ -375,7 +375,7 @@ export default function HomeScreen() {
                 <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.caps, textTransform: 'uppercase', letterSpacing: 0.6 }}>{t('home.order_again')}</Text>
               </View>
               <TouchableOpacity onPress={() => router.push('/(customer)/orders' as any)}>
-                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice }}>{t('common.viewAll')}</Text>
+                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText }}>{t('common.viewAll')}</Text>
               </TouchableOpacity>
             </View>
             <FlatList
@@ -404,7 +404,7 @@ export default function HomeScreen() {
                       <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 2 }} numberOfLines={1}>{order.cook_name}</Text>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 }}>
                         <Ionicons name="refresh" size={11} color={C.spice} />
-                        <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice }}>{t('home.order_again')}</Text>
+                        <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText }}>{t('home.order_again')}</Text>
                       </View>
                     </View>
                   </TouchableOpacity>
@@ -423,7 +423,7 @@ export default function HomeScreen() {
                 <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.caps, textTransform: 'uppercase', letterSpacing: 0.6 }}>{t('home.whats_cooking')}</Text>
               </View>
               <TouchableOpacity onPress={() => router.push('/(customer)/feed' as any)}>
-                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice }}>{t('common.seeAll')}</Text>
+                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText }}>{t('common.seeAll')}</Text>
               </TouchableOpacity>
             </View>
             <FlatList
@@ -513,7 +513,7 @@ export default function HomeScreen() {
             </View>
             {item.section === 'courses' && (
               <TouchableOpacity onPress={() => router.push('/course/marketplace' as any)}>
-                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice }}>{t('home.browse_all')}</Text>
+                <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText }}>{t('home.browse_all')}</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -541,7 +541,7 @@ export default function HomeScreen() {
                 />
                 <Text style={styles.miniCookName} numberOfLines={2}>{craving.dish_title}</Text>
                 <Text style={styles.miniCookFollowers}>{craving.craving_count} craving this</Text>
-                <Text style={[styles.miniCookFollowers, { color: C.spice }]} numberOfLines={1}>by {craving.cook_name}</Text>
+                <Text style={[styles.miniCookFollowers, { color: C.spiceText }]} numberOfLines={1}>by {craving.cook_name}</Text>
               </TouchableOpacity>
             )}
           />
@@ -833,7 +833,7 @@ function CookCardItem({ cook, onPress }: { cook: CookCardType; onPress: () => vo
         {recentOrderCount > 0 ? (
           <>
             <Ionicons name="flash" size={11} color={C.spice} />
-            <Text style={[styles.statLabel, { color: C.spice }]}>{t('home.orders_this_hour', { count: recentOrderCount })}</Text>
+            <Text style={[styles.statLabel, { color: C.spiceText }]}>{t('home.orders_this_hour', { count: recentOrderCount })}</Text>
             <Text style={styles.dot}>·</Text>
           </>
         ) : newFollowerCount > 0 ? (
@@ -950,7 +950,7 @@ function makeStyles(C: AppColors) {
     navChipTextActive: { color: C.canvas },
     // Section header
     sectionHeader: { paddingHorizontal: Spacing.lg, marginBottom: 12, marginTop: 8, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-    caps: { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spice, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4 },
+    caps: { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.spiceText, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4 },
     sectionTitle: { fontFamily: Fonts.serif, fontSize: 22, color: C.textInk },
     // Mini cook card (horizontal)
     miniCookCard: { alignItems: 'center', width: 80, gap: 6 },
@@ -965,7 +965,7 @@ function makeStyles(C: AppColors) {
     menuWeek: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
     menuTitle: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.ink, marginBottom: 2 },
     menuCook: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
-    menuItems: { fontFamily: Fonts.sans, fontSize: 11, color: C.spice, marginTop: 4 },
+    menuItems: { fontFamily: Fonts.sans, fontSize: 11, color: C.spiceText, marginTop: 4 },
     // Course card
     courseCard: { width: 180, backgroundColor: C.bgCard, borderRadius: Radius.lg, overflow: 'hidden', borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
     courseThumb: { width: '100%', height: 110 },
@@ -974,29 +974,29 @@ function makeStyles(C: AppColors) {
     freePillText: { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.successFg },
     courseCardTitle: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.ink, lineHeight: 18 },
     courseCardCook: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 2 },
-    courseCardPrice: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice, marginTop: 4 },
+    courseCardPrice: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText, marginTop: 4 },
     // Cook card
     cookCard: { backgroundColor: C.bgCard, borderRadius: Radius.xl, borderWidth: 0.5, borderColor: C.borderWarm, overflow: 'hidden', ...Shadow.card },
     cookHead: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, paddingBottom: 10 },
     cookName: { fontFamily: Fonts.serif, fontSize: 16, color: C.textInk },
-    cookType: { fontFamily: Fonts.sans, fontSize: 10, color: C.spice, letterSpacing: 0.3 },
+    cookType: { fontFamily: Fonts.sans, fontSize: 10, color: C.spiceText, letterSpacing: 0.3 },
     cookStatus: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
     cookArea: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, flex: 1 },
     dot: { color: C.caps },
     cookStats: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 14, paddingBottom: 10 },
-    statNum: { fontFamily: Fonts.serif, fontSize: 18, color: C.spice },
+    statNum: { fontFamily: Fonts.serif, fontSize: 18, color: C.spiceText },
     statLabel: { fontFamily: Fonts.sans, fontSize: 12, color: C.body },
     healthBadge: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: C.healthBg, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 20 },
     healthBadgeText: { fontFamily: Fonts.sansMedium, fontSize: 10, color: C.healthFg },
     dishInfo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, padding: 14, paddingBottom: 6 },
     dishTitle: { fontFamily: Fonts.serif, fontSize: 16, color: C.textInk, lineHeight: 21 },
     dishDesc: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 4, lineHeight: 17 },
-    dishPrice: { fontFamily: Fonts.serif, fontSize: 19, color: C.spice, flexShrink: 0 },
+    dishPrice: { fontFamily: Fonts.serif, fontSize: 19, color: C.spiceText, flexShrink: 0 },
     cookFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, paddingTop: 10, flexWrap: 'wrap', gap: 8 },
     noDishFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14 },
     noDishText: { fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft },
     discountPill: { backgroundColor: C.errorBg, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 40 },
-    discountText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice },
+    discountText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText },
     slotPill: { backgroundColor: C.honey, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 40 },
     slotPillLow: { backgroundColor: C.errorBg },
     slotPillSoldOut: { backgroundColor: C.bgCook },
@@ -1006,7 +1006,7 @@ function makeStyles(C: AppColors) {
     joinBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.ink, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 40 },
     joinText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.canvas },
     followBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: C.spice + '60', backgroundColor: C.warnBg, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 40 },
-    followText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    followText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     closingPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 14, paddingBottom: 10 },
     closingText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.warnFg },
     // Section callout cards

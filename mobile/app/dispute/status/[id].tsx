@@ -314,7 +314,7 @@ function makeStyles(C: AppColors) {
     loadingState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     errorState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.md },
     errorText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body },
-    link: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spice },
+    link: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spiceText },
     content: { padding: Spacing.lg, gap: Spacing.lg },
     stepper: { backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: Spacing.md, gap: 2, ...Shadow.card },
     stepRow: { flexDirection: 'row', alignItems: 'center', position: 'relative' },
@@ -358,7 +358,7 @@ function makeStyles(C: AppColors) {
     sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
     sectionTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.ink },
     addBtn: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-    addBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spice },
+    addBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spiceText },
     evidenceThumb: { marginRight: Spacing.sm, alignItems: 'center', gap: 4 },
     evidenceImage: { width: 80, height: 80, borderRadius: Radius.md },
     evidenceDoc: {

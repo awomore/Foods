@@ -138,7 +138,7 @@ export default function ConfirmationScreen() {
               {total && (
                 <View style={[styles.cardRow, { marginBottom: 0 }]}>
                   <Text style={[styles.cardLabel, { color: C.bodySoft }]}>{t('confirmation.total_paid')}</Text>
-                  <Text style={[styles.totalVal, { color: C.spice }]}>{total}</Text>
+                  <Text style={[styles.totalVal, { color: C.spiceText }]}>{total}</Text>
                 </View>
               )}
             </Animated.View>
@@ -170,7 +170,7 @@ export default function ConfirmationScreen() {
                 accessibilityLabel={t('confirmation.back_home')}
                 accessibilityRole="button"
               >
-                <Text style={[styles.homeLabel, { color: C.spice }]}>{t('confirmation.back_home')}</Text>
+                <Text style={[styles.homeLabel, { color: C.spiceText }]}>{t('confirmation.back_home')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleShare}
@@ -209,7 +209,7 @@ export default function ConfirmationScreen() {
                         {cook.today_items[0].title}
                       </Text>
                     )}
-                    <Text style={[styles.recPrice, { color: C.spice }]}>
+                    <Text style={[styles.recPrice, { color: C.spiceText }]}>
                       {cook.today_items?.[0]
                         ? fmtCurrency(cook.today_items[0].unit_price, cook.currency_code)
                         : t('confirmation.view_menu')}

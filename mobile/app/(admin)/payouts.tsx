@@ -146,7 +146,7 @@ function makeStyles(C: AppColors) {
     title: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.ink },
     totalBanner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: C.honey, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md },
     totalLabel: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body },
-    totalValue: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xl, color: C.spice },
+    totalValue: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xl, color: C.spiceText },
     loadingState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     list: { padding: Spacing.lg, gap: Spacing.md },
     empty: { alignItems: 'center', paddingVertical: 60, gap: Spacing.md },
@@ -156,7 +156,7 @@ function makeStyles(C: AppColors) {
     cookName: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.ink },
     cookPhone: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft },
     payoutTime: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.stone },
-    payoutAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xl, color: C.spice },
+    payoutAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xl, color: C.spiceText },
     processPanel: { gap: Spacing.sm, paddingTop: Spacing.sm, borderTopWidth: 1, borderTopColor: C.borderWarm },
     refInput: { backgroundColor: C.bg, borderRadius: Radius.md, borderWidth: 1, borderColor: C.borderWarm, paddingHorizontal: Spacing.md, paddingVertical: 10, fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.ink },
     processBtns: { flexDirection: 'row', gap: Spacing.sm },
@@ -166,6 +166,6 @@ function makeStyles(C: AppColors) {
     processBtnDisabled: { opacity: 0.5 },
     processBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.canvas },
     actionBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: Spacing.sm, borderTopWidth: 1, borderTopColor: C.borderWarm },
-    actionBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spice },
+    actionBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.spiceText },
   });
 }

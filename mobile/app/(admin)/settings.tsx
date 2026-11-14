@@ -96,7 +96,7 @@ function makeStyles(C: AppColors) {
     rowLast: { borderBottomWidth: 0 },
     rowLeft: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
     rowLabel: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.ink },
-    rowValue: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spice },
+    rowValue: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spiceText },
     infoBox: { flexDirection: 'row', gap: Spacing.sm, alignItems: 'flex-start', backgroundColor: C.infoBg, borderRadius: Radius.md, padding: Spacing.md },
     infoText: { flex: 1, fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body, lineHeight: 20 },
   });

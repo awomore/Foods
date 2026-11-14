@@ -401,7 +401,7 @@ export default function CookOnboardingScreen() {
                         ? <Ionicons name="checkmark-circle" size={18} color={C.successFg} style={{ marginRight: 10 }} />
                         : <TouchableOpacity onPress={() => openVerifyModal(platform, value)} style={{ marginRight: 10, paddingHorizontal: 8, paddingVertical: 4, backgroundColor: C.bgCook, borderRadius: 8, borderWidth: 0.5, borderColor: C.borderWarm }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-                              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spice }}>{t('cook_onboarding.verify')}</Text>
+                              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 11, color: C.spiceText }}>{t('cook_onboarding.verify')}</Text>
                               <Ionicons name="chevron-forward" size={11} color={C.spice} />
                             </View>
                           </TouchableOpacity>
@@ -427,7 +427,7 @@ export default function CookOnboardingScreen() {
                   <View style={styles.urlPreview}>
                     <Ionicons name="link-outline" size={12} color={C.spice} />
                     <Text style={styles.urlPreviewText}>
-                      foodsbyme.com/<Text style={{ color: C.spice }}>{username}</Text>
+                      foodsbyme.com/<Text style={{ color: C.spiceText }}>{username}</Text>
                     </Text>
                   </View>
                 )}
@@ -848,7 +848,7 @@ function makeStyles(C: AppColors) {
     socialBoxBody: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, lineHeight: 18 },
     handleWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 0.5, borderColor: C.borderWarm, paddingLeft: 14 },
     usernameWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 0.5, borderColor: C.borderWarm, paddingLeft: 14 },
-    atSign: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spice },
+    atSign: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText },
     matchPill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.md },
     matchPillOk: { backgroundColor: C.successBg },
     matchPillWarn: { backgroundColor: C.warnBg },
@@ -863,7 +863,7 @@ function makeStyles(C: AppColors) {
     // Verify
     codeCard: { backgroundColor: C.bgCard, borderRadius: Radius.lg, borderWidth: 1, borderColor: C.spice, padding: 20, alignItems: 'center', gap: 8 },
     codeLabel: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textTransform: 'uppercase', letterSpacing: 0.8 },
-    codeValue: { fontFamily: Fonts.sansMedium, fontSize: 28, color: C.spice, letterSpacing: 3 },
+    codeValue: { fontFamily: Fonts.sansMedium, fontSize: 28, color: C.spiceText, letterSpacing: 3 },
     codeNote: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textAlign: 'center', lineHeight: 18 },
     openProfileBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.bgCard, borderRadius: Radius.md, borderWidth: 0.5, borderColor: C.borderWarm, paddingHorizontal: 14, paddingVertical: 12 },
     openProfileText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk, flex: 1 },
@@ -888,7 +888,7 @@ function makeStyles(C: AppColors) {
     bankRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm },
     bankRowActive: { backgroundColor: 'transparent' },
     bankRowText: { fontFamily: Fonts.sans, fontSize: 14, color: C.textInk },
-    bankRowTextActive: { fontFamily: Fonts.sansMedium, color: C.spice },
+    bankRowTextActive: { fontFamily: Fonts.sansMedium, color: C.spiceText },
     modalCancelBtn: { alignItems: 'center', paddingVertical: 16 },
     modalCancelText: { fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft },
   });

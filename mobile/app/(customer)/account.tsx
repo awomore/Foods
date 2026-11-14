@@ -294,7 +294,7 @@ function OrderCard({ order, onPress, C }: { order: Order; onPress: () => void; C
       </View>
       <View style={{ alignItems: 'flex-end', gap: 4 }}>
         <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: col, textTransform: 'capitalize' }}>{order.status.replace('_', ' ')}</Text>
-        <Text style={{ fontFamily: Fonts.serif, fontSize: 14, color: C.spice }}>{fmtCurrency(order.total_amount, order.currency_code)}</Text>
+        <Text style={{ fontFamily: Fonts.serif, fontSize: 14, color: C.spiceText }}>{fmtCurrency(order.total_amount, order.currency_code)}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -629,7 +629,7 @@ export default function AccountScreen() {
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.lg, marginBottom: 6 }}>
                 <Text style={S.sectionLabel}>{t('account.recent_orders')}</Text>
                 <TouchableOpacity onPress={() => router.push('/(customer)/orders' as any)}>
-                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice }}>{t('common.seeAll')}</Text>
+                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText }}>{t('common.seeAll')}</Text>
                 </TouchableOpacity>
               </View>
               <View style={[S.card, { marginHorizontal: Spacing.lg }]}>
@@ -698,7 +698,7 @@ export default function AccountScreen() {
                         </TouchableOpacity>
                         <View style={{ flex: 1 }}>
                           <Text style={S.addrText} numberOfLines={2}>{addr}</Text>
-                          {defaultAddrIdx === idx && <Text style={[{ fontFamily: Fonts.sansMedium, fontSize: 10, marginTop: 3, textTransform: 'uppercase', letterSpacing: 0.5 }, { color: C.spice }]}>{t('account.default')}</Text>}
+                          {defaultAddrIdx === idx && <Text style={[{ fontFamily: Fonts.sansMedium, fontSize: 10, marginTop: 3, textTransform: 'uppercase', letterSpacing: 0.5 }, { color: C.spiceText }]}>{t('account.default')}</Text>}
                         </View>
                         <TouchableOpacity onPress={() => openEditAddress(idx)} style={S.addrAction}><Ionicons name="pencil-outline" size={15} color={C.bodySoft} /></TouchableOpacity>
                         <TouchableOpacity onPress={() => deleteAddress(idx)} style={S.addrAction}><Ionicons name="trash-outline" size={15} color={C.errorFg} /></TouchableOpacity>
@@ -893,7 +893,7 @@ export default function AccountScreen() {
             <Text style={S.modalTitle}>{user?.username ? t('account.change_username') : t('account.set_username')}</Text>
             <Text style={S.modalSub}>{t('account.username_hint')}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 18, color: C.spice }}>@</Text>
+              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 18, color: C.spiceText }}>@</Text>
               <TextInput style={[S.input, { flex: 1, color: C.textInk }]} value={editUsernameValue} onChangeText={v => setEditUsernameValue(v.toLowerCase().replace(/[^a-z0-9_]/g, ''))} placeholder="your_username" placeholderTextColor={C.stone} autoFocus autoCapitalize="none" autoCorrect={false} returnKeyType="done" maxLength={20} onSubmitEditing={saveEditUsername} />
             </View>
             <TouchableOpacity style={[S.saveBtn, savingUsername && { opacity: 0.6 }]} onPress={saveEditUsername} disabled={savingUsername}>
@@ -1090,7 +1090,7 @@ function LanguageRegionModal({ C, currentCurrency, isOverridden, onSelectCurrenc
               <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk, flex: 1 }}>
                 {SUPPORTED_LANGS[i18n.language]?.nativeLabel ?? SUPPORTED_LANGS[i18n.language]?.label ?? 'English'}
               </Text>
-              <Text style={{ fontFamily: Fonts.sans, fontSize: 13, color: C.spice }}>{t('account.language')}</Text>
+              <Text style={{ fontFamily: Fonts.sans, fontSize: 13, color: C.spiceText }}>{t('account.language')}</Text>
               <Ionicons name="chevron-forward" size={16} color={C.spice} />
             </TouchableOpacity>
           </View>
@@ -1221,7 +1221,7 @@ function makeStyles(C: AppColors) {
     tabBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12 },
     tabBtnActive: { borderBottomWidth: 2, borderBottomColor: C.spice },
     tabLabel: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.bodySoft },
-    tabLabelActive: { color: C.spice },
+    tabLabelActive: { color: C.spiceText },
 
     sectionLabel: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.caps, textTransform: 'uppercase', letterSpacing: 0.6 },
 
@@ -1233,7 +1233,7 @@ function makeStyles(C: AppColors) {
     rowValue: { fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, maxWidth: 140, textAlign: 'right' },
 
     addAddrBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 40, borderWidth: 1, borderColor: C.borderWarm },
-    addAddrText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    addAddrText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     addrRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14 },
     addrRadio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: C.borderWarm, alignItems: 'center', justifyContent: 'center' },
     addrRadioDot: { width: 10, height: 10, borderRadius: 5 },
@@ -1244,7 +1244,7 @@ function makeStyles(C: AppColors) {
     allergenPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 40 },
     allergenText: { fontFamily: Fonts.sansMedium, fontSize: 12 },
     addAllergenPill: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: C.borderWarm, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 40, borderStyle: 'dashed' },
-    addAllergenText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    addAllergenText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     allergenNote: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, paddingHorizontal: 14, paddingBottom: 14, lineHeight: 16 },
 
     beneficiaryCard: { alignItems: 'center', gap: 6, backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, width: 96, ...Shadow.card },

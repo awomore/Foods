@@ -203,7 +203,7 @@ function makeStyles(C: AppColors) {
     grid:           { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
     chip:           { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.full, borderWidth: 1.5, borderColor: C.spice, backgroundColor: C.bgCard },
     chipActive:     { backgroundColor: C.spice },
-    chipText:       { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    chipText:       { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     warnRow:        { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: C.warnBg, borderRadius: Radius.md, padding: 12, marginTop: 8 },
     warnText:       { fontFamily: Fonts.sans, fontSize: 12, color: C.warnFg, flex: 1 },
     saveBtn:        { backgroundColor: C.spice, borderRadius: Radius.md, paddingVertical: 15, alignItems: 'center', marginTop: 24 },

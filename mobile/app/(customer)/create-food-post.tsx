@@ -217,7 +217,7 @@ export default function CreateFoodPostScreen() {
           {/* Tag hint */}
           <View style={styles.tagHint}>
             <Ionicons name="at-circle-outline" size={14} color={C.spice} />
-            <Text style={styles.tagHintText}>{t('create_post.tag_hint_pre')}<Text style={{ color: C.spice }}>{t('create_post.tag_hint_mid')}</Text>{t('create_post.tag_hint_post')}</Text>
+            <Text style={styles.tagHintText}>{t('create_post.tag_hint_pre')}<Text style={{ color: C.spiceText }}>{t('create_post.tag_hint_mid')}</Text>{t('create_post.tag_hint_post')}</Text>
           </View>
 
           {/* Tagged cooks chips */}
@@ -297,7 +297,7 @@ function makeStyles(C: AppColors) {
     tagHintText: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, flex: 1, lineHeight: 17 },
     taggedRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
     taggedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: C.bgCook, borderRadius: 40, paddingHorizontal: 10, paddingVertical: 5, borderWidth: 0.5, borderColor: C.spice },
-    taggedChipText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    taggedChipText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     photoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
     photoWrap: { width: '47%', aspectRatio: 1, borderRadius: Radius.md, overflow: 'hidden', position: 'relative' },
     photo: { width: '100%', height: '100%' },
@@ -308,7 +308,7 @@ function makeStyles(C: AppColors) {
       borderRadius: Radius.md, paddingVertical: 14, paddingHorizontal: Spacing.md, justifyContent: 'center',
     },
     addPhotoBtnDisabled: { borderColor: C.borderWarm },
-    addPhotoText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spice },
+    addPhotoText: { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.spiceText },
     // @ mention dropdown
     mentionDropdown: {
       backgroundColor: C.bgCard, borderBottomWidth: 0.5, borderBottomColor: C.borderWarm,

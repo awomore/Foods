@@ -276,7 +276,7 @@ function makeStyles(C: AppColors) {
     sectionTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.ink },
     bodyText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, lineHeight: 24 },
     quoteCard: { backgroundColor: C.honey, borderRadius: Radius.lg, padding: Spacing.md, gap: Spacing.md },
-    quoteBanner: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.spice },
+    quoteBanner: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.spiceText },
     quoteMessage: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, lineHeight: 22 },
     priceRow: { flexDirection: 'row', gap: Spacing.md },
     priceItem: { flex: 1, backgroundColor: C.bgCard, borderRadius: Radius.md, padding: Spacing.sm, alignItems: 'center' },

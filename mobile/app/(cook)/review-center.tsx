@@ -322,7 +322,7 @@ export default function ReviewCenterScreen() {
                 {reportReason === reason
                   ? <Ionicons name="radio-button-on" size={18} color={C.spice} />
                   : <Ionicons name="radio-button-off" size={18} color={C.stone} />}
-                <Text style={[styles.reasonText, reportReason === reason && { color: C.spice }]}>{reason}</Text>
+                <Text style={[styles.reasonText, reportReason === reason && { color: C.spiceText }]}>{reason}</Text>
               </TouchableOpacity>
             ))}
             <TouchableOpacity
@@ -353,7 +353,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
     borderRadius: Radius.xl, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card,
   },
   ratingBig: { alignItems: 'center', justifyContent: 'center', paddingRight: 16, borderRightWidth: 0.5, borderRightColor: C.borderWarm },
-  ratingNum: { fontFamily: Fonts.serif, fontSize: 40, color: C.spice },
+  ratingNum: { fontFamily: Fonts.serif, fontSize: 40, color: C.spiceText },
   ratingTotal: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 6 },
   barLabel: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.bodySoft, width: 10, textAlign: 'right' },
   barBg: { flex: 1, height: 6, backgroundColor: C.bgCook, borderRadius: 3, overflow: 'hidden' },
@@ -382,7 +382,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   replyText: { fontFamily: Fonts.sans, fontSize: 12, color: '#5C3B16', lineHeight: 18 },
   reviewActions: { flexDirection: 'row', gap: 8 },
   actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 40, backgroundColor: C.bgCook },
-  actionBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+  actionBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
 
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' },
   modalSheet: { backgroundColor: C.bgCard, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 40, gap: 12 },

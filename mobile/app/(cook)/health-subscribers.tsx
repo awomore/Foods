@@ -263,7 +263,7 @@ function makeStyles(C: AppColors) {
     emptyBtnText:{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.canvas },
     subCard:     { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 14, borderWidth: 0.5, borderColor: C.borderWarm, ...Shadow.card },
     subName:     { fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk },
-    subPlan:     { fontFamily: Fonts.sans, fontSize: 12, color: C.spice },
+    subPlan:     { fontFamily: Fonts.sans, fontSize: 12, color: C.spiceText },
     subConditions:{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
     subMeta:     { alignItems: 'flex-end', gap: 4 },
     subMetaText: { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft },
@@ -278,6 +278,6 @@ function makeStyles(C: AppColors) {
     orderRow:    { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8 },
     orderTitle:  { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.textInk },
     orderMeta:   { fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, marginTop: 2 },
-    orderPrice:  { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    orderPrice:  { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
   });
 }

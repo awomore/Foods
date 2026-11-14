@@ -328,7 +328,7 @@ function DocLink({ label, C }: { label: string; C: any }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       <Ionicons name="document-outline" size={14} color={C.spice} />
-      <Text style={{ fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spice }}>{label}</Text>
+      <Text style={{ fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spiceText }}>{label}</Text>
     </View>
   );
 }

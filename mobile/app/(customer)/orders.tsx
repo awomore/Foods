@@ -261,7 +261,7 @@ function ReportIssueModal({ order, onClose, onSubmitted }: { order: Order; onClo
                 style={[S.reasonChip, reason === r.label && { backgroundColor: C.bgCook, borderColor: C.spice }]}
                 onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setReason(r.label); }}
               >
-                <Text style={[S.reasonChipText, reason === r.label && { color: C.spice }]}>{r.label}</Text>
+                <Text style={[S.reasonChipText, reason === r.label && { color: C.spiceText }]}>{r.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -433,8 +433,8 @@ export default function OrdersScreen() {
     accepted:          { label: tl('orders.status_accepted'),  color: C.ember },
     preparing:         { label: tl('orders.status_preparing'), color: C.warnFg },
     ready:             { label: tl('orders.status_ready'),     color: C.warnFg },
-    out_for_delivery:  { label: tl('orders.status_out'),       color: C.spice },
-    in_transit:        { label: tl('orders.status_transit'),   color: C.spice },
+    out_for_delivery:  { label: tl('orders.status_out'),       color: C.spiceText },
+    in_transit:        { label: tl('orders.status_transit'),   color: C.spiceText },
     delivered:         { label: tl('orders.status_delivered'), color: C.successFg },
     completed:         { label: tl('orders.status_delivered'), color: C.successFg },
     cancelled:         { label: tl('orders.status_cancelled'), color: C.errorFg },
@@ -663,7 +663,7 @@ export default function OrdersScreen() {
                       accessibilityRole="button"
                     >
                       <Ionicons name="repeat-outline" size={14} color={C.spice} />
-                      <Text style={[S.actionBtnText, { color: C.spice }]}>{tl('orders.order_again')}</Text>
+                      <Text style={[S.actionBtnText, { color: C.spiceText }]}>{tl('orders.order_again')}</Text>
                     </TouchableOpacity>
 
                     <View style={S.actionRight}>
@@ -793,17 +793,17 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     dishName: { fontFamily: Fonts.sans, fontSize: 13, color: C.body, lineHeight: 18 },
     cardBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
     refText: { fontFamily: Fonts.sans, fontSize: 11, color: C.caps, letterSpacing: 0.3 },
-    totalText: { fontFamily: Fonts.serif, fontSize: 16, color: C.spice },
+    totalText: { fontFamily: Fonts.serif, fontSize: 16, color: C.spiceText },
 
     trackCta: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingTop: 10, borderTopWidth: 0.5, borderTopColor: C.borderWarm, marginTop: 4 },
-    trackCtaText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice, flex: 1 },
+    trackCtaText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText, flex: 1 },
 
     actionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 10, borderTopWidth: 0.5, borderTopColor: C.borderWarm, marginTop: 4 },
     actionRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 40, borderWidth: 1 },
     actionBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13 },
     iconBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 40, backgroundColor: C.bgCook, borderWidth: 1, borderColor: C.borderWarm },
-    iconBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spice },
+    iconBtnText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText },
     connectedBadge: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 
     cancelledNote: { flexDirection: 'row', alignItems: 'flex-start', gap: 7, borderRadius: Radius.md, padding: 10, marginTop: 4 },
@@ -818,7 +818,7 @@ function makeStyles(C: ReturnType<typeof useColors>) {
     emptyText: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk },
     emptySub: { fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, textAlign: 'center', lineHeight: 20, paddingHorizontal: Spacing.lg },
     browseBtn: { marginTop: 10, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 40, borderWidth: 1, borderColor: C.spice },
-    browseBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spice },
+    browseBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.spiceText },
 
     // Shared modal styles
     modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },

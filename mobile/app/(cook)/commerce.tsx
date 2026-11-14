@@ -145,7 +145,7 @@ function InvoicesTab({ invoices, router, C, styles, t }: any) {
           <Text style={styles.summaryLabel}>{t('cook_commerce.paid')}</Text>
         </View>
         <View style={styles.summaryItem}>
-          <Text style={[styles.summaryValue, { color: C.spice }]}>{fmtCurrency(total, cookCurrency)}</Text>
+          <Text style={[styles.summaryValue, { color: C.spiceText }]}>{fmtCurrency(total, cookCurrency)}</Text>
           <Text style={styles.summaryLabel}>{t('cook_commerce.earned')}</Text>
         </View>
       </View>
@@ -354,7 +354,7 @@ function makeStyles(C: AppColors) {
     listCardTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.ink },
     listCardSub: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft, marginTop: 2 },
     listCardRight: { alignItems: 'flex-end', gap: 4 },
-    listCardAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spice },
+    listCardAmount: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.spiceText },
     statusDot: { borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 3 },
     statusDotText: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.canvas },
     emptyState: { alignItems: 'center', paddingVertical: Spacing.xxl, gap: Spacing.sm },

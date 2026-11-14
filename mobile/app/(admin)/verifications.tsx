@@ -165,7 +165,7 @@ function makeStyles(C: AppColors) {
     avatar: { width: 40, height: 40, borderRadius: 20, overflow: 'hidden' },
     avatarPlaceholder: { backgroundColor: C.bgCook, alignItems: 'center', justifyContent: 'center' },
     cookName: { fontFamily: Fonts.sansMedium, fontSize: FontSize.body, color: C.ink },
-    subType: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spice },
+    subType: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.spiceText },
     time: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft },
     certTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.sm, color: C.body },
     docPreview: { width: '100%', height: 160, borderRadius: Radius.md, backgroundColor: C.bgCook },

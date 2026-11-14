@@ -53,7 +53,7 @@ function PostRow({ post, pinnedCount, onPin, onDelete, onPublish }: PostRowProps
   const { t } = useTranslation();
   const thumb = post.photo_urls?.[0] ?? post.photo_url;
   const TYPE_META = useMemo(() => getTypeMeta(t), [t]);
-  const meta = TYPE_META[post.post_type] ?? { label: post.post_type, color: C.spice };
+  const meta = TYPE_META[post.post_type] ?? { label: post.post_type, color: C.spiceText };
 
   function promptActions() {
     const actions: any[] = [];
@@ -121,7 +121,7 @@ function PostRow({ post, pinnedCount, onPin, onDelete, onPublish }: PostRowProps
           {post.is_pinned && (
             <View style={[styles.pill, { backgroundColor: C.spice + '22' }]}>
               <Ionicons name="pin" size={10} color={C.spice} />
-              <Text style={[styles.pillText, { color: C.spice }]}>{t('cook_diary.pinned')}</Text>
+              <Text style={[styles.pillText, { color: C.spiceText }]}>{t('cook_diary.pinned')}</Text>
             </View>
           )}
           {post.status !== 'published' && (
@@ -362,7 +362,7 @@ function makeStyles(C: AppColors) {
       paddingHorizontal: Spacing.md, paddingVertical: 8,
       backgroundColor: C.spice + '12',
     },
-    pinBannerText: { fontFamily: Fonts.sans, fontSize: 12, color: C.spice },
+    pinBannerText: { fontFamily: Fonts.sans, fontSize: 12, color: C.spiceText },
 
     tabRow: {
       flexDirection: 'row', paddingHorizontal: Spacing.md, gap: 4,

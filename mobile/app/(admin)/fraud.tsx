@@ -391,7 +391,7 @@ function makeStyles(C: AppColors) {
     orderParty: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body },
     orderTime: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft, marginTop: 2 },
     orderStatus: { backgroundColor: C.honey, borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 4 },
-    orderStatusText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spice },
+    orderStatusText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spiceText },
     modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
     modalCard: { backgroundColor: C.bg, borderTopLeftRadius: Radius.xl, borderTopRightRadius: Radius.xl, padding: Spacing.lg, gap: Spacing.md },
     modalTitle: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.ink },

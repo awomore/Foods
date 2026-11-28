@@ -1,3 +1,5 @@
+import i18n from 'i18next';
+
 export type UserRole = 'cook' | 'customer' | 'admin';
 
 // ── Part A: Creator Identity ──────────────────────────────────────────────────
@@ -13,7 +15,7 @@ export type CreatorType =
   | 'nutritionist'
   | 'dietician';
 
-export const CREATOR_TYPE_LABELS: Record<CreatorType, string> = {
+const CREATOR_TYPE_LABELS_EN: Record<CreatorType, string> = {
   home_cook:           'Home Cook',
   chef:                'Chef',
   pastry_chef:         'Pastry Chef',
@@ -25,6 +27,18 @@ export const CREATOR_TYPE_LABELS: Record<CreatorType, string> = {
   nutritionist:        'Nutritionist',
   dietician:           'Dietician',
 };
+
+/**
+ * Read in the current app language on every access, so the eight screens that
+ * index this map follow the language without each one calling t(). Screens
+ * re-render on a language change through their own useTranslation().
+ */
+export const CREATOR_TYPE_LABELS: Record<CreatorType, string> = new Proxy(CREATOR_TYPE_LABELS_EN, {
+  get(target, key) {
+    if (typeof key !== 'string' || !(key in target)) return (target as any)[key];
+    return i18n.t(`creator_types.${key}`, { defaultValue: target[key as CreatorType] });
+  },
+});
 
 export const CREATOR_TYPE_ICONS: Record<CreatorType, string> = {
   home_cook:           'home-outline',
@@ -39,19 +53,27 @@ export const CREATOR_TYPE_ICONS: Record<CreatorType, string> = {
   dietician:           'medkit-outline',
 };
 
-/** Tabs each creator type surfaces on their storefront */
+/** Tabs each creator type surfaces on their storefront. 'gallery' replaced the
+ *  public 'archive' (the full menu, which the gallery's dish photos now cover);
+ *  nutritionists and dieticians sell plans, not plates, so they keep 'archive'. */
 export const CREATOR_TYPE_TABS: Record<CreatorType, string[]> = {
-  home_cook:           ['today','archive','weekly','store','courses','community','reviews'],
-  chef:                ['today','archive','weekly','store','courses','community','reviews'],
-  pastry_chef:         ['today','archive','store','courses','community','reviews'],
-  baker:               ['today','archive','store','community','reviews'],
-  mixologist:          ['today','archive','store','community','reviews'],
-  caterer:             ['weekly','store','courses','community','reviews'],
-  culinary_instructor: ['courses','store','content','community','reviews'],
-  food_brand:          ['store','courses','content','community','reviews'],
+  home_cook:           ['today','gallery','weekly','store','courses','community','reviews'],
+  chef:                ['today','gallery','weekly','store','courses','community','reviews'],
+  pastry_chef:         ['today','gallery','store','courses','community','reviews'],
+  baker:               ['today','gallery','store','community','reviews'],
+  mixologist:          ['today','gallery','store','community','reviews'],
+  caterer:             ['gallery','weekly','store','courses','community','reviews'],
+  culinary_instructor: ['gallery','courses','store','content','community','reviews'],
+  food_brand:          ['gallery','store','courses','content','community','reviews'],
   nutritionist:        ['plans','today','archive','courses','community','reviews'],
   dietician:           ['plans','today','archive','courses','community','reviews'],
 };
+
+/** Whether a creator with these types has a Gallery (on their profile and in their You tab). */
+export function hasGallery(types: CreatorType[] | null | undefined): boolean {
+  const list = types?.length ? types : (['home_cook'] as CreatorType[]);
+  return list.some((t) => CREATOR_TYPE_TABS[t]?.includes('gallery'));
+}
 
 // ── Part B: Creator Branding ──────────────────────────────────────────────────
 export interface BrandColors {

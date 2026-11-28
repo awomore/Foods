@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import i18n from 'i18next';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet, TextInput,
   ActivityIndicator, KeyboardAvoidingView, Modal, FlatList,
@@ -68,7 +69,13 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 
 export default function CookOnboardingScreen() {
   const router = useRouter();
-  const { refreshUser } = useAuth();
+  const { refreshUser, isAuthenticated, isLoading: authLoading } = useAuth();
+
+  // Every way in signs the user in first; arriving signed out means the session
+  // died, and three steps of form would only end in a 401 on submit.
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) router.replace('/(auth)/welcome' as any);
+  }, [authLoading, isAuthenticated]);
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const feedback = useFeedback();
@@ -143,7 +150,9 @@ export default function CookOnboardingScreen() {
   }, [feedback]);
 
   // Step 1: creator types
-  const [selectedTypes, setSelectedTypes] = useState<CreatorType[]>(['home_cook']);
+  // Starts empty: a preselected type survives alongside whatever the cook taps,
+  // and the first type is the one shown on their profile.
+  const [selectedTypes, setSelectedTypes] = useState<CreatorType[]>([]);
 
   // Step 2: profile
   const [displayName, setDisplayName] = useState('');
@@ -172,6 +181,42 @@ export default function CookOnboardingScreen() {
   const [bankAccountName, setBankAccountName] = useState('');
   const [showBankPicker, setShowBankPicker] = useState(false);
   const [bankSearch, setBankSearch] = useState('');
+  // Account-name lookup: once a bank is picked and 10 digits are in, ask the
+  // bank whose account it is. 'found' locks the name to the bank's answer;
+  // 'failed' leaves the field open with the reason underneath.
+  const [nameLookup, setNameLookup] = useState<'idle' | 'checking' | 'found' | 'failed'>('idle');
+  const [nameLookupError, setNameLookupError] = useState('');
+  const lookupSeq = useRef(0);
+  const nameFromBank = useRef(false);
+
+  useEffect(() => {
+    const seq = ++lookupSeq.current;
+    // A name the bank gave belonged to the previous number or bank; one the
+    // user typed is theirs to keep.
+    if (nameFromBank.current) {
+      nameFromBank.current = false;
+      setBankAccountName('');
+    }
+    setNameLookup('idle');
+    setNameLookupError('');
+    if (!bankCode || !/^\d{10}$/.test(bankAccount)) return;
+
+    const timer = setTimeout(async () => {
+      setNameLookup('checking');
+      try {
+        const { account_name } = await cooksApi.resolveBankAccount(bankAccount, bankCode);
+        if (seq !== lookupSeq.current) return;
+        nameFromBank.current = true;
+        setBankAccountName(account_name);
+        setNameLookup('found');
+      } catch (e: any) {
+        if (seq !== lookupSeq.current) return;
+        setNameLookup('failed');
+        setNameLookupError(e?.error ?? e?.message ?? '');
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [bankAccount, bankCode]);
   // What their prices and payouts are in: their current currency if re-onboarding,
   // else their phone's country. Editable until their first order.
   const cookCurrency = useCookCurrency();
@@ -195,7 +240,7 @@ export default function CookOnboardingScreen() {
 
   function handleStep1Continue() {
     if (!selectedTypes.length) {
-      feedback.warn('Required', 'Select at least one creator type');
+      feedback.warn(i18n.t('cook_onboarding.required_title'), i18n.t('cook_onboarding.select_type'));
       return;
     }
     setStep(2);
@@ -203,16 +248,16 @@ export default function CookOnboardingScreen() {
 
   function handleStep2Continue() {
     if (!displayName.trim() || !username.trim()) {
-      feedback.warn('Required', 'Display name and username are required');
+      feedback.warn(i18n.t('cook_onboarding.required_title'), i18n.t('cook_onboarding.name_username_required'));
       return;
     }
     if (username.length < 3 || !/^[a-z0-9_]+$/.test(username)) {
-      feedback.warn('Invalid username', 'Use at least 3 characters — lowercase letters, numbers, underscores only');
+      feedback.warn(i18n.t('cook_onboarding.invalid_username_title'), i18n.t('cook_onboarding.invalid_username_body'));
       return;
     }
     const hasSocialHandle = instagram.trim() || tiktok.trim() || twitter.trim();
     if (hasSocialHandle && !matchingHandle) {
-      feedback.warn('Handle mismatch', 'Your username must exactly match one of your social handles above.');
+      feedback.warn(i18n.t('cook_onboarding.handle_mismatch_title'), i18n.t('cook_onboarding.handle_mismatch_body'));
       return;
     }
     setStep(3);
@@ -229,7 +274,7 @@ export default function CookOnboardingScreen() {
       setVerifyCode(res.code);
       setVerifyUrl(res.profile_url);
     } catch (e: any) {
-      feedback.error('Error', e.error ?? 'Could not start verification.');
+      feedback.error(i18n.t('common.error_title'), e.error ?? i18n.t('cook_onboarding.verify_start_failed'));
       setShowVerifyModal(false);
     }
   }
@@ -239,10 +284,10 @@ export default function CookOnboardingScreen() {
     try {
       await socialVerifyApi.check();
       setSocialVerified(true);
-      feedback.success('Verified!', `@${verifyHandle} confirmed. You're good to go.`);
+      feedback.success(i18n.t('cook_onboarding.verified_title'), i18n.t('cook_onboarding.verified_body', { handle: verifyHandle }));
       setTimeout(() => setStep(3), 800);
     } catch (e: any) {
-      feedback.error('Not found', e.error ?? 'Code not found in your bio yet. Add it and try again.');
+      feedback.error(i18n.t('cook_onboarding.code_not_found_title'), e.error ?? i18n.t('cook_onboarding.code_not_found_body'));
     } finally {
       setVerifying(false);
     }
@@ -269,11 +314,18 @@ export default function CookOnboardingScreen() {
         currency_code: payCurrency,
         creator_types: selectedTypes,
       } as any);
+      // The bank already confirmed this account; now that a cook profile exists,
+      // record it as verified for payouts. Best effort, never blocks the launch.
+      if (nameLookup === 'found' && bankCode && bankAccount) {
+        cooksApi.verifyBankAccount(bankAccount.trim(), bankCode, bankName || undefined).catch(() => {});
+      }
       const refreshed = await refreshUser();
       if (!refreshed) console.warn('[FOODS] cook-onboarding: refreshUser failed, navigating anyway');
       router.replace('/(cook)' as any);
     } catch (e: any) {
-      feedback.error('Error', e.error ?? 'Could not create profile. Username may be taken.');
+      // The server's reason (a taken username is a 409 with its own message);
+      // the fallback no longer guesses at one.
+      feedback.error(i18n.t('common.error_title'), e?.error ?? e?.message ?? i18n.t('cook_onboarding.create_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -305,8 +357,8 @@ export default function CookOnboardingScreen() {
           {step === 1 && (
             <View style={{ gap: 20 }}>
               <View>
-                <Text style={styles.pageTitle}>What kind of creator are you?</Text>
-                <Text style={styles.pageSub}>Select all that apply. This shapes your storefront and how customers discover you.</Text>
+                <Text style={styles.pageTitle}>{t('cook_onboarding.creator_type_title')}</Text>
+                <Text style={styles.pageSub}>{t('cook_onboarding.creator_type_sub')}</Text>
               </View>
 
               <View style={styles.typeGrid}>
@@ -532,13 +584,35 @@ export default function CookOnboardingScreen() {
 
               <Field label={t('cook_onboarding.account_name_label')}>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, nameLookup === 'found' && { color: C.bodySoft }]}
                   value={bankAccountName}
                   onChangeText={setBankAccountName}
-                  placeholder={t('cook_onboarding.account_name_placeholder')}
+                  editable={nameLookup !== 'found' && nameLookup !== 'checking'}
+                  placeholder={nameLookup === 'checking' ? t('cook_onboarding.account_name_checking') : t('cook_onboarding.account_name_placeholder')}
                   placeholderTextColor={C.stone}
                   autoCapitalize="words"
                 />
+                {nameLookup === 'checking' && (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 }}>
+                    <ActivityIndicator size="small" color={C.bodySoft} />
+                    <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft }}>
+                      {t('cook_onboarding.account_name_checking')}
+                    </Text>
+                  </View>
+                )}
+                {nameLookup === 'found' && (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 }}>
+                    <Ionicons name="checkmark-circle" size={14} color="#16A34A" />
+                    <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: '#16A34A' }}>
+                      {t('cook_onboarding.account_name_confirmed')}
+                    </Text>
+                  </View>
+                )}
+                {nameLookup === 'failed' && !!nameLookupError && (
+                  <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, marginTop: 6, lineHeight: 17 }}>
+                    {nameLookupError}
+                  </Text>
+                )}
               </Field>
             </View>
           )}
@@ -692,7 +766,7 @@ export default function CookOnboardingScreen() {
                   setConnectingTiktok(true);
                   try { await socialVerifyApi.connectTikTok(); } catch {
                     setConnectingTiktok(false);
-                    feedback.error('Error', 'Could not open TikTok. Try the bio-code method below.');
+                    feedback.error(i18n.t('common.error_title'), i18n.t('cook_onboarding.open_tiktok_failed'));
                   }
                 }}
                 disabled={connectingTiktok}
@@ -710,7 +784,7 @@ export default function CookOnboardingScreen() {
                   setConnectingTwitter(true);
                   try { await socialVerifyApi.connectTwitter(); } catch {
                     setConnectingTwitter(false);
-                    feedback.error('Error', 'Could not open Twitter. Please try again.');
+                    feedback.error(i18n.t('common.error_title'), i18n.t('cook_onboarding.open_twitter_failed'));
                   }
                 }}
                 disabled={connectingTwitter}
@@ -737,7 +811,7 @@ export default function CookOnboardingScreen() {
                     setConnectingInstagram(true);
                     try { await socialVerifyApi.connectInstagram(); } catch {
                       setConnectingInstagram(false);
-                      feedback.error('Error', 'Could not open Instagram. Please try again.');
+                      feedback.error(i18n.t('common.error_title'), i18n.t('cook_onboarding.open_instagram_failed'));
                     }
                   }}
                   disabled={connectingInstagram}

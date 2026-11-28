@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import i18n from 'i18next';
 
 const BASE_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://foodsbyme-api-production.up.railway.app') + '/api';
 
@@ -14,8 +15,40 @@ export async function clearToken(): Promise<void> {
   await SecureStore.deleteItemAsync('auth_token');
 }
 
+// Fired when the server rejects a token we actually sent and refresh can't
+// replace it: the session is over. AuthContext listens so the app can sign the
+// user out and send them to sign-in, instead of each screen failing on its own
+// (an expired cook used to land in onboarding, where every submit 401'd).
+type SessionExpiredListener = (rejectedToken: string) => void;
+let _onSessionExpired: SessionExpiredListener | null = null;
+export function setSessionExpiredListener(fn: SessionExpiredListener | null): void {
+  _onSessionExpired = fn;
+}
+
+// Fired when a signed-out user does something that needs an account; the root
+// layout answers with a sign-in prompt.
+let _onAuthRequired: (() => void) | null = null;
+export function setAuthRequiredListener(fn: (() => void) | null): void {
+  _onAuthRequired = fn;
+}
+
+// Screens read `e.error` (dozens of call sites), the Error API puts it in
+// `e.message`; carry it in both so the server's reason reaches the user.
+function apiError(message: string, extra: Record<string, unknown> = {}): Error {
+  return Object.assign(new Error(message), { error: message, ...extra });
+}
+
 // Single in-flight refresh promise shared across concurrent 401s
 let _refreshing: Promise<string | null> | null = null;
+
+/**
+ * Trade the stored token for a fresh one. The server only renews tokens issued
+ * in the last 14 days, but they expire at 30, so waiting for a 401 is always too
+ * late; AuthContext calls this on launch to keep an active user signed in.
+ */
+export function refreshSession(): Promise<string | null> {
+  return tryRefresh();
+}
 
 async function tryRefresh(): Promise<string | null> {
   if (_refreshing) return _refreshing;
@@ -41,6 +74,15 @@ async function tryRefresh(): Promise<string | null> {
     }
   })();
   return _refreshing;
+}
+
+// Which side of a creator's account the app is on. A creator who switches to
+// ordering is still role 'cook' on the server; this header tells it to answer
+// as their customer self (their orders, not their kitchen's). AuthContext sets
+// it synchronously with the mode, before any screen of the new side fetches.
+let _activeMode: 'cook' | 'customer' | null = null;
+export function setApiActiveMode(mode: 'cook' | 'customer' | null): void {
+  _activeMode = mode;
 }
 
 // Transient-failure retry. Railway wakes cold containers on the first hit after
@@ -85,6 +127,7 @@ async function request<T>(
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
+  if (_activeMode) headers['X-Active-Mode'] = _activeMode;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -101,14 +144,14 @@ async function request<T>(
     if (err?.name === 'AbortError') {
       // Timed out. Safe to replay only for reads.
       if (canRetry && isGet) return retryAfterBackoff();
-      throw new Error('Request timed out. The server may be waking up — please try again in a moment.');
+      throw apiError('Request timed out. The server may be waking up — please try again in a moment.');
     }
     const msg: string = err?.message ?? '';
     const isNetwork = msg.includes('Network request failed') || msg.includes('Failed to fetch') || msg.includes('network');
     if (isNetwork) {
       // The connection never opened, so nothing ran server-side — replay any method.
       if (canRetry) return retryAfterBackoff();
-      throw new Error('Could not reach the server. If this is your first request, it may be starting up — wait a few seconds and try again.');
+      throw apiError('Could not reach the server. If this is your first request, it may be starting up — wait a few seconds and try again.');
     }
     throw err;
   }
@@ -132,11 +175,21 @@ async function request<T>(
         return request<T>(path, options, { ...config, _isAuthRetry: true });
       }
     }
-    const apiErr = Object.assign(
-      new Error(json?.error ?? `Request failed (${res.status})`),
-      { status: res.status },
-    );
-    throw apiErr;
+    // Only the middleware's token verdicts end a session; other 401s (a wrong
+    // OTP, say) are ordinary errors.
+    if (res.status === 401 && token && (json?.error === 'Token expired' || json?.error === 'Invalid token')) {
+      _onSessionExpired?.(token);
+    }
+    // A guest (no token at all) tried something that needs an account. The
+    // server's "No token provided" meant nothing to a tester trying to
+    // subscribe; say what is needed, in their language. Only writes prompt a
+    // sign-in: they are always a tap, while a guest's background reads 401
+    // quietly on every screen and must not throw dialogs.
+    if (res.status === 401 && !token) {
+      if (!isGet) _onAuthRequired?.();
+      throw apiError(i18n.t('auth.sign_in_required_body'), { status: 401, authRequired: true });
+    }
+    throw apiError(json?.error ?? `Request failed (${res.status})`, { status: res.status });
   }
 
   return json;

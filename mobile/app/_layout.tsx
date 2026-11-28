@@ -28,11 +28,13 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import { CartProvider } from '../src/context/CartContext';
 import { ThemeProvider } from '../src/context/ThemeContext';
-import { FeedbackProvider } from '../src/components/feedback';
+import { FeedbackProvider, useFeedback } from '../src/components/feedback';
+import { useTranslation } from 'react-i18next';
 import PendingPurchaseRecovery from '../src/components/PendingPurchaseRecovery';
 import { CurrencyProvider } from '../src/context/CurrencyContext';
 import { LocaleProvider } from '../src/context/LocaleContext';
 import { registerPushToken } from '../src/utils/pushNotifications';
+import { setAuthRequiredListener } from '../src/api/client';
 import CartTray from '../src/components/ui/CartTray';
 import '../src/i18n/setup';
 
@@ -53,6 +55,55 @@ function AnalyticsSync() {
       Sentry.setUser(null);
     }
   }, [user?.id]);
+  return null;
+}
+
+/**
+ * When the server ends the session, send the user to sign-in and say why.
+ * Without this nothing redirected: screens kept rendering for a signed-out user,
+ * and the cook dashboard, seeing no cook_id, bounced an existing cook into
+ * onboarding, where every submit failed with a 401.
+ */
+function SessionExpiryGuard() {
+  const { sessionExpired, acknowledgeSessionExpired } = useAuth();
+  const router = useRouter();
+  const feedback = useFeedback();
+  const { t } = useTranslation();
+  useEffect(() => {
+    if (!sessionExpired) return;
+    acknowledgeSessionExpired();
+    feedback.warn(t('auth.session_expired_title'), t('auth.session_expired_body'));
+    router.replace('/(auth)/welcome' as any);
+  }, [sessionExpired]);
+  return null;
+}
+
+/**
+ * A guest tapped something that needs an account (subscribe, follow, pay…).
+ * The API client reports it; offer sign-in here instead of every screen
+ * showing the server's "No token provided".
+ */
+function AuthRequiredGuard() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const feedback = useFeedback();
+  const { t } = useTranslation();
+  const lastShown = useRef(0);
+  useEffect(() => {
+    setAuthRequiredListener(() => {
+      // Several writes can fail from one tap; one prompt is enough.
+      if (user || Date.now() - lastShown.current < 3000) return;
+      lastShown.current = Date.now();
+      feedback.confirm({
+        title: t('auth.sign_in_required_title'),
+        message: t('auth.sign_in_required_body'),
+        confirmLabel: t('auth.sign_in'),
+        cancelLabel: t('common.not_now'),
+        onConfirm: () => router.push('/(auth)/welcome' as any),
+      });
+    });
+    return () => setAuthRequiredListener(null);
+  }, [user, feedback, t, router]);
   return null;
 }
 
@@ -182,6 +233,8 @@ export default function RootLayout() {
                 </Stack>
                 <CartTray />
                 <PendingPurchaseRecovery />
+                <SessionExpiryGuard />
+                <AuthRequiredGuard />
                 <StatusBarWrapper />
               </FeedbackProvider>
             </CartProvider>

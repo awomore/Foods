@@ -1,3 +1,4 @@
+import i18n from 'i18next';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
@@ -23,6 +24,7 @@ import { fmtCurrency, ceilMoney, shortOrderRef } from '../src/utils/format';
 import {
   addPending, completePending, markInFlight, clearInFlight, isUnpaidError, type PendingPurchase,
 } from '../src/utils/pendingPurchases';
+import { fmtMoney } from '../src/utils/fx';
 
 const FLUTTERWAVE_PK = process.env.EXPO_PUBLIC_FLUTTERWAVE_PK ?? 'FLWPUBK_TEST-XXXX';
 
@@ -223,7 +225,7 @@ window.onload=function(){FlutterwaveCheckout({
             <Ionicons name={icon as any} size={30} color={C.spice} />
           </View>
           <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 17, color: C.textInk, textAlign: 'center' }} numberOfLines={3}>{title}</Text>
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtCurrency(orderTotal, curr)}</Text>
+          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtMoney(orderTotal, curr)}</Text>
         </View>
 
         <View style={{ backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm }}>
@@ -240,7 +242,7 @@ window.onload=function(){FlutterwaveCheckout({
           <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.borderWarm, marginVertical: 8 }} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk }}>{t('checkout.total')}</Text>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtMoney(chargeAmount, curr)}</Text>
           </View>
         </View>
       </ScrollView>
@@ -262,7 +264,7 @@ window.onload=function(){FlutterwaveCheckout({
                   <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_secure')}</Text>
                 </View>
               )}
-              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
+              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtMoney(chargeAmount, curr)}</Text>
             </TouchableOpacity>
             <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
           </>
@@ -407,7 +409,7 @@ window.onload=function(){FlutterwaveCheckout({
             <Ionicons name={isCatering ? 'restaurant-outline' : 'person-outline'} size={30} color={C.spice} />
           </View>
           {title ? <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 17, color: C.textInk, textAlign: 'center' }} numberOfLines={2}>{title}</Text> : null}
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtCurrency(depositAmount, curr)}</Text>
+          <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.spiceText }}>{fmtMoney(depositAmount, curr)}</Text>
           <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textAlign: 'center' }}>
             {isCatering ? t('checkout.catering_deposit_note') : t('checkout.booking_deposit_note')}
           </Text>
@@ -425,7 +427,7 @@ window.onload=function(){FlutterwaveCheckout({
           <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: C.borderWarm }} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.textInk }}>{t('checkout.total_now')}</Text>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.spiceText }}>{fmtMoney(chargeAmount, curr)}</Text>
           </View>
         </View>
 
@@ -454,7 +456,7 @@ window.onload=function(){FlutterwaveCheckout({
                   <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_deposit_secure')}</Text>
                 </View>
               )}
-              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
+              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtMoney(chargeAmount, curr)}</Text>
             </TouchableOpacity>
             <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
           </>
@@ -547,7 +549,7 @@ export default function CheckoutScreen() {
   // line, rounded to cents (routes/orders.js PLATFORM_FEE_RATE). It used to be a
   // flat 5% of items + tip, overcharging by ~1.25% plus 5% of every tip, money
   // no order recorded. The total is rounded UP to what the currency is charged
-  // in (₦ whole), so it never falls a fraction short of the server's.
+  // in (whole naira, for example), so it never falls a fraction short of the server's.
   const foodPlatformFee = useMemo(
     // toFixed(2) exactly as the server rounds it; Math.round can differ by a cent.
     () => items.reduce((s, i) => s + parseFloat((Number(i.price) * i.qty * FOOD_PLATFORM_FEE_RATE).toFixed(2)), 0),
@@ -872,7 +874,7 @@ export default function CheckoutScreen() {
   });
   const safeCustomizations = JSON.stringify({
     title: 'FOODS',
-    description: 'Your meal order',
+    description: i18n.t('payments.meal_order'),
     logo: 'https://foodsbyme.com/icon.png',
   });
 
@@ -913,7 +915,7 @@ var customer=${safeCustomer};
 window.onload=function(){FlutterwaveCheckout({
   public_key:${JSON.stringify(FLUTTERWAVE_PK)},tx_ref:${JSON.stringify(topupTxRef??'')},
   amount:${Number(topupAmount)},currency:${JSON.stringify(currencyCode)},customer:customer,meta:${JSON.stringify({ user_id: user?.id ?? null })},
-  customizations:{title:"FOODS Wallet",description:"Wallet top-up",logo:"https://foodsbyme.com/icon.png"},
+  customizations:${JSON.stringify({ title: i18n.t('payments.wallet_title'), description: i18n.t('payments.wallet_topup'), logo: 'https://foodsbyme.com/icon.png' })},
   callback:function(d){window.ReactNativeWebView.postMessage(JSON.stringify({status:d.status,event:"payment.completed",transaction_id:d.transaction_id}))},
   onclose:function(){window.ReactNativeWebView.postMessage(JSON.stringify({event:"modal.closed",status:"cancelled"}))}
 })};
@@ -940,7 +942,7 @@ window.onload=function(){FlutterwaveCheckout({
     <View style={styles.root}>
       <SafeAreaView edges={['top']} style={{ backgroundColor: C.bg }}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Go back" hitSlop={8}>
+          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} accessibilityLabel={i18n.t('common.back')} hitSlop={8}>
             <Ionicons name="chevron-back" size={22} color={C.textInk} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>{t('checkout.title')}</Text>
@@ -1013,12 +1015,12 @@ window.onload=function(){FlutterwaveCheckout({
                       onPress={() => handleQtyChange(item.id, item.qty + 1, maxQty)}
                       style={[styles.qtyBtn, item.qty >= maxQty && styles.qtyBtnDisabled]}
                       disabled={item.qty >= maxQty}
-                      accessibilityLabel="Increase quantity"
+                      accessibilityLabel={i18n.t('checkout.increase_quantity_a11y')}
                     >
                       <Ionicons name="add" size={14} color={item.qty >= maxQty ? C.stone : C.textInk} />
                     </TouchableOpacity>
                   </View>
-                  <Text style={styles.itemPrice}>{fmtCurrency(item.price * item.qty, currencyCode)}</Text>
+                  <Text style={styles.itemPrice}>{fmtMoney(item.price * item.qty, currencyCode)}</Text>
                   <TouchableOpacity
                     onPress={() => confirmDeleteItem(item.id, item.dishTitle)}
                     style={styles.deleteBtn}
@@ -1198,7 +1200,7 @@ window.onload=function(){FlutterwaveCheckout({
               onChangeText={setNote}
               multiline
               numberOfLines={3}
-              accessibilityLabel="Note to cook"
+              accessibilityLabel={i18n.t('checkout.note_to_cook_a11y')}
             />
           </View>
         </View>
@@ -1224,7 +1226,7 @@ window.onload=function(){FlutterwaveCheckout({
           </View>
           <View style={styles.totalRow}>
             <Text style={styles.totalLabel}>{t('checkout.total')}</Text>
-            <Text style={styles.totalVal}>{fmtCurrency(orderTotal, currencyCode)}</Text>
+            <Text style={styles.totalVal}>{fmtMoney(orderTotal, currencyCode)}</Text>
           </View>
         </View>
 
@@ -1361,7 +1363,7 @@ window.onload=function(){FlutterwaveCheckout({
               </Text>
             </View>
           )}
-          <Text style={styles.payAmount}>{fmtCurrency(orderTotal, currencyCode)}</Text>
+          <Text style={styles.payAmount}>{fmtMoney(orderTotal, currencyCode)}</Text>
         </TouchableOpacity>
         <Text style={styles.holdNote}>
           {payMethod === 'wallet' && walletCoversOrder
@@ -1399,7 +1401,7 @@ window.onload=function(){FlutterwaveCheckout({
                 setShowAddressPicker(false);
                 setShowAddressAutoComplete(true);
               }}
-              accessibilityLabel="Add a new address"
+              accessibilityLabel={i18n.t('checkout.add_address_a11y')}
               accessibilityRole="button"
             >
               <Ionicons name="add-circle-outline" size={18} color={C.spice} />
@@ -1483,7 +1485,7 @@ window.onload=function(){FlutterwaveCheckout({
       <Modal visible={showTopup} animationType="slide" onRequestClose={() => setShowTopup(false)}>
         <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
           <View style={styles.fwHeader}>
-            <TouchableOpacity onPress={() => setShowTopup(false)} accessibilityLabel="Close top-up">
+            <TouchableOpacity onPress={() => setShowTopup(false)} accessibilityLabel={i18n.t('common.close')}>
               <Ionicons name="close" size={22} color={C.textInk} />
             </TouchableOpacity>
             <Text style={styles.fwTitle}>{t('checkout.topup_wallet')}</Text>
@@ -1497,7 +1499,7 @@ window.onload=function(){FlutterwaveCheckout({
       <Modal visible={showFW} animationType="slide" onRequestClose={() => setShowFW(false)}>
         <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
           <View style={styles.fwHeader}>
-            <TouchableOpacity onPress={() => setShowFW(false)} accessibilityLabel="Close payment">
+            <TouchableOpacity onPress={() => setShowFW(false)} accessibilityLabel={i18n.t('common.close')}>
               <Ionicons name="close" size={22} color={C.textInk} />
             </TouchableOpacity>
             <Text style={styles.fwTitle}>{t('checkout.secure_payment')}</Text>

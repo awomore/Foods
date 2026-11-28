@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { sql } = require('../supabase/db');
+const { stripOwnerOnly } = require('../utils/cookPrivacy');
 
 // ── GET /api/discover ───────────────────────────────────────────────────────
 // Full-text search across cooks + dishes. No auth required.
@@ -161,6 +162,10 @@ router.get('/', async (req, res) => {
     // ── Health Kitchens (if health filter) ────────────────────────────────
     const healthKitchens = health === 'true' ? cooks.filter(c => c.is_health_kitchen) : [];
 
+    // No login needed: drop every owner-only column (bank, ID, documents, exact
+    // location) from creators, and the creator's exact location from dishes.
+    cooks.forEach(stripOwnerOnly);
+    dishes.forEach(stripOwnerOnly);
     res.json({
       cooks:          cooks.filter(c => !c.is_health_kitchen || health !== 'true'),
       dishes,

@@ -6,6 +6,7 @@ const { optionalAuth } = require('../middleware/auth');
 const { sql }          = require('../supabase/db');
 const ranking          = require('../services/ranking');
 const ig               = require('../services/interestGraph');
+const { stripOwnerOnly } = require('../utils/cookPrivacy');
 
 // ── GET /api/feed/home ────────────────────────────────────────────────────────
 // Primary home feed. Works with or without auth; anonymous users get
@@ -73,11 +74,17 @@ router.get('/home', optionalAuth, async (req, res) => {
 
     // ── 3. Batch-fetch enrichment data ────────────────────────────────────
     const [todayItems, modes, discounts, storyCounts, orderedByUser, trendingIds] = await Promise.all([
+      // At most 4 of today's dishes per creator: the feed shows the first one or
+      // two. Loading every dish of 200 creators (~1,600 full rows) on every
+      // home-screen load was most of this endpoint's cost under load.
       sql`
-        SELECT * FROM menu_items
-        WHERE cook_id = ANY(${cookIds}::uuid[]) AND is_active = true
-          AND (available_date = CURRENT_DATE OR realtime_available = true)
-          AND slots_claimed < total_slots
+        SELECT * FROM (
+          SELECT mi.*, row_number() OVER (PARTITION BY mi.cook_id ORDER BY mi.created_at DESC) AS _rn
+          FROM menu_items mi
+          WHERE mi.cook_id = ANY(${cookIds}::uuid[]) AND mi.is_active = true
+            AND (mi.available_date = CURRENT_DATE OR mi.realtime_available = true)
+            AND mi.slots_claimed < mi.total_slots
+        ) t WHERE _rn <= 4
         ORDER BY created_at DESC
       `,
       sql`SELECT cook_id, mode FROM cook_modes WHERE cook_id = ANY(${cookIds}::uuid[]) AND is_enabled = true`,
@@ -108,15 +115,20 @@ router.get('/home', optionalAuth, async (req, res) => {
     const trendingSet  = new Set(trendingIds.map(r => r.entity_id));
 
     // ── 4. Attach enrichment + score ──────────────────────────────────────
-    const enriched = candidates.map(c => ({
-      ...c,
-      today_items:      itemsByC[c.id] ?? [],
-      enabled_modes:    modesByC[c.id] ?? [],
-      active_discounts: discByC[c.id]  ?? [],
-      has_story:        (storyByC[c.id] ?? 0) > 0,
-      _has_ordered:     orderedSet.has(c.id),
-      _feed_score:      ranking.scoreFeed(c, userGraph, hasGeo ? { lat: latN, lng: lngN } : null),
-    }));
+    const enriched = candidates.map(c => {
+      const e = {
+        ...c,
+        today_items:      (itemsByC[c.id] ?? []).map(({ _rn, ...i }) => i),
+        enabled_modes:    modesByC[c.id] ?? [],
+        active_discounts: discByC[c.id]  ?? [],
+        has_story:        (storyByC[c.id] ?? 0) > 0,
+        _has_ordered:     orderedSet.has(c.id),
+      };
+      // Score the enriched creator: ranking reads today_items (availability,
+      // menu cuisine), which the bare candidate row never had.
+      e._feed_score = ranking.scoreFeed(e, userGraph, hasGeo ? { lat: latN, lng: lngN } : null);
+      return e;
+    });
 
     // ── 5. Score, anti-monopoly, and split into sections ──────────────────
     const sorted = enriched
@@ -147,7 +159,7 @@ router.get('/home', optionalAuth, async (req, res) => {
     // ── 6. Weekly menus + courses (parallel) ─────────────────────────────
     const [weeklyMenusRows, coursesRows] = await Promise.all([
       sql`
-        SELECT wmp.id, wmp.cook_id, wmp.week_start_date, wmp.title, wmp.is_published,
+        SELECT wmp.id, wmp.cook_id, wmp.week_start_date, wmp.is_published,
                cp.display_name AS cook_name, cp.avatar_url AS cook_avatar,
                COALESCE(csd.creator_score, 0) AS creator_score
         FROM weekly_meal_plans wmp
@@ -169,14 +181,16 @@ router.get('/home', optionalAuth, async (req, res) => {
         WHERE c.is_published = true
         ORDER BY (
           SELECT COUNT(*) FROM course_enrollments ce
-          WHERE ce.course_id = c.id AND ce.created_at >= NOW() - INTERVAL '90 days'
+          WHERE ce.course_id = c.id AND ce.enrolled_at >= NOW() - INTERVAL '90 days'
         ) DESC, csd.creator_score DESC NULLS LAST
         LIMIT 10
       `,
     ]);
 
-    // Strip private social handles before responding
-    const stripHandles = ({ instagram_handle, tiktok_handle, youtube_url, twitter_handle, _feed_score, _has_ordered, ...c }) => c;
+    // Strip private social handles and every owner-only column (bank, ID,
+    // documents, exact location, social-login data) before responding: this
+    // route needs no login. Ranking above has already used the coordinates.
+    const stripHandles = ({ instagram_handle, tiktok_handle, youtube_url, twitter_handle, _feed_score, _has_ordered, ...c }) => stripOwnerOnly(c);
 
     res.json({
       for_you:      forYou.map(stripHandles),

@@ -33,6 +33,7 @@ async function settlePayoutSuccess(sql, payoutId) {
     await sql`UPDATE orders SET payout_status = 'paid' WHERE payout_batch_id = ${payoutId}`;
     await sql`UPDATE tips   SET payout_status = 'paid' WHERE payout_batch_id = ${String(payoutId)}`;
     await sql`UPDATE meal_plan_meals SET payout_status = 'paid' WHERE payout_batch_id = ${String(payoutId)}`;
+    await sql`UPDATE creator_sales   SET payout_status = 'paid' WHERE payout_batch_id = ${String(payoutId)}`;
 
     const cook = await sql`SELECT user_id FROM cook_profiles WHERE id = ${payout.cook_id}`;
     cookUserId = cook[0]?.user_id ?? null;
@@ -76,6 +77,7 @@ async function settlePayoutFailure(sql, payoutId, reason = 'Transfer failed at g
     await sql`UPDATE orders SET payout_status = 'pending', payout_batch_id = NULL WHERE payout_batch_id = ${payoutId}`;
     await sql`UPDATE tips   SET payout_status = 'pending', payout_batch_id = NULL WHERE payout_batch_id = ${String(payoutId)}`;
     await sql`UPDATE meal_plan_meals SET payout_status = 'pending', payout_batch_id = NULL WHERE payout_batch_id = ${String(payoutId)}`;
+    await sql`UPDATE creator_sales   SET payout_status = 'pending', payout_batch_id = NULL WHERE payout_batch_id = ${String(payoutId)}`;
 
     // Reverse the accept-time draw-down (earnings → gateway), if it was posted
     // and not already reversed. Flip each leg's direction; stays balanced.

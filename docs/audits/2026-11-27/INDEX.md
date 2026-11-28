@@ -4,7 +4,7 @@ Ranked by severity, then reach. Detail: [5-3-purchase-journeys.md](5-3-purchase-
 
 | Sev | ID | Finding | Status |
 |---|---|---|---|
-| S0 | — | Creators never paid for recipe books, courses, memberships (no ledger/payout path) | OPEN — decision |
+| S0 | — | Creators never paid for recipe books, courses, memberships (no ledger/payout path) | fixed 2026-11-28 (creator_sales, migration 074) |
 | S0 | P-01 | Food orders on ASAP/Lunch/Dinner fail after payment | fixed |
 | S0 | P-04 | Paid-but-not-delivered had no recovery | fixed |
 | S0 | P-02 | Recipe-book upload/download throw at runtime | fixed |

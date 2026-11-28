@@ -8,6 +8,40 @@ const ledger = require('../payments/ledger');
 const { toMinor, fromMinor } = require('../payments/money');
 const crypto = require('crypto');
 
+/**
+ * What a payout requested now would pay the cook, in their currency: delivered
+ * orders, tips, delivered meal-plan meals past their 24-hour complaint window,
+ * and digital sales (recipe books, courses, memberships) past their 24-hour
+ * hold. The payout request and the earnings screen both read this, so the
+ * balance a cook sees is the balance they can withdraw.
+ */
+async function payableBalance(sql, cook) {
+  const currency = cook.currency_code ?? 'NGN';
+  const [orders, tips, meals, digital] = await Promise.all([
+    sql`SELECT COALESCE(SUM(cook_payout), 0) AS amount,
+               COALESCE(SUM(cook_payout_minor), 0) AS amount_minor
+        FROM orders WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
+    sql`SELECT COALESCE(SUM(amount), 0) AS amount
+        FROM tips WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
+    sql`SELECT COALESCE(SUM(payout_minor), 0) AS amount_minor
+        FROM meal_plan_meals WHERE cook_id = ${cook.id} AND payout_status = 'pending'
+          AND status = 'delivered' AND delivered_at < NOW() - INTERVAL '24 hours'
+          AND currency_code = ${currency}`,
+    sql`SELECT COALESCE(SUM(payout_minor), 0) AS amount_minor
+        FROM creator_sales WHERE cook_id = ${cook.id} AND payout_status = 'pending'
+          AND available_at <= NOW() AND currency_code = ${currency}`,
+  ]);
+  const ordersAmount  = parseFloat(orders[0]?.amount ?? 0);
+  const tipsAmount    = parseFloat(tips[0]?.amount ?? 0);
+  const mealsAmount   = fromMinor(Number(meals[0]?.amount_minor ?? 0), currency);
+  const digitalAmount = fromMinor(Number(digital[0]?.amount_minor ?? 0), currency);
+  return {
+    ordersAmountMinor: Number(orders[0]?.amount_minor ?? 0),
+    digitalAmount,
+    total: ordersAmount + tipsAmount + mealsAmount + digitalAmount,
+  };
+}
+
 // ── GET /api/earnings ────────────────────────────────────────────────────────
 // Cook's earnings summary + breakdown
 router.get('/', authenticate, async (req, res) => {
@@ -54,14 +88,8 @@ router.get('/', authenticate, async (req, res) => {
         GROUP BY DATE(created_at)
         ORDER BY day ASC
       `,
-      // Pending payouts
-      sql`
-        SELECT COALESCE(SUM(cook_payout), 0) AS pending_amount
-        FROM orders
-        WHERE cook_id = ${cookId}
-          AND payout_status = 'pending'
-          AND status = 'delivered'
-      `,
+      // Pending payouts: everything a payout requested now would pay
+      payableBalance(sql, { id: cookId, currency_code }),
       // Upcoming pre-orders value
       sql`
         SELECT COALESCE(SUM(cook_payout), 0) AS upcoming_amount, COUNT(*) AS upcoming_count
@@ -77,6 +105,18 @@ router.get('/', authenticate, async (req, res) => {
       SELECT COALESCE(SUM(cook_payout), 0) AS total FROM orders
       WHERE cook_id = ${cookId} AND status = 'delivered'
     `;
+
+    // Digital sales (recipe books, courses, memberships), in the cook's currency
+    const [digital] = await sql`
+      SELECT
+        COALESCE(SUM(payout_minor) FILTER (WHERE payout_status = 'pending' AND available_at > NOW()), 0) AS held_minor,
+        COALESCE(SUM(payout_minor) FILTER (WHERE payout_status <> 'refunded'), 0) AS lifetime_minor,
+        COUNT(*) FILTER (WHERE payout_status <> 'refunded' AND created_at >= date_trunc(${truncUnit}, CURRENT_DATE)) AS period_sales,
+        COALESCE(SUM(payout_minor) FILTER (WHERE payout_status <> 'refunded' AND created_at >= date_trunc(${truncUnit}, CURRENT_DATE)), 0) AS period_minor
+      FROM creator_sales
+      WHERE cook_id = ${cookId} AND currency_code = ${currency_code ?? 'NGN'}
+    `;
+    const cur = currency_code ?? 'NGN';
 
     // Payout history
     const payouts = await sql`
@@ -94,7 +134,15 @@ router.get('/', authenticate, async (req, res) => {
       currency_code,
       summary: summary[0],
       daily_breakdown: daily,
-      pending_payout: parseFloat(pending[0]?.pending_amount ?? 0),
+      pending_payout: pending.total,
+      digital_sales: {
+        // Sold in this period (creator's share), still in the 24-hour hold, and all-time.
+        period_count: parseInt(digital?.period_sales ?? 0),
+        period_earned: fromMinor(Number(digital?.period_minor ?? 0), cur),
+        held: fromMinor(Number(digital?.held_minor ?? 0), cur),
+        available: pending.digitalAmount,
+        lifetime_earned: fromMinor(Number(digital?.lifetime_minor ?? 0), cur),
+      },
       upcoming_preorders: {
         amount: parseFloat(preorders[0]?.upcoming_amount ?? 0),
         count: parseInt(preorders[0]?.upcoming_count ?? 0),
@@ -203,23 +251,10 @@ router.post('/payout', authenticate, async (req, res) => {
         }
 
         // Calculate pending payout (orders + tips + delivered meal-plan meals
-        // whose 24-hour complaint window has passed, in the cook's currency)
-        const [pendingOrders, pendingTips, pendingMeals] = await Promise.all([
-          sql`SELECT COALESCE(SUM(cook_payout), 0) AS amount,
-                     COALESCE(SUM(cook_payout_minor), 0) AS amount_minor
-              FROM orders WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
-          sql`SELECT COALESCE(SUM(amount), 0) AS amount
-              FROM tips WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
-          sql`SELECT COALESCE(SUM(payout_minor), 0) AS amount_minor
-              FROM meal_plan_meals WHERE cook_id = ${cook.id} AND payout_status = 'pending'
-                AND status = 'delivered' AND delivered_at < NOW() - INTERVAL '24 hours'
-                AND currency_code = ${cook.currency_code ?? 'NGN'}`,
-        ]);
-        const ordersAmount = parseFloat(pendingOrders[0]?.amount ?? 0);
-        const tipsAmount   = parseFloat(pendingTips[0]?.amount ?? 0);
-        const mealsAmount  = fromMinor(Number(pendingMeals[0]?.amount_minor ?? 0), cook.currency_code ?? 'NGN');
-        ordersAmountMinor  = Number(pendingOrders[0]?.amount_minor ?? 0);
-        amount = ordersAmount + tipsAmount + mealsAmount;
+        // and digital sales whose 24-hour hold has passed, in the cook's currency)
+        const balance = await payableBalance(sql, cook);
+        ordersAmountMinor  = balance.ordersAmountMinor;
+        amount = balance.total;
         instant_fee = type === 'instant' ? Math.min(amount * 0.01, 500) : 0;
 
         if (amount < 1000) {
@@ -248,6 +283,9 @@ router.post('/payout', authenticate, async (req, res) => {
           sql`UPDATE meal_plan_meals SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}
               WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'
                 AND delivered_at < NOW() - INTERVAL '24 hours' AND currency_code = ${cook.currency_code ?? 'NGN'}`,
+          sql`UPDATE creator_sales SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}
+              WHERE cook_id = ${cook.id} AND payout_status = 'pending'
+                AND available_at <= NOW() AND currency_code = ${cook.currency_code ?? 'NGN'}`,
         ]);
       });
     } catch (txErr) {
@@ -340,6 +378,11 @@ router.post('/payout', authenticate, async (req, res) => {
         `.catch(() => {});
         await sql`
           UPDATE meal_plan_meals
+          SET payout_status = 'pending', payout_batch_id = NULL
+          WHERE payout_batch_id = ${String(payout[0].id)}
+        `.catch(() => {});
+        await sql`
+          UPDATE creator_sales
           SET payout_status = 'pending', payout_batch_id = NULL
           WHERE payout_batch_id = ${String(payout[0].id)}
         `.catch(() => {});

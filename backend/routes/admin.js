@@ -350,6 +350,14 @@ router.patch('/payouts/:id/process', ...guard, async (req, res) => {
     `;
     if (!rows.length) return res.status(404).json({ error: 'Payout not found or already processed' });
 
+    // A payout sent by hand is paid like one the gateway confirmed: what it
+    // batched is paid out, not left queued forever.
+    const batch = String(rows[0].id);
+    await sql`UPDATE orders          SET payout_status = 'paid' WHERE payout_batch_id = ${rows[0].id}`;
+    await sql`UPDATE tips            SET payout_status = 'paid' WHERE payout_batch_id = ${batch}`;
+    await sql`UPDATE meal_plan_meals SET payout_status = 'paid' WHERE payout_batch_id = ${batch}`;
+    await sql`UPDATE creator_sales   SET payout_status = 'paid' WHERE payout_batch_id = ${batch}`;
+
     await sql`
       INSERT INTO notifications (user_id, type, title, body, data)
       SELECT c.user_id, 'payout_processed', 'Payout sent',

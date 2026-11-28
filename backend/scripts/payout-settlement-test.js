@@ -40,6 +40,14 @@ async function seedPayout(cookProfileId, menuItemId, customer, { txId = '', ageM
             'delivered', 1, 2500, 2500, 93.75, 2593.75, 2406.25,
             ${DRAW}, 'queued', ${p.id}, NOW())
     RETURNING id`;
+  // A digital sale (recipe book / course / membership) batched into the same payout.
+  const [cs] = await sql`
+    INSERT INTO creator_sales (cook_id, source_type, source_id, buyer_id, tx_ref,
+                               price_minor, commission_minor, payout_minor, currency_code,
+                               available_at, payout_status, payout_batch_id)
+    VALUES (${cookProfileId}, 'recipe_book', ${crypto.randomUUID()}, ${customer}, ${'test-sale-' + p.id},
+            100000, 3750, 96250, 'NGN', NOW(), 'queued', ${String(p.id)})
+    RETURNING id`;
   if (withDraw) {
     await sql.begin(async sql => {
       const earnings = await ledger.ensureAccount(sql, { ownerType: 'cook', ownerId: cookProfileId, accountType: 'earnings', currency: 'NGN' });
@@ -54,7 +62,7 @@ async function seedPayout(cookProfileId, menuItemId, customer, { txId = '', ageM
       });
     });
   }
-  return { payoutId: p.id, orderId: o.id };
+  return { payoutId: p.id, orderId: o.id, saleId: cs.id };
 }
 
 async function ledgerNet(ref) {
@@ -83,6 +91,8 @@ async function ledgerNet(ref) {
     check('success: payout completed + processed_at', pa.status === 'completed' && !!pa.processed_at, pa.status);
     const [oa] = await sql`SELECT payout_status FROM orders WHERE id = ${A.orderId}`;
     check('success: order marked paid', oa.payout_status === 'paid', oa.payout_status);
+    const [sa] = await sql`SELECT payout_status FROM creator_sales WHERE id = ${A.saleId}`;
+    check('success: digital sale marked paid', sa.payout_status === 'paid', sa.payout_status);
     const r1b = await settlePayoutSuccess(sql, A.payoutId);
     check('success: idempotent (2nd call noop)', r1b.settled === false);
 
@@ -94,6 +104,8 @@ async function ledgerNet(ref) {
     check('failure: payout failed + reason', pb.status === 'failed' && pb.failure_reason === 'test failure', pb.status);
     const [ob] = await sql`SELECT payout_status, payout_batch_id FROM orders WHERE id = ${B.orderId}`;
     check('failure: order reverted to pending + unbatched', ob.payout_status === 'pending' && ob.payout_batch_id === null, ob.payout_status);
+    const [sb] = await sql`SELECT payout_status, payout_batch_id FROM creator_sales WHERE id = ${B.saleId}`;
+    check('failure: digital sale reverted to pending + unbatched', sb.payout_status === 'pending' && sb.payout_batch_id === null, sb.payout_status);
     // The cook's earnings account specifically must return to its pre-draw-down
     // state: draw-down debited it, reversal must credit it the same amount.
     const earnLegs = await sql`
@@ -134,6 +146,7 @@ async function ledgerNet(ref) {
     for (const c of created) {
       await sql`DELETE FROM ledger_entries WHERE ref IN (${'payout:' + c.payoutId}, ${'payout-reversal:' + c.payoutId})`;
       await sql`DELETE FROM orders WHERE id = ${c.orderId}`;
+      await sql`DELETE FROM creator_sales WHERE id = ${c.saleId}`;
       await sql`DELETE FROM payouts WHERE id = ${c.payoutId}`;
     }
     await sql`DELETE FROM notifications WHERE user_id = ${cook} AND type IN ('payout_completed','payout_failed')`;

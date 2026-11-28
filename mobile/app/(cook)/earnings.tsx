@@ -398,6 +398,30 @@ export default function CookEarnings() {
           </View>
         )}
 
+        {!loading && data?.digital_sales && data.digital_sales.lifetime_earned > 0 && (
+          <View>
+            <Text style={styles.sectionLabel}>{t('cook_earnings.digital_title')}</Text>
+            <View style={styles.card}>
+              {[
+                { label: t('cook_earnings.digital_period', { count: data.digital_sales.period_count }), value: data.digital_sales.period_earned },
+                { label: t('cook_earnings.digital_on_hold'), value: data.digital_sales.held, hint: t('cook_earnings.digital_on_hold_hint') },
+                { label: t('cook_earnings.lifetime'), value: data.digital_sales.lifetime_earned },
+              ].map((row, i) => (
+                <View key={row.label}>
+                  {i > 0 && <View style={styles.divider} />}
+                  <View style={styles.payoutRow}>
+                    <View style={[styles.payoutLeft, { flex: 1, marginRight: 12 }]}>
+                      <Text style={styles.payoutId}>{row.label}</Text>
+                      {row.hint ? <Text style={styles.payoutDate}>{row.hint}</Text> : null}
+                    </View>
+                    <Text style={styles.payoutAmount}>{fmtCurrency(row.value, currency)}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
+
         {!loading && data?.savings && (
           <View style={styles.savingsCard}>
             <View style={{ flex: 1 }}>

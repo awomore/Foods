@@ -20,6 +20,14 @@ export interface EarningsResponse {
   summary: EarningsSummary;
   daily_breakdown: DailyBreakdown[];
   pending_payout: number;
+  /** Recipe books, courses and memberships: the creator's share, in their currency. */
+  digital_sales?: {
+    period_count: number;
+    period_earned: number;
+    held: number;
+    available: number;
+    lifetime_earned: number;
+  };
   upcoming_preorders: { amount: number; count: number };
   lifetime_earned: number;
   recent_payouts: Payout[];

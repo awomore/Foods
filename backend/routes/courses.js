@@ -5,6 +5,7 @@ const { sql } = require('../supabase/db');
 const jwt = require('jsonwebtoken');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
+const { recordSale } = require('../payments/creatorSales');
 const { notifyAndPush } = require('../services/push');
 
 function stripLessonVideos(course) {
@@ -219,6 +220,10 @@ router.post('/:id/enroll', authenticate, async (req, res) => {
     const [enroll] = await sql.begin(async sql => {
       if (isPaid) {
         await consumeClaim(sql, { reference: tx_ref, purpose: 'course', userId: req.user.id, currency, paidMinor, useMinor: paidMinor });
+        await recordSale(sql, {
+          cookId: course.cook_id, sourceType: 'course', sourceId: course.id,
+          buyerId: req.user.id, txRef: tx_ref, price: course.price, currency,
+        });
       }
       return sql`
         INSERT INTO course_enrollments (course_id, user_id, tx_ref, amount_paid)

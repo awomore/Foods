@@ -5,6 +5,7 @@ const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
+const { recordSale } = require('../payments/creatorSales');
 
 // ── GET /api/subscriptions/tiers/:cookId — public tiers ──────────────────────
 router.get('/tiers/:cookId', async (req, res) => {
@@ -106,6 +107,10 @@ router.post('/subscribe', authenticate, async (req, res) => {
     const [sub] = await sql.begin(async sql => {
       if (isPaid) {
         await consumeClaim(sql, { reference: tx_ref, purpose: 'subscription', userId: req.user.id, currency, paidMinor, useMinor: paidMinor });
+        await recordSale(sql, {
+          cookId: tier.cook_id, sourceType: 'membership', sourceId: tier.id,
+          buyerId: req.user.id, txRef: tx_ref, price: tier.price, currency,
+        });
       }
       return sql`
         INSERT INTO creator_subscriptions (

@@ -5,6 +5,7 @@ const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
+const { recordSale } = require('../payments/creatorSales');
 
 // ── GET /api/digital-products — public listing ────────────────────────────────
 router.get('/', async (req, res) => {
@@ -163,6 +164,10 @@ router.post('/:id/purchase', authenticate, async (req, res) => {
     const [purchase] = await sql.begin(async sql => {
       if (isPaid) {
         await consumeClaim(sql, { reference: tx_ref, purpose: 'product', userId: req.user.id, currency, paidMinor, useMinor: paidMinor });
+        await recordSale(sql, {
+          cookId: product.cook_id, sourceType: 'recipe_book', sourceId: product.id,
+          buyerId: req.user.id, txRef: tx_ref, price: product.price, currency,
+        });
       }
       return sql`
         INSERT INTO digital_product_purchases (product_id, user_id, tx_ref, amount_paid, download_url)

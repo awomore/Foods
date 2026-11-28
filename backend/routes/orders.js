@@ -8,71 +8,16 @@ const { notifyUsers, notifyAndPush } = require('../services/push');
 const fez   = require('../services/fezDelivery');
 const relay = require('../services/relayDelivery');
 
-const { orchestrator } = require('../payments/orchestrator');
 const { toMinor } = require('../payments/money');
 const { postOrderCapture } = require('../payments/orderCapture');
 const { confirmOrderCharge } = require('../payments/confirmOrderCharge');
 const { PaymentError, consumeClaim } = require('../payments/claims');
 const { recordPaidTip, recordCheckoutTip, settleCheckoutTips } = require('../payments/tips');
-const { creditWallet } = require('../payments/walletCredit');
-const ledger = require('../payments/ledger');
-const crypto = require('crypto');
+const { refundCancelledOrder } = require('../payments/orderRefund');
 
 const PLATFORM_FEE_RATE = 0.0375; // 3.75% — TODO: read from platform_settings
 
-/**
- * Reverse an order's capture in the double-entry ledger on a full refund
- * (Phase 3 slice 3d) — the exact inverse of the capture posting (slice 3a):
- *   credit platform gateway_clearing   total        (money returns to the customer)
- *   debit  cook     escrow             cook_payout
- *   debit  platform revenue            fees
- *   debit  platform delivery_clearing  delivery_fee
- * Only posts if a capture was actually recorded (ref order-capture:<id>) — so
- * wallet-paid / never-captured / pre-ledger orders are safely skipped. Refunds
- * only apply to cancelled (never-delivered) orders, whose escrow was never
- * released, so debiting escrow is correct. Zero legs omitted. Parallel mirror:
- * runs in its own transaction (legs atomic), never blocks the domain refund;
- * ref order-refund:<id> gives idempotency. Partial/dispute refunds (admin.js,
- * disputes.js, escrow_holds) are a separate follow-up.
- */
-async function postOrderRefundReversal(order) {
-  const total    = Number(order.total_amount_minor ?? 0);
-  const payout   = Number(order.cook_payout_minor ?? 0);
-  const delivery = Number(order.delivery_fee_minor ?? 0);
-  const revenue  = total - payout - delivery;
-  if (total <= 0) return;
-
-  const captured = await sql`SELECT 1 FROM ledger_entries WHERE ref = ${`order-capture:${order.id}`} LIMIT 1`;
-  if (!captured.length) return; // nothing was captured — nothing to reverse
-
-  const currency = order.currency_code ?? 'NGN';
-  await sql.begin(async sql => {
-    const gateway = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'gateway_clearing', currency });
-    const legs = [{ accountId: gateway, direction: 'credit', amount_minor: total }];
-
-    if (payout > 0) {
-      const escrow = await ledger.ensureAccount(sql, { ownerType: 'cook', ownerId: order.cook_id, accountType: 'escrow', currency });
-      legs.push({ accountId: escrow, direction: 'debit', amount_minor: payout });
-    }
-    if (revenue > 0) {
-      const rev = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'revenue', currency });
-      legs.push({ accountId: rev, direction: 'debit', amount_minor: revenue });
-    }
-    if (delivery > 0) {
-      const deliveryClearing = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'delivery_clearing', currency });
-      legs.push({ accountId: deliveryClearing, direction: 'debit', amount_minor: delivery });
-    }
-
-    await ledger.post(sql, {
-      transactionId: crypto.randomUUID(),
-      currency,
-      entryType: 'order_refund',
-      description: 'Order refund (capture reversed)',
-      ref: `order-refund:${order.id}`,
-      legs,
-    });
-  });
-}
+// The ledger reversal for refunds lives in payments/orderRefund.js.
 
 // Valid status transitions for cook-driven actions
 const COOK_TRANSITIONS = {
@@ -966,6 +911,15 @@ router.patch('/:id/status', authenticate, async (req, res) => {
       }
     }
 
+    // A paid order that is cancelled is refunded now, by whoever cancelled it.
+    if (status === 'cancelled' && updated[0]) {
+      const refund = await refundCancelledOrder(sql, updated[0], {
+        previousStatus: order.status, reason: isCustomer ? 'Cancelled by customer' : 'Cancelled by cook',
+      }).catch(e => ({ refunded: false, error: e.message }));
+      const [fresh] = await sql`SELECT * FROM orders WHERE id = ${order.id}`;
+      return res.json({ order: fresh ?? updated[0], refund });
+    }
+
     res.json({ order: updated[0] });
   } catch (err) {
     console.error('PATCH /orders/:id/status:', err);
@@ -1069,66 +1023,23 @@ router.post('/:id/refund', authenticate, async (req, res) => {
     const isOwnerCook = cooks.some(c => c.id === order.cook_id);
     if (!isOwnerCook) return res.status(403).json({ error: 'Forbidden' });
 
+    if (order.status === 'refunded') {
+      return res.status(409).json({ error: 'Order has already been refunded' });
+    }
     if (order.status !== 'cancelled') {
       return res.status(400).json({ error: 'Only cancelled orders can be refunded' });
     }
 
-    const refundAmount = order.total_amount;
-
-    if (order.flutterwave_tx_id) {
-      const refund = await orchestrator.refund(
-        { providerTxId: String(order.flutterwave_tx_id), reference: order.payment_tx_ref ?? order.flutterwave_tx_ref ?? null },
-        { amount: refundAmount, currency: order.currency_code ?? 'NGN' },
-      );
-      if (!refund.accepted && refund.code === 'NOT_REFUNDABLE') {
-        // The gateway can't return this payment (e.g. a Bachs NGN bank transfer,
-        // or one already refunded once): credit the customer's wallet instead.
-        const currency = order.currency_code ?? 'NGN';
-        const wallet = await creditWallet(sql, {
-          userId: order.customer_id, amountMinor: toMinor(refundAmount, currency), currency,
-          ref: `order-refund:${order.id}`, description: 'Order refunded',
-        });
-        if (!wallet.credited) {
-          return res.status(502).json({ error: 'Refund failed', detail: `${refund.failureReason}; ${wallet.reason}` });
-        }
-      } else if (!refund.accepted) {
-        console.error('Refund error:', refund.failureReason);
-        return res.status(502).json({ error: 'Refund failed', detail: refund.failureReason });
-      }
+    // Cancelling now refunds automatically; this covers orders cancelled before
+    // that, or whose automatic refund could not be made at the time.
+    const refund = await refundCancelledOrder(sql, order, { reason: req.body.reason ?? 'Order cancelled' });
+    if (!refund.refunded) {
+      if (refund.skipped === 'never paid') return res.status(400).json({ error: 'This order was never paid, so there is nothing to refund' });
+      if (refund.skipped) return res.status(409).json({ error: 'Order has already been refunded' });
+      return res.status(502).json({ error: 'Refund failed', detail: refund.error });
     }
-
-    // Atomic update — only succeeds if not already refunded (race-safe against concurrent requests)
-    const updated = await sql`
-      UPDATE orders SET
-        status              = 'refunded',
-        refund_amount       = ${refundAmount},
-        refund_amount_minor = ${toMinor(refundAmount, order.currency_code ?? 'NGN')},
-        refund_reason = ${req.body.reason ?? 'Order cancelled'},
-        refunded_at   = NOW(),
-        updated_at    = NOW()
-      WHERE id = ${order.id}
-        AND status = 'cancelled'
-        AND refunded_at IS NULL
-      RETURNING *
-    `;
-    if (!updated.length) {
-      return res.status(409).json({ error: 'Order has already been refunded' });
-    }
-
-    // Mirror the refund into the ledger by reversing the capture (best-effort).
-    await postOrderRefundReversal(order).catch(err => {
-      console.error(`[Refund] Ledger reversal failed for order ${order.id} (refund stands):`, err.message);
-    });
-
-    // Notify customer
-    await sql`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      VALUES (${order.customer_id}, 'order_refunded',
-              'Refund issued', ${'A refund of ₦' + refundAmount + ' has been initiated.'},
-              ${{ order_id: order.id }}::jsonb)
-    `;
-
-    res.json({ order: updated[0] });
+    const [updated] = await sql`SELECT * FROM orders WHERE id = ${order.id}`;
+    res.json({ order: updated, refund });
   } catch (err) {
     console.error('POST /orders/:id/refund:', err);
     res.status(500).json({ error: 'Failed to process refund' });
@@ -1191,9 +1102,11 @@ router.post('/:id/cancel', authenticate, async (req, res) => {
         cancelled_by = 'customer',
         customer_note = COALESCE(${reason ?? null}, customer_note),
         updated_at = NOW()
-      WHERE id = ${req.params.id}
+      WHERE id = ${req.params.id} AND status = ${order.status}
       RETURNING *
     `;
+    // The order moved on (e.g. the cook advanced it) between the read and now.
+    if (!updated) return res.status(409).json({ error: 'This order just changed. Please refresh and try again.' });
 
     // Cancel active Relay delivery if one was dispatched
     if (order.relay_reference) {
@@ -1207,6 +1120,10 @@ router.post('/:id/cancel', authenticate, async (req, res) => {
       UPDATE escrow_holds SET status = 'refunded', released_at = NOW(), payout_blocked = false
       WHERE order_id = ${req.params.id} AND status = 'held'
     `.catch(() => {});
+
+    // Give the customer their money back (a paid order only).
+    const refund = await refundCancelledOrder(sql, updated, { previousStatus: order.status, reason: reason ?? 'Cancelled by customer' })
+      .catch(e => ({ refunded: false, error: e.message }));
 
     // Reliability penalty for customer cancellation post-acceptance
     if (['accepted', 'preparing', 'ready'].includes(order.status)) {
@@ -1224,7 +1141,8 @@ router.post('/:id/cancel', authenticate, async (req, res) => {
       { type: 'order_cancelled', order_id: order.id }
     ).catch(() => {});
 
-    res.json({ order: updated });
+    const [fresh] = await sql`SELECT * FROM orders WHERE id = ${order.id}`;
+    res.json({ order: fresh ?? updated, refund });
   } catch (err) {
     console.error('POST /orders/:id/cancel:', err);
     res.status(500).json({ error: 'Failed to cancel order' });

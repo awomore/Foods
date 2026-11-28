@@ -1,3 +1,4 @@
+const { cancelWentDarkOrders, cancelUnconfirmedRealtime } = require('./orderTimeouts');
 const cron = require('node-cron');
 const { sql } = require('../supabase/db');
 const { sendAdminAlert } = require('./email');
@@ -17,68 +18,18 @@ function start() {
     }
   });
 
-  // ── Every 15 minutes: Cook went dark handler ──────────────
+  // ── Every 15 minutes: cook went dark, and real-time orders nobody confirmed ──
+  // Both cancel paid orders, and refund them (services/orderTimeouts.js).
   cron.schedule('*/15 * * * *', async () => {
     try {
-      const settings = await sql`SELECT value FROM platform_settings WHERE key = 'cook_went_dark_minutes'`;
-      const minutes = parseInt(settings[0]?.value || '90');
-      const cutoff = new Date(Date.now() + minutes * 60 * 1000).toISOString();
-
-      const orders = await sql`
-        SELECT id, cook_id, customer_id FROM orders
-        WHERE status IN ('accepted', 'preparing')
-        AND delivery_window_end <= ${cutoff}
-      `;
-
-      for (const order of orders) {
-        await sql`
-          UPDATE orders SET status = 'cancelled',
-            cancel_reason = 'Cook did not prepare in time',
-            cancelled_by = 'system',
-            cancelled_at = NOW()
-          WHERE id = ${order.id}
-        `;
-        await sql`
-          INSERT INTO cook_verification_log (cook_id, action, details)
-          VALUES (${order.cook_id}, 'went_dark', ${'Order ' + order.id + ' auto-cancelled'})
-        `;
-
-        const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-        const counts = await sql`
-          SELECT COUNT(*) as count FROM cook_verification_log
-          WHERE cook_id = ${order.cook_id} AND action = 'went_dark'
-          AND created_at >= ${thirtyDaysAgo}
-        `;
-        if (parseInt(counts[0]?.count || 0) >= 3) {
-          console.warn(`ADMIN ALERT: Cook ${order.cook_id} has 3+ went_dark in 30 days`);
-        }
-        console.log(`Order ${order.id} auto-cancelled (cook went dark)`);
-      }
+      const { cancelled } = await cancelWentDarkOrders(sql);
+      if (cancelled) console.log(`[went-dark] ${cancelled} orders cancelled and refunded`);
     } catch (err) {
       console.error('Cook went dark check failed:', err.message);
     }
-  });
-
-  // ── Every 15 minutes: Real-time order confirmation timeout ──
-  cron.schedule('*/15 * * * *', async () => {
     try {
-      const settings = await sql`SELECT value FROM platform_settings WHERE key = 'realtime_confirm_minutes'`;
-      const minutes = parseInt(settings[0]?.value || '15');
-      const cutoff = new Date(Date.now() - minutes * 60 * 1000).toISOString();
-
-      const orders = await sql`
-        SELECT id FROM orders
-        WHERE order_type = 'realtime' AND status = 'payment_confirmed' AND created_at <= ${cutoff}
-      `;
-      for (const order of orders) {
-        await sql`
-          UPDATE orders SET status = 'cancelled',
-            cancel_reason = 'Cook did not confirm in time',
-            cancelled_by = 'system', cancelled_at = NOW()
-          WHERE id = ${order.id}
-        `;
-        console.log(`Realtime order ${order.id} auto-cancelled (timeout)`);
-      }
+      const { cancelled } = await cancelUnconfirmedRealtime(sql);
+      if (cancelled) console.log(`[realtime-timeout] ${cancelled} orders cancelled and refunded`);
     } catch (err) {
       console.error('Realtime timeout check failed:', err.message);
     }

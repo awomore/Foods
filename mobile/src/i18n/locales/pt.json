@@ -492,7 +492,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Você está inscrito",
+    "enrolled_body": "Todas as aulas estão desbloqueadas.",
+    "purchase_done_title": "Agora é seu",
+    "purchase_done_body": "Seu download está pronto.",
+    "deposit_done_title": "Sinal pago",
+    "deposit_done_body": "Seu sinal foi registrado. O criador entrará em contato.",
+    "not_paid_title": "Pagamento não confirmado",
+    "not_paid_body": "Ainda não conseguimos confirmar um pagamento. Se o dinheiro saiu da sua conta, concluiremos automaticamente.",
+    "finishing_title": "Pagamento recebido",
+    "finishing_body": "Estamos concluindo sua compra. Você não será cobrado de novo. Toque em Tentar novamente ou concluiremos automaticamente.",
+    "try_again": "Tentar novamente",
+    "start_failed": "Não foi possível iniciar o pagamento. Tente novamente.",
+    "payment_failed_title": "Falha no pagamento",
+    "address_required": "Digite ou escolha um endereço de entrega.",
+    "wallet_failed": "O pagamento com a carteira falhou. Tente novamente.",
+    "topped_up_title": "Carteira recarregada",
+    "topped_up_body": "{{amount}} adicionado à sua carteira.",
+    "remove_item_title": "Remover item?",
+    "remove_item_body": "Remover \"{{title}}\" do seu pedido?",
+    "remove": "Remover",
+    "keep": "Manter",
+    "minimum_topup": "A recarga mínima é {{amount}}.",
+    "join_membership": "Assinar"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Cartões-presente",
     "tab_meal_plans": "Planos de refeições",
     "tab_my_plans": "Meus planos",
-    "tab_redeem_code": "Resgatar"
+    "tab_redeem_code": "Resgatar",
+    "amount_required": "Valor obrigatório",
+    "minimum_value": "O valor mínimo do cartão-presente é {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Sinal pago",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Não foi possível se matricular no curso",
       "enrol_price": "Matricular por {{price}}",
       "enrolled_body": "Agora você tem acesso completo a este curso.",
-      "lessons_done": "{{done}} de {{total}} aulas concluídas"
+      "lessons_done": "{{done}} de {{total}} aulas concluídas",
+      "owner_no_lessons": "Adicione aulas para que os alunos tenham o que aprender. Toque em Editar curso.",
+      "locked_hint": "Inscreva-se para desbloquear esta aula",
+      "edit_course": "Editar curso"
     },
     "create": {
       "title_required": "Título obrigatório",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Rascunho salvo",
       "level_advanced": "Avançado",
       "level_intermediate": "Intermediário",
-      "save_error": "Não foi possível salvar o curso"
+      "save_error": "Não foi possível salvar o curso",
+      "edit_title": "Editar curso",
+      "saved_title": "Alterações salvas",
+      "save_changes": "Salvar alterações",
+      "upload_failed": "O vídeo não foi enviado",
+      "lesson_needs_title": "Dê um título a cada aula.",
+      "publish_needs_lessons": "Adicione pelo menos uma aula antes de publicar.",
+      "lessons_label": "Aulas",
+      "lessons_hint": "Adicione cada aula com um vídeo ou anotações. Marque uma ou duas como prévia gratuita para que provem antes de comprar.",
+      "lesson_title_placeholder": "Título da aula",
+      "lesson_desc_placeholder": "Anotações da aula (opcional)",
+      "uploading_video": "Enviando vídeo…",
+      "video_added": "Vídeo adicionado",
+      "add_video": "Adicionar vídeo",
+      "replace_video": "Substituir",
+      "duration_placeholder": "Minutos",
+      "free_preview": "Prévia gratuita",
+      "move_up": "Mover para cima",
+      "move_down": "Mover para baixo",
+      "remove_lesson": "Remover aula",
+      "add_lesson": "Adicionar aula"
     },
     "marketplace": {
       "sort_popular": "Populares",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Compartilhe seu produto para fazer sua primeira venda.",
       "anonymous": "Anônimo",
       "free": "Grátis"
-    }
+    },
+    "file_not_ready": "O criador ainda não enviou este arquivo. Volte em breve.",
+    "coming_soon": "Em breve"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} está desejando {{dish}} ({{price}})\n\nPresenteie ou peça para você mesmo no FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Sua carteira não cobre este plano. Pague com cartão ou recarregue a carteira.",
     "you_earn": "Você ganha {{amount}}",
     "your_details": "Seus dados"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Um pagamento anterior precisa de atenção",
+    "stuck_title": "Ainda concluindo sua compra",
+    "contact_support": "Fale conosco no WhatsApp {{phone}} com a referência {{ref}} e resolveremos.",
+    "done_title": "Tudo pronto",
+    "done_food": "Seu pedido pago foi feito.",
+    "done_product": "Sua compra está na sua Biblioteca.",
+    "done_course": "Você está inscrito no seu curso.",
+    "done_catering_deposit": "Seu sinal de buffet foi registrado.",
+    "done_chef_deposit": "Seu sinal de reserva foi registrado.",
+    "done_gift_card": "Seu cartão-presente está pronto.",
+    "done_wallet_topup": "Sua recarga chegou.",
+    "done_subscription": "Sua assinatura está ativa."
+  },
+  "membership": {
+    "title": "Assinatura",
+    "subtitle": "Apoie {{name}} e ganhe vantagens de membro.",
+    "join": "Assinar por {{price}}",
+    "join_free": "Entrar grátis",
+    "per_monthly": "/ mês",
+    "per_quarterly": "/ trimestre",
+    "per_yearly": "/ ano",
+    "active_until": "Membro até {{date}}",
+    "renew": "Adicionar outro período",
+    "joined_title": "Você é membro",
+    "joined_body": "{{name}} foi avisado. Suas vantagens vêm diretamente dele ou dela.",
+    "joined_body_short": "O criador foi avisado. Suas vantagens vêm diretamente dele ou dela.",
+    "error": "Não foi possível assinar. Tente novamente."
   }
 }

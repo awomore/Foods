@@ -7,7 +7,10 @@ export interface CourseLesson {
   id: string;
   title: string;
   description?: string;
+  /** Only sent to the creator, enrolled students, and for free previews. */
   video_url?: string;
+  /** Set when video_url is withheld: the lesson has a video once unlocked. */
+  has_video?: boolean;
   duration_minutes?: number;
   is_free_preview?: boolean;
 }
@@ -18,8 +21,13 @@ export interface Course {
   title: string;
   description: string | null;
   cover_image: string | null;
-  price: number;
+  /** NUMERIC from the database: arrives as a string ("0.00"). Use Number(). */
+  price: number | string;
   currency: string;
+  currency_code?: string;
+  /** GET /:id only: the viewer created it / is enrolled. */
+  is_owner?: boolean;
+  is_enrolled?: boolean;
   difficulty_level: 'beginner' | 'intermediate' | 'advanced' | null;
   duration_hours: number | null;
   lesson_count: number;

@@ -80,6 +80,17 @@ export function roundMoney(amount: number, currency: string): number {
   return Math.round(amount * factor) / factor;
 }
 
+/**
+ * Round UP to the precision the currency is charged in, so a charge never falls
+ * a fraction short of a total the server computed in cents.
+ */
+export function ceilMoney(amount: number, currency: string): number {
+  const decimals = (CURRENCY_CONFIG[currency] ?? currencyByCode(currency))?.decimals ?? 2;
+  const factor = 10 ** decimals;
+  // The epsilon keeps float noise (12.0000000001) from rounding up a whole unit.
+  return Math.ceil(amount * factor - 1e-7) / factor;
+}
+
 /** Format a date ISO string as dd-mm-yyyy */
 export function fmtDateShort(iso: string): string {
   const d = new Date(iso);

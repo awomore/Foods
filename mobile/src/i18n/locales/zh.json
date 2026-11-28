@@ -492,7 +492,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "报名成功",
+    "enrolled_body": "所有课程内容已解锁。",
+    "purchase_done_title": "已归你所有",
+    "purchase_done_body": "可以下载了。",
+    "deposit_done_title": "定金已付",
+    "deposit_done_body": "定金已记录，创作者会联系你。",
+    "not_paid_title": "付款尚未确认",
+    "not_paid_body": "我们还无法确认这笔付款。如果钱已从你的账户扣除，我们会自动帮你完成。",
+    "finishing_title": "已收到付款",
+    "finishing_body": "我们正在完成你的购买，不会重复扣款。点“重试”，或等待我们自动完成。",
+    "try_again": "重试",
+    "start_failed": "无法发起付款，请重试。",
+    "payment_failed_title": "付款失败",
+    "address_required": "请输入或选择送货地址。",
+    "wallet_failed": "钱包付款失败，请重试。",
+    "topped_up_title": "钱包已充值",
+    "topped_up_body": "已向你的钱包充值 {{amount}}。",
+    "remove_item_title": "移除该商品？",
+    "remove_item_body": "要从订单中移除“{{title}}”吗？",
+    "remove": "移除",
+    "keep": "保留",
+    "minimum_topup": "最低充值金额为 {{amount}}。",
+    "join_membership": "加入会员"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "礼品卡",
     "tab_meal_plans": "餐食计划",
     "tab_my_plans": "我的计划",
-    "tab_redeem_code": "兑换"
+    "tab_redeem_code": "兑换",
+    "amount_required": "请输入金额",
+    "minimum_value": "礼品卡最低面值为 {{amount}}。"
   },
   "booking_detail": {
     "status_enquiry": "定金已支付",
@@ -1866,7 +1891,10 @@
       "enrol_error": "无法报名课程",
       "enrol_price": "以{{price}}报名",
       "enrolled_body": "你现在可以完整访问这门课程了。",
-      "lessons_done": "已完成 {{done}}/{{total}} 节课"
+      "lessons_done": "已完成 {{done}}/{{total}} 节课",
+      "owner_no_lessons": "添加课时，学员才有内容可学。点“编辑课程”。",
+      "locked_hint": "报名后即可解锁本课时",
+      "edit_course": "编辑课程"
     },
     "create": {
       "title_required": "需要标题",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "草稿已保存",
       "level_advanced": "高级",
       "level_intermediate": "中级",
-      "save_error": "无法保存课程"
+      "save_error": "无法保存课程",
+      "edit_title": "编辑课程",
+      "saved_title": "修改已保存",
+      "save_changes": "保存修改",
+      "upload_failed": "视频上传失败",
+      "lesson_needs_title": "请为每个课时填写标题。",
+      "publish_needs_lessons": "发布前请至少添加一个课时。",
+      "lessons_label": "课时",
+      "lessons_hint": "为每个课时添加视频或笔记。把一两个课时设为免费试看，让大家买前先试。",
+      "lesson_title_placeholder": "课时标题",
+      "lesson_desc_placeholder": "课时笔记（选填）",
+      "uploading_video": "正在上传视频…",
+      "video_added": "已添加视频",
+      "add_video": "添加视频",
+      "replace_video": "替换",
+      "duration_placeholder": "分钟",
+      "free_preview": "免费试看",
+      "move_up": "上移",
+      "move_down": "下移",
+      "remove_lesson": "删除课时",
+      "add_lesson": "添加课时"
     },
     "marketplace": {
       "sort_popular": "热门",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "分享你的产品以完成第一笔销售。",
       "anonymous": "匿名用户",
       "free": "免费"
-    }
+    },
+    "file_not_ready": "创作者还没有上传这个文件，请稍后再来看看。",
+    "coming_soon": "即将推出"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}}想吃{{dish}}({{price}})\n\n送TA这道菜,或者自己在FOODSbyme上下单\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "钱包余额不足以支付此计划。请用银行卡付款或为钱包充值。",
     "you_earn": "你将获得 {{amount}}",
     "your_details": "你的信息"
+  },
+  "purchase_recovery": {
+    "legacy_title": "之前的一笔付款需要处理",
+    "stuck_title": "仍在完成你的购买",
+    "contact_support": "请通过 WhatsApp {{phone}} 联系我们并提供参考号 {{ref}}，我们会帮你解决。",
+    "done_title": "已完成",
+    "done_food": "你的已付款订单已下单。",
+    "done_product": "已购内容在你的书架中。",
+    "done_course": "你已报名该课程。",
+    "done_catering_deposit": "餐饮定金已记录。",
+    "done_chef_deposit": "预订定金已记录。",
+    "done_gift_card": "你的礼品卡已准备好。",
+    "done_wallet_topup": "钱包充值已到账。",
+    "done_subscription": "你的会员已生效。"
+  },
+  "membership": {
+    "title": "会员",
+    "subtitle": "支持{{name}}，享受会员福利。",
+    "join": "以 {{price}} 加入",
+    "join_free": "免费加入",
+    "per_monthly": "/ 月",
+    "per_quarterly": "/ 季度",
+    "per_yearly": "/ 年",
+    "active_until": "会员有效期至 {{date}}",
+    "renew": "再续一期",
+    "joined_title": "你已成为会员",
+    "joined_body": "已通知{{name}}，福利将由创作者直接提供。",
+    "joined_body_short": "已通知创作者，福利将由创作者直接提供。",
+    "error": "加入失败，请重试。"
   }
 }

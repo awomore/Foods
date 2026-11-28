@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "受講登録しました",
+    "enrolled_body": "すべてのレッスンが解放されました。",
+    "purchase_done_title": "購入しました",
+    "purchase_done_body": "ダウンロードの準備ができました。",
+    "deposit_done_title": "前金を支払いました",
+    "deposit_done_body": "前金を記録しました。クリエイターから連絡があります。",
+    "not_paid_title": "支払いを確認できません",
+    "not_paid_body": "まだ支払いを確認できていません。口座から引き落とされていれば、自動で手続きを完了します。",
+    "finishing_title": "支払いを受け取りました",
+    "finishing_body": "購入手続きを完了しています。再度請求されることはありません。「もう一度」をタップするか、自動で完了するのをお待ちください。",
+    "try_again": "もう一度",
+    "start_failed": "支払いを開始できませんでした。もう一度お試しください。",
+    "payment_failed_title": "支払いに失敗しました",
+    "address_required": "お届け先の住所を入力するか選んでください。",
+    "wallet_failed": "ウォレットでの支払いに失敗しました。もう一度お試しください。",
+    "topped_up_title": "ウォレットにチャージしました",
+    "topped_up_body": "ウォレットに{{amount}}を追加しました。",
+    "remove_item_title": "商品を削除しますか？",
+    "remove_item_body": "注文から「{{title}}」を削除しますか？",
+    "remove": "削除",
+    "keep": "残す",
+    "minimum_topup": "最低チャージ額は{{amount}}です。",
+    "join_membership": "メンバーシップに参加"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "ギフトカード",
     "tab_meal_plans": "ミールプラン",
     "tab_my_plans": "マイプラン",
-    "tab_redeem_code": "コードを使う"
+    "tab_redeem_code": "コードを使う",
+    "amount_required": "金額を入力してください",
+    "minimum_value": "ギフトカードの最低金額は{{amount}}です。"
   },
   "booking_detail": {
     "status_enquiry": "手付金支払い済み",
@@ -1866,7 +1891,10 @@
       "enrol_error": "コースに登録できませんでした",
       "enrol_price": "{{price}}で登録",
       "enrolled_body": "このコースに完全にアクセスできるようになりました。",
-      "lessons_done": "レッスン{{total}}回中{{done}}回完了"
+      "lessons_done": "レッスン{{total}}回中{{done}}回完了",
+      "owner_no_lessons": "受講者が学べるようにレッスンを追加しましょう。「コースを編集」をタップしてください。",
+      "locked_hint": "受講登録するとこのレッスンが見られます",
+      "edit_course": "コースを編集"
     },
     "create": {
       "title_required": "タイトルが必要です",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "下書きを保存しました",
       "level_advanced": "上級",
       "level_intermediate": "中級",
-      "save_error": "コースを保存できませんでした"
+      "save_error": "コースを保存できませんでした",
+      "edit_title": "コースを編集",
+      "saved_title": "変更を保存しました",
+      "save_changes": "変更を保存",
+      "upload_failed": "動画をアップロードできませんでした",
+      "lesson_needs_title": "すべてのレッスンにタイトルを付けてください。",
+      "publish_needs_lessons": "公開する前にレッスンを1つ以上追加してください。",
+      "lessons_label": "レッスン",
+      "lessons_hint": "各レッスンに動画かメモを追加しましょう。1〜2本を無料プレビューにすると、購入前に試してもらえます。",
+      "lesson_title_placeholder": "レッスンのタイトル",
+      "lesson_desc_placeholder": "レッスンのメモ（任意）",
+      "uploading_video": "動画をアップロード中…",
+      "video_added": "動画を追加しました",
+      "add_video": "動画を追加",
+      "replace_video": "差し替え",
+      "duration_placeholder": "分",
+      "free_preview": "無料プレビュー",
+      "move_up": "上へ",
+      "move_down": "下へ",
+      "remove_lesson": "レッスンを削除",
+      "add_lesson": "レッスンを追加"
     },
     "marketplace": {
       "sort_popular": "人気順",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "商品を共有して最初の販売につなげましょう。",
       "anonymous": "匿名",
       "free": "無料"
-    }
+    },
+    "file_not_ready": "クリエイターがまだこのファイルをアップロードしていません。しばらくしてからご確認ください。",
+    "coming_soon": "近日公開"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} さんが {{dish}}（{{price}}）を食べたがっています\n\nFOODSbyme でプレゼントするか、自分用に注文しよう\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "ウォレットの残高がこのプランに足りません。カードで支払うか、ウォレットにチャージしてください。",
     "you_earn": "受取額 {{amount}}",
     "your_details": "あなたの情報"
+  },
+  "purchase_recovery": {
+    "legacy_title": "以前の支払いに対応が必要です",
+    "stuck_title": "購入手続きを完了中です",
+    "contact_support": "WhatsApp（{{phone}}）に参照番号{{ref}}を添えてご連絡ください。対応いたします。",
+    "done_title": "完了しました",
+    "done_food": "支払い済みの注文が確定しました。",
+    "done_product": "購入品はライブラリにあります。",
+    "done_course": "コースに受講登録しました。",
+    "done_catering_deposit": "ケータリングの前金を記録しました。",
+    "done_chef_deposit": "予約の前金を記録しました。",
+    "done_gift_card": "ギフトカードの準備ができました。",
+    "done_wallet_topup": "チャージが反映されました。",
+    "done_subscription": "メンバーシップは有効です。"
+  },
+  "membership": {
+    "title": "メンバーシップ",
+    "subtitle": "{{name}}を応援して、メンバー特典を受け取りましょう。",
+    "join": "{{price}}で参加",
+    "join_free": "無料で参加",
+    "per_monthly": "/ 月",
+    "per_quarterly": "/ 四半期",
+    "per_yearly": "/ 年",
+    "active_until": "{{date}}までメンバー",
+    "renew": "もう1期間追加",
+    "joined_title": "メンバーになりました",
+    "joined_body": "{{name}}に通知しました。特典はクリエイターから直接届きます。",
+    "joined_body_short": "クリエイターに通知しました。特典はクリエイターから直接届きます。",
+    "error": "参加できませんでした。もう一度お試しください。"
   }
 }

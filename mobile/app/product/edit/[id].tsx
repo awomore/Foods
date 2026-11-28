@@ -7,7 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system';
+// The legacy API: in expo-file-system 19 these calls throw from the main import.
+import * as FileSystem from 'expo-file-system/legacy';
 import { useTranslation } from 'react-i18next';
 import { digitalProductsApi, type DigitalProductOwner } from '../../../src/api/digitalProducts';
 import { useColors, type AppColors } from '../../../src/context/ThemeContext';
@@ -54,7 +55,7 @@ export default function ProductEditScreen() {
         setProduct(p);
         setTitle(p.title);
         setDesc(p.description ?? '');
-        setPrice(p.price > 0 ? String(p.price) : '');
+        setPrice(Number(p.price) > 0 ? String(Number(p.price)) : '');
         setFileUrl(p.file_url ?? '');
         setFileName(p.file_url ? t('product.edit.existing_file_uploaded') : '');
         setPreviewUrl(p.preview_url ?? '');

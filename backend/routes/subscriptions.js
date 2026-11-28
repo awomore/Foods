@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { notifyAndPush } = require('../services/push');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
 
@@ -9,9 +10,10 @@ const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claim
 router.get('/tiers/:cookId', async (req, res) => {
   try {
     const tiers = await sql`
-      SELECT * FROM creator_subscription_tiers
-      WHERE cook_id = ${req.params.cookId} AND is_active = true
-      ORDER BY price ASC
+      SELECT cst.*, cp.currency_code
+      FROM creator_subscription_tiers cst JOIN cook_profiles cp ON cp.id = cst.cook_id
+      WHERE cst.cook_id = ${req.params.cookId} AND cst.is_active = true
+      ORDER BY cst.price ASC
     `;
     res.json({ tiers });
   } catch (err) {
@@ -118,11 +120,20 @@ router.post('/subscribe', authenticate, async (req, res) => {
           status      = 'active',
           tx_ref      = EXCLUDED.tx_ref,
           amount_paid = EXCLUDED.amount_paid,
-          started_at  = NOW(),
-          expires_at  = NOW() + INTERVAL '1 day' * ${days}
+          -- Renewing early adds a period to the time already paid for.
+          started_at  = CASE WHEN creator_subscriptions.expires_at > NOW() THEN creator_subscriptions.started_at ELSE NOW() END,
+          expires_at  = GREATEST(creator_subscriptions.expires_at, NOW()) + INTERVAL '1 day' * ${days}
         RETURNING *
       `;
     });
+    // Tell the creator: a member's benefits are theirs to deliver.
+    sql`SELECT user_id FROM cook_profiles WHERE id = ${tier.cook_id}`
+      .then(([cook]) => cook && notifyAndPush(
+        cook.user_id, 'new_subscriber', 'New member',
+        `${req.user.full_name ?? 'Someone'} joined ${tier.name}`,
+        { tier_id, subscriber_id: req.user.id },
+      ))
+      .catch(() => {});
     res.status(201).json({ subscription: sub });
   } catch (err) {
     if (err instanceof PaymentError) return res.status(err.status).json({ error: err.message });
@@ -135,11 +146,13 @@ router.get('/my', authenticate, async (req, res) => {
   try {
     const subs = await sql`
       SELECT cs.*, cst.name AS tier_name, cst.benefits, cst.price AS tier_price,
+             cst.billing_period, cp.currency_code,
              cp.display_name AS cook_name, cp.avatar_url AS cook_avatar
       FROM creator_subscriptions cs
       JOIN creator_subscription_tiers cst ON cst.id = cs.tier_id
       JOIN cook_profiles cp ON cp.id = cs.cook_id
       WHERE cs.subscriber_id = ${req.user.id} AND cs.status = 'active'
+        AND (cs.expires_at IS NULL OR cs.expires_at > NOW())
       ORDER BY cs.started_at DESC
     `;
     res.json({ subscriptions: subs });

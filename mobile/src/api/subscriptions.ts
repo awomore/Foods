@@ -4,7 +4,10 @@ export interface SubscriptionTier {
   id: string;
   cook_id: string;
   name: string;
-  price: number;
+  /** NUMERIC from the database: may arrive as a string. Use Number(). */
+  price: number | string;
+  /** The creator's currency (tiers have none of their own). */
+  currency_code?: string;
   billing_period: 'monthly' | 'quarterly' | 'yearly';
   benefits: string[];
   is_active: boolean;

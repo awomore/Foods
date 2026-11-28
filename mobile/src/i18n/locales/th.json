@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "ลงทะเบียนแล้ว",
+    "enrolled_body": "ทุกบทเรียนปลดล็อกแล้ว",
+    "purchase_done_title": "เป็นของคุณแล้ว",
+    "purchase_done_body": "ไฟล์พร้อมดาวน์โหลดแล้ว",
+    "deposit_done_title": "ชำระมัดจำแล้ว",
+    "deposit_done_body": "บันทึกเงินมัดจำแล้ว ครีเอเตอร์จะติดต่อคุณ",
+    "not_paid_title": "ยังยืนยันการชำระเงินไม่ได้",
+    "not_paid_body": "เรายังยืนยันการชำระเงินไม่ได้ หากเงินถูกตัดจากบัญชีแล้ว เราจะดำเนินการให้เสร็จโดยอัตโนมัติ",
+    "finishing_title": "ได้รับการชำระเงินแล้ว",
+    "finishing_body": "เรากำลังดำเนินการสั่งซื้อให้เสร็จ คุณจะไม่ถูกเรียกเก็บเงินซ้ำ แตะลองอีกครั้ง หรือเราจะทำให้เสร็จโดยอัตโนมัติ",
+    "try_again": "ลองอีกครั้ง",
+    "start_failed": "เริ่มการชำระเงินไม่ได้ ลองอีกครั้ง",
+    "payment_failed_title": "ชำระเงินไม่สำเร็จ",
+    "address_required": "กรอกหรือเลือกที่อยู่จัดส่ง",
+    "wallet_failed": "ชำระด้วยกระเป๋าเงินไม่สำเร็จ ลองอีกครั้ง",
+    "topped_up_title": "เติมเงินกระเป๋าแล้ว",
+    "topped_up_body": "เพิ่ม {{amount}} เข้ากระเป๋าเงินแล้ว",
+    "remove_item_title": "ลบรายการ?",
+    "remove_item_body": "ลบ \"{{title}}\" ออกจากคำสั่งซื้อ?",
+    "remove": "ลบ",
+    "keep": "เก็บไว้",
+    "minimum_topup": "เติมเงินขั้นต่ำ {{amount}}",
+    "join_membership": "สมัครสมาชิก"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "บัตรของขวัญ",
     "tab_meal_plans": "แพ็กเกจอาหาร",
     "tab_my_plans": "แพ็กเกจของฉัน",
-    "tab_redeem_code": "แลกรหัส"
+    "tab_redeem_code": "แลกรหัส",
+    "amount_required": "ต้องระบุจำนวนเงิน",
+    "minimum_value": "มูลค่าขั้นต่ำของบัตรของขวัญคือ {{amount}}"
   },
   "booking_detail": {
     "status_enquiry": "จ่ายมัดจำแล้ว",
@@ -1866,7 +1891,10 @@
       "enrol_error": "ไม่สามารถลงทะเบียนคอร์สได้",
       "enrol_price": "ลงทะเบียนในราคา {{price}}",
       "enrolled_body": "ตอนนี้คุณเข้าถึงคอร์สนี้ได้เต็มรูปแบบแล้ว",
-      "lessons_done": "เรียนแล้ว {{done}} จาก {{total}} บทเรียน"
+      "lessons_done": "เรียนแล้ว {{done}} จาก {{total}} บทเรียน",
+      "owner_no_lessons": "เพิ่มบทเรียนเพื่อให้ผู้เรียนมีอะไรเรียน แตะแก้ไขคอร์ส",
+      "locked_hint": "ลงทะเบียนเพื่อปลดล็อกบทเรียนนี้",
+      "edit_course": "แก้ไขคอร์ส"
     },
     "create": {
       "title_required": "ต้องระบุชื่อคอร์ส",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "บันทึกฉบับร่างแล้ว",
       "level_advanced": "ขั้นสูง",
       "level_intermediate": "ระดับกลาง",
-      "save_error": "ไม่สามารถบันทึกคอร์สได้"
+      "save_error": "ไม่สามารถบันทึกคอร์สได้",
+      "edit_title": "แก้ไขคอร์ส",
+      "saved_title": "บันทึกการเปลี่ยนแปลงแล้ว",
+      "save_changes": "บันทึกการเปลี่ยนแปลง",
+      "upload_failed": "อัปโหลดวิดีโอไม่สำเร็จ",
+      "lesson_needs_title": "ตั้งชื่อให้ทุกบทเรียน",
+      "publish_needs_lessons": "เพิ่มอย่างน้อยหนึ่งบทเรียนก่อนเผยแพร่",
+      "lessons_label": "บทเรียน",
+      "lessons_hint": "เพิ่มแต่ละบทเรียนพร้อมวิดีโอหรือโน้ต ตั้งหนึ่งหรือสองบทเป็นตัวอย่างฟรีเพื่อให้คนลองก่อนซื้อ",
+      "lesson_title_placeholder": "ชื่อบทเรียน",
+      "lesson_desc_placeholder": "โน้ตบทเรียน (ไม่บังคับ)",
+      "uploading_video": "กำลังอัปโหลดวิดีโอ…",
+      "video_added": "เพิ่มวิดีโอแล้ว",
+      "add_video": "เพิ่มวิดีโอ",
+      "replace_video": "แทนที่",
+      "duration_placeholder": "นาที",
+      "free_preview": "ตัวอย่างฟรี",
+      "move_up": "เลื่อนขึ้น",
+      "move_down": "เลื่อนลง",
+      "remove_lesson": "ลบบทเรียน",
+      "add_lesson": "เพิ่มบทเรียน"
     },
     "marketplace": {
       "sort_popular": "ยอดนิยม",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "แชร์สินค้าของคุณเพื่อขายครั้งแรก",
       "anonymous": "ไม่ระบุชื่อ",
       "free": "ฟรี"
-    }
+    },
+    "file_not_ready": "ครีเอเตอร์ยังไม่ได้อัปโหลดไฟล์นี้ กลับมาดูอีกครั้งเร็วๆ นี้",
+    "coming_soon": "เร็วๆ นี้"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} อยากกิน {{dish}} ({{price}})\n\nส่งเป็นของขวัญให้เขาหรือสั่งให้ตัวเองบน FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "ยอดในกระเป๋าเงินไม่พอสำหรับแพ็กเกจนี้ ชำระด้วยบัตรหรือเติมเงินเข้ากระเป๋า",
     "you_earn": "คุณได้รับ {{amount}}",
     "your_details": "ข้อมูลของคุณ"
+  },
+  "purchase_recovery": {
+    "legacy_title": "มีการชำระเงินก่อนหน้าที่ต้องตรวจสอบ",
+    "stuck_title": "ยังดำเนินการสั่งซื้ออยู่",
+    "contact_support": "ทักเราทาง WhatsApp ที่ {{phone}} พร้อมเลขอ้างอิง {{ref}} แล้วเราจะจัดการให้",
+    "done_title": "เรียบร้อย",
+    "done_food": "คำสั่งซื้อที่ชำระแล้วของคุณถูกส่งแล้ว",
+    "done_product": "สิ่งที่ซื้ออยู่ในคลังของคุณ",
+    "done_course": "คุณลงทะเบียนคอร์สแล้ว",
+    "done_catering_deposit": "บันทึกมัดจำจัดเลี้ยงแล้ว",
+    "done_chef_deposit": "บันทึกมัดจำการจองแล้ว",
+    "done_gift_card": "บัตรของขวัญพร้อมแล้ว",
+    "done_wallet_topup": "เงินที่เติมเข้ากระเป๋าแล้ว",
+    "done_subscription": "สมาชิกของคุณใช้งานอยู่"
+  },
+  "membership": {
+    "title": "สมาชิก",
+    "subtitle": "สนับสนุน {{name}} และรับสิทธิพิเศษสำหรับสมาชิก",
+    "join": "สมัครในราคา {{price}}",
+    "join_free": "สมัครฟรี",
+    "per_monthly": "/ เดือน",
+    "per_quarterly": "/ ไตรมาส",
+    "per_yearly": "/ ปี",
+    "active_until": "เป็นสมาชิกถึง {{date}}",
+    "renew": "ต่ออีกหนึ่งรอบ",
+    "joined_title": "คุณเป็นสมาชิกแล้ว",
+    "joined_body": "แจ้ง {{name}} แล้ว สิทธิพิเศษจะมาจากเขาโดยตรง",
+    "joined_body_short": "แจ้งครีเอเตอร์แล้ว สิทธิพิเศษจะมาจากเขาโดยตรง",
+    "error": "สมัครไม่สำเร็จ ลองอีกครั้ง"
   }
 }

@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Umejiandikisha",
+    "enrolled_body": "Masomo yote sasa yamefunguliwa.",
+    "purchase_done_title": "Ni yako sasa",
+    "purchase_done_body": "Upakuaji wako uko tayari.",
+    "deposit_done_title": "Amana imelipwa",
+    "deposit_done_body": "Amana yako imerekodiwa. Mtayarishaji atawasiliana nawe.",
+    "not_paid_title": "Malipo hayajathibitishwa",
+    "not_paid_body": "Bado hatujaweza kuthibitisha malipo. Kama pesa zimetoka kwenye akaunti yako, tutakamilisha moja kwa moja.",
+    "finishing_title": "Malipo yamepokelewa",
+    "finishing_body": "Tunakamilisha ununuzi wako. Hutatozwa tena. Gusa Jaribu tena, au tutakamilisha moja kwa moja.",
+    "try_again": "Jaribu tena",
+    "start_failed": "Imeshindwa kuanza malipo. Jaribu tena.",
+    "payment_failed_title": "Malipo yameshindwa",
+    "address_required": "Andika au chagua anwani ya kufikishia.",
+    "wallet_failed": "Malipo kwa pochi yameshindwa. Jaribu tena.",
+    "topped_up_title": "Pochi imeongezwa salio",
+    "topped_up_body": "{{amount}} imeongezwa kwenye pochi yako.",
+    "remove_item_title": "Ondoa bidhaa?",
+    "remove_item_body": "Ondoa \"{{title}}\" kwenye oda yako?",
+    "remove": "Ondoa",
+    "keep": "Acha",
+    "minimum_topup": "Kiwango cha chini cha kuongeza ni {{amount}}.",
+    "join_membership": "Jiunge na uanachama"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Kadi za zawadi",
     "tab_meal_plans": "Mipango ya milo",
     "tab_my_plans": "Mipango yangu",
-    "tab_redeem_code": "Tumia"
+    "tab_redeem_code": "Tumia",
+    "amount_required": "Kiasi kinahitajika",
+    "minimum_value": "Thamani ya chini ya kadi ya zawadi ni {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Amana imelipwa",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Imeshindwa kujiunga na kozi",
       "enrol_price": "Jiunge kwa {{price}}",
       "enrolled_body": "Sasa una ufikiaji kamili wa kozi hii.",
-      "lessons_done": "Masomo {{done}} kati ya {{total}} yamekamilika"
+      "lessons_done": "Masomo {{done}} kati ya {{total}} yamekamilika",
+      "owner_no_lessons": "Ongeza masomo ili wanafunzi wawe na cha kujifunza. Gusa Hariri kozi.",
+      "locked_hint": "Jiandikishe ili kufungua somo hili",
+      "edit_course": "Hariri kozi"
     },
     "create": {
       "title_required": "Kichwa kinahitajika",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Rasimu imehifadhiwa",
       "level_advanced": "Juu",
       "level_intermediate": "Wastani",
-      "save_error": "Imeshindwa kuhifadhi kozi"
+      "save_error": "Imeshindwa kuhifadhi kozi",
+      "edit_title": "Hariri kozi",
+      "saved_title": "Mabadiliko yamehifadhiwa",
+      "save_changes": "Hifadhi mabadiliko",
+      "upload_failed": "Video haikupakiwa",
+      "lesson_needs_title": "Lipe kila somo kichwa.",
+      "publish_needs_lessons": "Ongeza angalau somo moja kabla ya kuchapisha.",
+      "lessons_label": "Masomo",
+      "lessons_hint": "Ongeza kila somo na video au maelezo. Weka somo moja au mawili kama hakikisho la bure ili watu wajaribu kabla ya kununua.",
+      "lesson_title_placeholder": "Kichwa cha somo",
+      "lesson_desc_placeholder": "Maelezo ya somo (si lazima)",
+      "uploading_video": "Inapakia video…",
+      "video_added": "Video imeongezwa",
+      "add_video": "Ongeza video",
+      "replace_video": "Badilisha",
+      "duration_placeholder": "Dakika",
+      "free_preview": "Hakikisho la bure",
+      "move_up": "Sogeza juu",
+      "move_down": "Sogeza chini",
+      "remove_lesson": "Ondoa somo",
+      "add_lesson": "Ongeza somo"
     },
     "marketplace": {
       "sort_popular": "Maarufu",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Shiriki bidhaa yako ili kufanya mauzo yako ya kwanza.",
       "anonymous": "Bila jina",
       "free": "Bure"
-    }
+    },
+    "file_not_ready": "Mtayarishaji bado hajapakia faili hili. Rudi baadaye kidogo.",
+    "coming_soon": "Inakuja hivi karibuni"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} anatamani {{dish}} ({{price}})\n\nMpe zawadi au jiagizie mwenyewe kwenye FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Pochi yako haitoshi kwa mpango huu. Lipa kwa kadi au ongeza pesa kwenye pochi.",
     "you_earn": "Unapata {{amount}}",
     "your_details": "Taarifa zako"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Malipo ya awali yanahitaji kuangaliwa",
+    "stuck_title": "Bado tunakamilisha ununuzi wako",
+    "contact_support": "Tuandikie WhatsApp {{phone}} ukitaja kumbukumbu {{ref}} nasi tutalitatua.",
+    "done_title": "Imekamilika",
+    "done_food": "Oda yako iliyolipiwa imewekwa.",
+    "done_product": "Ununuzi wako uko kwenye Maktaba yako.",
+    "done_course": "Umejiandikisha kwenye kozi yako.",
+    "done_catering_deposit": "Amana ya upishi wa sherehe imerekodiwa.",
+    "done_chef_deposit": "Amana ya uhifadhi imerekodiwa.",
+    "done_gift_card": "Kadi yako ya zawadi iko tayari.",
+    "done_wallet_topup": "Salio uliloongeza limefika.",
+    "done_subscription": "Uanachama wako uko hai."
+  },
+  "membership": {
+    "title": "Uanachama",
+    "subtitle": "Mwunge mkono {{name}} upate manufaa ya wanachama.",
+    "join": "Jiunge kwa {{price}}",
+    "join_free": "Jiunge bure",
+    "per_monthly": "/ mwezi",
+    "per_quarterly": "/ robo mwaka",
+    "per_yearly": "/ mwaka",
+    "active_until": "Mwanachama hadi {{date}}",
+    "renew": "Ongeza kipindi kingine",
+    "joined_title": "Wewe ni mwanachama",
+    "joined_body": "{{name}} amearifiwa. Manufaa yako yatatoka kwake moja kwa moja.",
+    "joined_body_short": "Mtayarishaji amearifiwa. Manufaa yako yatatoka kwake moja kwa moja.",
+    "error": "Imeshindwa kujiunga. Jaribu tena."
   }
 }

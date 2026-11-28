@@ -11,6 +11,7 @@ const relay = require('../services/relayDelivery');
 const { orchestrator } = require('../payments/orchestrator');
 const { toMinor } = require('../payments/money');
 const { postOrderCapture } = require('../payments/orderCapture');
+const { confirmOrderCharge } = require('../payments/confirmOrderCharge');
 const { PaymentError, consumeClaim } = require('../payments/claims');
 const { recordPaidTip, recordCheckoutTip, settleCheckoutTips } = require('../payments/tips');
 const { creditWallet } = require('../payments/walletCredit');
@@ -87,6 +88,16 @@ const COOK_TRANSITIONS = {
 // Statuses from which a customer can still cancel (no rider yet in transit)
 const CUSTOMER_CANCELLABLE = new Set(['pending_payment', 'payment_confirmed', 'accepted', 'preparing', 'ready']);
 
+// A delivery window is stored as timestamptz. App builds up to 2026-11 send the
+// slot's display label ("ASAP", "Lunch", translated) instead of a time, and
+// Postgres refuses to cast that, which failed the whole order AFTER the
+// customer had paid. Anything that isn't a real date is stored as no window.
+function toWindowTimestamp(value) {
+  if (value == null || value === '') return null;
+  const ms = Date.parse(String(value));
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
 // ── POST /api/orders ────────────────────────────────────────────────────────
 router.post('/', authenticate, async (req, res) => {
   try {
@@ -105,6 +116,22 @@ router.post('/', authenticate, async (req, res) => {
     } = req.body;
 
     if (!items?.length) return res.status(400).json({ error: 'No items provided' });
+
+    const windowStart = toWindowTimestamp(delivery_window_start);
+    const windowEnd   = toWindowTimestamp(delivery_window_end);
+
+    // One payment places its orders once. The app retries this call when the
+    // first attempt's answer is lost (or after the app was closed mid-payment),
+    // so a payment that already placed orders returns those orders instead of
+    // creating a second set that the charge can't cover.
+    if (payment_tx_ref) {
+      const placed = await sql`
+        SELECT * FROM orders
+        WHERE flutterwave_tx_ref = ${payment_tx_ref} AND customer_id = ${req.user.id}
+        ORDER BY created_at
+      `;
+      if (placed.length) return res.json({ orders: placed, already_applied: true });
+    }
 
     // Wallet-paid orders are settled synchronously: the client calls
     // POST /wallet/pay first (which debits the wallet and posts the ledger
@@ -275,7 +302,7 @@ router.post('/', authenticate, async (req, res) => {
               ${deliveryFeeMinor}, ${platformFeeMinor}, ${totalAmountMinor}, ${cookPayoutMinor},
               ${sql.json(selected_sides)}::jsonb, ${sql.json(removed_sides)}::jsonb,
               ${delivery_address ?? null}, ${delivery_latitude ?? null}, ${delivery_longitude ?? null},
-              ${delivery_window_start ?? null}::timestamptz, ${delivery_window_end ?? null}::timestamptz,
+              ${windowStart}::timestamptz, ${windowEnd}::timestamptz,
               ${!!allergen_acknowledged}, ${matched_allergens}::text[],
               ${customer_note ?? null},
               ${!!is_gift}, ${gift_recipient_name ?? null}, ${gift_recipient_phone ?? null}, ${gift_message ?? null},
@@ -359,16 +386,29 @@ router.post('/', authenticate, async (req, res) => {
       await recordCheckoutTip(sql, {
         userId: req.user.id, orders: createdOrders, tipAmount: tip_amount, txRef: payment_tx_ref, isWalletPaid,
       }).catch(err => console.error('[Order] checkout tip not recorded (orders stand):', err.message));
-      // A webhook that confirmed the card orders before the tip rows existed
-      // would have found nothing to settle; settle them now instead.
-      if (!isWalletPaid && payment_tx_ref) {
-        const [stillPending] = await sql`
-          SELECT 1 FROM orders WHERE flutterwave_tx_ref = ${payment_tx_ref} AND status = 'pending_payment' LIMIT 1
-        `;
-        if (!stillPending) {
-          await settleCheckoutTips(sql, payment_tx_ref)
-            .catch(err => console.error('[Order] checkout tip settle failed:', err.message));
-        }
+    }
+
+    // Card orders: the app only places them after the charge went through, so
+    // the gateway's webhook has usually arrived already, found no orders and
+    // been marked processed. Confirm against the charge now instead of leaving
+    // the cook unable to start until the 15-minute reconciliation sweep.
+    // confirmOrderCharge re-verifies with the gateway and is safe to race the
+    // webhook; if it can't reach the gateway the sweep still picks them up.
+    if (!isWalletPaid && payment_tx_ref) {
+      const confirmation = await confirmOrderCharge(sql, payment_tx_ref)
+        .catch(err => {
+          console.error('[Order] immediate confirmation deferred to reconciliation:', err.message);
+          return null;
+        });
+      if (confirmation?.outcome === 'confirmed' || confirmation?.outcome === 'mismatch') {
+        // Answer with the orders' new status, not the pending_payment they were born with.
+        const fresh = await sql`SELECT * FROM orders WHERE id = ANY(${createdOrders.map(o => o.id)}::uuid[]) ORDER BY created_at`;
+        createdOrders.splice(0, createdOrders.length, ...fresh);
+      } else if (confirmation?.outcome === 'none' && tip_amount > 0) {
+        // A webhook confirmed the orders before the tip rows existed and found
+        // no tips to settle; settle them now instead.
+        await settleCheckoutTips(sql, payment_tx_ref)
+          .catch(err => console.error('[Order] checkout tip settle failed:', err.message));
       }
     }
 

@@ -6,7 +6,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import * as FileSystem from 'expo-file-system';
+// The legacy API: in expo-file-system 19 these calls throw from the main import.
+import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { digitalProductsApi } from '../../src/api/digitalProducts';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';

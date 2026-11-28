@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Bạn đã đăng ký",
+    "enrolled_body": "Mọi bài học đã được mở khóa.",
+    "purchase_done_title": "Giờ là của bạn",
+    "purchase_done_body": "Tệp tải xuống đã sẵn sàng.",
+    "deposit_done_title": "Đã trả tiền cọc",
+    "deposit_done_body": "Tiền cọc của bạn đã được ghi nhận. Nhà sáng tạo sẽ liên hệ với bạn.",
+    "not_paid_title": "Chưa xác nhận được thanh toán",
+    "not_paid_body": "Chúng tôi chưa xác nhận được khoản thanh toán. Nếu tiền đã bị trừ, chúng tôi sẽ tự động hoàn tất.",
+    "finishing_title": "Đã nhận thanh toán",
+    "finishing_body": "Chúng tôi đang hoàn tất giao dịch. Bạn sẽ không bị trừ tiền lần nữa. Nhấn Thử lại, hoặc chúng tôi sẽ tự động hoàn tất.",
+    "try_again": "Thử lại",
+    "start_failed": "Không thể bắt đầu thanh toán. Hãy thử lại.",
+    "payment_failed_title": "Thanh toán thất bại",
+    "address_required": "Nhập hoặc chọn địa chỉ giao hàng.",
+    "wallet_failed": "Thanh toán bằng ví thất bại. Hãy thử lại.",
+    "topped_up_title": "Đã nạp ví",
+    "topped_up_body": "Đã thêm {{amount}} vào ví của bạn.",
+    "remove_item_title": "Xóa món?",
+    "remove_item_body": "Xóa \"{{title}}\" khỏi đơn hàng?",
+    "remove": "Xóa",
+    "keep": "Giữ lại",
+    "minimum_topup": "Mức nạp tối thiểu là {{amount}}.",
+    "join_membership": "Tham gia hội viên"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Thẻ quà tặng",
     "tab_meal_plans": "Gói bữa ăn",
     "tab_my_plans": "Gói của tôi",
-    "tab_redeem_code": "Đổi mã"
+    "tab_redeem_code": "Đổi mã",
+    "amount_required": "Cần nhập số tiền",
+    "minimum_value": "Giá trị tối thiểu của thẻ quà tặng là {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Đã đặt cọc",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Không thể ghi danh khóa học",
       "enrol_price": "Ghi danh với {{price}}",
       "enrolled_body": "Bạn đã có quyền truy cập đầy đủ vào khóa học này.",
-      "lessons_done": "Đã hoàn thành {{done}}/{{total}} bài học"
+      "lessons_done": "Đã hoàn thành {{done}}/{{total}} bài học",
+      "owner_no_lessons": "Thêm bài học để học viên có nội dung để học. Nhấn Sửa khóa học.",
+      "locked_hint": "Đăng ký để mở bài học này",
+      "edit_course": "Sửa khóa học"
     },
     "create": {
       "title_required": "Cần có tiêu đề",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Đã lưu bản nháp",
       "level_advanced": "Nâng cao",
       "level_intermediate": "Trung cấp",
-      "save_error": "Không thể lưu khóa học"
+      "save_error": "Không thể lưu khóa học",
+      "edit_title": "Sửa khóa học",
+      "saved_title": "Đã lưu thay đổi",
+      "save_changes": "Lưu thay đổi",
+      "upload_failed": "Không tải được video",
+      "lesson_needs_title": "Hãy đặt tiêu đề cho mỗi bài học.",
+      "publish_needs_lessons": "Thêm ít nhất một bài học trước khi xuất bản.",
+      "lessons_label": "Bài học",
+      "lessons_hint": "Thêm từng bài học kèm video hoặc ghi chú. Đánh dấu một hai bài là xem thử miễn phí để mọi người thử trước khi mua.",
+      "lesson_title_placeholder": "Tiêu đề bài học",
+      "lesson_desc_placeholder": "Ghi chú bài học (không bắt buộc)",
+      "uploading_video": "Đang tải video…",
+      "video_added": "Đã thêm video",
+      "add_video": "Thêm video",
+      "replace_video": "Thay",
+      "duration_placeholder": "Phút",
+      "free_preview": "Xem thử miễn phí",
+      "move_up": "Lên trên",
+      "move_down": "Xuống dưới",
+      "remove_lesson": "Xóa bài học",
+      "add_lesson": "Thêm bài học"
     },
     "marketplace": {
       "sort_popular": "Phổ biến",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Chia sẻ sản phẩm của bạn để có giao dịch bán hàng đầu tiên.",
       "anonymous": "Ẩn danh",
       "free": "Miễn phí"
-    }
+    },
+    "file_not_ready": "Nhà sáng tạo chưa tải tệp này lên. Hãy quay lại sau.",
+    "coming_soon": "Sắp ra mắt"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} đang thèm {{dish}} ({{price}})\n\nTặng cho họ hoặc đặt cho chính mình trên FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Ví của bạn không đủ cho gói này. Hãy thanh toán bằng thẻ hoặc nạp thêm vào ví.",
     "you_earn": "Bạn nhận {{amount}}",
     "your_details": "Thông tin của bạn"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Một khoản thanh toán trước cần được xử lý",
+    "stuck_title": "Vẫn đang hoàn tất giao dịch",
+    "contact_support": "Nhắn WhatsApp cho chúng tôi qua {{phone}} kèm mã {{ref}}, chúng tôi sẽ xử lý.",
+    "done_title": "Xong",
+    "done_food": "Đơn hàng đã thanh toán của bạn đã được đặt.",
+    "done_product": "Món bạn mua nằm trong Thư viện.",
+    "done_course": "Bạn đã đăng ký khóa học.",
+    "done_catering_deposit": "Tiền cọc tiệc đã được ghi nhận.",
+    "done_chef_deposit": "Tiền cọc đặt lịch đã được ghi nhận.",
+    "done_gift_card": "Thẻ quà tặng đã sẵn sàng.",
+    "done_wallet_topup": "Tiền nạp ví đã về.",
+    "done_subscription": "Hội viên của bạn đang hoạt động."
+  },
+  "membership": {
+    "title": "Hội viên",
+    "subtitle": "Ủng hộ {{name}} và nhận đặc quyền hội viên.",
+    "join": "Tham gia với {{price}}",
+    "join_free": "Tham gia miễn phí",
+    "per_monthly": "/ tháng",
+    "per_quarterly": "/ quý",
+    "per_yearly": "/ năm",
+    "active_until": "Hội viên đến {{date}}",
+    "renew": "Thêm một kỳ nữa",
+    "joined_title": "Bạn là hội viên",
+    "joined_body": "{{name}} đã được thông báo. Đặc quyền sẽ do họ trực tiếp gửi đến bạn.",
+    "joined_body_short": "Nhà sáng tạo đã được thông báo. Đặc quyền sẽ do họ trực tiếp gửi đến bạn.",
+    "error": "Không tham gia được. Hãy thử lại."
   }
 }

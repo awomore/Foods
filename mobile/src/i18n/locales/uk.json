@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Ви записані",
+    "enrolled_body": "Усі уроки відкрито.",
+    "purchase_done_title": "Тепер це ваше",
+    "purchase_done_body": "Файл готовий до завантаження.",
+    "deposit_done_title": "Передоплату внесено",
+    "deposit_done_body": "Передоплату зараховано. Автор зв’яжеться з вами.",
+    "not_paid_title": "Оплату не підтверджено",
+    "not_paid_body": "Ми ще не змогли підтвердити оплату. Якщо гроші списано, ми завершимо покупку автоматично.",
+    "finishing_title": "Оплату отримано",
+    "finishing_body": "Завершуємо покупку. Повторно кошти не спишуться. Натисніть «Повторити», або ми завершимо все автоматично.",
+    "try_again": "Повторити",
+    "start_failed": "Не вдалося почати оплату. Спробуйте ще раз.",
+    "payment_failed_title": "Оплата не пройшла",
+    "address_required": "Введіть або виберіть адресу доставки.",
+    "wallet_failed": "Оплата з гаманця не пройшла. Спробуйте ще раз.",
+    "topped_up_title": "Гаманець поповнено",
+    "topped_up_body": "{{amount}} зараховано на гаманець.",
+    "remove_item_title": "Видалити товар?",
+    "remove_item_body": "Видалити «{{title}}» із замовлення?",
+    "remove": "Видалити",
+    "keep": "Залишити",
+    "minimum_topup": "Мінімальне поповнення — {{amount}}.",
+    "join_membership": "Оформити підписку"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Подарункові картки",
     "tab_meal_plans": "Плани харчування",
     "tab_my_plans": "Мої плани",
-    "tab_redeem_code": "Активувати"
+    "tab_redeem_code": "Активувати",
+    "amount_required": "Вкажіть суму",
+    "minimum_value": "Мінімальний номінал подарункової картки — {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Завдаток сплачено",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Не вдалося записатись на курс",
       "enrol_price": "Записатись за {{price}}",
       "enrolled_body": "Тепер у тебе є повний доступ до цього курсу.",
-      "lessons_done": "Пройдено {{done}} з {{total}} уроків"
+      "lessons_done": "Пройдено {{done}} з {{total}} уроків",
+      "owner_no_lessons": "Додайте уроки, щоб учням було що вивчати. Натисніть «Змінити курс».",
+      "locked_hint": "Запишіться, щоб відкрити цей урок",
+      "edit_course": "Змінити курс"
     },
     "create": {
       "title_required": "Потрібна назва",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Чернетку збережено",
       "level_advanced": "Просунутий",
       "level_intermediate": "Середній",
-      "save_error": "Не вдалося зберегти курс"
+      "save_error": "Не вдалося зберегти курс",
+      "edit_title": "Змінити курс",
+      "saved_title": "Зміни збережено",
+      "save_changes": "Зберегти зміни",
+      "upload_failed": "Відео не завантажилося",
+      "lesson_needs_title": "Дайте назву кожному уроку.",
+      "publish_needs_lessons": "Перед публікацією додайте хоча б один урок.",
+      "lessons_label": "Уроки",
+      "lessons_hint": "Додайте кожен урок з відео або нотатками. Позначте один-два як безкоштовний перегляд, щоб люди могли спробувати до покупки.",
+      "lesson_title_placeholder": "Назва уроку",
+      "lesson_desc_placeholder": "Нотатки до уроку (необов’язково)",
+      "uploading_video": "Завантаження відео…",
+      "video_added": "Відео додано",
+      "add_video": "Додати відео",
+      "replace_video": "Замінити",
+      "duration_placeholder": "Хвилини",
+      "free_preview": "Безкоштовний перегляд",
+      "move_up": "Вище",
+      "move_down": "Нижче",
+      "remove_lesson": "Видалити урок",
+      "add_lesson": "Додати урок"
     },
     "marketplace": {
       "sort_popular": "Популярні",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Поділись своїм товаром, щоб здійснити перший продаж.",
       "anonymous": "Анонім",
       "free": "Безкоштовно"
-    }
+    },
+    "file_not_ready": "Автор ще не завантажив цей файл. Загляньте згодом.",
+    "coming_soon": "Незабаром"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} хоче {{dish}} ({{price}})\n\nПодаруй або замов для себе на FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "На гаманці недостатньо коштів для цього плану. Сплатіть карткою або поповніть гаманець.",
     "you_earn": "Ви отримаєте {{amount}}",
     "your_details": "Ваші дані"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Попередня оплата потребує уваги",
+    "stuck_title": "Покупка ще завершується",
+    "contact_support": "Напишіть нам у WhatsApp на {{phone}} з номером {{ref}}, і ми все владнаємо.",
+    "done_title": "Готово",
+    "done_food": "Ваше оплачене замовлення оформлено.",
+    "done_product": "Покупка у вашій бібліотеці.",
+    "done_course": "Ви записані на курс.",
+    "done_catering_deposit": "Передоплату за кейтеринг зараховано.",
+    "done_chef_deposit": "Передоплату за бронювання зараховано.",
+    "done_gift_card": "Подарункова картка готова.",
+    "done_wallet_topup": "Поповнення надійшло.",
+    "done_subscription": "Ваша підписка активна."
+  },
+  "membership": {
+    "title": "Підписка",
+    "subtitle": "Підтримайте {{name}} і отримайте привілеї підписника.",
+    "join": "Підписатися за {{price}}",
+    "join_free": "Підписатися безкоштовно",
+    "per_monthly": "/ місяць",
+    "per_quarterly": "/ квартал",
+    "per_yearly": "/ рік",
+    "active_until": "Підписка до {{date}}",
+    "renew": "Продовжити ще на період",
+    "joined_title": "Ви підписані",
+    "joined_body": "{{name}} уже знає. Привілеї ви отримаєте напряму від автора.",
+    "joined_body_short": "Автор уже знає. Привілеї ви отримаєте напряму від нього.",
+    "error": "Не вдалося оформити підписку. Спробуйте ще раз."
   }
 }

@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Kaydoldun",
+    "enrolled_body": "Tüm dersler açıldı.",
+    "purchase_done_title": "Artık senin",
+    "purchase_done_body": "İndirmen hazır.",
+    "deposit_done_title": "Kapora ödendi",
+    "deposit_done_body": "Kaporan kaydedildi. Üretici seninle iletişime geçecek.",
+    "not_paid_title": "Ödeme onaylanmadı",
+    "not_paid_body": "Henüz bir ödemeyi onaylayamadık. Hesabından para çıktıysa işlemi otomatik tamamlayacağız.",
+    "finishing_title": "Ödeme alındı",
+    "finishing_body": "Satın alımını tamamlıyoruz. Tekrar ücret alınmayacak. Tekrar dene’ye dokun ya da biz otomatik tamamlayalım.",
+    "try_again": "Tekrar dene",
+    "start_failed": "Ödeme başlatılamadı. Tekrar dene.",
+    "payment_failed_title": "Ödeme başarısız",
+    "address_required": "Bir teslimat adresi gir veya seç.",
+    "wallet_failed": "Cüzdanla ödeme başarısız. Tekrar dene.",
+    "topped_up_title": "Cüzdan yüklendi",
+    "topped_up_body": "Cüzdanına {{amount}} eklendi.",
+    "remove_item_title": "Ürün kaldırılsın mı?",
+    "remove_item_body": "\"{{title}}\" siparişinden kaldırılsın mı?",
+    "remove": "Kaldır",
+    "keep": "Tut",
+    "minimum_topup": "En düşük yükleme {{amount}}.",
+    "join_membership": "Üye ol"
   },
   "account": {
     "guest_title": "Your account",
@@ -1047,7 +1070,9 @@
     "tab_gift_cards": "Hediye kartları",
     "tab_meal_plans": "Yemek planları",
     "tab_my_plans": "Planlarım",
-    "tab_redeem_code": "Kullan"
+    "tab_redeem_code": "Kullan",
+    "amount_required": "Tutar gerekli",
+    "minimum_value": "Hediye kartının en düşük değeri {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Depozito ödendi",
@@ -1238,7 +1263,10 @@
       "enrol_error": "Kursa kayıt olunamadı",
       "enrol_price": "{{price}} Karşılığında Kayıt Ol",
       "enrolled_body": "Artık bu kursa tam erişimin var.",
-      "lessons_done": "{{total}} dersten {{done}} tanesi tamamlandı"
+      "lessons_done": "{{total}} dersten {{done}} tanesi tamamlandı",
+      "owner_no_lessons": "Öğrencilerin öğreneceği bir şey olması için ders ekle. Kursu düzenle’ye dokun.",
+      "locked_hint": "Bu dersi açmak için kaydol",
+      "edit_course": "Kursu düzenle"
     },
     "create": {
       "title_required": "Başlık gerekli",
@@ -1261,7 +1289,27 @@
       "draft_saved_title": "Taslak kaydedildi",
       "level_advanced": "İleri Seviye",
       "level_intermediate": "Orta Seviye",
-      "save_error": "Kurs kaydedilemedi"
+      "save_error": "Kurs kaydedilemedi",
+      "edit_title": "Kursu düzenle",
+      "saved_title": "Değişiklikler kaydedildi",
+      "save_changes": "Değişiklikleri kaydet",
+      "upload_failed": "Video yüklenemedi",
+      "lesson_needs_title": "Her derse bir başlık ver.",
+      "publish_needs_lessons": "Yayınlamadan önce en az bir ders ekle.",
+      "lessons_label": "Dersler",
+      "lessons_hint": "Her dersi bir video veya notlarla ekle. Satın almadan denensin diye bir-iki tanesini ücretsiz önizleme yap.",
+      "lesson_title_placeholder": "Ders başlığı",
+      "lesson_desc_placeholder": "Ders notları (isteğe bağlı)",
+      "uploading_video": "Video yükleniyor…",
+      "video_added": "Video eklendi",
+      "add_video": "Video ekle",
+      "replace_video": "Değiştir",
+      "duration_placeholder": "Dakika",
+      "free_preview": "Ücretsiz önizleme",
+      "move_up": "Yukarı taşı",
+      "move_down": "Aşağı taşı",
+      "remove_lesson": "Dersi kaldır",
+      "add_lesson": "Ders ekle"
     },
     "marketplace": {
       "sort_popular": "Popüler",
@@ -1646,7 +1694,9 @@
       "share_to_sell_hint": "İlk satışını yapmak için ürününü paylaş.",
       "anonymous": "Anonim",
       "free": "Ücretsiz"
-    }
+    },
+    "file_not_ready": "Üretici bu dosyayı henüz yüklemedi. Yakında tekrar bak.",
+    "coming_soon": "Çok yakında"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} {{dish}} istiyor ({{price}})\n\nOna hediye et ya da kendin için sipariş ver, FOODSbyme üzerinden\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Cüzdanın bu planı karşılamıyor. Kartla öde ya da cüzdanına para yükle.",
     "you_earn": "Kazancın {{amount}}",
     "your_details": "Bilgilerin"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Önceki bir ödeme ilgi bekliyor",
+    "stuck_title": "Satın alımın hâlâ tamamlanıyor",
+    "contact_support": "{{ref}} referansıyla WhatsApp’tan {{phone}} numarasına yaz, çözelim.",
+    "done_title": "Tamamlandı",
+    "done_food": "Ödenmiş siparişin verildi.",
+    "done_product": "Satın aldığın şey Kitaplığında.",
+    "done_course": "Kursuna kaydoldun.",
+    "done_catering_deposit": "Catering kaporan kaydedildi.",
+    "done_chef_deposit": "Rezervasyon kaporan kaydedildi.",
+    "done_gift_card": "Hediye kartın hazır.",
+    "done_wallet_topup": "Yüklemen geldi.",
+    "done_subscription": "Üyeliğin aktif."
+  },
+  "membership": {
+    "title": "Üyelik",
+    "subtitle": "{{name}} adlı üreticiyi destekle, üyelere özel ayrıcalıklar kazan.",
+    "join": "{{price}} karşılığında katıl",
+    "join_free": "Ücretsiz katıl",
+    "per_monthly": "/ ay",
+    "per_quarterly": "/ çeyrek",
+    "per_yearly": "/ yıl",
+    "active_until": "{{date}} tarihine kadar üyesin",
+    "renew": "Bir dönem daha ekle",
+    "joined_title": "Artık üyesin",
+    "joined_body": "{{name}} bilgilendirildi. Ayrıcalıkların doğrudan ondan gelecek.",
+    "joined_body_short": "Üretici bilgilendirildi. Ayrıcalıkların doğrudan ondan gelecek.",
+    "error": "Katılınamadı. Tekrar dene."
   }
 }

@@ -12,9 +12,15 @@ export interface DigitalProduct {
   description: string | null;
   cover_image: string | null;
   preview_url: string | null;
-  price: number;
+  /** NUMERIC from the database: arrives as a string ("0.00"). Use Number(). */
+  price: number | string;
   currency: string;
+  currency_code?: string;
   is_published: boolean;
+  /** GET /:id only: the creator has uploaded the file. */
+  has_file?: boolean;
+  /** GET /:id only: the signed-in viewer owns it. */
+  purchased?: boolean;
   download_count: number;
   page_count: number | null;
   tags: string[];

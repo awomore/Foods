@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Te-ai înscris",
+    "enrolled_body": "Toate lecțiile sunt deblocate.",
+    "purchase_done_title": "Este al tău",
+    "purchase_done_body": "Descărcarea ta e gata.",
+    "deposit_done_title": "Avans plătit",
+    "deposit_done_body": "Avansul tău a fost înregistrat. Creatorul te va contacta.",
+    "not_paid_title": "Plată neconfirmată",
+    "not_paid_body": "Încă nu am putut confirma o plată. Dacă au ieșit bani din cont, finalizăm automat.",
+    "finishing_title": "Plată primită",
+    "finishing_body": "Finalizăm achiziția. Nu vei fi taxat din nou. Atinge Încearcă din nou sau o finalizăm automat.",
+    "try_again": "Încearcă din nou",
+    "start_failed": "Plata nu a putut porni. Încearcă din nou.",
+    "payment_failed_title": "Plată eșuată",
+    "address_required": "Introdu sau alege o adresă de livrare.",
+    "wallet_failed": "Plata din portofel a eșuat. Încearcă din nou.",
+    "topped_up_title": "Portofel alimentat",
+    "topped_up_body": "{{amount}} a fost adăugat în portofel.",
+    "remove_item_title": "Elimini produsul?",
+    "remove_item_body": "Elimini „{{title}}” din comandă?",
+    "remove": "Elimină",
+    "keep": "Păstrează",
+    "minimum_topup": "Alimentarea minimă este {{amount}}.",
+    "join_membership": "Abonează-te"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Carduri cadou",
     "tab_meal_plans": "Planuri de mese",
     "tab_my_plans": "Planurile mele",
-    "tab_redeem_code": "Folosește"
+    "tab_redeem_code": "Folosește",
+    "amount_required": "Sumă obligatorie",
+    "minimum_value": "Valoarea minimă a unui card cadou este {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Avans plătit",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Înscrierea la curs a eșuat",
       "enrol_price": "Înscrie-te pentru {{price}}",
       "enrolled_body": "Ai acum acces complet la acest curs.",
-      "lessons_done": "{{done}} din {{total}} lecții finalizate"
+      "lessons_done": "{{done}} din {{total}} lecții finalizate",
+      "owner_no_lessons": "Adaugă lecții ca elevii să aibă ce învăța. Atinge Editează cursul.",
+      "locked_hint": "Înscrie-te pentru a debloca lecția",
+      "edit_course": "Editează cursul"
     },
     "create": {
       "title_required": "Titlu necesar",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Ciornă salvată",
       "level_advanced": "Avansat",
       "level_intermediate": "Intermediar",
-      "save_error": "Cursul nu a putut fi salvat"
+      "save_error": "Cursul nu a putut fi salvat",
+      "edit_title": "Editează cursul",
+      "saved_title": "Modificări salvate",
+      "save_changes": "Salvează modificările",
+      "upload_failed": "Videoclipul nu s-a încărcat",
+      "lesson_needs_title": "Dă un titlu fiecărei lecții.",
+      "publish_needs_lessons": "Adaugă cel puțin o lecție înainte de publicare.",
+      "lessons_label": "Lecții",
+      "lessons_hint": "Adaugă fiecare lecție cu un video sau notițe. Marchează una-două ca previzualizare gratuită, ca lumea să încerce înainte să cumpere.",
+      "lesson_title_placeholder": "Titlul lecției",
+      "lesson_desc_placeholder": "Notițe pentru lecție (opțional)",
+      "uploading_video": "Se încarcă videoclipul…",
+      "video_added": "Video adăugat",
+      "add_video": "Adaugă un video",
+      "replace_video": "Înlocuiește",
+      "duration_placeholder": "Minute",
+      "free_preview": "Previzualizare gratuită",
+      "move_up": "Mută în sus",
+      "move_down": "Mută în jos",
+      "remove_lesson": "Elimină lecția",
+      "add_lesson": "Adaugă o lecție"
     },
     "marketplace": {
       "sort_popular": "Popular",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Distribuie produsul tău pentru prima vânzare.",
       "anonymous": "Anonim",
       "free": "Gratuit"
-    }
+    },
+    "file_not_ready": "Creatorul nu a încărcat încă acest fișier. Revino curând.",
+    "coming_soon": "În curând"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} își dorește {{dish}} ({{price}})\n\nFă-i cadou sau comandă și tu pe FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Portofelul tău nu acoperă acest plan. Plătește cu cardul sau alimentează portofelul.",
     "you_earn": "Câștigi {{amount}}",
     "your_details": "Datele tale"
+  },
+  "purchase_recovery": {
+    "legacy_title": "O plată anterioară necesită atenție",
+    "stuck_title": "Încă finalizăm achiziția",
+    "contact_support": "Scrie-ne pe WhatsApp la {{phone}} cu referința {{ref}} și rezolvăm.",
+    "done_title": "Gata",
+    "done_food": "Comanda ta plătită a fost plasată.",
+    "done_product": "Achiziția ta este în Bibliotecă.",
+    "done_course": "Te-ai înscris la curs.",
+    "done_catering_deposit": "Avansul pentru catering a fost înregistrat.",
+    "done_chef_deposit": "Avansul pentru rezervare a fost înregistrat.",
+    "done_gift_card": "Cardul cadou este gata.",
+    "done_wallet_topup": "Alimentarea a sosit.",
+    "done_subscription": "Abonamentul tău este activ."
+  },
+  "membership": {
+    "title": "Abonament",
+    "subtitle": "Susține-l pe {{name}} și primește beneficii de membru.",
+    "join": "Abonează-te cu {{price}}",
+    "join_free": "Alătură-te gratuit",
+    "per_monthly": "/ lună",
+    "per_quarterly": "/ trimestru",
+    "per_yearly": "/ an",
+    "active_until": "Membru până la {{date}}",
+    "renew": "Adaugă încă o perioadă",
+    "joined_title": "Ești membru",
+    "joined_body": "{{name}} a fost anunțat. Beneficiile vin direct de la el sau ea.",
+    "joined_body_short": "Creatorul a fost anunțat. Beneficiile vin direct de la el sau ea.",
+    "error": "Nu te-ai putut alătura. Încearcă din nou."
   }
 }

@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Jesteś zapisany",
+    "enrolled_body": "Wszystkie lekcje są odblokowane.",
+    "purchase_done_title": "Należy do Ciebie",
+    "purchase_done_body": "Plik jest gotowy do pobrania.",
+    "deposit_done_title": "Zaliczka opłacona",
+    "deposit_done_body": "Zaliczka została zapisana. Twórca się z Tobą skontaktuje.",
+    "not_paid_title": "Płatność niepotwierdzona",
+    "not_paid_body": "Nie udało się jeszcze potwierdzić płatności. Jeśli pieniądze zeszły z konta, dokończymy to automatycznie.",
+    "finishing_title": "Płatność otrzymana",
+    "finishing_body": "Kończymy Twój zakup. Nie zostaniesz obciążony ponownie. Stuknij Spróbuj ponownie albo dokończymy to automatycznie.",
+    "try_again": "Spróbuj ponownie",
+    "start_failed": "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+    "payment_failed_title": "Płatność nieudana",
+    "address_required": "Wpisz lub wybierz adres dostawy.",
+    "wallet_failed": "Płatność z portfela nie powiodła się. Spróbuj ponownie.",
+    "topped_up_title": "Portfel doładowany",
+    "topped_up_body": "Dodano {{amount}} do portfela.",
+    "remove_item_title": "Usunąć pozycję?",
+    "remove_item_body": "Usunąć „{{title}}” z zamówienia?",
+    "remove": "Usuń",
+    "keep": "Zostaw",
+    "minimum_topup": "Minimalne doładowanie to {{amount}}.",
+    "join_membership": "Dołącz do członkostwa"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Karty podarunkowe",
     "tab_meal_plans": "Plany posiłków",
     "tab_my_plans": "Moje plany",
-    "tab_redeem_code": "Zrealizuj"
+    "tab_redeem_code": "Zrealizuj",
+    "amount_required": "Kwota wymagana",
+    "minimum_value": "Minimalna wartość karty podarunkowej to {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Zaliczka opłacona",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Nie udało się zapisać na kurs",
       "enrol_price": "Zapisz się za {{price}}",
       "enrolled_body": "Masz teraz pełny dostęp do tego kursu.",
-      "lessons_done": "Ukończono {{done}} z {{total}} lekcji"
+      "lessons_done": "Ukończono {{done}} z {{total}} lekcji",
+      "owner_no_lessons": "Dodaj lekcje, żeby kursanci mieli czego się uczyć. Stuknij Edytuj kurs.",
+      "locked_hint": "Zapisz się, aby odblokować tę lekcję",
+      "edit_course": "Edytuj kurs"
     },
     "create": {
       "title_required": "Wymagany tytuł",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Szkic zapisany",
       "level_advanced": "Zaawansowany",
       "level_intermediate": "Średniozaawansowany",
-      "save_error": "Nie udało się zapisać kursu"
+      "save_error": "Nie udało się zapisać kursu",
+      "edit_title": "Edytuj kurs",
+      "saved_title": "Zmiany zapisane",
+      "save_changes": "Zapisz zmiany",
+      "upload_failed": "Nie udało się przesłać wideo",
+      "lesson_needs_title": "Nadaj tytuł każdej lekcji.",
+      "publish_needs_lessons": "Przed publikacją dodaj co najmniej jedną lekcję.",
+      "lessons_label": "Lekcje",
+      "lessons_hint": "Dodaj każdą lekcję z wideo lub notatkami. Oznacz jedną lub dwie jako darmowy podgląd, by można było spróbować przed zakupem.",
+      "lesson_title_placeholder": "Tytuł lekcji",
+      "lesson_desc_placeholder": "Notatki do lekcji (opcjonalnie)",
+      "uploading_video": "Przesyłanie wideo…",
+      "video_added": "Dodano wideo",
+      "add_video": "Dodaj wideo",
+      "replace_video": "Zamień",
+      "duration_placeholder": "Minuty",
+      "free_preview": "Darmowy podgląd",
+      "move_up": "W górę",
+      "move_down": "W dół",
+      "remove_lesson": "Usuń lekcję",
+      "add_lesson": "Dodaj lekcję"
     },
     "marketplace": {
       "sort_popular": "Popularne",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Udostępnij swój produkt, aby dokonać pierwszej sprzedaży.",
       "anonymous": "Anonimowy",
       "free": "Za darmo"
-    }
+    },
+    "file_not_ready": "Twórca jeszcze nie przesłał tego pliku. Zajrzyj wkrótce.",
+    "coming_soon": "Wkrótce"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} ma ochotę na {{dish}} ({{price}})\n\nPodaruj mu/jej lub zamów dla siebie na FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Środki w portfelu nie pokrywają tego planu. Zapłać kartą lub doładuj portfel.",
     "you_earn": "Zarabiasz {{amount}}",
     "your_details": "Twoje dane"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Wcześniejsza płatność wymaga uwagi",
+    "stuck_title": "Wciąż kończymy Twój zakup",
+    "contact_support": "Napisz do nas na WhatsApp {{phone}} z numerem {{ref}}, a wszystko wyjaśnimy.",
+    "done_title": "Gotowe",
+    "done_food": "Twoje opłacone zamówienie zostało złożone.",
+    "done_product": "Zakup jest w Twojej Bibliotece.",
+    "done_course": "Jesteś zapisany na kurs.",
+    "done_catering_deposit": "Zaliczka za catering została zapisana.",
+    "done_chef_deposit": "Zaliczka za rezerwację została zapisana.",
+    "done_gift_card": "Twoja karta podarunkowa jest gotowa.",
+    "done_wallet_topup": "Doładowanie dotarło.",
+    "done_subscription": "Twoje członkostwo jest aktywne."
+  },
+  "membership": {
+    "title": "Członkostwo",
+    "subtitle": "Wspieraj {{name}} i zyskaj korzyści członkowskie.",
+    "join": "Dołącz za {{price}}",
+    "join_free": "Dołącz za darmo",
+    "per_monthly": "/ miesiąc",
+    "per_quarterly": "/ kwartał",
+    "per_yearly": "/ rok",
+    "active_until": "Członek do {{date}}",
+    "renew": "Dodaj kolejny okres",
+    "joined_title": "Jesteś członkiem",
+    "joined_body": "{{name}} już wie. Korzyści otrzymasz bezpośrednio od twórcy.",
+    "joined_body_short": "Twórca już wie. Korzyści otrzymasz bezpośrednio od niego.",
+    "error": "Nie udało się dołączyć. Spróbuj ponownie."
   }
 }

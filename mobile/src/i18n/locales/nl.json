@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Je bent ingeschreven",
+    "enrolled_body": "Alle lessen zijn nu ontgrendeld.",
+    "purchase_done_title": "Het is van jou",
+    "purchase_done_body": "Je download staat klaar.",
+    "deposit_done_title": "Aanbetaling betaald",
+    "deposit_done_body": "Je aanbetaling is vastgelegd. De maker neemt contact met je op.",
+    "not_paid_title": "Betaling niet bevestigd",
+    "not_paid_body": "We konden nog geen betaling bevestigen. Is er geld van je rekening gegaan, dan ronden we het automatisch af.",
+    "finishing_title": "Betaling ontvangen",
+    "finishing_body": "We ronden je aankoop af. Je wordt niet opnieuw belast. Tik op Opnieuw proberen, of we ronden het automatisch af.",
+    "try_again": "Opnieuw proberen",
+    "start_failed": "Kan de betaling niet starten. Probeer het opnieuw.",
+    "payment_failed_title": "Betaling mislukt",
+    "address_required": "Vul een bezorgadres in of kies er een.",
+    "wallet_failed": "Betalen met je tegoed is mislukt. Probeer het opnieuw.",
+    "topped_up_title": "Tegoed opgewaardeerd",
+    "topped_up_body": "{{amount}} toegevoegd aan je tegoed.",
+    "remove_item_title": "Item verwijderen?",
+    "remove_item_body": "\"{{title}}\" uit je bestelling verwijderen?",
+    "remove": "Verwijderen",
+    "keep": "Houden",
+    "minimum_topup": "De minimale opwaardering is {{amount}}.",
+    "join_membership": "Lid worden"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Cadeaukaarten",
     "tab_meal_plans": "Maaltijdplannen",
     "tab_my_plans": "Mijn plannen",
-    "tab_redeem_code": "Inwisselen"
+    "tab_redeem_code": "Inwisselen",
+    "amount_required": "Bedrag vereist",
+    "minimum_value": "De minimale waarde van een cadeaukaart is {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Aanbetaling betaald",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Inschrijven bij cursus mislukt",
       "enrol_price": "Inschrijven voor {{price}}",
       "enrolled_body": "Je hebt nu volledige toegang tot deze cursus.",
-      "lessons_done": "{{done}} van {{total}} lessen afgerond"
+      "lessons_done": "{{done}} van {{total}} lessen afgerond",
+      "owner_no_lessons": "Voeg lessen toe zodat cursisten iets kunnen leren. Tik op Cursus bewerken.",
+      "locked_hint": "Schrijf je in om deze les te ontgrendelen",
+      "edit_course": "Cursus bewerken"
     },
     "create": {
       "title_required": "Titel vereist",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Concept opgeslagen",
       "level_advanced": "Gevorderd",
       "level_intermediate": "Gemiddeld",
-      "save_error": "Cursus opslaan mislukt"
+      "save_error": "Cursus opslaan mislukt",
+      "edit_title": "Cursus bewerken",
+      "saved_title": "Wijzigingen opgeslagen",
+      "save_changes": "Wijzigingen opslaan",
+      "upload_failed": "Video is niet geüpload",
+      "lesson_needs_title": "Geef elke les een titel.",
+      "publish_needs_lessons": "Voeg minstens één les toe voordat je publiceert.",
+      "lessons_label": "Lessen",
+      "lessons_hint": "Voeg elke les toe met een video of notities. Markeer er een of twee als gratis voorproefje, zodat mensen het kunnen proberen.",
+      "lesson_title_placeholder": "Titel van de les",
+      "lesson_desc_placeholder": "Notities bij de les (optioneel)",
+      "uploading_video": "Video uploaden…",
+      "video_added": "Video toegevoegd",
+      "add_video": "Video toevoegen",
+      "replace_video": "Vervangen",
+      "duration_placeholder": "Minuten",
+      "free_preview": "Gratis voorproefje",
+      "move_up": "Omhoog",
+      "move_down": "Omlaag",
+      "remove_lesson": "Les verwijderen",
+      "add_lesson": "Les toevoegen"
     },
     "marketplace": {
       "sort_popular": "Populair",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Deel je product om je eerste verkoop te realiseren.",
       "anonymous": "Anoniem",
       "free": "Gratis"
-    }
+    },
+    "file_not_ready": "De maker heeft dit bestand nog niet geüpload. Kom snel terug.",
+    "coming_soon": "Binnenkort"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} verlangt naar {{dish}} ({{price}})\n\nGeef het cadeau of bestel het voor jezelf op FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Je portemonnee dekt dit plan niet. Betaal met een kaart of vul je portemonnee aan.",
     "you_earn": "Je verdient {{amount}}",
     "your_details": "Jouw gegevens"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Een eerdere betaling vraagt aandacht",
+    "stuck_title": "Je aankoop wordt nog afgerond",
+    "contact_support": "App ons via WhatsApp op {{phone}} met referentie {{ref}}, dan lossen we het op.",
+    "done_title": "Klaar",
+    "done_food": "Je betaalde bestelling is geplaatst.",
+    "done_product": "Je aankoop staat in je Bibliotheek.",
+    "done_course": "Je bent ingeschreven voor je cursus.",
+    "done_catering_deposit": "Je catering-aanbetaling is vastgelegd.",
+    "done_chef_deposit": "Je boekingsaanbetaling is vastgelegd.",
+    "done_gift_card": "Je cadeaukaart staat klaar.",
+    "done_wallet_topup": "Je opwaardering is binnen.",
+    "done_subscription": "Je lidmaatschap is actief."
+  },
+  "membership": {
+    "title": "Lidmaatschap",
+    "subtitle": "Steun {{name}} en krijg ledenvoordelen.",
+    "join": "Word lid voor {{price}}",
+    "join_free": "Gratis lid worden",
+    "per_monthly": "/ maand",
+    "per_quarterly": "/ kwartaal",
+    "per_yearly": "/ jaar",
+    "active_until": "Lid tot {{date}}",
+    "renew": "Nog een periode toevoegen",
+    "joined_title": "Je bent lid",
+    "joined_body": "{{name}} is op de hoogte. Je voordelen komen rechtstreeks van hen.",
+    "joined_body_short": "De maker is op de hoogte. Je voordelen komen rechtstreeks van hen.",
+    "error": "Lid worden is mislukt. Probeer het opnieuw."
   }
 }

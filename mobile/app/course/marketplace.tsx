@@ -169,7 +169,7 @@ export default function CourseMarketplace() {
           courses.map(course => {
             const diffColor = DIFFICULTY_COLORS[course.difficulty_level ?? ''] ?? C.bodySoft;
             const diffLabel = DIFFICULTY_LABELS[course.difficulty_level ?? ''] ?? 'All levels';
-            const isFree = !course.price || course.price === 0;
+            const isFree = course.is_free || Number(course.price ?? 0) === 0; // price is a numeric string ("0.00")
             return (
               <TouchableOpacity
                 key={course.id}
@@ -219,7 +219,7 @@ export default function CourseMarketplace() {
 
                   <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                     <Text style={styles.price}>
-                      {isFree ? 'Free' : fmtCurrency(course.price, course.currency)}
+                      {isFree ? t('course.detail.free') : fmtCurrency(Number(course.price), course.currency_code ?? course.currency)}
                     </Text>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                       <Ionicons name="people-outline" size={13} color={C.bodySoft} />

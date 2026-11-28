@@ -1,11 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const jwt = require('jsonwebtoken');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
 const { notifyAndPush } = require('../services/push');
+
+function stripLessonVideos(course) {
+  if (!Array.isArray(course?.lessons)) return course;
+  return {
+    ...course,
+    lessons: course.lessons.map(l => l?.is_free_preview ? l : { ...l, video_url: undefined, has_video: !!l?.video_url }),
+  };
+}
 
 // ── GET /api/courses — public listing ────────────────────────────────────────
 router.get('/', async (req, res) => {
@@ -49,7 +57,8 @@ router.get('/', async (req, res) => {
         c.enrollment_count DESC
       LIMIT ${lim} OFFSET ${off}
     `;
-    res.json({ courses });
+    // A listing never carries lesson videos (they are what a student pays for).
+    res.json({ courses: courses.map(stripLessonVideos) });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch courses' });
   }
@@ -70,15 +79,30 @@ router.get('/my', authenticate, async (req, res) => {
 });
 
 // ── GET /api/courses/:id ──────────────────────────────────────────────────────
-router.get('/:id', async (req, res) => {
+router.get('/:id', optionalAuth, async (req, res) => {
   try {
     const rows = await sql`
-      SELECT c.*, cp.display_name AS cook_name, cp.avatar_url AS cook_avatar, cp.bio AS cook_bio
+      SELECT c.*, cp.display_name AS cook_name, cp.avatar_url AS cook_avatar, cp.bio AS cook_bio,
+             cp.user_id AS owner_user_id
       FROM courses c JOIN cook_profiles cp ON cp.id = c.cook_id
       WHERE c.id = ${req.params.id}
     `;
     if (!rows.length) return res.status(404).json({ error: 'Course not found' });
-    res.json({ course: rows[0] });
+    const { owner_user_id, ...course } = rows[0];
+
+    const isOwner = !!req.user?.id && req.user.id === owner_user_id;
+    let isEnrolled = false;
+    if (req.user?.id && !isOwner) {
+      const [e] = await sql`SELECT 1 FROM course_enrollments WHERE course_id = ${course.id} AND user_id = ${req.user.id}`;
+      isEnrolled = !!e;
+    }
+    // A paid lesson's video is what the student pays for: only the creator,
+    // enrolled students and free-preview lessons get its address.
+    const lessons = Array.isArray(course.lessons) ? course.lessons : [];
+    course.lessons = lessons.map(l => (isOwner || isEnrolled || l?.is_free_preview)
+      ? l
+      : { ...l, video_url: undefined, has_video: !!l?.video_url });
+    res.json({ course: { ...course, is_owner: isOwner, is_enrolled: isEnrolled } });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch course' });
   }

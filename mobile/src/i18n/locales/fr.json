@@ -492,7 +492,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Vous êtes inscrit",
+    "enrolled_body": "Toutes les leçons sont débloquées.",
+    "purchase_done_title": "C'est à vous",
+    "purchase_done_body": "Votre téléchargement est prêt.",
+    "deposit_done_title": "Acompte payé",
+    "deposit_done_body": "Votre acompte est enregistré. Le créateur vous contactera.",
+    "not_paid_title": "Paiement non confirmé",
+    "not_paid_body": "Nous n'avons pas encore pu confirmer de paiement. Si de l'argent a quitté votre compte, nous finaliserons automatiquement.",
+    "finishing_title": "Paiement reçu",
+    "finishing_body": "Nous finalisons votre achat. Vous ne serez pas débité à nouveau. Touchez Réessayer, ou nous le finaliserons automatiquement.",
+    "try_again": "Réessayer",
+    "start_failed": "Impossible de lancer le paiement. Réessayez.",
+    "payment_failed_title": "Échec du paiement",
+    "address_required": "Saisissez ou choisissez une adresse de livraison.",
+    "wallet_failed": "Le paiement par portefeuille a échoué. Réessayez.",
+    "topped_up_title": "Portefeuille rechargé",
+    "topped_up_body": "{{amount}} ajouté à votre portefeuille.",
+    "remove_item_title": "Retirer l'article ?",
+    "remove_item_body": "Retirer « {{title}} » de votre commande ?",
+    "remove": "Retirer",
+    "keep": "Garder",
+    "minimum_topup": "La recharge minimale est de {{amount}}.",
+    "join_membership": "Adhérer"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Cartes cadeaux",
     "tab_meal_plans": "Plans repas",
     "tab_my_plans": "Mes plans",
-    "tab_redeem_code": "Utiliser"
+    "tab_redeem_code": "Utiliser",
+    "amount_required": "Montant requis",
+    "minimum_value": "La valeur minimale d’une carte cadeau est de {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Acompte payé",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Impossible de s'inscrire au cours",
       "enrol_price": "S'inscrire pour {{price}}",
       "enrolled_body": "Vous avez maintenant accès complet à ce cours.",
-      "lessons_done": "{{done}} sur {{total}} leçons terminées"
+      "lessons_done": "{{done}} sur {{total}} leçons terminées",
+      "owner_no_lessons": "Ajoutez des leçons pour que les élèves aient de quoi apprendre. Touchez Modifier le cours.",
+      "locked_hint": "Inscrivez-vous pour débloquer cette leçon",
+      "edit_course": "Modifier le cours"
     },
     "create": {
       "title_required": "Titre requis",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Brouillon enregistré",
       "level_advanced": "Avancé",
       "level_intermediate": "Intermédiaire",
-      "save_error": "Impossible d'enregistrer le cours"
+      "save_error": "Impossible d'enregistrer le cours",
+      "edit_title": "Modifier le cours",
+      "saved_title": "Modifications enregistrées",
+      "save_changes": "Enregistrer",
+      "upload_failed": "La vidéo n'a pas été envoyée",
+      "lesson_needs_title": "Donnez un titre à chaque leçon.",
+      "publish_needs_lessons": "Ajoutez au moins une leçon avant de publier.",
+      "lessons_label": "Leçons",
+      "lessons_hint": "Ajoutez chaque leçon avec une vidéo ou des notes. Marquez-en une ou deux en aperçu gratuit pour essayer avant d’acheter.",
+      "lesson_title_placeholder": "Titre de la leçon",
+      "lesson_desc_placeholder": "Notes de la leçon (facultatif)",
+      "uploading_video": "Envoi de la vidéo…",
+      "video_added": "Vidéo ajoutée",
+      "add_video": "Ajouter une vidéo",
+      "replace_video": "Remplacer",
+      "duration_placeholder": "Minutes",
+      "free_preview": "Aperçu gratuit",
+      "move_up": "Monter",
+      "move_down": "Descendre",
+      "remove_lesson": "Supprimer la leçon",
+      "add_lesson": "Ajouter une leçon"
     },
     "marketplace": {
       "sort_popular": "intermédiaire",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Partagez votre produit pour réaliser votre première vente.",
       "anonymous": "Anonyme",
       "free": "Gratuit"
-    }
+    },
+    "file_not_ready": "Le créateur n'a pas encore ajouté ce fichier. Revenez bientôt.",
+    "coming_soon": "Bientôt disponible"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} a envie de {{dish}} ({{price}})\n\nOffrez-le-lui ou commandez-le pour vous sur FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Votre portefeuille ne couvre pas ce plan. Payez par carte ou rechargez votre portefeuille.",
     "you_earn": "Vous gagnez {{amount}}",
     "your_details": "Vos coordonnées"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Un paiement précédent demande votre attention",
+    "stuck_title": "Finalisation de votre achat en cours",
+    "contact_support": "Écrivez-nous sur WhatsApp au {{phone}} avec la référence {{ref}} et nous réglerons cela.",
+    "done_title": "Terminé",
+    "done_food": "Votre commande payée a été passée.",
+    "done_product": "Votre achat est dans votre Bibliothèque.",
+    "done_course": "Vous êtes inscrit à votre cours.",
+    "done_catering_deposit": "Votre acompte traiteur est enregistré.",
+    "done_chef_deposit": "Votre acompte de réservation est enregistré.",
+    "done_gift_card": "Votre carte cadeau est prête.",
+    "done_wallet_topup": "Votre recharge est arrivée.",
+    "done_subscription": "Votre adhésion est active."
+  },
+  "membership": {
+    "title": "Adhésion",
+    "subtitle": "Soutenez {{name}} et profitez d’avantages membres.",
+    "join": "Adhérer pour {{price}}",
+    "join_free": "Adhérer gratuitement",
+    "per_monthly": "/ mois",
+    "per_quarterly": "/ trimestre",
+    "per_yearly": "/ an",
+    "active_until": "Membre jusqu’au {{date}}",
+    "renew": "Ajouter une période",
+    "joined_title": "Vous êtes membre",
+    "joined_body": "{{name}} a été prévenu. Vos avantages viennent directement de lui ou d’elle.",
+    "joined_body_short": "Le créateur a été prévenu. Vos avantages viennent directement de lui ou d’elle.",
+    "error": "Adhésion impossible. Réessayez."
   }
 }

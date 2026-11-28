@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "ተመዝግበዋል",
+    "enrolled_body": "ሁሉም ትምህርቶች አሁን ተከፍተዋል።",
+    "purchase_done_title": "አሁን የእርስዎ ነው",
+    "purchase_done_body": "ማውረጃዎ ዝግጁ ነው።",
+    "deposit_done_title": "ቅድመ ክፍያ ተከፍሏል",
+    "deposit_done_body": "ቅድመ ክፍያዎ ተመዝግቧል። ፈጣሪው ያገኝዎታል።",
+    "not_paid_title": "ክፍያው አልተረጋገጠም",
+    "not_paid_body": "ክፍያውን ገና ማረጋገጥ አልቻልንም። ገንዘብ ከሂሳብዎ ከወጣ በራሳችን እንጨርሰዋለን።",
+    "finishing_title": "ክፍያ ደርሷል",
+    "finishing_body": "ግዢዎን እየጨረስን ነው። እንደገና አይከፍሉም። እንደገና ሞክርን ይንኩ፣ ወይም በራሳችን እንጨርሰዋለን።",
+    "try_again": "እንደገና ሞክር",
+    "start_failed": "ክፍያውን መጀመር አልተቻለም። እንደገና ይሞክሩ።",
+    "payment_failed_title": "ክፍያው አልተሳካም",
+    "address_required": "የማድረሻ አድራሻ ያስገቡ ወይም ይምረጡ።",
+    "wallet_failed": "በቦርሳ መክፈል አልተሳካም። እንደገና ይሞክሩ።",
+    "topped_up_title": "ቦርሳው ተሞልቷል",
+    "topped_up_body": "{{amount}} ወደ ቦርሳዎ ተጨምሯል።",
+    "remove_item_title": "ዕቃውን ላስወግድ?",
+    "remove_item_body": "\"{{title}}\"ን ከትዕዛዝዎ ላስወግድ?",
+    "remove": "አስወግድ",
+    "keep": "ይቆይ",
+    "minimum_topup": "ዝቅተኛው መሙያ {{amount}} ነው።",
+    "join_membership": "አባልነት ይቀላቀሉ"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "የስጦታ ካርዶች",
     "tab_meal_plans": "የምግብ ዕቅዶች",
     "tab_my_plans": "የእኔ ዕቅዶች",
-    "tab_redeem_code": "ተጠቀም"
+    "tab_redeem_code": "ተጠቀም",
+    "amount_required": "መጠን ያስፈልጋል",
+    "minimum_value": "የስጦታ ካርድ ዝቅተኛ ዋጋ {{amount}} ነው።"
   },
   "booking_detail": {
     "status_enquiry": "Deposit paid",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Could not enrol in course",
       "enrol_price": "Enrol for {{price}}",
       "enrolled_body": "You now have full access to this course.",
-      "lessons_done": "{{done}} of {{total}} lessons done"
+      "lessons_done": "{{done}} of {{total}} lessons done",
+      "owner_no_lessons": "ተማሪዎች የሚማሩት እንዲኖር ትምህርቶችን ያክሉ። ኮርሱን አስተካክልን ይንኩ።",
+      "locked_hint": "ይህን ትምህርት ለመክፈት ይመዝገቡ",
+      "edit_course": "ኮርሱን አስተካክል"
     },
     "create": {
       "title_required": "Title required",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Draft saved",
       "level_advanced": "Advanced",
       "level_intermediate": "Intermediate",
-      "save_error": "Could not save course"
+      "save_error": "Could not save course",
+      "edit_title": "ኮርሱን አስተካክል",
+      "saved_title": "ለውጦች ተቀምጠዋል",
+      "save_changes": "ለውጦችን አስቀምጥ",
+      "upload_failed": "ቪዲዮው አልተጫነም",
+      "lesson_needs_title": "ለእያንዳንዱ ትምህርት ርዕስ ይስጡ።",
+      "publish_needs_lessons": "ከማተምዎ በፊት ቢያንስ አንድ ትምህርት ያክሉ።",
+      "lessons_label": "ትምህርቶች",
+      "lessons_hint": "እያንዳንዱን ትምህርት በቪዲዮ ወይም በማስታወሻ ያክሉ። ሰዎች ከመግዛታቸው በፊት እንዲሞክሩ አንድ ወይም ሁለቱን ነፃ ቅድመ-እይታ ያድርጉ።",
+      "lesson_title_placeholder": "የትምህርቱ ርዕስ",
+      "lesson_desc_placeholder": "የትምህርቱ ማስታወሻ (አማራጭ)",
+      "uploading_video": "ቪዲዮ በመጫን ላይ…",
+      "video_added": "ቪዲዮ ተጨምሯል",
+      "add_video": "ቪዲዮ ያክሉ",
+      "replace_video": "ተካ",
+      "duration_placeholder": "ደቂቃዎች",
+      "free_preview": "ነፃ ቅድመ-እይታ",
+      "move_up": "ወደ ላይ",
+      "move_down": "ወደ ታች",
+      "remove_lesson": "ትምህርቱን አስወግድ",
+      "add_lesson": "ትምህርት ያክሉ"
     },
     "marketplace": {
       "sort_popular": "Popular",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Share your product to make your first sale.",
       "anonymous": "Anonymous",
       "free": "Free"
-    }
+    },
+    "file_not_ready": "ፈጣሪው ይህን ፋይል ገና አልጫነም። በቅርቡ ይመለሱ።",
+    "coming_soon": "በቅርቡ"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} is craving {{dish}} ({{price}})\n\nGift it to them or order it for yourself on FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "ቦርሳዎ ይህን ዕቅድ አይሸፍንም። በካርድ ይክፈሉ ወይም ቦርሳዎን ይሙሉ።",
     "you_earn": "የሚያገኙት {{amount}}",
     "your_details": "የእርስዎ መረጃ"
+  },
+  "purchase_recovery": {
+    "legacy_title": "የቀድሞ ክፍያ ትኩረት ይፈልጋል",
+    "stuck_title": "ግዢዎ ገና እየተጠናቀቀ ነው",
+    "contact_support": "በWhatsApp {{phone}} ላይ ከማጣቀሻ {{ref}} ጋር ይጻፉልን፣ እናስተካክለዋለን።",
+    "done_title": "ተጠናቋል",
+    "done_food": "የተከፈለበት ትዕዛዝዎ ገብቷል።",
+    "done_product": "ግዢዎ በቤተ-መጻሕፍትዎ ውስጥ ነው።",
+    "done_course": "ለኮርስዎ ተመዝግበዋል።",
+    "done_catering_deposit": "የምግብ አቅርቦት ቅድመ ክፍያዎ ተመዝግቧል።",
+    "done_chef_deposit": "የቦታ ማስያዣ ቅድመ ክፍያዎ ተመዝግቧል።",
+    "done_gift_card": "የስጦታ ካርድዎ ዝግጁ ነው።",
+    "done_wallet_topup": "የቦርሳ መሙያዎ ደርሷል።",
+    "done_subscription": "አባልነትዎ ንቁ ነው።"
+  },
+  "membership": {
+    "title": "አባልነት",
+    "subtitle": "{{name}}ን ይደግፉ እና የአባል ጥቅሞችን ያግኙ።",
+    "join": "በ{{price}} ይቀላቀሉ",
+    "join_free": "በነፃ ይቀላቀሉ",
+    "per_monthly": "/ በወር",
+    "per_quarterly": "/ በሩብ ዓመት",
+    "per_yearly": "/ በዓመት",
+    "active_until": "እስከ {{date}} አባል",
+    "renew": "ሌላ ጊዜ ያክሉ",
+    "joined_title": "አባል ሆነዋል",
+    "joined_body": "{{name}} ተነግሮታል። ጥቅሞችዎ በቀጥታ ከእርሳቸው ይመጣሉ።",
+    "joined_body_short": "ፈጣሪው ተነግሮታል። ጥቅሞችዎ በቀጥታ ከእርሳቸው ይመጣሉ።",
+    "error": "መቀላቀል አልተቻለም። እንደገና ይሞክሩ።"
   }
 }

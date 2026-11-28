@@ -4,7 +4,9 @@ import {
   Image, ActivityIndicator, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import LessonPlayer from '../../src/components/courses/LessonPlayer';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Video, ResizeMode } from 'expo-av';
@@ -41,13 +43,19 @@ export default function CourseDetailScreen() {
   const [progress, setProgress] = useState(0);
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [playing, setPlaying] = useState<CourseLesson | null>(null);
+  const [doneIds, setDoneIds] = useState<string[]>([]);
+  const doneKey = `@course_done_${id}`;
 
+  // Reloads whenever the screen is shown: coming back from checkout (or a
+  // purchase finished by PendingPurchaseRecovery) unlocks the lessons, which
+  // the server only sends to enrolled students.
   const load = useCallback(async () => {
     try {
       const res = await coursesApi.get(id!);
       setCourse(res.course);
-      // Check enrollment
-      if (isAuthenticated) {
+      if (res.course.is_enrolled) setEnrolled(true);
+      if (isAuthenticated && !res.course.is_owner) {
         coursesApi.myProgress(id!).then(r => {
           if (r?.enrollment) {
             setEnrolled(true);
@@ -62,31 +70,68 @@ export default function CourseDetailScreen() {
     }
   }, [id, isAuthenticated]);
 
-  useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  useEffect(() => {
+    AsyncStorage.getItem(doneKey).then(raw => { if (raw) setDoneIds(JSON.parse(raw)); }).catch(() => {});
+  }, [doneKey]);
+
+  // Prices arrive as numeric strings ("0.00"). A course priced at zero is free
+  // whatever its flag says, matching the server's enrol rule.
+  const price = Number(course?.price ?? 0);
+  const isFree = !!course?.is_free || price === 0;
+  const currency = course?.currency_code ?? course?.currency ?? '';
+  const lessons = course?.lessons ?? [];
+  const canWatchAll = enrolled || !!course?.is_owner;
+
+  // A lesson counts as done once watched to the end (or opened, if it has no video).
+  const markDone = useCallback(async (lesson: CourseLesson) => {
+    if (!course || course.is_owner || !enrolled || doneIds.includes(lesson.id)) return;
+    const next = [...doneIds, lesson.id];
+    setDoneIds(next);
+    AsyncStorage.setItem(doneKey, JSON.stringify(next)).catch(() => {});
+    const total = lessons.length || 1;
+    setProgress(Math.min(100, Math.round((next.length / total) * 100)));
+    coursesApi.updateProgress(course.id, { lessons_completed: next.length, total_lessons: total })
+      .then(r => { if (r?.enrollment?.progress != null) setProgress(r.enrollment.progress); })
+      .catch(() => {});
+  }, [course, enrolled, doneIds, doneKey, lessons.length]);
+
+  const openLesson = (lesson: CourseLesson) => {
+    if (lesson.video_url) { setPlaying(lesson); return; }
+    setExpandedLesson(expandedLesson === lesson.id ? null : lesson.id);
+    markDone(lesson);
+  };
+
+  // "Continue learning" opens the first lesson not yet done.
+  const continueLearning = () => {
+    const next = lessons.find(l => !doneIds.includes(l.id)) ?? lessons[0];
+    if (next) openLesson(next);
+  };
 
   const handleEnrol = async () => {
     if (!isAuthenticated) { router.push('/(auth)/phone' as any); return; }
     if (!course) return;
 
-    if (course.is_free) {
+    if (isFree) {
       setEnrolling(true);
       try {
         await coursesApi.enroll(course.id, {});
         setEnrolled(true);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         feedback.success(t('course.detail.enrolled_title'), t('course.detail.enrolled_body'));
+        load();
       } catch (e: any) {
-        feedback.error(t('common.error'), e.error ?? t('course.detail.enrol_error'));
+        feedback.error(t('common.error'), e?.message ?? t('course.detail.enrol_error'));
       } finally {
         setEnrolling(false);
       }
       return;
     }
 
-    // Paid — use Flutterwave
     router.push({
       pathname: '/checkout',
-      params: { mode: 'course', course_id: course.id, amount: course.price, title: course.title, currency: course.currency },
+      params: { mode: 'course', course_id: course.id, amount: price, title: course.title, currency },
     } as any);
   };
 
@@ -166,7 +211,7 @@ export default function CourseDetailScreen() {
                 <Text style={[styles.diffText, { color: difficultyColor }]}>{course.difficulty_level}</Text>
               </View>
             )}
-            {course.is_free && (
+            {isFree && (
               <View style={styles.freeBadge}><Text style={styles.freeText}>{t('course.detail.free')}</Text></View>
             )}
             {course.category && (
@@ -187,12 +232,6 @@ export default function CourseDetailScreen() {
               <View style={styles.statItem}>
                 <Ionicons name="time-outline" size={16} color={C.spice} />
                 <Text style={styles.statText}>{t('course.detail.hours_total', { count: course.duration_hours })}</Text>
-              </View>
-            )}
-            {course.enrollment_count > 0 && (
-              <View style={styles.statItem}>
-                <Ionicons name="people-outline" size={16} color={C.spice} />
-                <Text style={styles.statText}>{t('course.detail.enrolled_count', { count: course.enrollment_count })}</Text>
               </View>
             )}
             {course.rating > 0 && (
@@ -265,28 +304,40 @@ export default function CourseDetailScreen() {
           )}
 
           {/* Lessons */}
-          {(course.lessons ?? []).length > 0 && (
+          {course.is_owner && lessons.length === 0 && (
+            <View style={styles.previewNotice}>
+              <Ionicons name="add-circle-outline" size={16} color={C.spice} />
+              <Text style={styles.previewNoticeText}>{t('course.detail.owner_no_lessons')}</Text>
+            </View>
+          )}
+          {lessons.length > 0 && (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>
-                {t('course.detail.lessons_header', { count: course.lesson_count })}
+                {t('course.detail.lessons_header', { count: lessons.length })}
               </Text>
-              {(course.lessons ?? []).map((lesson, i) => {
-                const accessible = enrolled || lesson.is_free_preview;
+              {lessons.map((lesson, i) => {
+                const accessible = canWatchAll || !!lesson.is_free_preview;
                 const isExpanded = expandedLesson === lesson.id;
+                const done = doneIds.includes(lesson.id);
                 return (
                   <TouchableOpacity
                     key={lesson.id}
                     style={styles.lessonRow}
                     onPress={() => {
                       if (!accessible) { handleEnrol(); return; }
-                      setExpandedLesson(isExpanded ? null : lesson.id);
+                      openLesson(lesson);
                     }}
                     activeOpacity={0.75}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${i + 1}. ${lesson.title}`}
+                    accessibilityHint={accessible ? undefined : t('course.detail.locked_hint')}
                   >
                     <View style={[styles.lessonNum, accessible && styles.lessonNumActive]}>
-                      {accessible
-                        ? <Ionicons name="play" size={12} color={accessible ? C.canvas : C.bodySoft} />
-                        : <Ionicons name="lock-closed" size={12} color={C.bodySoft} />
+                      {!accessible
+                        ? <Ionicons name="lock-closed" size={12} color={C.bodySoft} />
+                        : done
+                          ? <Ionicons name="checkmark" size={14} color={C.canvas} />
+                          : <Ionicons name={lesson.video_url ? 'play' : 'document-text-outline'} size={12} color={C.canvas} />
                       }
                     </View>
                     <View style={{ flex: 1 }}>
@@ -313,16 +364,27 @@ export default function CourseDetailScreen() {
 
       {/* Sticky CTA */}
       <View style={styles.stickyFooter}>
-        {enrolled ? (
+        {course.is_owner ? (
+          <TouchableOpacity
+            style={styles.enrolBtn}
+            onPress={() => router.push({ pathname: '/course/create', params: { id: course.id } } as any)}
+            accessibilityRole="button"
+          >
+            <Ionicons name="create-outline" size={18} color={C.canvas} />
+            <Text style={styles.enrolBtnText}>{t('course.detail.edit_course')}</Text>
+          </TouchableOpacity>
+        ) : enrolled ? (
           <View style={styles.enrolledFooter}>
             <View style={styles.enrolledBadge}>
               <Ionicons name="checkmark-circle" size={18} color={C.successFg} />
               <Text style={styles.enrolledText}>{t('course.detail.enrolled')}</Text>
             </View>
-            <TouchableOpacity style={styles.continueBtn}>
-              <Text style={styles.continueBtnText}>{t('course.detail.continue_learning')}</Text>
-              <Ionicons name="arrow-forward" size={16} color={C.canvas} />
-            </TouchableOpacity>
+            {lessons.length > 0 && (
+              <TouchableOpacity style={styles.continueBtn} onPress={continueLearning} accessibilityRole="button">
+                <Text style={styles.continueBtnText}>{t('course.detail.continue_learning')}</Text>
+                <Ionicons name="arrow-forward" size={16} color={C.canvas} />
+              </TouchableOpacity>
+            )}
           </View>
         ) : (
           <TouchableOpacity
@@ -333,7 +395,7 @@ export default function CourseDetailScreen() {
             {enrolling ? <ActivityIndicator color={C.canvas} /> : (
               <>
                 <Text style={styles.enrolBtnText}>
-                  {course.is_free ? t('course.detail.enrol_free') : t('course.detail.enrol_price', { price: fmtCurrency(course.price, course.currency) })}
+                  {isFree ? t('course.detail.enrol_free') : t('course.detail.enrol_price', { price: fmtCurrency(price, currency) })}
                 </Text>
                 <Ionicons name="arrow-forward" size={18} color={C.canvas} />
               </>
@@ -341,6 +403,8 @@ export default function CourseDetailScreen() {
           </TouchableOpacity>
         )}
       </View>
+
+      <LessonPlayer lesson={playing} onClose={() => setPlaying(null)} onFinished={markDone} />
     </SafeAreaView>
   );
 }

@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "আপনি ভর্তি হয়েছেন",
+    "enrolled_body": "সব পাঠ এখন খোলা।",
+    "purchase_done_title": "এটি এখন আপনার",
+    "purchase_done_body": "আপনার ডাউনলোড প্রস্তুত।",
+    "deposit_done_title": "অগ্রিম পরিশোধ হয়েছে",
+    "deposit_done_body": "আপনার অগ্রিম নথিভুক্ত হয়েছে। নির্মাতা আপনার সঙ্গে যোগাযোগ করবেন।",
+    "not_paid_title": "পেমেন্ট নিশ্চিত হয়নি",
+    "not_paid_body": "আমরা এখনও পেমেন্ট নিশ্চিত করতে পারিনি। আপনার অ্যাকাউন্ট থেকে টাকা কাটা হলে আমরা নিজে থেকেই এটি শেষ করব।",
+    "finishing_title": "পেমেন্ট পাওয়া গেছে",
+    "finishing_body": "আমরা আপনার কেনাকাটা শেষ করছি। আবার টাকা কাটা হবে না। আবার চেষ্টা করুন চাপুন, অথবা আমরা নিজে থেকেই শেষ করব।",
+    "try_again": "আবার চেষ্টা করুন",
+    "start_failed": "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।",
+    "payment_failed_title": "পেমেন্ট ব্যর্থ",
+    "address_required": "ডেলিভারির ঠিকানা লিখুন বা বেছে নিন।",
+    "wallet_failed": "ওয়ালেট থেকে পেমেন্ট ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",
+    "topped_up_title": "ওয়ালেট রিচার্জ হয়েছে",
+    "topped_up_body": "আপনার ওয়ালেটে {{amount}} যোগ হয়েছে।",
+    "remove_item_title": "আইটেম সরাবেন?",
+    "remove_item_body": "আপনার অর্ডার থেকে \"{{title}}\" সরাবেন?",
+    "remove": "সরান",
+    "keep": "রাখুন",
+    "minimum_topup": "সর্বনিম্ন রিচার্জ {{amount}}।",
+    "join_membership": "সদস্যপদ নিন"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "গিফট কার্ড",
     "tab_meal_plans": "মিল প্ল্যান",
     "tab_my_plans": "আমার প্ল্যান",
-    "tab_redeem_code": "রিডিম করুন"
+    "tab_redeem_code": "রিডিম করুন",
+    "amount_required": "পরিমাণ প্রয়োজন",
+    "minimum_value": "গিফট কার্ডের সর্বনিম্ন মূল্য {{amount}}।"
   },
   "booking_detail": {
     "status_enquiry": "জামানত পরিশোধিত",
@@ -1866,7 +1891,10 @@
       "enrol_error": "কোর্সে নথিভুক্ত হওয়া যায়নি",
       "enrol_price": "{{price}}-এ নথিভুক্ত হন",
       "enrolled_body": "এখন আপনার এই কোর্সে সম্পূর্ণ অ্যাক্সেস আছে।",
-      "lessons_done": "{{total}}টির মধ্যে {{done}}টি পাঠ সম্পন্ন"
+      "lessons_done": "{{total}}টির মধ্যে {{done}}টি পাঠ সম্পন্ন",
+      "owner_no_lessons": "পাঠ যোগ করুন যাতে শিক্ষার্থীদের শেখার কিছু থাকে। কোর্স সম্পাদনা চাপুন।",
+      "locked_hint": "এই পাঠ খুলতে ভর্তি হন",
+      "edit_course": "কোর্স সম্পাদনা"
     },
     "create": {
       "title_required": "শিরোনাম প্রয়োজন",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "খসড়া সংরক্ষিত হয়েছে",
       "level_advanced": "উন্নত",
       "level_intermediate": "মধ্যম",
-      "save_error": "কোর্স সংরক্ষণ করা যায়নি"
+      "save_error": "কোর্স সংরক্ষণ করা যায়নি",
+      "edit_title": "কোর্স সম্পাদনা",
+      "saved_title": "পরিবর্তন সংরক্ষিত",
+      "save_changes": "পরিবর্তন সংরক্ষণ করুন",
+      "upload_failed": "ভিডিও আপলোড হয়নি",
+      "lesson_needs_title": "প্রতিটি পাঠের একটি শিরোনাম দিন।",
+      "publish_needs_lessons": "প্রকাশের আগে অন্তত একটি পাঠ যোগ করুন।",
+      "lessons_label": "পাঠ",
+      "lessons_hint": "প্রতিটি পাঠ ভিডিও বা নোট দিয়ে যোগ করুন। একটি-দুটি পাঠ ফ্রি প্রিভিউ রাখুন যাতে মানুষ কেনার আগে চেষ্টা করতে পারে।",
+      "lesson_title_placeholder": "পাঠের শিরোনাম",
+      "lesson_desc_placeholder": "পাঠের নোট (ঐচ্ছিক)",
+      "uploading_video": "ভিডিও আপলোড হচ্ছে…",
+      "video_added": "ভিডিও যোগ হয়েছে",
+      "add_video": "ভিডিও যোগ করুন",
+      "replace_video": "বদলান",
+      "duration_placeholder": "মিনিট",
+      "free_preview": "ফ্রি প্রিভিউ",
+      "move_up": "উপরে সরান",
+      "move_down": "নিচে সরান",
+      "remove_lesson": "পাঠ সরান",
+      "add_lesson": "পাঠ যোগ করুন"
     },
     "marketplace": {
       "sort_popular": "মধ্যম",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "আপনার প্রথম বিক্রি করতে আপনার পণ্য শেয়ার করুন।",
       "anonymous": "বেনামী",
       "free": "বিনামূল্যে"
-    }
+    },
+    "file_not_ready": "নির্মাতা এখনও এই ফাইল আপলোড করেননি। শিগগিরই আবার দেখুন।",
+    "coming_soon": "শিগগিরই আসছে"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} {{dish}} ({{price}}) খেতে চান\n\nতাঁকে উপহার দিন বা FOODSbyme-এ নিজের জন্য অর্ডার করুন\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "আপনার ওয়ালেটে এই প্ল্যানের জন্য যথেষ্ট টাকা নেই। কার্ডে পরিশোধ করুন বা ওয়ালেট টপ আপ করুন।",
     "you_earn": "আপনার আয় {{amount}}",
     "your_details": "আপনার তথ্য"
+  },
+  "purchase_recovery": {
+    "legacy_title": "আগের একটি পেমেন্টে মনোযোগ দরকার",
+    "stuck_title": "আপনার কেনাকাটা এখনও শেষ হচ্ছে",
+    "contact_support": "রেফারেন্স {{ref}} সহ WhatsApp-এ {{phone}} নম্বরে লিখুন, আমরা সমাধান করব।",
+    "done_title": "সম্পন্ন",
+    "done_food": "আপনার পরিশোধিত অর্ডার দেওয়া হয়েছে।",
+    "done_product": "আপনার কেনা জিনিস আপনার লাইব্রেরিতে আছে।",
+    "done_course": "আপনি কোর্সে ভর্তি হয়েছেন।",
+    "done_catering_deposit": "আপনার ক্যাটারিং অগ্রিম নথিভুক্ত হয়েছে।",
+    "done_chef_deposit": "আপনার বুকিং অগ্রিম নথিভুক্ত হয়েছে।",
+    "done_gift_card": "আপনার গিফট কার্ড প্রস্তুত।",
+    "done_wallet_topup": "আপনার ওয়ালেট রিচার্জ পৌঁছেছে।",
+    "done_subscription": "আপনার সদস্যপদ সক্রিয়।"
+  },
+  "membership": {
+    "title": "সদস্যপদ",
+    "subtitle": "{{name}}-কে সমর্থন করুন এবং সদস্য সুবিধা পান।",
+    "join": "{{price}}-এ যোগ দিন",
+    "join_free": "বিনামূল্যে যোগ দিন",
+    "per_monthly": "/ মাস",
+    "per_quarterly": "/ ত্রৈমাসিক",
+    "per_yearly": "/ বছর",
+    "active_until": "{{date}} পর্যন্ত সদস্য",
+    "renew": "আরেকটি মেয়াদ যোগ করুন",
+    "joined_title": "আপনি সদস্য",
+    "joined_body": "{{name}}-কে জানানো হয়েছে। আপনার সুবিধা সরাসরি তাঁর কাছ থেকে আসবে।",
+    "joined_body_short": "নির্মাতাকে জানানো হয়েছে। আপনার সুবিধা সরাসরি তাঁর কাছ থেকে আসবে।",
+    "error": "যোগ দেওয়া যায়নি। আবার চেষ্টা করুন।"
   }
 }

@@ -448,7 +448,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "आपका नामांकन हो गया",
+    "enrolled_body": "अब सभी पाठ खुल गए हैं।",
+    "purchase_done_title": "अब यह आपका है",
+    "purchase_done_body": "आपका डाउनलोड तैयार है।",
+    "deposit_done_title": "अग्रिम राशि चुका दी गई",
+    "deposit_done_body": "आपकी अग्रिम राशि दर्ज हो गई। क्रिएटर आपसे संपर्क करेंगे।",
+    "not_paid_title": "भुगतान की पुष्टि नहीं हुई",
+    "not_paid_body": "हम अभी तक भुगतान की पुष्टि नहीं कर पाए। अगर आपके खाते से पैसे कटे हैं, तो हम इसे अपने आप पूरा कर देंगे।",
+    "finishing_title": "भुगतान मिल गया",
+    "finishing_body": "हम आपकी ख़रीद पूरी कर रहे हैं। आपसे दोबारा पैसे नहीं कटेंगे। फिर से कोशिश करें पर टैप करें, या हम इसे अपने आप पूरा कर देंगे।",
+    "try_again": "फिर से कोशिश करें",
+    "start_failed": "भुगतान शुरू नहीं हो सका। फिर से कोशिश करें।",
+    "payment_failed_title": "भुगतान विफल",
+    "address_required": "डिलीवरी का पता लिखें या चुनें।",
+    "wallet_failed": "वॉलेट से भुगतान विफल रहा। फिर से कोशिश करें।",
+    "topped_up_title": "वॉलेट रिचार्ज हो गया",
+    "topped_up_body": "आपके वॉलेट में {{amount}} जोड़ दिए गए।",
+    "remove_item_title": "आइटम हटाएँ?",
+    "remove_item_body": "अपने ऑर्डर से \"{{title}}\" हटाएँ?",
+    "remove": "हटाएँ",
+    "keep": "रखें",
+    "minimum_topup": "न्यूनतम रिचार्ज {{amount}} है।",
+    "join_membership": "सदस्यता लें"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "गिफ्ट कार्ड",
     "tab_meal_plans": "मील प्लान",
     "tab_my_plans": "मेरे प्लान",
-    "tab_redeem_code": "रिडीम करें"
+    "tab_redeem_code": "रिडीम करें",
+    "amount_required": "राशि ज़रूरी है",
+    "minimum_value": "गिफ़्ट कार्ड का न्यूनतम मूल्य {{amount}} है।"
   },
   "booking_detail": {
     "status_enquiry": "डिपॉजिट भरा गया",
@@ -1866,7 +1891,10 @@
       "enrol_error": "कोर्स में एनरोल नहीं हो सका",
       "enrol_price": "{{price}} में एनरोल करें",
       "enrolled_body": "अब आपको इस कोर्स की पूरी एक्सेस मिल गई है।",
-      "lessons_done": "{{total}} में से {{done}} पाठ पूरे"
+      "lessons_done": "{{total}} में से {{done}} पाठ पूरे",
+      "owner_no_lessons": "पाठ जोड़ें ताकि छात्रों के पास सीखने को कुछ हो। कोर्स संपादित करें पर टैप करें।",
+      "locked_hint": "यह पाठ खोलने के लिए नामांकन करें",
+      "edit_course": "कोर्स संपादित करें"
     },
     "create": {
       "title_required": "टाइटल जरूरी है",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "ड्राफ्ट सेव हुआ",
       "level_advanced": "एडवांस्ड",
       "level_intermediate": "इंटरमीडिएट",
-      "save_error": "कोर्स सेव नहीं हो सका"
+      "save_error": "कोर्स सेव नहीं हो सका",
+      "edit_title": "कोर्स संपादित करें",
+      "saved_title": "बदलाव सहेजे गए",
+      "save_changes": "बदलाव सहेजें",
+      "upload_failed": "वीडियो अपलोड नहीं हुआ",
+      "lesson_needs_title": "हर पाठ को एक शीर्षक दें।",
+      "publish_needs_lessons": "प्रकाशित करने से पहले कम से कम एक पाठ जोड़ें।",
+      "lessons_label": "पाठ",
+      "lessons_hint": "हर पाठ को वीडियो या नोट्स के साथ जोड़ें। एक-दो पाठ मुफ़्त प्रीव्यू रखें ताकि लोग ख़रीदने से पहले आज़मा सकें।",
+      "lesson_title_placeholder": "पाठ का शीर्षक",
+      "lesson_desc_placeholder": "पाठ के नोट्स (वैकल्पिक)",
+      "uploading_video": "वीडियो अपलोड हो रहा है…",
+      "video_added": "वीडियो जोड़ा गया",
+      "add_video": "वीडियो जोड़ें",
+      "replace_video": "बदलें",
+      "duration_placeholder": "मिनट",
+      "free_preview": "मुफ़्त प्रीव्यू",
+      "move_up": "ऊपर ले जाएँ",
+      "move_down": "नीचे ले जाएँ",
+      "remove_lesson": "पाठ हटाएँ",
+      "add_lesson": "पाठ जोड़ें"
     },
     "marketplace": {
       "sort_popular": "intermediate",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Share your product to make your first sale.",
       "anonymous": "Anonymous",
       "free": "Free"
-    }
+    },
+    "file_not_ready": "क्रिएटर ने अभी यह फ़ाइल अपलोड नहीं की है। जल्द ही फिर देखें।",
+    "coming_soon": "जल्द आ रहा है"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} is craving {{dish}} ({{price}})\n\nGift it to them or order it for yourself on FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "आपका वॉलेट इस प्लान के लिए काफ़ी नहीं है। कार्ड से भुगतान करें या वॉलेट टॉप अप करें।",
     "you_earn": "आपकी कमाई {{amount}}",
     "your_details": "आपकी जानकारी"
+  },
+  "purchase_recovery": {
+    "legacy_title": "पिछले भुगतान पर ध्यान देना है",
+    "stuck_title": "आपकी ख़रीद अभी पूरी हो रही है",
+    "contact_support": "हमें WhatsApp पर {{phone}} पर संदर्भ {{ref}} के साथ लिखें, हम इसे सुलझा देंगे।",
+    "done_title": "हो गया",
+    "done_food": "आपका भुगतान किया गया ऑर्डर दे दिया गया है।",
+    "done_product": "आपकी ख़रीद आपकी लाइब्रेरी में है।",
+    "done_course": "आप अपने कोर्स में नामांकित हैं।",
+    "done_catering_deposit": "आपकी कैटरिंग अग्रिम राशि दर्ज हो गई।",
+    "done_chef_deposit": "आपकी बुकिंग अग्रिम राशि दर्ज हो गई।",
+    "done_gift_card": "आपका गिफ़्ट कार्ड तैयार है।",
+    "done_wallet_topup": "आपका वॉलेट रिचार्ज आ गया है।",
+    "done_subscription": "आपकी सदस्यता सक्रिय है।"
+  },
+  "membership": {
+    "title": "सदस्यता",
+    "subtitle": "{{name}} का साथ दें और सदस्य लाभ पाएँ।",
+    "join": "{{price}} में जुड़ें",
+    "join_free": "मुफ़्त जुड़ें",
+    "per_monthly": "/ महीना",
+    "per_quarterly": "/ तिमाही",
+    "per_yearly": "/ साल",
+    "active_until": "{{date}} तक सदस्य",
+    "renew": "एक और अवधि जोड़ें",
+    "joined_title": "आप सदस्य हैं",
+    "joined_body": "{{name}} को बता दिया गया है। आपके लाभ सीधे उन्हीं से मिलेंगे।",
+    "joined_body_short": "क्रिएटर को बता दिया गया है। आपके लाभ सीधे उन्हीं से मिलेंगे।",
+    "error": "जुड़ नहीं सके। फिर से कोशिश करें।"
   }
 }

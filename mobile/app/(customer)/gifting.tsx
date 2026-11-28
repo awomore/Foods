@@ -5,7 +5,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { WebView } from 'react-native-webview';
+import GatewayWebView from '../../src/components/GatewayWebView';
+import {
+  addPending, completePending, markInFlight, clearInFlight, isUnpaidError, type PendingPurchase,
+} from '../../src/utils/pendingPurchases';
 import { giftingApi } from '../../src/api/gifting';
 import { paymentsApi } from '../../src/api/payments';
 import { useAuth } from '../../src/context/AuthContext';
@@ -80,7 +83,9 @@ function BuyTab() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState<{ code: string; amount: number } | null>(null);
   const [txRef, setTxRef] = useState<string | null>(null);
+  const [paymentLink, setPaymentLink] = useState<string | null>(null);
   const [showFW, setShowFW] = useState(false);
+  const [pending, setPendingCard] = useState<PendingPurchase | null>(null);
   const feedback = useFeedback();
   const { user } = useAuth();
 
@@ -90,7 +95,7 @@ function BuyTab() {
   // wallet top-up); the server mints it only against that verified payment.
   async function handlePurchase() {
     if (!selectedAmount || selectedAmount < 500) {
-      feedback.warn('Amount required', `Minimum gift card value is ${fmtCurrency(500)}.`);
+      feedback.warn(t('gifting.amount_required'), t('gifting.minimum_value', { amount: fmtCurrency(500) }));
       return;
     }
     setLoading(true);
@@ -102,32 +107,42 @@ function BuyTab() {
         meta: { purpose: 'gift_card', user_id: user?.id },
       });
       setTxRef(res.tx_ref);
+      const p: PendingPurchase = {
+        ref: res.tx_ref, kind: 'gift_card', createdAt: Date.now(), expectedAmount: selectedAmount,
+        payload: {
+          denomination: selectedAmount,
+          recipient_phone: recipientPhone || undefined,
+          gift_message: message || undefined,
+          currency: currency.code,
+        },
+      };
       if (res.dev_mode) {
-        await mintCard(res.tx_ref);
+        await mintCard(p, false);
         return;
       }
+      // Kept until the card exists, so a closed app still gets its card.
+      await addPending(p);
+      markInFlight(res.tx_ref);
+      setPendingCard(p);
+      // Bachs takes the charge on its hosted page; Flutterwave uses the inline form.
+      setPaymentLink(res.provider === 'bachs' ? res.payment_link : null);
       setShowFW(true);
     } catch (e: any) {
-      feedback.error('Error', e.message ?? 'Could not start payment. Try again.');
+      feedback.error(t('checkout.payment_failed_title'), e?.message ?? t('checkout.start_failed'));
     } finally {
       setLoading(false);
     }
   }
 
-  async function mintCard(ref: string) {
+  async function mintCard(p: PendingPurchase, verify: boolean, transactionId?: string) {
     setLoading(true);
     try {
-      const { gift_card } = await giftingApi.purchaseGiftCard({
-        denomination: selectedAmount!,
-        tx_ref: ref,
-        recipient_phone: recipientPhone || undefined,
-        gift_message: message || undefined,
-        currency: currency.code,
-      });
+      const { data: gift_card } = await completePending(p, { verify, transactionId });
+      setPendingCard(null);
       setDone({ code: gift_card.code, amount: gift_card.denomination });
     } catch (e: any) {
-      feedback.error('Gift card not created',
-        `${e.message ?? 'Something went wrong.'} If you were charged, contact support with reference ${ref}.`);
+      if (isUnpaidError(e)) feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+      else feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
     } finally {
       setLoading(false);
     }
@@ -138,9 +153,10 @@ function BuyTab() {
       const data = JSON.parse(event.nativeEvent.data);
       if (data.status === 'successful' || data.event === 'payment.completed') {
         setShowFW(false);
-        if (txRef) mintCard(txRef);
+        if (pending) mintCard(pending, true, data.transaction_id);
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowFW(false);
+        if (txRef) clearInFlight(txRef);
       }
     } catch {}
   }
@@ -226,9 +242,7 @@ function BuyTab() {
             <Text style={{ flex: 1, textAlign: 'center', fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk }}>{t('checkout.secure_payment')}</Text>
             <View style={{ width: 22 }} />
           </View>
-          <WebView source={{ html: fwHtml }} onMessage={handleFWMessage} javaScriptEnabled domStorageEnabled startInLoadingState
-            renderLoading={() => <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator size="large" color={C.spice} /></View>}
-            style={{ flex: 1 }} />
+          <GatewayWebView paymentLink={paymentLink} html={fwHtml} onMessage={handleFWMessage} />
         </SafeAreaView>
       </Modal>
     </KeyboardAvoidingView>

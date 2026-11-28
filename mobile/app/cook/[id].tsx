@@ -28,6 +28,7 @@ import DishPhoto from '../../src/components/ui/DishPhoto';
 import { SkeletonProfile } from '../../src/components/ui/Skeleton';
 import { coursesApi, type Course } from '../../src/api/courses';
 import { digitalProductsApi, type DigitalProduct } from '../../src/api/digitalProducts';
+import MembershipSection from '../../src/components/subscriptions/MembershipSection';
 import { weeklyMenusApi, type WeeklyMenu } from '../../src/api/weeklyMenus';
 import { customerPostsApi, type CustomerPost } from '../../src/api/customerPosts';
 import CreatorShareSheet from '../../src/components/share/CreatorShareSheet';
@@ -495,6 +496,9 @@ export default function StorefrontScreen() {
           </ScrollView>
         )}
 
+        {/* Membership tiers: renders only when the creator offers some */}
+        <MembershipSection cookId={cook.id} cookName={cook.display_name} ownerUserId={cook.user_id} />
+
         {/* Tab bar (sticky) */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabBar} contentContainerStyle={styles.tabBarContent}>
           {displayedTabs.map(tabDef => (
@@ -742,7 +746,7 @@ function StoreTab({ products, currency, router, C, styles, t }: any) {
               <Text style={styles.productTypeText}>{p.type.replace('_', ' ')}</Text>
             </View>
             <Text style={styles.productTitle} numberOfLines={2}>{p.title}</Text>
-            <Text style={styles.productPrice}>{fmtCurrency(p.price, currency)}</Text>
+            <Text style={styles.productPrice}>{Number(p.price) === 0 ? t('cook_public.free') : fmtCurrency(Number(p.price), currency)}</Text>
           </View>
         </TouchableOpacity>
       ))}
@@ -761,7 +765,7 @@ function CoursesTab({ courses, currency, router, C, styles, t }: any) {
   }
   return (
     <View style={{ gap: Spacing.md }}>
-      {courses.map((c: Course) => (
+      {courses.map((c: Course) => { const free = c.is_free || Number(c.price ?? 0) === 0; return (
         <TouchableOpacity
           key={c.id}
           style={styles.courseCard}
@@ -773,7 +777,7 @@ function CoursesTab({ courses, currency, router, C, styles, t }: any) {
               {c.difficulty_level && (
                 <View style={styles.diffBadge}><Text style={styles.diffText}>{c.difficulty_level}</Text></View>
               )}
-              {c.is_free && (
+              {free && (
                 <View style={styles.freeBadge}><Text style={styles.freeText}>{t('cook_public.free')}</Text></View>
               )}
             </View>
@@ -782,12 +786,11 @@ function CoursesTab({ courses, currency, router, C, styles, t }: any) {
             <View style={styles.courseMeta}>
               <Text style={styles.courseMetaText}>{t('cook_public.lessons_count', { count: c.lesson_count })}</Text>
               {c.duration_hours && <Text style={styles.courseMetaText}>{t('cook_public.hours_abbrev', { count: c.duration_hours })}</Text>}
-              <Text style={styles.courseMetaText}>{t('cook_public.enrolled_count', { count: c.enrollment_count })}</Text>
             </View>
-            <Text style={styles.coursePrice}>{c.is_free ? t('cook_public.free') : fmtCurrency(c.price, currency)}</Text>
+            <Text style={styles.coursePrice}>{free ? t('cook_public.free') : fmtCurrency(Number(c.price), currency)}</Text>
           </View>
         </TouchableOpacity>
-      ))}
+      ); })}
     </View>
   );
 }

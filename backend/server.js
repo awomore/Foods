@@ -199,6 +199,18 @@ function escHtml(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A share card's price in the item's own currency, never an assumed ₦. */
+function sharePrice(price, currency, isFree) {
+  if (isFree || Number(price) === 0) return 'Free';
+  try {
+    return new Intl.NumberFormat('en', { style: 'currency', currency: currency || 'NGN', maximumFractionDigits: 2 }).format(Number(price));
+  } catch {
+    return `${currency ?? ''} ${price}`.trim();
+  }
+}
+
 function deepLinkPage({ title, description, imageUrl, appUrl, webUrl, badgeLabel, cta, secondaryCta, entityType, entitySlug }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -382,19 +394,21 @@ app.get('/course/:slug', async (req, res) => {
   const { sql } = require('./supabase/db');
   const BASE = BASE_URL();
   try {
+    // The app shares the slug when a course has one and its id otherwise.
+    const byId = UUID_RE.test(req.params.slug) ? req.params.slug : null;
     const rows = await sql`
       SELECT c.id, c.title, c.description, c.cover_image, c.price, c.is_free,
-             c.lesson_count, c.enrollment_count,
+             c.lesson_count, c.currency_code,
              cp.display_name AS cook_name, cp.id AS cook_id
       FROM courses c
       JOIN cook_profiles cp ON cp.id = c.cook_id
-      WHERE c.slug = ${req.params.slug} AND c.is_published = true
+      WHERE (c.slug = ${req.params.slug} OR c.id = ${byId}::uuid) AND c.is_published = true
     `;
     if (!rows.length) return res.status(404).send('<h2>Course not found.</h2>');
     const c = rows[0];
     res.send(deepLinkPage({
       title: c.title,
-      description: `${c.description ?? ''} · ${c.lesson_count ?? 0} lessons · ${c.enrollment_count ?? 0} enrolled · ${c.is_free ? 'Free' : '₦' + new Intl.NumberFormat('en-NG',{maximumFractionDigits:0}).format(c.price ?? 0)}`.trim(),
+      description: [c.description, `${c.lesson_count ?? 0} lessons`, sharePrice(c.price, c.currency_code, c.is_free)].filter(Boolean).join(' · '),
       imageUrl: c.cover_image ?? `${BASE}/og-default.png`,
       appUrl: `${APP_SCHEME}://course/${c.id}`,
       webUrl: `${BASE}/course/${req.params.slug}`,
@@ -402,6 +416,39 @@ app.get('/course/:slug', async (req, res) => {
       cta: c.is_free ? 'Enrol for free' : 'Enrol on FOODSbyme',
       secondaryCta: null,
       entityType: 'course',
+      entitySlug: req.params.slug,
+    }));
+  } catch (err) {
+    res.status(500).send('<h2>Something went wrong.</h2>');
+  }
+});
+
+// ── GET /product/:slug — a recipe book or other digital product ───────────
+app.get('/product/:slug', async (req, res) => {
+  const { sql } = require('./supabase/db');
+  const BASE = BASE_URL();
+  try {
+    const byId = UUID_RE.test(req.params.slug) ? req.params.slug : null;
+    const rows = await sql`
+      SELECT dp.id, dp.title, dp.description, dp.cover_image, dp.price, dp.currency_code,
+             cp.display_name AS cook_name
+      FROM digital_products dp
+      JOIN cook_profiles cp ON cp.id = dp.cook_id
+      WHERE (dp.slug = ${req.params.slug} OR dp.id = ${byId}::uuid) AND dp.is_published = true
+    `;
+    if (!rows.length) return res.status(404).send('<h2>Product not found.</h2>');
+    const p = rows[0];
+    const free = Number(p.price) === 0;
+    res.send(deepLinkPage({
+      title: p.title,
+      description: [p.description, `by ${p.cook_name}`, sharePrice(p.price, p.currency_code, free)].filter(Boolean).join(' · '),
+      imageUrl: p.cover_image ?? `${BASE}/og-default.png`,
+      appUrl: `${APP_SCHEME}://product/${p.id}`,
+      webUrl: `${BASE}/product/${req.params.slug}`,
+      badgeLabel: 'Recipe book',
+      cta: free ? 'Get it free on FOODSbyme' : 'Get it on FOODSbyme',
+      secondaryCta: null,
+      entityType: 'product',
       entitySlug: req.params.slug,
     }));
   } catch (err) {

@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Kamu sudah terdaftar",
+    "enrolled_body": "Semua pelajaran sudah terbuka.",
+    "purchase_done_title": "Sudah jadi milikmu",
+    "purchase_done_body": "Unduhanmu siap.",
+    "deposit_done_title": "Uang muka dibayar",
+    "deposit_done_body": "Uang mukamu tercatat. Kreator akan menghubungimu.",
+    "not_paid_title": "Pembayaran belum dikonfirmasi",
+    "not_paid_body": "Kami belum bisa mengonfirmasi pembayaran. Jika uang sudah keluar dari rekeningmu, kami akan menyelesaikannya otomatis.",
+    "finishing_title": "Pembayaran diterima",
+    "finishing_body": "Kami sedang menyelesaikan pembelianmu. Kamu tidak akan ditagih lagi. Ketuk Coba lagi, atau kami selesaikan otomatis.",
+    "try_again": "Coba lagi",
+    "start_failed": "Pembayaran tidak bisa dimulai. Coba lagi.",
+    "payment_failed_title": "Pembayaran gagal",
+    "address_required": "Masukkan atau pilih alamat pengiriman.",
+    "wallet_failed": "Pembayaran dengan dompet gagal. Coba lagi.",
+    "topped_up_title": "Dompet terisi",
+    "topped_up_body": "{{amount}} ditambahkan ke dompetmu.",
+    "remove_item_title": "Hapus item?",
+    "remove_item_body": "Hapus \"{{title}}\" dari pesananmu?",
+    "remove": "Hapus",
+    "keep": "Simpan",
+    "minimum_topup": "Isi ulang minimum {{amount}}.",
+    "join_membership": "Gabung keanggotaan"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Kartu hadiah",
     "tab_meal_plans": "Paket makan",
     "tab_my_plans": "Paket saya",
-    "tab_redeem_code": "Tukarkan"
+    "tab_redeem_code": "Tukarkan",
+    "amount_required": "Jumlah wajib diisi",
+    "minimum_value": "Nilai minimum kartu hadiah adalah {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Deposit dibayar",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Gagal mendaftar kursus",
       "enrol_price": "Daftar seharga {{price}}",
       "enrolled_body": "Kamu sekarang punya akses penuh ke kursus ini.",
-      "lessons_done": "{{done}} dari {{total}} pelajaran selesai"
+      "lessons_done": "{{done}} dari {{total}} pelajaran selesai",
+      "owner_no_lessons": "Tambahkan pelajaran agar siswa punya sesuatu untuk dipelajari. Ketuk Edit kursus.",
+      "locked_hint": "Daftar untuk membuka pelajaran ini",
+      "edit_course": "Edit kursus"
     },
     "create": {
       "title_required": "Judul wajib diisi",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Draf tersimpan",
       "level_advanced": "Lanjutan",
       "level_intermediate": "Menengah",
-      "save_error": "Gagal menyimpan kursus"
+      "save_error": "Gagal menyimpan kursus",
+      "edit_title": "Edit kursus",
+      "saved_title": "Perubahan disimpan",
+      "save_changes": "Simpan perubahan",
+      "upload_failed": "Video gagal diunggah",
+      "lesson_needs_title": "Beri judul untuk setiap pelajaran.",
+      "publish_needs_lessons": "Tambahkan minimal satu pelajaran sebelum menerbitkan.",
+      "lessons_label": "Pelajaran",
+      "lessons_hint": "Tambahkan setiap pelajaran dengan video atau catatan. Tandai satu atau dua sebagai pratinjau gratis agar orang bisa mencoba sebelum membeli.",
+      "lesson_title_placeholder": "Judul pelajaran",
+      "lesson_desc_placeholder": "Catatan pelajaran (opsional)",
+      "uploading_video": "Mengunggah video…",
+      "video_added": "Video ditambahkan",
+      "add_video": "Tambah video",
+      "replace_video": "Ganti",
+      "duration_placeholder": "Menit",
+      "free_preview": "Pratinjau gratis",
+      "move_up": "Naikkan",
+      "move_down": "Turunkan",
+      "remove_lesson": "Hapus pelajaran",
+      "add_lesson": "Tambah pelajaran"
     },
     "marketplace": {
       "sort_popular": "menengah",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Bagikan produkmu untuk penjualan pertamamu.",
       "anonymous": "Anonim",
       "free": "Gratis"
-    }
+    },
+    "file_not_ready": "Kreator belum mengunggah file ini. Cek lagi nanti.",
+    "coming_soon": "Segera hadir"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} ingin {{dish}} ({{price}})\n\nHadiahkan untuknya atau pesan untuk dirimu di FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Saldo dompet Anda tidak cukup untuk paket ini. Bayar dengan kartu atau isi ulang dompet.",
     "you_earn": "Anda mendapat {{amount}}",
     "your_details": "Data Anda"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Ada pembayaran sebelumnya yang perlu dicek",
+    "stuck_title": "Pembelianmu masih diselesaikan",
+    "contact_support": "Hubungi kami via WhatsApp di {{phone}} dengan referensi {{ref}}, kami akan bereskan.",
+    "done_title": "Selesai",
+    "done_food": "Pesanan berbayarmu sudah dibuat.",
+    "done_product": "Pembelianmu ada di Perpustakaan.",
+    "done_course": "Kamu sudah terdaftar di kursusmu.",
+    "done_catering_deposit": "Uang muka katering tercatat.",
+    "done_chef_deposit": "Uang muka pemesanan tercatat.",
+    "done_gift_card": "Kartu hadiahmu siap.",
+    "done_wallet_topup": "Isi ulang dompetmu sudah masuk.",
+    "done_subscription": "Keanggotaanmu aktif."
+  },
+  "membership": {
+    "title": "Keanggotaan",
+    "subtitle": "Dukung {{name}} dan dapatkan keuntungan anggota.",
+    "join": "Gabung seharga {{price}}",
+    "join_free": "Gabung gratis",
+    "per_monthly": "/ bulan",
+    "per_quarterly": "/ kuartal",
+    "per_yearly": "/ tahun",
+    "active_until": "Anggota sampai {{date}}",
+    "renew": "Tambah satu periode",
+    "joined_title": "Kamu sudah jadi anggota",
+    "joined_body": "{{name}} sudah diberi tahu. Keuntunganmu langsung dari mereka.",
+    "joined_body_short": "Kreator sudah diberi tahu. Keuntunganmu langsung dari mereka.",
+    "error": "Gagal bergabung. Coba lagi."
   }
 }

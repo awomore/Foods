@@ -4,10 +4,11 @@ import {
   Image, ActivityIndicator, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import * as FileSystem from 'expo-file-system';
+// The legacy API: in expo-file-system 19 these calls throw from the main import.
+import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { digitalProductsApi, type DigitalProduct } from '../../src/api/digitalProducts';
 import { useAuth } from '../../src/context/AuthContext';
@@ -55,15 +56,13 @@ export default function ProductDetailScreen() {
   const [downloading, setDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState(0);
 
+  // Reloads whenever the screen is shown, so coming back from checkout (or a
+  // purchase finished by PendingPurchaseRecovery) shows it as owned.
   const load = useCallback(async () => {
     try {
       const res = await digitalProductsApi.get(id!);
       setProduct(res.product);
-      if (isAuthenticated) {
-        digitalProductsApi.download(id!).then(r => {
-          if (r?.download_url) setPurchased(true);
-        }).catch(() => {});
-      }
+      setPurchased(!!res.product.purchased);
     } catch {
       feedback.error(t('product.load_error'));
     } finally {
@@ -71,13 +70,19 @@ export default function ProductDetailScreen() {
     }
   }, [id, isAuthenticated]);
 
-  useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  // Prices arrive as numeric strings ("0.00"): compare and charge numbers, in
+  // the product's own currency.
+  const price = Number(product?.price ?? 0);
+  const isFree = price === 0;
+  const currency = product?.currency_code ?? product?.currency ?? '';
 
   const handlePurchase = async () => {
     if (!isAuthenticated) { router.push('/(auth)/phone' as any); return; }
     if (!product) return;
 
-    if (product.price === 0) {
+    if (isFree) {
       // Free — direct claim then fetch download link
       setPurchasing(true);
       try {
@@ -86,7 +91,7 @@ export default function ProductDetailScreen() {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         feedback.success(t('product.got_it_title'), t('product.got_it_message'));
       } catch (e: any) {
-        feedback.error(t('common.error'), e.error ?? t('product.purchase_error'));
+        feedback.error(t('common.error'), e?.message ?? t('product.purchase_error'));
       } finally {
         setPurchasing(false);
       }
@@ -96,7 +101,7 @@ export default function ProductDetailScreen() {
     // Paid — Flutterwave
     router.push({
       pathname: '/checkout',
-      params: { mode: 'product', product_id: product.id, amount: product.price, title: product.title, currency: product.currency },
+      params: { mode: 'product', product_id: product.id, amount: price, title: product.title, currency },
     } as any);
   };
 
@@ -131,8 +136,8 @@ export default function ProductDetailScreen() {
       } else {
         await Linking.openURL(download_url);
       }
-    } catch {
-      feedback.error(t('common.error'), t('product.download_error'));
+    } catch (e: any) {
+      feedback.error(t('common.error'), e?.status === 409 ? t('product.file_not_ready') : t('product.download_error'));
     } finally {
       setDownloading(false);
       setDownloadProgress(0);
@@ -208,7 +213,7 @@ export default function ProductDetailScreen() {
           {/* Title + price */}
           <Text style={styles.title}>{product.title}</Text>
           <Text style={styles.price}>
-            {product.price === 0 ? t('product.free') : fmtCurrency(product.price, product.currency)}
+            {isFree ? t('product.free') : fmtCurrency(price, currency)}
           </Text>
 
           {/* Meta */}
@@ -217,12 +222,6 @@ export default function ProductDetailScreen() {
               <View style={styles.metaItem}>
                 <Ionicons name="document-text-outline" size={14} color={C.bodySoft} />
                 <Text style={styles.metaText}>{t('product.pages_count', { count: product.page_count })}</Text>
-              </View>
-            )}
-            {product.download_count > 0 && (
-              <View style={styles.metaItem}>
-                <Ionicons name="cloud-download-outline" size={14} color={C.bodySoft} />
-                <Text style={styles.metaText}>{t('product.downloads_count', { count: product.download_count })}</Text>
               </View>
             )}
           </View>
@@ -325,16 +324,22 @@ export default function ProductDetailScreen() {
               )}
             </TouchableOpacity>
           </View>
+        ) : product.has_file === false ? (
+          // Nothing to deliver yet, so no way to pay for it.
+          <View style={[styles.buyBtn, { opacity: 0.5 }]} accessibilityState={{ disabled: true }}>
+            <Text style={styles.buyBtnText}>{t('product.coming_soon')}</Text>
+          </View>
         ) : (
           <TouchableOpacity
             style={[styles.buyBtn, purchasing && { opacity: 0.6 }]}
             onPress={handlePurchase}
             disabled={purchasing}
+            accessibilityRole="button"
           >
             {purchasing ? <ActivityIndicator color={C.canvas} /> : (
               <>
                 <Text style={styles.buyBtnText}>
-                  {product.price === 0 ? t('product.get_for_free') : t('product.buy_price', { price: fmtCurrency(product.price, product.currency) })}
+                  {isFree ? t('product.get_for_free') : t('product.buy_price', { price: fmtCurrency(price, currency) })}
                 </Text>
                 <Ionicons name="arrow-forward" size={18} color={C.canvas} />
               </>

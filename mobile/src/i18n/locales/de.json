@@ -448,7 +448,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "Du bist eingeschrieben",
+    "enrolled_body": "Alle Lektionen sind jetzt freigeschaltet.",
+    "purchase_done_title": "Gehört jetzt dir",
+    "purchase_done_body": "Dein Download ist bereit.",
+    "deposit_done_title": "Anzahlung bezahlt",
+    "deposit_done_body": "Deine Anzahlung ist erfasst. Der Creator meldet sich bei dir.",
+    "not_paid_title": "Zahlung nicht bestätigt",
+    "not_paid_body": "Wir konnten noch keine Zahlung bestätigen. Falls Geld abgebucht wurde, schließen wir den Kauf automatisch ab.",
+    "finishing_title": "Zahlung erhalten",
+    "finishing_body": "Wir schließen deinen Kauf ab. Du wirst nicht noch einmal belastet. Tippe auf Erneut versuchen, oder wir erledigen es automatisch.",
+    "try_again": "Erneut versuchen",
+    "start_failed": "Die Zahlung konnte nicht gestartet werden. Versuche es erneut.",
+    "payment_failed_title": "Zahlung fehlgeschlagen",
+    "address_required": "Gib eine Lieferadresse ein oder wähle eine aus.",
+    "wallet_failed": "Die Zahlung mit dem Guthaben ist fehlgeschlagen. Versuche es erneut.",
+    "topped_up_title": "Guthaben aufgeladen",
+    "topped_up_body": "{{amount}} wurde deinem Guthaben hinzugefügt.",
+    "remove_item_title": "Artikel entfernen?",
+    "remove_item_body": "„{{title}}“ aus deiner Bestellung entfernen?",
+    "remove": "Entfernen",
+    "keep": "Behalten",
+    "minimum_topup": "Die Mindestaufladung beträgt {{amount}}.",
+    "join_membership": "Mitglied werden"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Geschenkkarten",
     "tab_meal_plans": "Essenspläne",
     "tab_my_plans": "Meine Pläne",
-    "tab_redeem_code": "Einlösen"
+    "tab_redeem_code": "Einlösen",
+    "amount_required": "Betrag erforderlich",
+    "minimum_value": "Der Mindestwert einer Geschenkkarte beträgt {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Anzahlung geleistet",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Anmeldung zum Kurs fehlgeschlagen",
       "enrol_price": "Für {{price}} anmelden",
       "enrolled_body": "Du hast jetzt vollen Zugriff auf diesen Kurs.",
-      "lessons_done": "{{done}} von {{total}} Lektionen abgeschlossen"
+      "lessons_done": "{{done}} von {{total}} Lektionen abgeschlossen",
+      "owner_no_lessons": "Füge Lektionen hinzu, damit Teilnehmende etwas lernen können. Tippe auf Kurs bearbeiten.",
+      "locked_hint": "Schreib dich ein, um diese Lektion freizuschalten",
+      "edit_course": "Kurs bearbeiten"
     },
     "create": {
       "title_required": "Titel erforderlich",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Entwurf gespeichert",
       "level_advanced": "Fortgeschritten",
       "level_intermediate": "Mittelstufe",
-      "save_error": "Kurs konnte nicht gespeichert werden"
+      "save_error": "Kurs konnte nicht gespeichert werden",
+      "edit_title": "Kurs bearbeiten",
+      "saved_title": "Änderungen gespeichert",
+      "save_changes": "Änderungen speichern",
+      "upload_failed": "Video wurde nicht hochgeladen",
+      "lesson_needs_title": "Gib jeder Lektion einen Titel.",
+      "publish_needs_lessons": "Füge vor dem Veröffentlichen mindestens eine Lektion hinzu.",
+      "lessons_label": "Lektionen",
+      "lessons_hint": "Füge jede Lektion mit einem Video oder Notizen hinzu. Markiere ein bis zwei als kostenlose Vorschau, damit man vor dem Kauf reinschauen kann.",
+      "lesson_title_placeholder": "Titel der Lektion",
+      "lesson_desc_placeholder": "Notizen zur Lektion (optional)",
+      "uploading_video": "Video wird hochgeladen…",
+      "video_added": "Video hinzugefügt",
+      "add_video": "Video hinzufügen",
+      "replace_video": "Ersetzen",
+      "duration_placeholder": "Minuten",
+      "free_preview": "Kostenlose Vorschau",
+      "move_up": "Nach oben",
+      "move_down": "Nach unten",
+      "remove_lesson": "Lektion entfernen",
+      "add_lesson": "Lektion hinzufügen"
     },
     "marketplace": {
       "sort_popular": "mittelstufe",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Teile dein Produkt, um deinen ersten Verkauf zu machen.",
       "anonymous": "Anonym",
       "free": "Kostenlos"
-    }
+    },
+    "file_not_ready": "Der Creator hat diese Datei noch nicht hochgeladen. Schau bald wieder vorbei.",
+    "coming_soon": "Demnächst"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} hat Lust auf {{dish}} ({{price}})\n\nVerschenke es oder bestelle es selbst auf FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Dein Wallet reicht für diesen Plan nicht. Bezahle per Karte oder lade dein Wallet auf.",
     "you_earn": "Du verdienst {{amount}}",
     "your_details": "Deine Angaben"
+  },
+  "purchase_recovery": {
+    "legacy_title": "Eine frühere Zahlung braucht Aufmerksamkeit",
+    "stuck_title": "Dein Kauf wird noch abgeschlossen",
+    "contact_support": "Schreib uns per WhatsApp an {{phone}} mit der Referenz {{ref}}, dann klären wir das.",
+    "done_title": "Erledigt",
+    "done_food": "Deine bezahlte Bestellung wurde aufgegeben.",
+    "done_product": "Dein Kauf liegt in deiner Bibliothek.",
+    "done_course": "Du bist in deinem Kurs eingeschrieben.",
+    "done_catering_deposit": "Deine Catering-Anzahlung ist erfasst.",
+    "done_chef_deposit": "Deine Buchungs-Anzahlung ist erfasst.",
+    "done_gift_card": "Deine Geschenkkarte ist bereit.",
+    "done_wallet_topup": "Deine Aufladung ist angekommen.",
+    "done_subscription": "Deine Mitgliedschaft ist aktiv."
+  },
+  "membership": {
+    "title": "Mitgliedschaft",
+    "subtitle": "Unterstütze {{name}} und erhalte Vorteile für Mitglieder.",
+    "join": "Für {{price}} beitreten",
+    "join_free": "Kostenlos beitreten",
+    "per_monthly": "/ Monat",
+    "per_quarterly": "/ Quartal",
+    "per_yearly": "/ Jahr",
+    "active_until": "Mitglied bis {{date}}",
+    "renew": "Weiteren Zeitraum hinzufügen",
+    "joined_title": "Du bist Mitglied",
+    "joined_body": "{{name}} wurde benachrichtigt. Deine Vorteile kommen direkt von dort.",
+    "joined_body_short": "Der Creator wurde benachrichtigt. Deine Vorteile kommen direkt von dort.",
+    "error": "Beitritt fehlgeschlagen. Versuche es erneut."
   }
 }

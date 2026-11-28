@@ -29,6 +29,7 @@ import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import { CartProvider } from '../src/context/CartContext';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { FeedbackProvider } from '../src/components/feedback';
+import PendingPurchaseRecovery from '../src/components/PendingPurchaseRecovery';
 import { CurrencyProvider } from '../src/context/CurrencyContext';
 import { LocaleProvider } from '../src/context/LocaleContext';
 import { registerPushToken } from '../src/utils/pushNotifications';
@@ -179,6 +180,7 @@ export default function RootLayout() {
                   <Stack.Screen name="(admin)"               options={{ animation: 'slide_from_right' }} />
                 </Stack>
                 <CartTray />
+                <PendingPurchaseRecovery />
                 <StatusBarWrapper />
               </FeedbackProvider>
             </CartProvider>

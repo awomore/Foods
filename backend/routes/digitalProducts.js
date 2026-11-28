@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
 const { toMinor } = require('../payments/money');
@@ -55,7 +55,7 @@ router.get('/my', authenticate, async (req, res) => {
 });
 
 // ── GET /api/digital-products/:id ────────────────────────────────────────────
-router.get('/:id', async (req, res) => {
+router.get('/:id', optionalAuth, async (req, res) => {
   try {
     const rows = await sql`
       SELECT dp.*, cp.display_name AS cook_name, cp.avatar_url AS cook_avatar
@@ -63,8 +63,17 @@ router.get('/:id', async (req, res) => {
       WHERE dp.id = ${req.params.id}
     `;
     if (!rows.length) return res.status(404).json({ error: 'Product not found' });
-    // Never expose file_url before purchase
-    const p = { ...rows[0], file_url: undefined };
+    // Never expose file_url before purchase. has_file lets the app hold back the
+    // buy button until there is something to deliver; purchased tells a
+    // returning buyer they already own it.
+    let purchased = false;
+    if (req.user?.id) {
+      const [owned] = await sql`
+        SELECT 1 FROM digital_product_purchases WHERE product_id = ${req.params.id} AND user_id = ${req.user.id}
+      `;
+      purchased = !!owned;
+    }
+    const p = { ...rows[0], file_url: undefined, has_file: !!rows[0].file_url, purchased };
     res.json({ product: p });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch product' });
@@ -243,11 +252,16 @@ router.get('/:id/sales', authenticate, async (req, res) => {
 // ── GET /api/digital-products/:id/download — verified download ───────────────
 router.get('/:id/download', authenticate, async (req, res) => {
   try {
+    // Serve the product's current file: the copy taken at purchase is empty when
+    // the creator added the file later, and stale when they replaced it.
     const rows = await sql`
-      SELECT dpp.download_url FROM digital_product_purchases dpp
+      SELECT COALESCE(dp.file_url, dpp.download_url) AS download_url
+      FROM digital_product_purchases dpp
+      JOIN digital_products dp ON dp.id = dpp.product_id
       WHERE dpp.product_id = ${req.params.id} AND dpp.user_id = ${req.user.id}
     `;
     if (!rows.length) return res.status(403).json({ error: 'Purchase required to download' });
+    if (!rows[0].download_url) return res.status(409).json({ error: 'The creator has not uploaded this file yet' });
     res.json({ download_url: rows[0].download_url });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch download URL' });

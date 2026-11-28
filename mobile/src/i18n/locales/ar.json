@@ -492,7 +492,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "تم تسجيلك",
+    "enrolled_body": "كل الدروس مفتوحة الآن.",
+    "purchase_done_title": "أصبح لك",
+    "purchase_done_body": "التنزيل جاهز.",
+    "deposit_done_title": "تم دفع العربون",
+    "deposit_done_body": "تم تسجيل العربون. سيتواصل معك صانع المحتوى.",
+    "not_paid_title": "لم يتم تأكيد الدفع",
+    "not_paid_body": "لم نتمكن من تأكيد الدفع بعد. إذا خُصم المبلغ من حسابك فسنكمل العملية تلقائيًا.",
+    "finishing_title": "تم استلام الدفع",
+    "finishing_body": "نكمل عملية الشراء الآن. لن يُخصم منك مرة أخرى. اضغط إعادة المحاولة أو سنكملها تلقائيًا.",
+    "try_again": "إعادة المحاولة",
+    "start_failed": "تعذّر بدء الدفع. حاول مرة أخرى.",
+    "payment_failed_title": "فشل الدفع",
+    "address_required": "أدخل عنوان التوصيل أو اختره.",
+    "wallet_failed": "فشل الدفع من المحفظة. حاول مرة أخرى.",
+    "topped_up_title": "تم شحن المحفظة",
+    "topped_up_body": "تمت إضافة {{amount}} إلى محفظتك.",
+    "remove_item_title": "إزالة العنصر؟",
+    "remove_item_body": "إزالة \"{{title}}\" من طلبك؟",
+    "remove": "إزالة",
+    "keep": "إبقاء",
+    "minimum_topup": "الحد الأدنى للشحن هو {{amount}}.",
+    "join_membership": "الانضمام إلى العضوية"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "بطاقات الهدايا",
     "tab_meal_plans": "خطط الوجبات",
     "tab_my_plans": "خططي",
-    "tab_redeem_code": "استبدال"
+    "tab_redeem_code": "استبدال",
+    "amount_required": "المبلغ مطلوب",
+    "minimum_value": "الحد الأدنى لقيمة بطاقة الهدية هو {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "تم دفع العربون",
@@ -1866,7 +1891,10 @@
       "enrol_price": "التسجيل مقابل {{price}}",
       "enrolled_body": "لديك الآن وصول كامل إلى هذه الدورة.",
       "lessons_done": "{{done}} من {{total}} دروس مكتملة",
-      "free_previews_available": "{{count}} معاينات مجانية متاحة"
+      "free_previews_available": "{{count}} معاينات مجانية متاحة",
+      "owner_no_lessons": "أضف دروسًا ليجد الطلاب ما يتعلمونه. اضغط تعديل الدورة.",
+      "locked_hint": "سجّل لفتح هذا الدرس",
+      "edit_course": "تعديل الدورة"
     },
     "create": {
       "title_required": "العنوان مطلوب",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "تم حفظ المسودة",
       "level_advanced": "متقدم",
       "level_intermediate": "متوسط",
-      "save_error": "تعذر حفظ الدورة"
+      "save_error": "تعذر حفظ الدورة",
+      "edit_title": "تعديل الدورة",
+      "saved_title": "تم حفظ التغييرات",
+      "save_changes": "حفظ التغييرات",
+      "upload_failed": "لم يُرفع الفيديو",
+      "lesson_needs_title": "أعطِ كل درس عنوانًا.",
+      "publish_needs_lessons": "أضف درسًا واحدًا على الأقل قبل النشر.",
+      "lessons_label": "الدروس",
+      "lessons_hint": "أضف كل درس بفيديو أو ملاحظات. اجعل درسًا أو اثنين معاينة مجانية ليجرّب الناس قبل الشراء.",
+      "lesson_title_placeholder": "عنوان الدرس",
+      "lesson_desc_placeholder": "ملاحظات الدرس (اختياري)",
+      "uploading_video": "جارٍ رفع الفيديو…",
+      "video_added": "تمت إضافة الفيديو",
+      "add_video": "أضف فيديو",
+      "replace_video": "استبدال",
+      "duration_placeholder": "دقائق",
+      "free_preview": "معاينة مجانية",
+      "move_up": "نقل لأعلى",
+      "move_down": "نقل لأسفل",
+      "remove_lesson": "إزالة الدرس",
+      "add_lesson": "إضافة درس"
     },
     "marketplace": {
       "sort_popular": "متوسط",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "شارك منتجك لتحقيق أول عملية بيع.",
       "anonymous": "مجهول",
       "free": "مجاني"
-    }
+    },
+    "file_not_ready": "لم يرفع صانع المحتوى هذا الملف بعد. عد قريبًا.",
+    "coming_soon": "قريبًا"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} يشتهي {{dish}} ({{price}})\n\nأهده إياه أو اطلبه لنفسك على FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "رصيد محفظتك لا يغطي هذه الخطة. ادفع بالبطاقة أو اشحن محفظتك.",
     "you_earn": "تربح {{amount}}",
     "your_details": "بياناتك"
+  },
+  "purchase_recovery": {
+    "legacy_title": "دفعة سابقة تحتاج إلى متابعة",
+    "stuck_title": "ما زلنا نكمل عملية الشراء",
+    "contact_support": "راسلنا على واتساب {{phone}} مع المرجع {{ref}} وسنحل الأمر.",
+    "done_title": "تم",
+    "done_food": "تم تقديم طلبك المدفوع.",
+    "done_product": "مشترياتك في مكتبتك.",
+    "done_course": "تم تسجيلك في الدورة.",
+    "done_catering_deposit": "تم تسجيل عربون الضيافة.",
+    "done_chef_deposit": "تم تسجيل عربون الحجز.",
+    "done_gift_card": "بطاقة الهدية جاهزة.",
+    "done_wallet_topup": "وصل شحن المحفظة.",
+    "done_subscription": "عضويتك فعّالة."
+  },
+  "membership": {
+    "title": "العضوية",
+    "subtitle": "ادعم {{name}} واحصل على مزايا الأعضاء.",
+    "join": "انضم مقابل {{price}}",
+    "join_free": "انضم مجانًا",
+    "per_monthly": "/ شهريًا",
+    "per_quarterly": "/ كل ثلاثة أشهر",
+    "per_yearly": "/ سنويًا",
+    "active_until": "عضو حتى {{date}}",
+    "renew": "أضف فترة أخرى",
+    "joined_title": "أصبحت عضوًا",
+    "joined_body": "تم إبلاغ {{name}}. ستصلك المزايا منه مباشرة.",
+    "joined_body_short": "تم إبلاغ صانع المحتوى. ستصلك المزايا منه مباشرة.",
+    "error": "تعذّر الانضمام. حاول مرة أخرى."
   }
 }

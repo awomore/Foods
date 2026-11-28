@@ -587,7 +587,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "You're enrolled",
+    "enrolled_body": "Every lesson is now unlocked.",
+    "purchase_done_title": "It's yours",
+    "purchase_done_body": "Your download is ready.",
+    "deposit_done_title": "Deposit paid",
+    "deposit_done_body": "Your deposit is recorded. The creator will be in touch.",
+    "not_paid_title": "Payment not confirmed",
+    "not_paid_body": "We couldn't confirm a payment yet. If money left your account, we'll finish this for you automatically.",
+    "finishing_title": "Payment received",
+    "finishing_body": "We're finishing your purchase. You won't be charged again. Tap Try again, or we'll finish it for you automatically.",
+    "try_again": "Try again",
+    "start_failed": "Could not start the payment. Try again.",
+    "payment_failed_title": "Payment failed",
+    "address_required": "Enter or choose a delivery address.",
+    "wallet_failed": "Wallet payment failed. Try again.",
+    "topped_up_title": "Wallet topped up",
+    "topped_up_body": "{{amount}} added to your wallet.",
+    "remove_item_title": "Remove item?",
+    "remove_item_body": "Remove \"{{title}}\" from your order?",
+    "remove": "Remove",
+    "keep": "Keep",
+    "minimum_topup": "The minimum top-up is {{amount}}.",
+    "join_membership": "Join membership"
   },
   "account": {
     "title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "Gift cards",
     "tab_meal_plans": "Meal plans",
     "tab_my_plans": "My plans",
-    "tab_redeem_code": "Redeem"
+    "tab_redeem_code": "Redeem",
+    "amount_required": "Amount required",
+    "minimum_value": "The minimum gift card value is {{amount}}."
   },
   "booking_detail": {
     "status_enquiry": "Deposit paid",
@@ -1866,7 +1891,10 @@
       "enrol_error": "Could not enrol in course",
       "enrol_price": "Enrol for {{price}}",
       "enrolled_body": "You now have full access to this course.",
-      "lessons_done": "{{done}} of {{total}} lessons done"
+      "lessons_done": "{{done}} of {{total}} lessons done",
+      "owner_no_lessons": "Add lessons so students have something to learn. Tap Edit course.",
+      "locked_hint": "Enrol to unlock this lesson",
+      "edit_course": "Edit course"
     },
     "create": {
       "title_required": "Title required",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "Draft saved",
       "level_advanced": "Advanced",
       "level_intermediate": "Intermediate",
-      "save_error": "Could not save course"
+      "save_error": "Could not save course",
+      "edit_title": "Edit course",
+      "saved_title": "Changes saved",
+      "save_changes": "Save changes",
+      "upload_failed": "Video didn't upload",
+      "lesson_needs_title": "Give every lesson a title.",
+      "publish_needs_lessons": "Add at least one lesson before publishing.",
+      "lessons_label": "Lessons",
+      "lessons_hint": "Add each lesson with a video or notes. Mark one or two as free previews so people can try before they buy.",
+      "lesson_title_placeholder": "Lesson title",
+      "lesson_desc_placeholder": "Notes for this lesson (optional)",
+      "uploading_video": "Uploading video…",
+      "video_added": "Video added",
+      "add_video": "Add a video",
+      "replace_video": "Replace",
+      "duration_placeholder": "Minutes",
+      "free_preview": "Free preview",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "remove_lesson": "Remove lesson",
+      "add_lesson": "Add a lesson"
     },
     "marketplace": {
       "sort_popular": "Popular",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "Share your product to make your first sale.",
       "anonymous": "Anonymous",
       "free": "Free"
-    }
+    },
+    "file_not_ready": "The creator hasn't uploaded this file yet. Check back soon.",
+    "coming_soon": "Coming soon"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}} is craving {{dish}} ({{price}})\n\nGift it to them or order it for yourself on FOODSbyme\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "Your wallet doesn't cover this plan. Pay by card, or top up your wallet.",
     "you_earn": "You earn {{amount}}",
     "your_details": "Your details"
+  },
+  "purchase_recovery": {
+    "legacy_title": "An earlier payment needs attention",
+    "stuck_title": "Still finishing your purchase",
+    "contact_support": "WhatsApp us on {{phone}} with reference {{ref}} and we will sort it out.",
+    "done_title": "All done",
+    "done_food": "Your paid order has been placed.",
+    "done_product": "Your purchase is in your Library.",
+    "done_course": "You're enrolled in your course.",
+    "done_catering_deposit": "Your catering deposit is recorded.",
+    "done_chef_deposit": "Your booking deposit is recorded.",
+    "done_gift_card": "Your gift card is ready.",
+    "done_wallet_topup": "Your wallet top-up has arrived.",
+    "done_subscription": "Your membership is active."
+  },
+  "membership": {
+    "title": "Membership",
+    "subtitle": "Support {{name}} and get member perks.",
+    "join": "Join for {{price}}",
+    "join_free": "Join free",
+    "per_monthly": "/ month",
+    "per_quarterly": "/ quarter",
+    "per_yearly": "/ year",
+    "active_until": "Member until {{date}}",
+    "renew": "Add another period",
+    "joined_title": "You're a member",
+    "joined_body": "{{name}} has been told. Your perks come straight from them.",
+    "joined_body_short": "The creator has been told. Your perks come straight from them.",
+    "error": "Couldn't join. Try again."
   }
 }

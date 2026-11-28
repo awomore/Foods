@@ -10,6 +10,7 @@ import { WebView } from 'react-native-webview';
 import { hostedCheckoutOutcome } from '../../src/components/GatewayWebView';
 import { privateChefApi, type PrivateChefBooking } from '../../src/api/privateChef';
 import { paymentsApi } from '../../src/api/payments';
+import { addPending, completePending, markInFlight, clearInFlight, isUnpaidError } from '../../src/utils/pendingPurchases';
 import { Fonts, Spacing, Radius, Shadow } from '../../src/constants/theme';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { useFeedback } from '../../src/components/feedback';
@@ -57,10 +58,13 @@ function BookingCard({ booking, onDepositPaid }: { booking: PrivateChefBooking; 
         onDepositPaid(updated);
         feedback.success(t('bookings.deposit_paid_title'), t('bookings.deposit_paid'));
       } else if (result.payment_link) {
+        // Kept until the deposit is recorded, so a closed app still records it.
+        await addPending({ ref: result.tx_ref, kind: 'chef_deposit', expectedAmount: Number(booking.deposit_amount), payload: { id: booking.id } });
+        markInFlight(result.tx_ref);
         setPaymentUrl(result.payment_link);
       }
     } catch (e: any) {
-      feedback.error(t('common.error'), e.message ?? t('bookings.payment_error'));
+      feedback.error(t('common.error'), e?.message ?? t('bookings.payment_error'));
     } finally {
       setPaying(false);
     }
@@ -72,14 +76,15 @@ function BookingCard({ booking, onDepositPaid }: { booking: PrivateChefBooking; 
     const outcome = hostedCheckoutOutcome(url);
     if (!outcome) return;
     setPaymentUrl(null);
-    if (outcome === 'cancelled' || !txRef) return;
+    if (!txRef) return;
+    if (outcome === 'cancelled') { clearInFlight(txRef); return; }
     try {
-      await paymentsApi.verify({ tx_ref: txRef });
-      const { booking: updated } = await privateChefApi.depositPaid(booking.id, { tx_ref: txRef });
+      const { data: updated } = await completePending({ ref: txRef, kind: 'chef_deposit', createdAt: Date.now(), payload: { id: booking.id } });
       onDepositPaid(updated);
       feedback.success(t('bookings.deposit_paid_title'), t('bookings.deposit_paid'));
     } catch (e: any) {
-      feedback.error(t('common.error'), e?.error ?? t('bookings.payment_error'));
+      if (isUnpaidError(e)) feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+      else feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
     }
   }
 

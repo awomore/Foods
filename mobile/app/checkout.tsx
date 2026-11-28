@@ -13,20 +13,41 @@ import * as Haptics from 'expo-haptics';
 import GooglePlacesInput, { PlaceLocation } from '../src/components/ui/GooglePlacesInput';
 import { useCart } from '../src/context/CartContext';
 import { paymentsApi } from '../src/api/payments';
-import { ordersApi } from '../src/api/orders';
-import { coursesApi } from '../src/api/courses';
-import { digitalProductsApi } from '../src/api/digitalProducts';
 import { useAuth } from '../src/context/AuthContext';
-import { api } from '../src/api/client';
 import { walletApi } from '../src/api/wallet';
 import { trackEvent } from '../src/utils/analytics';
 import { useColors, type AppColors } from '../src/context/ThemeContext';
 import { useFeedback } from '../src/components/feedback';
 import { Fonts, Spacing, Radius, Shadow } from '../src/constants/theme';
-import { SUPPORT_WHATSAPP } from '../src/constants/contact';
-import { fmtCurrency, roundMoney, shortOrderRef } from '../src/utils/format';
+import { fmtCurrency, ceilMoney, shortOrderRef } from '../src/utils/format';
+import {
+  addPending, completePending, markInFlight, clearInFlight, isUnpaidError, type PendingPurchase,
+} from '../src/utils/pendingPurchases';
 
 const FLUTTERWAVE_PK = process.env.EXPO_PUBLIC_FLUTTERWAVE_PK ?? 'FLWPUBK_TEST-XXXX';
+
+/** Must equal PLATFORM_FEE_RATE in backend/routes/orders.js. */
+const FOOD_PLATFORM_FEE_RATE = 0.0375;
+
+/**
+ * The delivery window a slot stands for, as real times. The server stores
+ * timestamps; it used to receive the slot's label ("ASAP"), which failed the
+ * order after payment. ASAP has no window.
+ */
+function slotWindow(slotId: string, now = new Date()): { start?: string; end?: string } {
+  const at = (dayOffset: number, h: number) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() + dayOffset);
+    d.setHours(h, 0, 0, 0);
+    return d.toISOString();
+  };
+  switch (slotId) {
+    case 'lunch':    return { start: at(0, 12), end: at(0, 14) };
+    case 'dinner':   return { start: at(0, 18), end: at(0, 21) };
+    case 'tomorrow': return { start: at(1, 8),  end: at(1, 12) };
+    default:         return {};
+  }
+}
 
 
 
@@ -39,11 +60,40 @@ const TIP_PRESET_KEYS = [
 
 const getTipPresets = (t: any) => TIP_PRESET_KEYS.map(p => ({ ...p, label: t(`checkout.tip_${p.key}`) }));
 
+// Shown in place of the pay button once a charge went through but recording the
+// purchase failed: paying again would charge twice, so the only action is to
+// retry recording it (which PendingPurchaseRecovery also does on its own).
+function FinishingPurchase({ busy, onRetry }: { busy: boolean; onRetry: () => void }) {
+  const C = useColors();
+  const { t } = useTranslation();
+  return (
+    <View style={{ gap: 10 }} accessibilityLiveRegion="polite">
+      <View style={{ flexDirection: 'row', gap: 10, backgroundColor: C.infoBg, borderRadius: Radius.md, padding: 12 }}>
+        <Ionicons name="checkmark-circle-outline" size={18} color={C.infoFg} style={{ marginTop: 1 }} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.infoFg }}>{t('checkout.finishing_title')}</Text>
+          <Text style={{ fontFamily: Fonts.sans, fontSize: 13, color: C.infoFg, lineHeight: 18 }}>{t('checkout.finishing_body')}</Text>
+        </View>
+      </View>
+      <TouchableOpacity
+        onPress={onRetry}
+        disabled={busy}
+        accessibilityRole="button"
+        style={{ backgroundColor: C.ink, borderRadius: Radius.full, paddingVertical: 15, alignItems: 'center', opacity: busy ? 0.6 : 1 }}
+      >
+        {busy ? <ActivityIndicator color={C.canvas} /> : (
+          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas }}>{t('checkout.try_again')}</Text>
+        )}
+      </TouchableOpacity>
+    </View>
+  );
+}
+
 // ── Direct-purchase flow (courses, digital products) ─────────────────────────
 function DirectPurchase() {
   const router = useRouter();
-  const { mode, course_id, product_id, amount, title, currency } = useLocalSearchParams<{
-    mode: string; course_id?: string; product_id?: string;
+  const { mode, course_id, product_id, tier_id, amount, title, currency } = useLocalSearchParams<{
+    mode: string; course_id?: string; product_id?: string; tier_id?: string;
     amount: string; title: string; currency: string;
   }>();
   const { user } = useAuth();
@@ -51,7 +101,7 @@ function DirectPurchase() {
   const { t } = useTranslation();
   const feedback = useFeedback();
 
-  const itemId = (course_id ?? product_id) as string;
+  const itemId = (course_id ?? product_id ?? tier_id) as string;
   const orderTotal = Number(amount ?? 0);
   // The course's/product's own currency, passed by the screen that opened
   // checkout. Never guessed: a wrong currency is a wrong charge.
@@ -63,30 +113,39 @@ function DirectPurchase() {
   const [paymentLink, setPaymentLink] = useState<string | null>(null);
   const [showFW, setShowFW] = useState(false);
   const [paying, setPaying] = useState(false);
+  // A paid charge whose purchase couldn't be recorded yet: offer a retry, and
+  // PendingPurchaseRecovery finishes it anyway if the customer leaves.
+  const [stuckRef, setStuckRef] = useState<string | null>(null);
+  const kind = mode === 'course' ? 'course' : mode === 'subscription' ? 'subscription' : 'product';
 
   async function handleSuccess(ref: string, transactionId?: string, devMode = false) {
+    setPaying(true);
     try {
-      if (!devMode) {
-        await paymentsApi.verify({ tx_ref: ref, transaction_id: transactionId, expected_amount: chargeAmount });
-      }
-      if (mode === 'course') {
-        await coursesApi.enroll(itemId, { tx_ref: ref, amount_paid: orderTotal });
-        feedback.success('Enrolled!', 'You can now access all course lessons.');
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        router.back();
-      } else {
-        await digitalProductsApi.purchase(itemId, { tx_ref: ref, amount_paid: orderTotal });
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        feedback.success('Purchase complete!', 'Your download is ready.');
-        router.replace(`/product/${itemId}` as any);
-      }
+      await completePending(
+        { ref, kind, createdAt: Date.now(), expectedAmount: chargeAmount, payload: { id: itemId } },
+        { verify: !devMode, transactionId },
+      );
+      setStuckRef(null);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      if (mode === 'course') feedback.success(t('checkout.enrolled_title'), t('checkout.enrolled_body'));
+      else if (mode === 'subscription') feedback.success(t('membership.joined_title'), t('membership.joined_body_short'));
+      else feedback.success(t('checkout.purchase_done_title'), t('checkout.purchase_done_body'));
+      // Back to the course/product screen, which reloads and shows it unlocked.
+      router.back();
     } catch (e: any) {
-      feedback.error('Payment error', e.error ?? 'Payment succeeded but fulfilment failed. Contact support.');
+      if (isUnpaidError(e)) {
+        feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+      } else {
+        setStuckRef(ref);
+        feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
+      }
+    } finally {
+      setPaying(false);
     }
   }
 
   async function initPay() {
-    if (!curr) { feedback.error('Payment failed', 'Could not start payment. Try again.'); return; }
+    if (!curr) { feedback.error(t('checkout.payment_failed_title'), t('checkout.start_failed')); return; }
     setPaying(true);
     try {
       const res = await paymentsApi.initiate({
@@ -97,10 +156,14 @@ function DirectPurchase() {
       });
       setTxRef(res.tx_ref);
       if (res.dev_mode) { await handleSuccess(res.tx_ref, undefined, true); return; }
+      // Remember the payment before the gateway opens, so it is finished even
+      // if the app is closed before the purchase is recorded.
+      await addPending({ ref: res.tx_ref, kind, expectedAmount: chargeAmount, payload: { id: itemId } });
+      markInFlight(res.tx_ref);
       setPaymentLink(res.provider === 'bachs' ? res.payment_link : null);
       setShowFW(true);
     } catch (e: any) {
-      feedback.error('Payment failed', e.message ?? 'Could not start payment. Try again.');
+      feedback.error(t('checkout.payment_failed_title'), e?.message ?? t('checkout.start_failed'));
     } finally {
       setPaying(false);
     }
@@ -114,6 +177,8 @@ function DirectPurchase() {
         if (txRef) handleSuccess(txRef, data.transaction_id);
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowFW(false);
+        // Not necessarily unpaid (a transfer can settle later): recovery checks.
+        if (txRef) clearInFlight(txRef);
       }
     } catch {}
   }
@@ -138,7 +203,7 @@ window.onload=function(){FlutterwaveCheckout({
 })};
 </script></body></html>`;
 
-  const icon = mode === 'course' ? 'school-outline' : 'document-outline';
+  const icon = mode === 'course' ? 'school-outline' : mode === 'subscription' ? 'star-outline' : 'document-outline';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
@@ -147,7 +212,7 @@ window.onload=function(){FlutterwaveCheckout({
           <Ionicons name="chevron-back" size={22} color={C.textInk} />
         </TouchableOpacity>
         <Text style={{ flex: 1, textAlign: 'center', fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk }}>
-          {mode === 'course' ? t('checkout.enrol_course') : t('checkout.buy_product')}
+          {mode === 'course' ? t('checkout.enrol_course') : mode === 'subscription' ? t('checkout.join_membership') : t('checkout.buy_product')}
         </Text>
         <View style={{ width: 44 }} />
       </View>
@@ -163,7 +228,7 @@ window.onload=function(){FlutterwaveCheckout({
 
         <View style={{ backgroundColor: C.bgCard, borderRadius: Radius.lg, padding: 16, borderWidth: 0.5, borderColor: C.borderWarm }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
-            <Text style={{ fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft }}>{mode === 'course' ? t('checkout.enrolment_fee') : t('checkout.product_price')}</Text>
+            <Text style={{ fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft }}>{mode === 'course' ? t('checkout.enrolment_fee') : mode === 'subscription' ? t('membership.title') : t('checkout.product_price')}</Text>
             <Text style={{ fontFamily: Fonts.sans, fontSize: 14, color: C.textInk }}>{fmtCurrency(orderTotal, curr)}</Text>
           </View>
           {platformFee > 0 && (
@@ -181,20 +246,27 @@ window.onload=function(){FlutterwaveCheckout({
       </ScrollView>
 
       <SafeAreaView edges={['bottom']} style={{ paddingHorizontal: Spacing.lg, paddingTop: 12, paddingBottom: 8, backgroundColor: C.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderWarm }}>
-        <TouchableOpacity
-          onPress={initPay}
-          disabled={paying}
-          style={{ backgroundColor: C.spice, borderRadius: Radius.full, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, opacity: paying ? 0.6 : 1 }}
-        >
-          {paying ? <ActivityIndicator color="#fff" /> : (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Ionicons name="lock-closed-outline" size={15} color="rgba(255,255,255,0.7)" />
-              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_secure')}</Text>
-            </View>
-          )}
-          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
-        </TouchableOpacity>
-        <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
+        {stuckRef ? (
+          <FinishingPurchase busy={paying} onRetry={() => handleSuccess(stuckRef)} />
+        ) : (
+          <>
+            <TouchableOpacity
+              onPress={initPay}
+              disabled={paying}
+              accessibilityRole="button"
+              style={{ backgroundColor: C.spice, borderRadius: Radius.full, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, opacity: paying ? 0.6 : 1 }}
+            >
+              {paying ? <ActivityIndicator color="#fff" /> : (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Ionicons name="lock-closed-outline" size={15} color="rgba(255,255,255,0.7)" />
+                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_secure')}</Text>
+                </View>
+              )}
+              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            </TouchableOpacity>
+            <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
+          </>
+        )}
       </SafeAreaView>
 
       <Modal visible={showFW} animationType="slide" onRequestClose={() => setShowFW(false)}>
@@ -234,24 +306,35 @@ function DepositPurchase() {
   const [paymentLink, setPaymentLink] = useState<string | null>(null);
   const [showFW, setShowFW] = useState(false);
   const [paying, setPaying] = useState(false);
+  const [stuckRef, setStuckRef] = useState<string | null>(null);
+  const kind = isCatering ? 'catering_deposit' : 'chef_deposit';
 
   async function handleSuccess(ref: string, transactionId?: string, devMode = false) {
+    setPaying(true);
     try {
-      // Confirm the charge settled before recording it (the server checks again).
-      if (!devMode) await paymentsApi.verify({ tx_ref: ref, transaction_id: transactionId });
-      const endpoint = isCatering
-        ? `/catering/${resolvedRef}/deposit-paid`
-        : `/private-chef/${resolvedRef}/deposit-paid`;
-      await api.patch(endpoint, { tx_ref: ref, transaction_id: transactionId, platform_fee: platformFee });
-      feedback.success('Deposit paid!', 'Your deposit has been recorded. The team will be in touch shortly.');
+      // Verifies the charge settled, then records it (the server checks again).
+      await completePending(
+        { ref, kind, createdAt: Date.now(), expectedAmount: chargeAmount, payload: { id: resolvedRef } },
+        { verify: !devMode, transactionId },
+      );
+      setStuckRef(null);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      feedback.success(t('checkout.deposit_done_title'), t('checkout.deposit_done_body'));
       router.back();
     } catch (e: any) {
-      feedback.error('Payment error', e.error ?? 'Payment succeeded but could not be confirmed. Contact support.');
+      if (isUnpaidError(e)) {
+        feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+      } else {
+        setStuckRef(ref);
+        feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
+      }
+    } finally {
+      setPaying(false);
     }
   }
 
   async function initPay() {
-    if (!curr) { feedback.error('Payment failed', 'Could not start payment. Try again.'); return; }
+    if (!curr) { feedback.error(t('checkout.payment_failed_title'), t('checkout.start_failed')); return; }
     setPaying(true);
     try {
       const res = await paymentsApi.initiate({
@@ -262,10 +345,12 @@ function DepositPurchase() {
       });
       setTxRef(res.tx_ref);
       if (res.dev_mode) { await handleSuccess(res.tx_ref, undefined, true); return; }
+      await addPending({ ref: res.tx_ref, kind, expectedAmount: chargeAmount, payload: { id: resolvedRef } });
+      markInFlight(res.tx_ref);
       setPaymentLink(res.provider === 'bachs' ? res.payment_link : null);
       setShowFW(true);
     } catch (e: any) {
-      feedback.error('Payment failed', e.message ?? 'Could not start payment. Try again.');
+      feedback.error(t('checkout.payment_failed_title'), e?.message ?? t('checkout.start_failed'));
     } finally {
       setPaying(false);
     }
@@ -279,6 +364,7 @@ function DepositPurchase() {
         if (txRef) handleSuccess(txRef, data.transaction_id);
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowFW(false);
+        if (txRef) clearInFlight(txRef);
       }
     } catch {}
   }
@@ -352,20 +438,27 @@ window.onload=function(){FlutterwaveCheckout({
       </ScrollView>
 
       <SafeAreaView edges={['bottom']} style={{ paddingHorizontal: Spacing.lg, paddingTop: 12, paddingBottom: 8, backgroundColor: C.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.borderWarm }}>
-        <TouchableOpacity
-          onPress={initPay}
-          disabled={paying}
-          style={{ backgroundColor: C.spice, borderRadius: Radius.full, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, opacity: paying ? 0.6 : 1 }}
-        >
-          {paying ? <ActivityIndicator color="#fff" /> : (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Ionicons name="lock-closed-outline" size={15} color="rgba(255,255,255,0.7)" />
-              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_deposit_secure')}</Text>
-            </View>
-          )}
-          <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
-        </TouchableOpacity>
-        <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
+        {stuckRef ? (
+          <FinishingPurchase busy={paying} onRetry={() => handleSuccess(stuckRef)} />
+        ) : (
+          <>
+            <TouchableOpacity
+              onPress={initPay}
+              disabled={paying}
+              accessibilityRole="button"
+              style={{ backgroundColor: C.spice, borderRadius: Radius.full, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, opacity: paying ? 0.6 : 1 }}
+            >
+              {paying ? <ActivityIndicator color="#fff" /> : (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Ionicons name="lock-closed-outline" size={15} color="rgba(255,255,255,0.7)" />
+                  <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 15, color: '#fff' }}>{t('checkout.pay_deposit_secure')}</Text>
+                </View>
+              )}
+              <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: '#fff' }}>{fmtCurrency(chargeAmount, curr)}</Text>
+            </TouchableOpacity>
+            <Text style={{ fontFamily: Fonts.sans, fontSize: 11, color: C.bodySoft, textAlign: 'center', marginTop: 6 }}>{t('checkout.secured_by_flutterwave')}</Text>
+          </>
+        )}
       </SafeAreaView>
 
       <Modal visible={showFW} animationType="slide" onRequestClose={() => setShowFW(false)}>
@@ -391,12 +484,16 @@ export default function CheckoutScreen() {
   const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  const DELIVERY_SLOTS = useMemo(() => [
-    { id: 'asap',     label: t('checkout.asap'),    desc: t('checkout.typical') },
-    { id: 'lunch',    label: t('checkout.lunch'),   desc: t('checkout.today') },
-    { id: 'dinner',   label: t('checkout.dinner'),  desc: t('checkout.today') },
-    { id: 'tomorrow', label: t('checkout.tomorrow'), desc: t('checkout.before_noon') },
-  ], [t]);
+  // A slot whose window has already ended today isn't offered.
+  const DELIVERY_SLOTS = useMemo(() => {
+    const hour = new Date().getHours();
+    return [
+      { id: 'asap',     label: t('checkout.asap'),    desc: t('checkout.typical') },
+      { id: 'lunch',    label: t('checkout.lunch'),   desc: t('checkout.today'), endsAt: 14 },
+      { id: 'dinner',   label: t('checkout.dinner'),  desc: t('checkout.today'), endsAt: 21 },
+      { id: 'tomorrow', label: t('checkout.tomorrow'), desc: t('checkout.before_noon') },
+    ].filter(s => s.endsAt == null || hour < s.endsAt);
+  }, [t]);
 
   const tipPresets = useMemo(() => getTipPresets(t), [t]);
 
@@ -430,6 +527,9 @@ export default function CheckoutScreen() {
   const [topupAmount, setTopupAmount] = useState(0);
   const [showEscrowBanner, setShowEscrowBanner] = useState(false);
   const [deliveryFeeMethod, setDeliveryFeeMethod] = useState<'wallet' | 'cash' | 'transfer'>('wallet');
+  // The order being paid for, and one that was paid but not yet recorded.
+  const [pendingOrder, setPendingOrder] = useState<PendingPurchase | null>(null);
+  const [stuckOrder, setStuckOrder] = useState<PendingPurchase | null>(null);
 
   // Compute tip amount
   const tipAmount = useMemo(() => {
@@ -442,11 +542,18 @@ export default function CheckoutScreen() {
   }, [tipPreset, customTipText, total]);
 
   const subtotal = total + tipAmount;
-  // The server confirms an order only when the payment covers its own total
-  // (items + 3.75% fee), so this fee must never fall below that: no cap, and
-  // rounded in the currency's own unit (whole-unit rounding zeroed it on a £9 cart).
-  const foodPlatformFee = roundMoney(subtotal * 0.05, currencyCode);
-  const orderTotal = subtotal + foodPlatformFee;
+  // The server confirms an order only when the payment covers each order's own
+  // total, so the fee here is the server's, worked out the same way: per cart
+  // line, rounded to cents (routes/orders.js PLATFORM_FEE_RATE). It used to be a
+  // flat 5% of items + tip, overcharging by ~1.25% plus 5% of every tip, money
+  // no order recorded. The total is rounded UP to what the currency is charged
+  // in (₦ whole), so it never falls a fraction short of the server's.
+  const foodPlatformFee = useMemo(
+    // toFixed(2) exactly as the server rounds it; Math.round can differ by a cent.
+    () => items.reduce((s, i) => s + parseFloat((Number(i.price) * i.qty * FOOD_PLATFORM_FEE_RATE).toFixed(2)), 0),
+    [items],
+  );
+  const orderTotal = ceilMoney(subtotal + foodPlatformFee, currencyCode);
   // The wallet holds one currency and can only pay orders in it. An empty wallet
   // in another currency is fine: topping it up in the order's currency adopts it.
   const walletMatches = walletCurrency === currencyCode;
@@ -468,7 +575,7 @@ export default function CheckoutScreen() {
   );
 
   // Delegate direct-purchase flows (course / digital product) to the dedicated component
-  if (mode === 'course' || mode === 'product') return <DirectPurchase />;
+  if (mode === 'course' || mode === 'product' || mode === 'subscription') return <DirectPurchase />;
   // Catering / private chef booking deposits
   if (mode === 'catering_deposit' || mode === 'booking_deposit') return <DepositPurchase />;
 
@@ -481,23 +588,8 @@ export default function CheckoutScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Recover a failed order where payment already went through. We keep the tx_ref
-  // so support can recover — but we NEVER re-open FW automatically (the payment
-  // already completed; doing so risks creating a duplicate order).
-  useEffect(() => {
-    AsyncStorage.getItem('@pending_tx_ref').then(saved => {
-      if (saved && !txRef) {
-        // Clear the pending ref so it doesn't block future checkouts, then surface
-        // a support message to the user.
-        AsyncStorage.removeItem('@pending_tx_ref').catch(() => {});
-        setError(
-          `Your previous payment was received but your order wasn't confirmed. ` +
-          `WhatsApp us on ${SUPPORT_WHATSAPP} with reference: ${saved}`
-        );
-      }
-    }).catch(() => {});
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // A payment that went through without its order being placed is finished by
+  // PendingPurchaseRecovery (app root), not here.
 
   // Load wallet balance
   useEffect(() => {
@@ -550,10 +642,10 @@ export default function CheckoutScreen() {
 
   function confirmDeleteItem(itemId: string, title: string) {
     feedback.confirm({
-      title: 'Remove item',
-      message: `Remove "${title}" from your order?`,
-      confirmLabel: 'Remove',
-      cancelLabel: 'Keep',
+      title: t('checkout.remove_item_title'),
+      message: t('checkout.remove_item_body', { title }),
+      confirmLabel: t('checkout.remove'),
+      cancelLabel: t('checkout.keep'),
       danger: true,
       onConfirm: () => { removeItem(itemId); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); },
     });
@@ -563,6 +655,29 @@ export default function CheckoutScreen() {
     if (next > maxQty) return; // respect slot cap
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     updateQty(id, next);
+  }
+
+  // Everything POST /orders needs except the payment reference, captured when
+  // the customer pays so a recovery after an app restart places the same order.
+  function buildOrderPayload() {
+    const window = slotWindow(selectedSlotId);
+    return {
+      items: items.map(i => ({
+        menu_item_id: i.menuItemId,
+        quantity: i.qty,
+        selected_sides: i.selectedSides,
+        removed_sides: i.removedSides,
+      })),
+      delivery_address: deliveryType === 'delivery' ? (address || undefined) : 'PICKUP',
+      delivery_latitude:  deliveryType === 'delivery' ? deliveryLocation?.lat : undefined,
+      delivery_longitude: deliveryType === 'delivery' ? deliveryLocation?.lng : undefined,
+      delivery_fee_payment_method: deliveryType === 'delivery' ? deliveryFeeMethod : undefined,
+      customer_note: note || undefined,
+      allergen_acknowledged: items.some(i => i.allergenAcknowledged),
+      delivery_window_start: window.start,
+      delivery_window_end: window.end,
+      tip_amount: tipAmount > 0 ? tipAmount : undefined,
+    };
   }
 
   async function initiatePayment() {
@@ -579,17 +694,23 @@ export default function CheckoutScreen() {
         meta: { customer_id: user?.id, platform_fee: foodPlatformFee },
       });
       setTxRef(result.tx_ref);
-      await AsyncStorage.setItem('@pending_tx_ref', result.tx_ref).catch(() => {});
-
+      const pending: PendingPurchase = {
+        ref: result.tx_ref, kind: 'food', createdAt: Date.now(), expectedAmount: orderTotal,
+        payload: { ...buildOrderPayload(), payment_method: result.dev_mode ? 'dev_mode' : 'flutterwave' },
+      };
       if (result.dev_mode) {
-        await AsyncStorage.removeItem('@pending_tx_ref').catch(() => {});
-        await placeOrders(result.tx_ref, undefined, true);
+        await placeOrders(pending, { verify: false });
         return;
       }
+      // Remember the order before the gateway opens: if the app is closed
+      // after paying, PendingPurchaseRecovery still places it.
+      await addPending(pending);
+      markInFlight(result.tx_ref);
+      setPendingOrder(pending);
       setPaymentLink(result.provider === 'bachs' ? result.payment_link : null);
       setShowFW(true);
     } catch (e: any) {
-      setError(e.message ?? 'Payment could not be started. Try again.');
+      setError(e?.message ?? t('checkout.start_failed'));
     } finally {
       setPaying(false);
     }
@@ -597,7 +718,7 @@ export default function CheckoutScreen() {
 
   async function handlePayPress() {
     if (deliveryType === 'delivery' && !address.trim()) {
-      setError('Please enter or select a delivery address.');
+      setError(t('checkout.address_required'));
       return;
     }
     setError(null);
@@ -625,42 +746,24 @@ export default function CheckoutScreen() {
     }
   }
 
-  async function placeOrders(ref: string, transactionId?: string, devMode = false, method: 'flutterwave' | 'wallet' | 'dev_mode' = 'flutterwave') {
+  async function placeOrders(pending: PendingPurchase, opts: { verify: boolean; transactionId?: string }) {
+    setPaying(true);
     try {
-      if (!devMode && method !== 'wallet') {
-        await paymentsApi.verify({ tx_ref: ref, transaction_id: transactionId, expected_amount: orderTotal });
-      }
-      const selectedSlot = DELIVERY_SLOTS.find(s => s.id === selectedSlotId)?.label ?? selectedSlotId;
-      const { orders: placed } = await ordersApi.place({
-        items: items.map(i => ({
-          menu_item_id: i.menuItemId,
-          quantity: i.qty,
-          selected_sides: i.selectedSides,
-          removed_sides: i.removedSides,
-        })),
-        delivery_address: deliveryType === 'delivery' ? (address || undefined) : 'PICKUP',
-        delivery_latitude:  deliveryType === 'delivery' ? deliveryLocation?.lat : undefined,
-        delivery_longitude: deliveryType === 'delivery' ? deliveryLocation?.lng : undefined,
-        delivery_fee_payment_method: deliveryType === 'delivery' ? deliveryFeeMethod : undefined,
-        customer_note: note || undefined,
-        allergen_acknowledged: items.some(i => i.allergenAcknowledged),
-        payment_tx_ref: ref,
-        payment_method: devMode ? 'dev_mode' : method,
-        delivery_window_start: selectedSlot,
-        tip_amount: tipAmount > 0 ? tipAmount : undefined,
-      });
+      const { route } = await completePending(pending, opts);
+      setStuckOrder(null);
       clear();
-      await AsyncStorage.removeItem('@pending_tx_ref').catch(() => {});
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      const firstId = placed?.[0]?.id;
-      router.replace(firstId ? `/confirmation?orderId=${firstId}` : '/confirmation');
+      router.replace((route ?? '/confirmation') as any);
     } catch (e: any) {
-      // Payment was verified but order creation failed — keep tx_ref so support can recover
-      await AsyncStorage.setItem('@pending_tx_ref', ref).catch(() => {});
-      setError(
-        `Your payment was received but your order wasn't confirmed. ` +
-        `WhatsApp us on ${SUPPORT_WHATSAPP} with reference: ${ref}`
-      );
+      if (isUnpaidError(e)) {
+        setError(t('checkout.not_paid_body'));
+      } else {
+        // Paid, but the order wasn't recorded: never offer to pay again. Retry
+        // here, and PendingPurchaseRecovery retries on its own as well.
+        setStuckOrder(pending);
+      }
+    } finally {
+      setPaying(false);
     }
   }
 
@@ -669,9 +772,11 @@ export default function CheckoutScreen() {
       const data = JSON.parse(event.nativeEvent.data);
       if (data.status === 'successful' || data.event === 'payment.completed') {
         setShowFW(false);
-        if (txRef) placeOrders(txRef, data.transaction_id);
+        if (pendingOrder) placeOrders(pendingOrder, { verify: true, transactionId: data.transaction_id });
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowFW(false);
+        // Not necessarily unpaid (a transfer can settle later): recovery checks.
+        if (txRef) clearInFlight(txRef);
       }
     } catch {}
   }
@@ -683,9 +788,16 @@ export default function CheckoutScreen() {
     try {
       const { wallet_tx_ref, balance } = await walletApi.pay({ amount: orderTotal, currency: currencyCode });
       setWalletBalance(balance);
-      await placeOrders(wallet_tx_ref, undefined, false, 'wallet');
+      // The wallet is debited now; the order is placed next. Keep it so a
+      // failure in between is retried rather than losing the customer's money.
+      const pending: PendingPurchase = {
+        ref: wallet_tx_ref, kind: 'food', createdAt: Date.now(), skipVerify: true,
+        payload: { ...buildOrderPayload(), payment_method: 'wallet' },
+      };
+      await addPending(pending);
+      await placeOrders(pending, { verify: false });
     } catch (e: any) {
-      setError(e.error ?? 'Wallet payment failed. Try again.');
+      setError(e?.message ?? t('checkout.wallet_failed'));
     } finally {
       setProcessingWallet(false);
     }
@@ -703,19 +815,34 @@ export default function CheckoutScreen() {
       });
       setTopupTxRef(res.tx_ref);
       setTopupAmount(amount);
+      const pending: PendingPurchase = {
+        ref: res.tx_ref, kind: 'wallet_topup', createdAt: Date.now(),
+        payload: { amount, currency: currencyCode },
+      };
       if (res.dev_mode) {
-        const r = await walletApi.topup({ amount, currency: currencyCode, tx_ref: res.tx_ref });
-        setWalletBalance(r.balance);
-        setWalletCurrency(r.currency);
-        feedback.success('Wallet topped up!', `${fmtCurrency(amount, currencyCode)} added to your wallet`);
+        await finishTopup(pending, false);
         return;
       }
+      await addPending(pending);
+      markInFlight(res.tx_ref);
       setTopupPaymentLink(res.provider === 'bachs' ? res.payment_link : null);
       setShowTopup(true);
     } catch {
-      setError('Could not start top-up. Try again.');
+      setError(t('checkout.start_failed'));
     } finally {
       setPaying(false);
+    }
+  }
+
+  async function finishTopup(pending: PendingPurchase, verify: boolean) {
+    try {
+      const { data } = await completePending(pending, { verify });
+      setWalletBalance(data.balance);
+      setWalletCurrency(data.currency);
+      feedback.success(t('checkout.topped_up_title'), t('checkout.topped_up_body', { amount: fmtCurrency(pending.payload.amount, pending.payload.currency) }));
+    } catch (e: any) {
+      if (isUnpaidError(e)) feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+      else feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
     }
   }
 
@@ -725,18 +852,14 @@ export default function CheckoutScreen() {
       if (data.status === 'successful' || data.event === 'payment.completed') {
         setShowTopup(false);
         if (topupTxRef) {
-          // Confirm the charge settled first (a hosted checkout can return early).
-          paymentsApi.verify({ tx_ref: topupTxRef })
-            .then(() => walletApi.topup({ amount: topupAmount, currency: currencyCode, tx_ref: topupTxRef }))
-            .then(r => {
-              setWalletBalance(r.balance);
-              setWalletCurrency(r.currency);
-              feedback.success('Wallet topped up!', `${fmtCurrency(topupAmount, currencyCode)} added to your wallet`);
-            })
-            .catch(() => feedback.error('Top-up issue', 'Payment received but wallet not credited. Contact support.'));
+          finishTopup({
+            ref: topupTxRef, kind: 'wallet_topup', createdAt: Date.now(),
+            payload: { amount: topupAmount, currency: currencyCode },
+          }, true);
         }
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowTopup(false);
+        if (topupTxRef) clearInFlight(topupTxRef);
       }
     } catch {}
   }
@@ -1209,6 +1332,9 @@ window.onload=function(){FlutterwaveCheckout({
 
       {/* Pay CTA bar */}
       <SafeAreaView edges={['bottom']} style={styles.payBar}>
+        {stuckOrder ? (
+          <FinishingPurchase busy={paying} onRetry={() => placeOrders(stuckOrder, { verify: !stuckOrder.skipVerify })} />
+        ) : (<>
         <TouchableOpacity
           onPress={handlePayPress}
           style={[
@@ -1244,6 +1370,7 @@ window.onload=function(){FlutterwaveCheckout({
               ? t('checkout.cash_rider')
               : t('checkout.pickup_kitchen')}
         </Text>
+        </>)}
       </SafeAreaView>
 
       {/* Address picker modal */}

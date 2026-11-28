@@ -247,7 +247,7 @@ export default function SubscriptionTiersScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.tierName}>{tier.name}</Text>
                   <Text style={styles.tierPrice}>
-                    {fmtCurrency(tier.price, cookCurrency)} / {tier.billing_period}
+                    {fmtCurrency(Number(tier.price), cookCurrency)} / {tier.billing_period}
                   </Text>
                 </View>
                 <View style={[styles.activePill, { backgroundColor: tier.is_active ? C.successBg : C.cream }]}>

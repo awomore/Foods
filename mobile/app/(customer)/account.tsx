@@ -5,6 +5,9 @@ import {
 } from 'react-native';
 import GatewayWebView from '../../src/components/GatewayWebView';
 import { paymentsApi } from '../../src/api/payments';
+import {
+  addPending, completePending, markInFlight, clearInFlight, isUnpaidError, type PendingPurchase,
+} from '../../src/utils/pendingPurchases';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -167,7 +170,7 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
   // The server opens the charge, so it knows the reference and which rail
   // (inline Flutterwave form or a hosted checkout link) takes it.
   async function handlePay() {
-    if (!amount || amount < minTopup) { feedback.warn('Amount required', `Minimum top-up is ${fmt(minTopup)}.`); return; }
+    if (!amount || amount < minTopup) { feedback.warn(t('gifting.amount_required'), t('checkout.minimum_topup', { amount: fmt(minTopup) })); return; }
     setLoading(true);
     try {
       const res = await paymentsApi.initiate({
@@ -175,16 +178,22 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
         meta: { purpose: 'wallet_topup', user_id: user?.id },
       });
       setTxRef(res.tx_ref);
+      const pending: PendingPurchase = {
+        ref: res.tx_ref, kind: 'wallet_topup', createdAt: Date.now(), payload: { amount, currency: currencyCode },
+      };
       if (res.dev_mode) {
-        const r = await walletApi.topup({ amount, currency: currencyCode, tx_ref: res.tx_ref });
+        const { data: r } = await completePending(pending, { verify: false });
         onSuccess(r.balance, r.currency);
-        feedback.success('Wallet topped up!', `${fmt(amount)} added.`);
+        feedback.success(t('checkout.topped_up_title'), t('checkout.topped_up_body', { amount: fmt(amount) }));
         return;
       }
+      // Kept until credited, so a closed app still gets its money in the wallet.
+      await addPending(pending);
+      markInFlight(res.tx_ref);
       setPaymentLink(res.provider === 'bachs' ? res.payment_link : null);
       setShowFW(true);
     } catch (e: any) {
-      feedback.error('Top-up failed', e.error ?? e.message ?? 'Could not start the payment.');
+      feedback.error(t('checkout.payment_failed_title'), e?.message ?? t('checkout.start_failed'));
     } finally { setLoading(false); }
   }
 
@@ -193,17 +202,22 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
       const data = JSON.parse(event.nativeEvent.data);
       if (data.status === 'successful' || data.event === 'payment.completed') {
         setShowFW(false);
+        if (!txRef) return;
         setLoading(true);
         try {
-          await paymentsApi.verify({ tx_ref: txRef, transaction_id: data.transaction_id });
-          const r = await walletApi.topup({ amount: amount!, currency: currencyCode, tx_ref: txRef, flw_ref: data.transaction_id });
+          const { data: r } = await completePending(
+            { ref: txRef, kind: 'wallet_topup', createdAt: Date.now(), payload: { amount: amount!, currency: currencyCode, flw_ref: data.transaction_id } },
+            { transactionId: data.transaction_id },
+          );
           onSuccess(r.balance, r.currency);
-          feedback.success('Wallet topped up!', `${fmt(amount!)} added.`);
+          feedback.success(t('checkout.topped_up_title'), t('checkout.topped_up_body', { amount: fmt(amount!) }));
         } catch (e: any) {
-          feedback.error('Top-up failed', e.message ?? 'Please contact support.');
+          if (isUnpaidError(e)) feedback.error(t('checkout.not_paid_title'), t('checkout.not_paid_body'));
+          else feedback.warn(t('checkout.finishing_title'), t('checkout.finishing_body'));
         } finally { setLoading(false); }
       } else if (data.status === 'cancelled' || data.event === 'modal.closed') {
         setShowFW(false);
+        if (txRef) clearInFlight(txRef);
       }
     } catch {}
   }

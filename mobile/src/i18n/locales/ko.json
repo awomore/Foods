@@ -391,7 +391,30 @@
     "tip_skip": "Skip",
     "tip_5pct": "5%",
     "tip_10pct": "10%",
-    "tip_15pct": "15%"
+    "tip_15pct": "15%",
+    "enrolled_title": "수강 등록 완료",
+    "enrolled_body": "모든 레슨이 열렸어요.",
+    "purchase_done_title": "이제 내 것이에요",
+    "purchase_done_body": "다운로드할 준비가 됐어요.",
+    "deposit_done_title": "계약금 결제 완료",
+    "deposit_done_body": "계약금이 기록됐어요. 크리에이터가 연락드릴 거예요.",
+    "not_paid_title": "결제가 확인되지 않았어요",
+    "not_paid_body": "아직 결제를 확인하지 못했어요. 계좌에서 돈이 빠져나갔다면 자동으로 마무리해 드릴게요.",
+    "finishing_title": "결제가 완료됐어요",
+    "finishing_body": "구매를 마무리하는 중이에요. 다시 청구되지 않아요. 다시 시도를 누르거나 자동 처리를 기다려 주세요.",
+    "try_again": "다시 시도",
+    "start_failed": "결제를 시작할 수 없어요. 다시 시도해 주세요.",
+    "payment_failed_title": "결제 실패",
+    "address_required": "배달 주소를 입력하거나 선택하세요.",
+    "wallet_failed": "지갑 결제에 실패했어요. 다시 시도해 주세요.",
+    "topped_up_title": "지갑 충전 완료",
+    "topped_up_body": "지갑에 {{amount}}이(가) 추가됐어요.",
+    "remove_item_title": "항목을 삭제할까요?",
+    "remove_item_body": "주문에서 \"{{title}}\"을(를) 삭제할까요?",
+    "remove": "삭제",
+    "keep": "유지",
+    "minimum_topup": "최소 충전 금액은 {{amount}}이에요.",
+    "join_membership": "멤버십 가입"
   },
   "account": {
     "guest_title": "Your account",
@@ -1675,7 +1698,9 @@
     "tab_gift_cards": "기프트 카드",
     "tab_meal_plans": "식단 플랜",
     "tab_my_plans": "내 플랜",
-    "tab_redeem_code": "코드 사용"
+    "tab_redeem_code": "코드 사용",
+    "amount_required": "금액을 입력하세요",
+    "minimum_value": "기프트 카드 최소 금액은 {{amount}}이에요."
   },
   "booking_detail": {
     "status_enquiry": "예약금 결제 완료",
@@ -1866,7 +1891,10 @@
       "enrol_error": "강좌 등록에 실패했어요",
       "enrol_price": "{{price}}에 등록하기",
       "enrolled_body": "이제 이 강좌에 전체 접근 권한이 생겼어요.",
-      "lessons_done": "{{total}}개 중 {{done}}개 레슨 완료"
+      "lessons_done": "{{total}}개 중 {{done}}개 레슨 완료",
+      "owner_no_lessons": "수강생이 배울 수 있도록 레슨을 추가하세요. 강좌 편집을 누르세요.",
+      "locked_hint": "수강 등록하면 이 레슨이 열려요",
+      "edit_course": "강좌 편집"
     },
     "create": {
       "title_required": "제목을 입력하세요",
@@ -1889,7 +1917,27 @@
       "draft_saved_title": "임시저장 완료",
       "level_advanced": "고급",
       "level_intermediate": "중급",
-      "save_error": "강좌 저장에 실패했어요"
+      "save_error": "강좌 저장에 실패했어요",
+      "edit_title": "강좌 편집",
+      "saved_title": "변경 사항 저장됨",
+      "save_changes": "변경 사항 저장",
+      "upload_failed": "동영상을 올리지 못했어요",
+      "lesson_needs_title": "모든 레슨에 제목을 붙여 주세요.",
+      "publish_needs_lessons": "게시하기 전에 레슨을 하나 이상 추가하세요.",
+      "lessons_label": "레슨",
+      "lessons_hint": "각 레슨에 동영상이나 메모를 추가하세요. 한두 개를 무료 미리보기로 지정하면 구매 전에 체험할 수 있어요.",
+      "lesson_title_placeholder": "레슨 제목",
+      "lesson_desc_placeholder": "레슨 메모 (선택)",
+      "uploading_video": "동영상 업로드 중…",
+      "video_added": "동영상 추가됨",
+      "add_video": "동영상 추가",
+      "replace_video": "바꾸기",
+      "duration_placeholder": "분",
+      "free_preview": "무료 미리보기",
+      "move_up": "위로",
+      "move_down": "아래로",
+      "remove_lesson": "레슨 삭제",
+      "add_lesson": "레슨 추가"
     },
     "marketplace": {
       "sort_popular": "인기순",
@@ -2274,7 +2322,9 @@
       "share_to_sell_hint": "상품을 공유해서 첫 판매를 만들어보세요.",
       "anonymous": "익명",
       "free": "무료"
-    }
+    },
+    "file_not_ready": "크리에이터가 아직 파일을 올리지 않았어요. 곧 다시 확인해 주세요.",
+    "coming_soon": "곧 공개"
   },
   "user_profile": {
     "share_craving_with_price": "{{name}}님이 {{dish}}({{price}})를 찜했어요\n\nFOODSbyme에서 선물하거나 직접 주문해보세요\n{{link}}",
@@ -3213,5 +3263,34 @@
     "wallet_short": "지갑 잔액이 이 플랜에 부족합니다. 카드로 결제하거나 지갑을 충전하세요.",
     "you_earn": "수익 {{amount}}",
     "your_details": "내 정보"
+  },
+  "purchase_recovery": {
+    "legacy_title": "이전 결제를 확인해야 해요",
+    "stuck_title": "구매를 아직 마무리하는 중이에요",
+    "contact_support": "WhatsApp {{phone}}으로 참조번호 {{ref}}와 함께 연락 주시면 해결해 드릴게요.",
+    "done_title": "완료",
+    "done_food": "결제한 주문이 접수됐어요.",
+    "done_product": "구매한 항목은 보관함에 있어요.",
+    "done_course": "강좌에 수강 등록됐어요.",
+    "done_catering_deposit": "케이터링 계약금이 기록됐어요.",
+    "done_chef_deposit": "예약 계약금이 기록됐어요.",
+    "done_gift_card": "기프트 카드가 준비됐어요.",
+    "done_wallet_topup": "지갑 충전금이 들어왔어요.",
+    "done_subscription": "멤버십이 활성화되었어요."
+  },
+  "membership": {
+    "title": "멤버십",
+    "subtitle": "{{name}}님을 응원하고 멤버 혜택을 받으세요.",
+    "join": "{{price}}에 가입",
+    "join_free": "무료로 가입",
+    "per_monthly": "/ 월",
+    "per_quarterly": "/ 분기",
+    "per_yearly": "/ 년",
+    "active_until": "{{date}}까지 멤버",
+    "renew": "기간 한 번 더 추가",
+    "joined_title": "멤버가 되었어요",
+    "joined_body": "{{name}}님에게 알렸어요. 혜택은 크리에이터가 직접 드려요.",
+    "joined_body_short": "크리에이터에게 알렸어요. 혜택은 크리에이터가 직접 드려요.",
+    "error": "가입하지 못했어요. 다시 시도해 주세요."
   }
 }

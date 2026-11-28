@@ -4,6 +4,7 @@ const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { phoneKey } = require('../utils/phone');
 const { DEFAULT_CURRENCY, currencyForPhone, normalizeCurrency } = require('../utils/currency');
+const { countryForPhone } = require('../utils/countries');
 const { sendPushNotifications } = require('./stories');
 const { verifiedHandleFor, publicSocialStanding, liveUrl } = require('./socialVerify');
 
@@ -383,7 +384,8 @@ router.post('/onboard', authenticate, async (req, res) => {
           location, lga, admin_area, latitude, longitude, bio,
           bank_name, bank_code, bank_account_number, bank_account_name,
           instagram_handle, tiktok_handle, youtube_url, twitter_handle,
-          kitchen_photos, profile_video_url, verification_status, currency_code
+          kitchen_photos, profile_video_url, verification_status, currency_code,
+          country_code
         ) VALUES (
           ${req.user.id}, ${display_name}, ${username}, ${pronouns ?? 'she_her'},
           ${location ?? null}, ${lga ?? null}, ${admin_area ?? null},
@@ -391,7 +393,8 @@ router.post('/onboard', authenticate, async (req, res) => {
           ${bank_name ?? null}, ${bank_code ?? null}, ${bank_account_number ?? null}, ${bank_account_name ?? null},
           ${instagram_handle ?? null}, ${tiktok_handle ?? null}, ${youtube_url ?? null}, ${twitter_handle ?? null},
           ${kitchen_photos ?? []}::text[], ${profile_video_url ?? null},
-          'pending', ${newCookCurrency}
+          'pending', ${newCookCurrency},
+          ${countryForPhone(userRows[0]?.phone)}
         )
         RETURNING *
       `;

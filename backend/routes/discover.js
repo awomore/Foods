@@ -2,10 +2,15 @@ const express = require('express');
 const router = express.Router();
 const { sql } = require('../supabase/db');
 const { stripOwnerOnly } = require('../utils/cookPrivacy');
+const { optionalAuth } = require('../middleware/auth');
+const { resolveFeedScope, widen, publicScope } = require('../utils/feedScope');
 
 // ── GET /api/discover ───────────────────────────────────────────────────────
 // Full-text search across cooks + dishes. No auth required.
-router.get('/', async (req, res) => {
+// Without lat/lng, results stay in the viewer's country (?country=, else the
+// signed-in account's phone country) and widen to worldwide only when that
+// country has nothing: see utils/feedScope.js.
+router.get('/', optionalAuth, async (req, res) => {
   try {
     const {
       q = '',
@@ -23,10 +28,21 @@ router.get('/', async (req, res) => {
     } = req.query;
 
     const term = `%${q.toLowerCase()}%`;
-    const hasGeo = !!(lat && lng);
+    const hasGeo = Number.isFinite(parseFloat(lat)) && Number.isFinite(parseFloat(lng));
     const latN = hasGeo ? parseFloat(lat) : null;
     const lngN = hasGeo ? parseFloat(lng) : null;
-    const radKm = parseFloat(radius);
+    const radKm = parseFloat(radius) || 50;
+    let scope = resolveFeedScope(req, { hasGeo });
+
+    let { cooks, dishes } = await run(scope);
+    // Nothing in the viewer's country: widen to worldwide, and say so.
+    if (!cooks.length && !dishes.length && scope.type === 'country') {
+      scope = widen(scope);
+      ({ cooks, dishes } = await run(scope));
+    }
+
+    async function run(sc) {
+    const inCountry = sc.market.length > 0;
 
     // ── Search cooks ──────────────────────────────────────────────────────
     const cooks = await sql`
@@ -76,6 +92,7 @@ router.get('/', async (req, res) => {
             ) <= ${radKm}
           )
         )
+        AND (${!inCountry} OR cp.country_code::text = ANY(${sc.market}::text[]))
       ORDER BY COALESCE(csd.creator_score, 0) DESC
       LIMIT 20
     `;
@@ -142,6 +159,7 @@ router.get('/', async (req, res) => {
             ) <= ${radKm}
           )
         )
+        AND (${!inCountry} OR cp.country_code::text = ANY(${sc.market}::text[]))
       ORDER BY
         CASE WHEN ${effectiveSort} = 'rating' THEN cp.average_rating END DESC NULLS LAST,
         CASE WHEN ${effectiveSort} = 'distance' THEN ${hasGeo ? sql`
@@ -158,6 +176,8 @@ router.get('/', async (req, res) => {
         mi.created_at DESC
       LIMIT 40
     `;
+    return { cooks, dishes };
+    }
 
     // ── Health Kitchens (if health filter) ────────────────────────────────
     const healthKitchens = health === 'true' ? cooks.filter(c => c.is_health_kitchen) : [];
@@ -171,6 +191,7 @@ router.get('/', async (req, res) => {
       dishes,
       health_kitchens: healthKitchens,
       total: cooks.length + dishes.length,
+      scope: publicScope(scope),
     });
   } catch (err) {
     console.error('GET /discover:', err);

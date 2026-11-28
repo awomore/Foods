@@ -7,18 +7,23 @@ const { sql }          = require('../supabase/db');
 const ranking          = require('../services/ranking');
 const ig               = require('../services/interestGraph');
 const { stripOwnerOnly } = require('../utils/cookPrivacy');
+const { resolveFeedScope, widen, publicScope } = require('../utils/feedScope');
 
 // ── GET /api/feed/home ────────────────────────────────────────────────────────
 // Primary home feed. Works with or without auth; anonymous users get
 // a generic ranked feed without personalisation.
+//
+// Query: lat/lng (precise location: 80 km radius), else country (ISO-2: the
+// viewer's chosen content location or phone region). See utils/feedScope.js.
 router.get('/home', optionalAuth, async (req, res) => {
   try {
     const { lat, lng, limit = 30 } = req.query;
     const userId = req.user?.id ?? null;
-    const hasGeo = !!(lat && lng);
+    const hasGeo = Number.isFinite(parseFloat(lat)) && Number.isFinite(parseFloat(lng));
     const latN   = hasGeo ? parseFloat(lat) : null;
     const lngN   = hasGeo ? parseFloat(lng) : null;
-    const pageLimit = Math.min(parseInt(limit), 60);
+    const pageLimit = Math.min(parseInt(limit) || 30, 60);
+    let scope = resolveFeedScope(req, { hasGeo });
 
     // ── 1. Load user interest graph (authenticated only) ──────────────────
     let userGraph = null;
@@ -27,7 +32,16 @@ router.get('/home', optionalAuth, async (req, res) => {
     }
 
     // ── 2. Candidate generation — approved cooks with creator_score ───────
-    const candidates = await sql`
+    let candidates = await loadCandidates(scope);
+    // Nothing in the viewer's country yet: show the best worldwide, and say so.
+    if (!candidates.length && scope.type === 'country') {
+      scope = widen(scope);
+      candidates = await loadCandidates(scope);
+    }
+
+    async function loadCandidates(sc) {
+      const inCountry = sc.market.length > 0;
+      return sql`
       SELECT
         cp.*,
         u.full_name, u.avatar_url, u.country_code,
@@ -59,14 +73,16 @@ router.get('/home', optionalAuth, async (req, res) => {
             ) <= 80
           )
         )
+        AND (${!inCountry} OR cp.country_code::text = ANY(${sc.market}::text[]))
       ORDER BY COALESCE(csd.creator_score, 0) DESC
       LIMIT 200
     `;
+    }
 
     if (!candidates.length) {
       return res.json({
         for_you: [], live: [], trending: [], new_this_week: [], order_again: [],
-        weekly_menus: [], courses: [],
+        weekly_menus: [], courses: [], scope: publicScope(scope),
       });
     }
 
@@ -167,6 +183,7 @@ router.get('/home', optionalAuth, async (req, res) => {
         LEFT JOIN creator_score_dimensions csd ON csd.cook_id = wmp.cook_id
         WHERE wmp.is_published = true
           AND wmp.week_start_date >= date_trunc('week', CURRENT_DATE)
+          AND (${scope.type !== 'country'} OR cp.country_code::text = ANY(${scope.market}::text[]))
         ORDER BY csd.creator_score DESC NULLS LAST, wmp.updated_at DESC
         LIMIT 6
       `,
@@ -179,7 +196,9 @@ router.get('/home', optionalAuth, async (req, res) => {
         JOIN cook_profiles cp ON cp.id = c.cook_id
         LEFT JOIN creator_score_dimensions csd ON csd.cook_id = c.cook_id
         WHERE c.is_published = true
-        ORDER BY (
+        -- Courses can be taken anywhere, so none are hidden: the viewer's own
+        -- country's come first.
+        ORDER BY (cp.country_code::text = ANY(${scope.market}::text[])) DESC, (
           SELECT COUNT(*) FROM course_enrollments ce
           WHERE ce.course_id = c.id AND ce.enrolled_at >= NOW() - INTERVAL '90 days'
         ) DESC, csd.creator_score DESC NULLS LAST
@@ -200,6 +219,7 @@ router.get('/home', optionalAuth, async (req, res) => {
       order_again:  orderAgainCooks.map(stripHandles),
       weekly_menus: weeklyMenusRows,
       courses:      coursesRows,
+      scope:        publicScope(scope),
     });
   } catch (err) {
     console.error('GET /feed/home:', err);

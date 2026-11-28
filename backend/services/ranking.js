@@ -94,6 +94,7 @@ function applyAntiMonopoly(rankedList) {
     return true;
   });
 
+  const overflow = []; // over the per-cuisine cap: shown after everyone else
   let slot = 0;
   let mainIdx = 0;
   let ltIdx   = 0;
@@ -115,7 +116,10 @@ function applyAntiMonopoly(rankedList) {
       const cuisine = cook.cuisine_types?.[0] ?? 'other';
 
       if ((cookCount[cookId] ?? 0) >= 2) continue;
-      if ((cuisineCount[cuisine] ?? 0) >= 5) continue;
+      // Past five of one cuisine, a creator moves to the end rather than out of
+      // the feed: dropping them emptied small markets (a country whose eight
+      // creators all cook one cuisine, or set none, showed only five).
+      if ((cuisineCount[cuisine] ?? 0) >= 5) { overflow.push(cook); continue; }
 
       cookCount[cookId]    = (cookCount[cookId]   ?? 0) + 1;
       cuisineCount[cuisine] = (cuisineCount[cuisine] ?? 0) + 1;
@@ -130,6 +134,11 @@ function applyAntiMonopoly(rankedList) {
     }
   }
 
+  const shown = new Set(result.map(c => c.id));
+  for (const cook of overflow) {
+    if (result.length >= rankedList.length) break;
+    if (!shown.has(cook.id)) { result.push(cook); shown.add(cook.id); }
+  }
   return result;
 }
 

@@ -47,7 +47,7 @@ async function call(vu, method, path, body, { token = vu.token, step = path, exp
   try {
     const r = await fetch(BASE + path, {
       method,
-      headers: { 'content-type': 'application/json', 'accept-language': vu.locale, 'x-forwarded-for': vu.ip, ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      headers: { 'content-type': 'application/json', 'accept-language': vu.locale, 'x-forwarded-for': vu.ip, 'x-real-ip': vu.ip,...(token ? { authorization: `Bearer ${token}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       signal: AbortSignal.timeout(30000),
     });

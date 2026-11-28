@@ -115,7 +115,10 @@ router.get('/', async (req, res) => {
           p.id, COALESCE(p.title, LEFT(p.body, 60)) AS name,
           COALESCE(p.photo_urls[1], p.video_thumbnail) AS image,
           p.body AS description,
-          p.post_type, p.like_count, p.comment_count,
+          p.post_type,
+          -- cook_diary_posts has no counter columns; count like routes/diary.js does.
+          (SELECT COUNT(*) FROM likes WHERE target_type = 'diary_post' AND target_id = p.id)::int AS like_count,
+          (SELECT COUNT(*) FROM diary_comments WHERE post_id = p.id AND deleted_at IS NULL)::int AS comment_count,
           p.video_url, p.video_thumbnail,
           cp.display_name AS cook_name, cp.id AS cook_id, cp.profile_slug AS cook_slug,
           'post' AS entity_type,
@@ -237,19 +240,20 @@ router.get('/', async (req, res) => {
       `;
     }
 
-    // Autocomplete suggestions
+    // Autocomplete suggestions. Each branch of a UNION that has its own LIMIT
+    // must be parenthesised, or Postgres rejects the whole query.
     const suggestions = await sql`
-      SELECT display_name AS label, 'cook' AS type, profile_slug AS slug FROM cook_profiles
-      WHERE display_name ILIKE ${'%' + query + '%'} AND is_active = true LIMIT 3
+      (SELECT display_name AS label, 'cook' AS type, profile_slug AS slug FROM cook_profiles
+       WHERE display_name ILIKE ${'%' + query + '%'} AND is_active = true LIMIT 3)
       UNION ALL
-      SELECT title AS label, 'dish' AS type, slug FROM menu_items
-      WHERE is_active = true AND title ILIKE ${'%' + query + '%'} LIMIT 3
+      (SELECT title AS label, 'dish' AS type, slug FROM menu_items
+       WHERE is_active = true AND title ILIKE ${'%' + query + '%'} LIMIT 3)
       UNION ALL
-      SELECT title AS label, 'course' AS type, slug FROM courses
-      WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2
+      (SELECT title AS label, 'course' AS type, slug FROM courses
+       WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2)
       UNION ALL
-      SELECT title AS label, 'product' AS type, slug FROM digital_products
-      WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2
+      (SELECT title AS label, 'product' AS type, slug FROM digital_products
+       WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2)
       LIMIT 10
     `;
 
@@ -268,17 +272,17 @@ router.get('/autocomplete', async (req, res) => {
 
     const query = q.trim();
     const suggestions = await sql`
-      SELECT display_name AS label, 'cook' AS type, id, profile_slug AS slug, avatar_url AS image
-      FROM cook_profiles
-      WHERE verification_status = 'approved' AND display_name ILIKE ${'%' + query + '%'} LIMIT 4
+      (SELECT display_name AS label, 'cook' AS type, id, profile_slug AS slug, avatar_url AS image
+       FROM cook_profiles
+       WHERE verification_status = 'approved' AND display_name ILIKE ${'%' + query + '%'} LIMIT 4)
       UNION ALL
-      SELECT title AS label, 'dish' AS type, id, slug, photos[1] AS image
-      FROM menu_items
-      WHERE is_active = true AND title ILIKE ${'%' + query + '%'} LIMIT 4
+      (SELECT title AS label, 'dish' AS type, id, slug, photos[1] AS image
+       FROM menu_items
+       WHERE is_active = true AND title ILIKE ${'%' + query + '%'} LIMIT 4)
       UNION ALL
-      SELECT title AS label, 'course' AS type, id, slug, cover_image AS image
-      FROM courses
-      WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2
+      (SELECT title AS label, 'course' AS type, id, slug, cover_image AS image
+       FROM courses
+       WHERE is_published = true AND title ILIKE ${'%' + query + '%'} LIMIT 2)
       LIMIT 10
     `;
     res.json({ suggestions });

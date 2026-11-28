@@ -91,10 +91,10 @@ router.get('/my/upcoming', authenticate, async (req, res) => {
     const cooks = await sql`SELECT id FROM cook_profiles WHERE user_id = ${req.user.id}`;
     if (!cooks.length) return res.json({ slots: [] });
 
-    const days = parseInt(req.query.days ?? '60', 10);
+    const days = Math.min(Math.max(parseInt(req.query.days ?? "60", 10) || 60, 1), 366);
     const slots = await sql`
       SELECT * FROM chef_availability
-      WHERE cook_id = ${cooks[0].id} AND date >= CURRENT_DATE AND date <= CURRENT_DATE + ${days}
+      WHERE cook_id = ${cooks[0].id} AND date >= CURRENT_DATE AND date <= CURRENT_DATE + ${days}::int
       ORDER BY date ASC
     `;
     res.json({ slots });

@@ -86,6 +86,33 @@ router.get('/', authenticate, async (req, res) => {
   }
 });
 
+// Declared before /:id: Express matches in order, and /:id would take "marketplace" as an id.
+// ── GET /api/catering/marketplace — open briefs with no assigned cook (public for cooks) ─
+router.get('/marketplace', authenticate, async (req, res) => {
+  try {
+    const { event_type, limit = 20, offset = 0 } = req.query;
+
+    const rows = await sql`
+      SELECT
+        ce.*,
+        u.full_name     AS customer_name,
+        u.avatar_url    AS customer_avatar,
+        (SELECT COUNT(*)::int FROM catering_bids cb WHERE cb.event_id = ce.id) AS bid_count
+      FROM catering_events ce
+      JOIN users u ON u.id = ce.customer_id
+      WHERE ce.cook_id IS NULL
+        AND ce.status = 'enquiry'
+        AND ce.event_date >= CURRENT_DATE
+        AND (${event_type ?? null}::text IS NULL OR ce.event_type = ${event_type ?? null})
+      ORDER BY ce.event_date ASC
+      LIMIT ${Math.min(parseInt(limit), 50)} OFFSET ${parseInt(offset)}
+    `;
+    res.json({ briefs: rows });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch marketplace briefs' });
+  }
+});
+
 // ── GET /api/catering/:id ────────────────────────────────────────────────────
 router.get('/:id', authenticate, async (req, res) => {
   try {
@@ -270,32 +297,6 @@ router.patch('/:id/timeline', authenticate, async (req, res) => {
     res.json({ event: updated });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update timeline' });
-  }
-});
-
-// ── GET /api/catering/marketplace — open briefs with no assigned cook (public for cooks) ─
-router.get('/marketplace', authenticate, async (req, res) => {
-  try {
-    const { event_type, limit = 20, offset = 0 } = req.query;
-
-    const rows = await sql`
-      SELECT
-        ce.*,
-        u.full_name     AS customer_name,
-        u.avatar_url    AS customer_avatar,
-        (SELECT COUNT(*)::int FROM catering_bids cb WHERE cb.event_id = ce.id) AS bid_count
-      FROM catering_events ce
-      JOIN users u ON u.id = ce.customer_id
-      WHERE ce.cook_id IS NULL
-        AND ce.status = 'enquiry'
-        AND ce.event_date >= CURRENT_DATE
-        AND (${event_type ?? null}::text IS NULL OR ce.event_type = ${event_type ?? null})
-      ORDER BY ce.event_date ASC
-      LIMIT ${Math.min(parseInt(limit), 50)} OFFSET ${parseInt(offset)}
-    `;
-    res.json({ briefs: rows });
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch marketplace briefs' });
   }
 });
 

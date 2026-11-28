@@ -11,7 +11,7 @@ const jwt = require('jsonwebtoken');
 const { sql } = require('../../supabase/db');
 const { cancelWentDarkOrders, cancelUnconfirmedRealtime } = require('../../services/orderTimeouts');
 
-const BASE = 'http://localhost:5055', SECRET = process.env.JWT_SECRET;
+const BASE = process.env.STRESS_BASE ?? 'http://localhost:5055', SECRET = process.env.JWT_SECRET;
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok: ok ? 'PASS' : 'FAIL', detail });
 const H = (t, ip) => ({ 'content-type': 'application/json', authorization: `Bearer ${t}`, 'x-forwarded-for': ip });

@@ -1,0 +1,72 @@
+diff --git a/node_modules/postgres/cjs/src/connection.js b/node_modules/postgres/cjs/src/connection.js
+index 07f6716..4826068 100644
+--- a/node_modules/postgres/cjs/src/connection.js
++++ b/node_modules/postgres/cjs/src/connection.js
+@@ -170,11 +170,21 @@ function Connection(options, queues = {}, { onopen = noop, onend = noop, onclose
+         : (query = q, query.active = true)
+ 
+       build(q)
+-      return write(toBuffer(q))
++      const more = write(toBuffer(q))
+         && !q.describeFirst
+         && !q.cursorFn
+         && sent.length < max_pipeline
+-        && (!q.options.onexecute || q.options.onexecute(connection))
++      // FOODSbyme patch: sql.begin() reserves its connection through
++      // onexecute. Upstream only called it when the write was not
++      // backpressured and the pipeline had room, so under load the BEGIN went
++      // out on a connection that stayed in the pool: begin() failed with
++      // UNSAFE_TRANSACTION and other callers' queries ran inside the orphaned
++      // transaction. Always reserve, and pipeline nothing behind a BEGIN.
++      if (q.options.onexecute) {
++        q.options.onexecute(connection)
++        return false
++      }
++      return more
+     } catch (error) {
+       sent.length === 0 && write(Sync)
+       errored(error)
+@@ -295,7 +305,9 @@ function Connection(options, queues = {}, { onopen = noop, onend = noop, onclose
+ 
+   /* c8 ignore next 3 */
+   function drain() {
+-    !query && onopen(connection)
++    // FOODSbyme patch: a reserved (in-transaction) connection must not pull
++    // queued pool queries when its socket drains.
++    !query && !connection.reserved && onopen(connection)
+   }
+ 
+   function data(x) {
+diff --git a/node_modules/postgres/cjs/src/index.js b/node_modules/postgres/cjs/src/index.js
+index f09c61c..8dd2f35 100644
+--- a/node_modules/postgres/cjs/src/index.js
++++ b/node_modules/postgres/cjs/src/index.js
+@@ -342,9 +342,14 @@ function Postgres(a, b) {
+   }
+ 
+   function go(c, query) {
+-    return c.execute(query)
+-      ? move(c, busy)
+-      : move(c, full)
++    const more = c.execute(query)
++    // FOODSbyme patch: a BEGIN just reserved this connection; moving it to
++    // busy would hand it back to the pool mid-transaction.
++    return c.reserved
++      ? c
++      : more
++        ? move(c, busy)
++        : move(c, full)
+   }
+ 
+   function cancel(query) {
+@@ -411,6 +416,10 @@ function Postgres(a, b) {
+         return query.reserve(c)
+ 
+       ready = c.execute(query)
++      // FOODSbyme patch: stop at a BEGIN; the rest of the queue must not be
++      // pipelined into its transaction.
++      if (c.reserved)
++        return c
+     }
+ 
+     ready

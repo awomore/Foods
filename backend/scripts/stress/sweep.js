@@ -8,7 +8,7 @@ const path = require('path');
 const postgres = require('postgres');
 const jwt = require('jsonwebtoken');
 
-const BASE = 'http://localhost:5055';
+const BASE = process.env.STRESS_BASE ?? 'http://localhost:5055';
 const SECRET = 'stress-test-secret-not-for-production';
 const sql = postgres(process.env.STRESS_DATABASE_URL ?? 'postgres://postgres@localhost:5544/foods_stress', { max: 2, onnotice: () => {} });
 const server = fs.readFileSync(path.join(__dirname, '../../server.js'), 'utf8');

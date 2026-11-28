@@ -21,6 +21,7 @@ import { followsApi } from '../../src/api/follows';
 import { ordersApi, type Order } from '../../src/api/orders';
 import { cravingsApi } from '../../src/api/cravings';
 import { homeFeedApi } from '../../src/api/feed';
+import { countryName, onContentCountryChange, type ContentScope } from '../../src/utils/contentCountry';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, Shadow, FontSize } from '../../src/constants/theme';
 import Wordmark from '../../src/components/ui/Wordmark';
@@ -98,12 +99,13 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [scope, setScope] = useState<ContentScope | null>(null);
   const [showNotifRationale, setShowNotifRationale] = useState(false);
   const [activeSection, setActiveSection] = useState<DiscoverySection>('for_you');
   const [showAllSections, setShowAllSections] = useState(false);
   const [recentOrderItems, setRecentOrderItems] = useState<Order[]>([]);
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const SECTION_LABELS = useMemo(() => getSectionLabels(t), [t]);
   const firstName = user?.full_name?.split(' ')[0] ?? 'there';
   const hour = new Date().getHours();
@@ -135,6 +137,7 @@ export default function HomeScreen() {
       setOrderAgainServer(feedRes.order_again ?? []);
       setWeeklyMenus(feedRes.weekly_menus ?? []);
       setCourses(feedRes.courses ?? []);
+      setScope(feedRes.scope ?? null);
       // Keep allCooks for sections still driven by the old /api/cooks endpoint
       setAllCooks(feedRes.for_you ?? []);
 
@@ -181,6 +184,9 @@ export default function HomeScreen() {
       });
     });
   }, [loading]);
+
+  // Content location changed in Account: reload in the new country.
+  useEffect(() => onContentCountryChange(() => { load(coords); }), [coords, load]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -321,6 +327,25 @@ export default function HomeScreen() {
                 {greeting}, <Text style={{ color: C.spiceText }}>{firstName}</Text>.
               </Text>
               <Text style={styles.greetSub}>{t('home.tagline')}</Text>
+              {scope && scope.type !== 'nearby' && (
+                <TouchableOpacity
+                  onPress={() => router.push('/content-location' as any)}
+                  activeOpacity={0.7}
+                  style={styles.scopeRow}
+                  accessibilityRole="button"
+                >
+                  <Ionicons name="globe-outline" size={13} color={C.bodySoft} />
+                  <Text style={[styles.scopeText, { color: C.bodySoft }]} numberOfLines={2}>
+                    {scope.type === 'country'
+                      ? t('content_location.showing_in', { country: countryName(scope.country, i18n.language) })
+                      : scope.country
+                        ? t('content_location.none_in', { country: countryName(scope.country, i18n.language) })
+                        : t('content_location.showing_worldwide')}
+                    {'  '}
+                    <Text style={{ color: C.spiceText }}>{t('content_location.change')}</Text>
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
             <TouchableOpacity
               style={styles.searchPrompt}
@@ -939,6 +964,8 @@ function makeStyles(C: AppColors) {
     headerRight: { flexDirection: 'row', gap: 8 },
     iconBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.bgCook, borderWidth: 0.5, borderColor: C.borderWarm, alignItems: 'center', justifyContent: 'center' },
     greeting: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md, paddingBottom: Spacing.sm },
+    scopeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, alignSelf: 'flex-start' },
+    scopeText: { fontFamily: Fonts.sans, fontSize: 12, flexShrink: 1 },
     greetTitle: { fontFamily: Fonts.serif, fontSize: 24, color: C.textInk, lineHeight: 30 },
     greetSub: { fontFamily: Fonts.sans, fontSize: 14, color: C.bodySoft, marginTop: 4, lineHeight: 20 },
     searchPrompt: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: Spacing.lg, marginBottom: Spacing.sm, backgroundColor: C.bgCook, borderRadius: Radius.full, paddingHorizontal: 16, paddingVertical: 11, borderWidth: 0.5, borderColor: C.borderWarm },

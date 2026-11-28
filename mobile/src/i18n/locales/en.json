@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} has been told. Your perks come straight from them.",
     "joined_body_short": "The creator has been told. Your perks come straight from them.",
     "error": "Couldn't join. Try again."
+  },
+  "content_location": {
+    "title": "Content location",
+    "intro": "When you don't share your exact location, we show kitchens from this country.",
+    "search": "Search countries",
+    "automatic": "Automatic",
+    "automatic_sub": "Follows this phone's region ({{country}})",
+    "showing_in": "Showing kitchens in {{country}}.",
+    "none_in": "No kitchens in {{country}} yet. Showing kitchens worldwide.",
+    "showing_worldwide": "Showing kitchens worldwide.",
+    "change": "Change"
   }
 }

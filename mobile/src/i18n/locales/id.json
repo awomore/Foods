@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} sudah diberi tahu. Keuntunganmu langsung dari mereka.",
     "joined_body_short": "Kreator sudah diberi tahu. Keuntunganmu langsung dari mereka.",
     "error": "Gagal bergabung. Coba lagi."
+  },
+  "content_location": {
+    "title": "Lokasi konten",
+    "intro": "Jika Anda tidak membagikan lokasi tepat, kami menampilkan dapur dari negara ini.",
+    "search": "Cari negara",
+    "automatic": "Otomatis",
+    "automatic_sub": "Mengikuti wilayah ponsel ini ({{country}})",
+    "showing_in": "Menampilkan dapur di {{country}}.",
+    "none_in": "Belum ada dapur di {{country}}. Menampilkan dapur dari seluruh dunia.",
+    "showing_worldwide": "Menampilkan dapur dari seluruh dunia.",
+    "change": "Ubah"
   }
 }

@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}}님에게 알렸어요. 혜택은 크리에이터가 직접 드려요.",
     "joined_body_short": "크리에이터에게 알렸어요. 혜택은 크리에이터가 직접 드려요.",
     "error": "가입하지 못했어요. 다시 시도해 주세요."
+  },
+  "content_location": {
+    "title": "콘텐츠 위치",
+    "intro": "정확한 위치를 공유하지 않으면 이 국가의 주방을 보여드려요.",
+    "search": "국가 검색",
+    "automatic": "자동",
+    "automatic_sub": "이 휴대폰의 지역을 따름 ({{country}})",
+    "showing_in": "{{country}}의 주방을 보여드리고 있어요.",
+    "none_in": "{{country}}에는 아직 주방이 없어요. 전 세계 주방을 보여드리고 있어요.",
+    "showing_worldwide": "전 세계 주방을 보여드리고 있어요.",
+    "change": "변경"
   }
 }

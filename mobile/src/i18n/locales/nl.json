@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} is op de hoogte. Je voordelen komen rechtstreeks van hen.",
     "joined_body_short": "De maker is op de hoogte. Je voordelen komen rechtstreeks van hen.",
     "error": "Lid worden is mislukt. Probeer het opnieuw."
+  },
+  "content_location": {
+    "title": "Inhoudslocatie",
+    "intro": "Als je je exacte locatie niet deelt, tonen we keukens uit dit land.",
+    "search": "Landen zoeken",
+    "automatic": "Automatisch",
+    "automatic_sub": "Volgt de regio van deze telefoon ({{country}})",
+    "showing_in": "Keukens in {{country}}.",
+    "none_in": "Nog geen keukens in {{country}}. We tonen keukens wereldwijd.",
+    "showing_worldwide": "Keukens wereldwijd.",
+    "change": "Wijzigen"
   }
 }

@@ -2,6 +2,7 @@ import { api } from './client';
 import type { CookCard } from './cooks';
 import type { Course } from './courses';
 import type { WeeklyMenu } from './weeklyMenus';
+import { contentCountryParam, type ContentScope } from '../utils/contentCountry';
 
 export type PostType = 'dish_reveal' | 'kitchen_story' | 'behind_the_scenes' | 'flash_sale' | 'weekly_menu';
 
@@ -15,17 +16,22 @@ export interface HomeFeedResponse {
   order_again:   CookCard[];
   weekly_menus:  WeeklyMenu[];
   courses:       Course[];
+  /** Where the creators came from: nearby (GPS), a country, or worldwide. */
+  scope?:        ContentScope;
 }
 
 export type SignalEntityType = 'cook' | 'dish' | 'story' | 'post' | 'course';
 export type SignalType = 'profile_view' | 'story_complete' | 'story_skip' | 'card_skip' | 'craving_submit';
 
 export const homeFeedApi = {
-  get: (params?: { lat?: number; lng?: number; limit?: number }) => {
+  get: async (params?: { lat?: number; lng?: number; limit?: number }) => {
     const q = new URLSearchParams();
     if (params?.lat  != null) q.set('lat',   String(params.lat));
     if (params?.lng  != null) q.set('lng',   String(params.lng));
     if (params?.limit != null) q.set('limit', String(params.limit));
+    // Used by the server only when there is no lat/lng.
+    const country = await contentCountryParam();
+    if (country) q.set('country', country);
     return api.get<HomeFeedResponse>(`/feed/home?${q}`);
   },
 

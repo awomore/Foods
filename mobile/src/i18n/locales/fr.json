@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} a été prévenu. Vos avantages viennent directement de lui ou d’elle.",
     "joined_body_short": "Le créateur a été prévenu. Vos avantages viennent directement de lui ou d’elle.",
     "error": "Adhésion impossible. Réessayez."
+  },
+  "content_location": {
+    "title": "Lieu du contenu",
+    "intro": "Si vous ne partagez pas votre position exacte, nous affichons les cuisines de ce pays.",
+    "search": "Rechercher un pays",
+    "automatic": "Automatique",
+    "automatic_sub": "Suit la région de ce téléphone ({{country}})",
+    "showing_in": "Cuisines en {{country}}.",
+    "none_in": "Pas encore de cuisine en {{country}}. Cuisines du monde entier.",
+    "showing_worldwide": "Cuisines du monde entier.",
+    "change": "Modifier"
   }
 }

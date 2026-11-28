@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} bilgilendirildi. Ayrıcalıkların doğrudan ondan gelecek.",
     "joined_body_short": "Üretici bilgilendirildi. Ayrıcalıkların doğrudan ondan gelecek.",
     "error": "Katılınamadı. Tekrar dene."
+  },
+  "content_location": {
+    "title": "İçerik konumu",
+    "intro": "Tam konumunu paylaşmadığında sana bu ülkedeki mutfakları gösteririz.",
+    "search": "Ülke ara",
+    "automatic": "Otomatik",
+    "automatic_sub": "Bu telefonun bölgesini izler ({{country}})",
+    "showing_in": "{{country}} mutfakları gösteriliyor.",
+    "none_in": "{{country}} için henüz mutfak yok. Dünyanın dört bir yanından mutfaklar gösteriliyor.",
+    "showing_worldwide": "Dünyanın dört bir yanından mutfaklar gösteriliyor.",
+    "change": "Değiştir"
   }
 }

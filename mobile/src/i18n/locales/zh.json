@@ -3296,5 +3296,16 @@
     "joined_body": "已通知{{name}}，福利将由创作者直接提供。",
     "joined_body_short": "已通知创作者，福利将由创作者直接提供。",
     "error": "加入失败，请重试。"
+  },
+  "content_location": {
+    "title": "内容地区",
+    "intro": "如果你没有分享精确位置，我们会显示这个国家的厨房。",
+    "search": "搜索国家",
+    "automatic": "自动",
+    "automatic_sub": "跟随这部手机的地区（{{country}}）",
+    "showing_in": "正在显示{{country}}的厨房。",
+    "none_in": "{{country}}还没有厨房，正在显示全球的厨房。",
+    "showing_worldwide": "正在显示全球的厨房。",
+    "change": "更改"
   }
 }

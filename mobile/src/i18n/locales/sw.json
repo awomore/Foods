@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} amearifiwa. Manufaa yako yatatoka kwake moja kwa moja.",
     "joined_body_short": "Mtayarishaji amearifiwa. Manufaa yako yatatoka kwake moja kwa moja.",
     "error": "Imeshindwa kujiunga. Jaribu tena."
+  },
+  "content_location": {
+    "title": "Eneo la maudhui",
+    "intro": "Usiposhiriki eneo lako halisi, tunaonyesha jikoni za nchi hii.",
+    "search": "Tafuta nchi",
+    "automatic": "Kiotomatiki",
+    "automatic_sub": "Inafuata eneo la simu hii ({{country}})",
+    "showing_in": "Tunaonyesha jikoni za {{country}}.",
+    "none_in": "Bado hakuna jikoni {{country}}. Tunaonyesha jikoni za duniani kote.",
+    "showing_worldwide": "Tunaonyesha jikoni za duniani kote.",
+    "change": "Badilisha"
   }
 }

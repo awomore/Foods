@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} đã được thông báo. Đặc quyền sẽ do họ trực tiếp gửi đến bạn.",
     "joined_body_short": "Nhà sáng tạo đã được thông báo. Đặc quyền sẽ do họ trực tiếp gửi đến bạn.",
     "error": "Không tham gia được. Hãy thử lại."
+  },
+  "content_location": {
+    "title": "Vị trí nội dung",
+    "intro": "Khi bạn không chia sẻ vị trí chính xác, chúng tôi hiển thị các bếp ở quốc gia này.",
+    "search": "Tìm quốc gia",
+    "automatic": "Tự động",
+    "automatic_sub": "Theo khu vực của điện thoại này ({{country}})",
+    "showing_in": "Đang hiển thị các bếp ở {{country}}.",
+    "none_in": "Chưa có bếp nào ở {{country}}. Đang hiển thị các bếp trên toàn thế giới.",
+    "showing_worldwide": "Đang hiển thị các bếp trên toàn thế giới.",
+    "change": "Thay đổi"
   }
 }

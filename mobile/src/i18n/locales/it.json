@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} è stato avvisato. I vantaggi arrivano direttamente da lui o lei.",
     "joined_body_short": "Il creator è stato avvisato. I vantaggi arrivano direttamente da lui o lei.",
     "error": "Impossibile abbonarsi. Riprova."
+  },
+  "content_location": {
+    "title": "Posizione dei contenuti",
+    "intro": "Se non condividi la tua posizione esatta, ti mostriamo cucine di questo paese.",
+    "search": "Cerca paesi",
+    "automatic": "Automatica",
+    "automatic_sub": "Segue la regione di questo telefono ({{country}})",
+    "showing_in": "Cucine in {{country}}.",
+    "none_in": "Ancora nessuna cucina in {{country}}. Ti mostriamo cucine da tutto il mondo.",
+    "showing_worldwide": "Cucine da tutto il mondo.",
+    "change": "Cambia"
   }
 }

@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} wurde benachrichtigt. Deine Vorteile kommen direkt von dort.",
     "joined_body_short": "Der Creator wurde benachrichtigt. Deine Vorteile kommen direkt von dort.",
     "error": "Beitritt fehlgeschlagen. Versuche es erneut."
+  },
+  "content_location": {
+    "title": "Inhaltsstandort",
+    "intro": "Wenn du deinen genauen Standort nicht teilst, zeigen wir Küchen aus diesem Land.",
+    "search": "Länder suchen",
+    "automatic": "Automatisch",
+    "automatic_sub": "Folgt der Region dieses Telefons ({{country}})",
+    "showing_in": "Küchen in {{country}}.",
+    "none_in": "Noch keine Küchen in {{country}}. Wir zeigen Küchen weltweit.",
+    "showing_worldwide": "Küchen weltweit.",
+    "change": "Ändern"
   }
 }

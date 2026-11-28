@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}}に通知しました。特典はクリエイターから直接届きます。",
     "joined_body_short": "クリエイターに通知しました。特典はクリエイターから直接届きます。",
     "error": "参加できませんでした。もう一度お試しください。"
+  },
+  "content_location": {
+    "title": "コンテンツの地域",
+    "intro": "正確な位置情報を共有していない場合、この国のキッチンを表示します。",
+    "search": "国を検索",
+    "automatic": "自動",
+    "automatic_sub": "この端末の地域に合わせる（{{country}}）",
+    "showing_in": "{{country}}のキッチンを表示中。",
+    "none_in": "{{country}}にはまだキッチンがありません。世界中のキッチンを表示中。",
+    "showing_worldwide": "世界中のキッチンを表示中。",
+    "change": "変更"
   }
 }

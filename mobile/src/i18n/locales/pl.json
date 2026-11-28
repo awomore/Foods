@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} już wie. Korzyści otrzymasz bezpośrednio od twórcy.",
     "joined_body_short": "Twórca już wie. Korzyści otrzymasz bezpośrednio od niego.",
     "error": "Nie udało się dołączyć. Spróbuj ponownie."
+  },
+  "content_location": {
+    "title": "Lokalizacja treści",
+    "intro": "Gdy nie udostępniasz dokładnej lokalizacji, pokazujemy kuchnie z tego kraju.",
+    "search": "Szukaj krajów",
+    "automatic": "Automatycznie",
+    "automatic_sub": "Według regionu tego telefonu ({{country}})",
+    "showing_in": "Kuchnie w kraju: {{country}}.",
+    "none_in": "Brak jeszcze kuchni w kraju: {{country}}. Pokazujemy kuchnie z całego świata.",
+    "showing_worldwide": "Kuchnie z całego świata.",
+    "change": "Zmień"
   }
 }

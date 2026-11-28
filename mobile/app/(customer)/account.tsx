@@ -35,6 +35,7 @@ import { useCurrency } from '../../src/context/CurrencyContext';
 import { currencyByCode, type CurrencyInfo } from '../../src/utils/currency';
 import { SUPPORTED_LANGS } from '../../src/i18n/setup';
 import { SUPPORT_WHATSAPP_URL } from '../../src/constants/contact';
+import { countryName, getChosenContentCountry, onContentCountryChange } from '../../src/utils/contentCountry';
 
 type ProfileTab = 'activity' | 'settings';
 
@@ -356,6 +357,12 @@ export default function AccountScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
+  const [contentCountry, setContentCountryState] = useState<string | null>(null);
+  useEffect(() => {
+    const read = () => { getChosenContentCountry().then(setContentCountryState); };
+    read();
+    return onContentCountryChange(read);
+  }, []);
 
   const addrStorageKey = `@addresses_v2_${user?.id}`;
   const addrDefaultKey = `@default_addr_idx_${user?.id}`;
@@ -784,6 +791,8 @@ export default function AccountScreen() {
                 <SettingsRow C={C} icon="notifications-outline" label={t('notifications.title')} onPress={() => router.push('/(customer)/notifications' as any)} />
                 <View style={S.divider} />
                 <SettingsRow C={C} icon="language-outline" label={t('account.language')} value={SUPPORTED_LANGS[i18n.language]?.nativeLabel ?? SUPPORTED_LANGS[i18n.language]?.label ?? 'English'} onPress={() => setShowLanguageModal(true)} />
+                <View style={S.divider} />
+                <SettingsRow C={C} icon="globe-outline" label={t('content_location.title')} value={contentCountry ? countryName(contentCountry, i18n.language) : t('content_location.automatic')} onPress={() => router.push('/content-location' as any)} />
               </View>
             </View>
 

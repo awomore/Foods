@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} a fost anunțat. Beneficiile vin direct de la el sau ea.",
     "joined_body_short": "Creatorul a fost anunțat. Beneficiile vin direct de la el sau ea.",
     "error": "Nu te-ai putut alătura. Încearcă din nou."
+  },
+  "content_location": {
+    "title": "Locația conținutului",
+    "intro": "Când nu îți partajezi locația exactă, îți arătăm bucătării din această țară.",
+    "search": "Caută țări",
+    "automatic": "Automat",
+    "automatic_sub": "Urmează regiunea acestui telefon ({{country}})",
+    "showing_in": "Bucătării din {{country}}.",
+    "none_in": "Încă nu există bucătării în {{country}}. Îți arătăm bucătării din toată lumea.",
+    "showing_worldwide": "Bucătării din toată lumea.",
+    "change": "Schimbă"
   }
 }

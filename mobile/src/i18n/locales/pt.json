@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} foi avisado. Suas vantagens vêm diretamente dele ou dela.",
     "joined_body_short": "O criador foi avisado. Suas vantagens vêm diretamente dele ou dela.",
     "error": "Não foi possível assinar. Tente novamente."
+  },
+  "content_location": {
+    "title": "Local do conteúdo",
+    "intro": "Quando você não compartilha sua localização exata, mostramos cozinhas deste país.",
+    "search": "Pesquisar países",
+    "automatic": "Automático",
+    "automatic_sub": "Segue a região deste telefone ({{country}})",
+    "showing_in": "Mostrando cozinhas em {{country}}.",
+    "none_in": "Ainda não há cozinhas em {{country}}. Mostrando cozinhas do mundo todo.",
+    "showing_worldwide": "Mostrando cozinhas do mundo todo.",
+    "change": "Alterar"
   }
 }

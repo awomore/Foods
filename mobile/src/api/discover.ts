@@ -1,8 +1,9 @@
 import { api } from './client';
 import type { CookCard, MenuItem } from './cooks';
+import { contentCountryParam, type ContentScope } from '../utils/contentCountry';
 
 export const discoverApi = {
-  search: (params: {
+  search: async (params: {
     q?: string;
     mode?: string;
     health?: boolean;
@@ -33,11 +34,15 @@ export const discoverApi = {
     if (params.new_creators) q.set('new_creators', 'true');
     if (params.limit) q.set('limit', String(params.limit));
     if (params.offset) q.set('offset', String(params.offset));
+    // Used by the server only when there is no lat/lng.
+    const country = await contentCountryParam();
+    if (country) q.set('country', country);
     return api.get<{
       cooks: CookCard[];
       dishes: (MenuItem & { cook_name: string; cook_username: string; cook_rating: number; cook_location: string | null; distance_km: number })[];
       health_kitchens: CookCard[];
       total: number;
+      scope?: ContentScope;
     }>(`/discover?${q}`);
   },
 };

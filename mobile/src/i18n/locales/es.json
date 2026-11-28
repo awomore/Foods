@@ -3296,5 +3296,16 @@
     "joined_body": "{{name}} ya lo sabe. Tus ventajas llegan directamente de su parte.",
     "joined_body_short": "El creador ya lo sabe. Tus ventajas llegan directamente de su parte.",
     "error": "No se pudo unir. Inténtalo de nuevo."
+  },
+  "content_location": {
+    "title": "Ubicación del contenido",
+    "intro": "Si no compartes tu ubicación exacta, te mostramos cocinas de este país.",
+    "search": "Buscar países",
+    "automatic": "Automático",
+    "automatic_sub": "Sigue la región de este teléfono ({{country}})",
+    "showing_in": "Mostrando cocinas en {{country}}.",
+    "none_in": "Aún no hay cocinas en {{country}}. Mostrando cocinas de todo el mundo.",
+    "showing_worldwide": "Mostrando cocinas de todo el mundo.",
+    "change": "Cambiar"
   }
 }

@@ -155,6 +155,7 @@ export default function RootLayout() {
                   <Stack.Screen name="checkout"          options={{ animation: 'slide_from_bottom' }} />
                   <Stack.Screen name="confirmation"      options={{ animation: 'fade', gestureEnabled: false }} />
                   <Stack.Screen name="tracking/[id]"    options={{ animation: 'slide_from_right' }} />
+                  <Stack.Screen name="content-location"  options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="profile/[userId]"  options={{ animation: 'slide_from_right' }} />
                   <Stack.Screen name="c/[id]"            options={{ animation: 'fade' }} />
                   <Stack.Screen name="cook-onboarding"   options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />

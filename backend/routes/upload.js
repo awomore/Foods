@@ -51,6 +51,7 @@ const uploadLimiter = rateLimit({
   message: { error: 'Too many uploads. Please wait a moment before trying again.' },
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { xForwardedForHeader: false }, // req.ip comes from X-Real-IP (server.js)
 });
 
 // ── Wrap multer to surface its errors as JSON ─────────────────────────────────

@@ -12,6 +12,7 @@ const ingestLimiter = rateLimit({
   message: { error: 'Too many analytics events' },
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { xForwardedForHeader: false }, // req.ip comes from X-Real-IP (server.js)
 });
 
 // ── Auth helpers ──────────────────────────────────────────────────────────────

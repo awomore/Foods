@@ -6,6 +6,7 @@ const compression = require('compression');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const Sentry = require('@sentry/node');
+const net = require('net');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,11 +30,23 @@ if (process.env.SENTRY_DSN) {
 }
 
 // ── Middleware ──────────────────────────────────────────────
-// Railway routes through more than one proxy hop, so a count of 1 left req.ip
-// resolving to a Railway address (152.233.29.x) rather than the caller. Every
-// request in the fleet therefore shared a handful of rate-limit buckets, and one
-// busy creator could 429 everyone else. Trust the chain and read the real client.
-app.set('trust proxy', true);
+// The caller's real address. Railway routes through more than one proxy hop,
+// so `trust proxy` 1 resolved req.ip to a Railway address (152.233.29.x) and
+// the whole fleet shared a few rate-limit buckets. `trust proxy` true fixed
+// that but made req.ip the LEFTMOST X-Forwarded-For entry, which the caller
+// writes: anyone could send a fresh fake address per request and never be
+// rate-limited. Railway's edge sets X-Real-IP to the address it actually saw
+// (docs.railway.com, Networking > Specs & Limits), so on Railway that is the
+// only header trusted; anywhere else req.ip is the socket peer. X-Forwarded-For
+// is never read.
+const ON_RAILWAY = !!(process.env.RAILWAY_ENVIRONMENT_NAME || process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID);
+app.set('trust proxy', false);
+app.use((req, _res, next) => {
+  const realIp = String(req.headers['x-real-ip'] ?? '').trim();
+  const ip = ON_RAILWAY && net.isIP(realIp) ? realIp : (req.socket?.remoteAddress ?? '');
+  Object.defineProperty(req, 'ip', { value: ip, configurable: true, enumerable: true });
+  next();
+});
 app.use(helmet());
 app.use(compression()); // gzip all responses — 60-80% smaller on 3G
 
@@ -89,6 +102,9 @@ const limiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: rateLimitKey,
+  // req.ip is resolved above from X-Real-IP; an X-Forwarded-For header with
+  // trust proxy off is expected here, not a misconfiguration.
+  validate: { xForwardedForHeader: false },
   message: { error: 'Too many requests. Please try again shortly.' }
 });
 app.use('/api/', limiter);

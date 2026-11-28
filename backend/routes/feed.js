@@ -9,6 +9,15 @@ const ig               = require('../services/interestGraph');
 const { stripOwnerOnly } = require('../utils/cookPrivacy');
 const { resolveFeedScope, widen, publicScope } = require('../utils/feedScope');
 
+// The menu_items columns a home-feed card reads (mobile app/(customer)/index.tsx,
+// released and current), plus a few cheap descriptive ones.
+const FEED_DISH_FIELDS = [
+  'id', 'cook_id', 'mode', 'title', 'description', 'photos', 'unit_price', 'currency_code',
+  'total_slots', 'slots_claimed', 'is_surprise_drop', 'is_gold_early_access',
+  'cuisine_type', 'dietary_labels', 'allergens', 'available_date', 'realtime_available',
+];
+const feedDish = (d) => Object.fromEntries(FEED_DISH_FIELDS.filter(k => k in d).map(k => [k, d[k]]));
+
 // ── GET /api/feed/home ────────────────────────────────────────────────────────
 // Primary home feed. Works with or without auth; anonymous users get
 // a generic ranked feed without personalisation.
@@ -187,7 +196,14 @@ router.get('/home', optionalAuth, async (req, res) => {
         ORDER BY csd.creator_score DESC NULLS LAST, wmp.updated_at DESC
         LIMIT 6
       `,
+      // Recent enrolments are counted once, not once per course in a
+      // subquery (84 ms -> 10 ms on the stress database).
       sql`
+        WITH recent_enrolments AS (
+          SELECT course_id, COUNT(*) AS n FROM course_enrollments
+          WHERE enrolled_at >= NOW() - INTERVAL '90 days'
+          GROUP BY course_id
+        )
         SELECT c.id, c.title, c.cover_image, c.price, c.is_free,
                c.enrollment_count, c.lesson_count,
                cp.display_name AS cook_name,
@@ -195,13 +211,12 @@ router.get('/home', optionalAuth, async (req, res) => {
         FROM courses c
         JOIN cook_profiles cp ON cp.id = c.cook_id
         LEFT JOIN creator_score_dimensions csd ON csd.cook_id = c.cook_id
+        LEFT JOIN recent_enrolments re ON re.course_id = c.id
         WHERE c.is_published = true
         -- Courses can be taken anywhere, so none are hidden: the viewer's own
         -- country's come first.
-        ORDER BY (cp.country_code::text = ANY(${scope.market}::text[])) DESC, (
-          SELECT COUNT(*) FROM course_enrollments ce
-          WHERE ce.course_id = c.id AND ce.enrolled_at >= NOW() - INTERVAL '90 days'
-        ) DESC, csd.creator_score DESC NULLS LAST
+        ORDER BY (cp.country_code::text = ANY(${scope.market}::text[])) DESC,
+                 COALESCE(re.n, 0) DESC, csd.creator_score DESC NULLS LAST, c.id
         LIMIT 10
       `,
     ]);
@@ -209,7 +224,11 @@ router.get('/home', optionalAuth, async (req, res) => {
     // Strip private social handles and every owner-only column (bank, ID,
     // documents, exact location, social-login data) before responding: this
     // route needs no login. Ranking above has already used the coordinates.
-    const stripHandles = ({ instagram_handle, tiktok_handle, youtube_url, twitter_handle, _feed_score, _has_ordered, ...c }) => stripOwnerOnly(c);
+    // Dishes go out with only what a feed card shows: whole menu_items rows
+    // (about 50 columns, 4 per creator) were ~90% of a 300 KB response.
+    // Ranking above has already read the full rows.
+    const stripHandles = ({ instagram_handle, tiktok_handle, youtube_url, twitter_handle, _feed_score, _has_ordered, ...c }) =>
+      stripOwnerOnly({ ...c, today_items: (c.today_items ?? []).map(feedDish) });
 
     res.json({
       for_you:      forYou.map(stripHandles),

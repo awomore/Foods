@@ -2,7 +2,12 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
-const { msg, humanize } = require('../notifications/i18n');
+const { msg, humanize, CATALOG } = require('../notifications/i18n');
+
+// The app's 8 event types, named in the reader's language; anything else as stored.
+const eventLabel = (type) => CATALOG.en[`catering.event.${type}`] != null
+  ? msg(`catering.event.${type}`)
+  : humanize(type);
 const { DEFAULT_CURRENCY, currencyForPhone, cookCurrency } = require('../utils/currency');
 const { toMinor, fromMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
@@ -334,7 +339,7 @@ router.post('/:id/bid', authenticate, async (req, res) => {
       events[0].customer_id,
       'catering_bid',
       msg('catering.quote.title', { cook: cook.display_name }),
-      msg('catering.quote.body', { event: humanize(events[0].event_type) }),
+      msg('catering.quote.body', { event: eventLabel(events[0].event_type) }),
       { event_id: req.params.id, cook_id: cook.id, type: 'catering_bid' }
     ).catch(() => {});
 
@@ -395,7 +400,7 @@ router.post('/:id/accept-bid', authenticate, async (req, res) => {
         cookUser[0].user_id,
         'catering_bid_accepted',
         msg('catering.accepted.title'),
-        msg('catering.accepted.body', { event: humanize(events[0].event_type) }),
+        msg('catering.accepted.body', { event: eventLabel(events[0].event_type) }),
         { event_id: req.params.id, type: 'catering_bid_accepted' }
       ).catch(() => {});
     }

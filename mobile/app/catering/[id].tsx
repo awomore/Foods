@@ -5,7 +5,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { cateringApi, type CateringEvent, type TimelineItem } from '../../src/api/catering';
+import { cateringApi, cateringTypeLabel, type CateringEvent, type TimelineItem } from '../../src/api/catering';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, Shadow, FontSize } from '../../src/constants/theme';
 import { useFeedback } from '../../src/components/feedback';
@@ -107,7 +107,7 @@ export default function CateringEventScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={22} color={C.ink} />
         </TouchableOpacity>
-        <Text style={styles.title}>{event.event_name ?? t('catering.detail.title_fallback', { type: event.event_type })}</Text>
+        <Text style={styles.title}>{event.event_name ?? t('catering.detail.title_fallback', { type: cateringTypeLabel(t, event.event_type) })}</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -134,7 +134,7 @@ export default function CateringEventScreen() {
           <DetailRow icon="calendar-outline" label={t('catering.detail.date')} value={new Date(event.event_date).toLocaleDateString(uiLocale(), { dateStyle: 'long' })} C={C} />
           <DetailRow icon="people-outline" label={t('catering.detail.guests')} value={String(event.guest_count)} C={C} />
           <DetailRow icon="location-outline" label={t('catering.detail.venue')} value={event.venue_address} C={C} />
-          <DetailRow icon="restaurant-outline" label={t('catering.detail.event_type')} value={event.event_type.replace('_', ' ')} C={C} />
+          <DetailRow icon="restaurant-outline" label={t('catering.detail.event_type')} value={cateringTypeLabel(t, event.event_type)} C={C} />
           {event.equipment_needed && <DetailRow icon="construct-outline" label={t('catering.detail.equipment')} value={t('catering.detail.requested')} C={C} />}
           {event.service_staff_needed && <DetailRow icon="people-circle-outline" label={t('catering.detail.service_staff')} value={t('catering.detail.requested')} C={C} />}
         </View>

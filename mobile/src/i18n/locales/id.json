@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "Bayar uang muka · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "ulang tahun",
-      "filter_wedding": "korporat",
-      "filter_birthday": "kelulusan",
-      "filter_corporate": "lainnya",
+      "filter_all": "Semua",
+      "filter_wedding": "Pernikahan",
+      "filter_birthday": "Ulang tahun",
+      "filter_corporate": "Korporat",
       "price_required_title": "Harga wajib diisi",
       "bid_success_title": "Penawaran terkirim!",
       "bid_failed_title": "Gagal",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "Harga penawaranmu ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "korporat",
-      "type_birthday": "kelulusan",
-      "type_corporate": "penamaan",
-      "type_graduation": "ulang tahun pernikahan",
-      "type_naming": "pemakaman",
-      "type_anniversary": "lainnya",
+      "type_wedding": "Pernikahan",
+      "type_birthday": "Ulang tahun",
+      "type_corporate": "Korporat",
+      "type_graduation": "Kelulusan",
+      "type_naming": "Pemberian nama",
+      "type_anniversary": "Ulang tahun pernikahan",
       "submit_success": "Pertanyaan katering terkirim! Kamu akan segera menerima penawaran.",
       "submit_error": "Gagal mengirim pertanyaan",
       "title": "Minta Katering",

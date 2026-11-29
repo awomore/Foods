@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "支付訂金 · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "生日",
-      "filter_wedding": "企業",
-      "filter_birthday": "畢業",
-      "filter_corporate": "其他",
+      "filter_all": "全部",
+      "filter_wedding": "婚禮",
+      "filter_birthday": "生日",
+      "filter_corporate": "企業活動",
       "price_required_title": "需要價格",
       "bid_success_title": "競標已送出!",
       "bid_failed_title": "失敗",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "你的報價（{{currency}}）*"
     },
     "request": {
-      "type_wedding": "企業",
-      "type_birthday": "畢業",
-      "type_corporate": "命名禮",
-      "type_graduation": "週年紀念",
-      "type_naming": "葬禮",
-      "type_anniversary": "其他",
+      "type_wedding": "婚禮",
+      "type_birthday": "生日",
+      "type_corporate": "企業活動",
+      "type_graduation": "畢業",
+      "type_naming": "命名禮",
+      "type_anniversary": "週年紀念",
       "submit_success": "宴會諮詢已送出!你很快就會收到報價。",
       "submit_error": "送出諮詢失敗",
       "title": "申請宴會服務",

@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "ডিপোজিট দিন · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "জন্মদিন",
-      "filter_wedding": "কর্পোরেট",
-      "filter_birthday": "গ্র্যাজুয়েশন",
-      "filter_corporate": "অন্যান্য",
+      "filter_all": "সব",
+      "filter_wedding": "বিয়ে",
+      "filter_birthday": "জন্মদিন",
+      "filter_corporate": "কর্পোরেট",
       "price_required_title": "দাম প্রয়োজন",
       "bid_success_title": "বিড জমা হয়েছে!",
       "bid_failed_title": "ব্যর্থ হয়েছে",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "আপনার প্রস্তাবিত দাম ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "কর্পোরেট",
-      "type_birthday": "গ্র্যাজুয়েশন",
-      "type_corporate": "নামকরণ",
-      "type_graduation": "বার্ষিকী",
-      "type_naming": "শেষকৃত্য",
-      "type_anniversary": "অন্যান্য",
+      "type_wedding": "বিয়ে",
+      "type_birthday": "জন্মদিন",
+      "type_corporate": "কর্পোরেট",
+      "type_graduation": "গ্র্যাজুয়েশন",
+      "type_naming": "নামকরণ",
+      "type_anniversary": "বার্ষিকী",
       "submit_success": "ক্যাটারিং অনুসন্ধান জমা হয়েছে! আপনি শীঘ্রই একটি কোটেশন পাবেন।",
       "submit_error": "অনুসন্ধান জমা দেওয়া যায়নি",
       "title": "ক্যাটারিং অনুরোধ করুন",

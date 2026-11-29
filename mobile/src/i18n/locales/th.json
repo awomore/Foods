@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "ชำระมัดจำ · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "วันเกิด",
-      "filter_wedding": "องค์กร",
-      "filter_birthday": "รับปริญญา",
-      "filter_corporate": "อื่นๆ",
+      "filter_all": "ทั้งหมด",
+      "filter_wedding": "งานแต่งงาน",
+      "filter_birthday": "วันเกิด",
+      "filter_corporate": "งานองค์กร",
       "price_required_title": "ต้องระบุราคา",
       "bid_success_title": "ส่งข้อเสนอแล้ว!",
       "bid_failed_title": "ล้มเหลว",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "ราคาที่คุณเสนอ ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "องค์กร",
-      "type_birthday": "รับปริญญา",
-      "type_corporate": "ตั้งชื่อลูก",
-      "type_graduation": "ครบรอบ",
-      "type_naming": "งานศพ",
-      "type_anniversary": "อื่นๆ",
+      "type_wedding": "งานแต่งงาน",
+      "type_birthday": "วันเกิด",
+      "type_corporate": "งานองค์กร",
+      "type_graduation": "รับปริญญา",
+      "type_naming": "ตั้งชื่อลูก",
+      "type_anniversary": "ครบรอบ",
       "submit_success": "ส่งคำขอจัดเลี้ยงแล้ว! คุณจะได้รับใบเสนอราคาเร็วๆ นี้",
       "submit_error": "ส่งคำขอไม่สำเร็จ",
       "title": "ขอจัดเลี้ยง",

@@ -1953,10 +1953,10 @@
       "status_disputed": "Disputed"
     },
     "marketplace": {
-      "filter_all": "birthday",
-      "filter_wedding": "corporate",
-      "filter_birthday": "graduation",
-      "filter_corporate": "other",
+      "filter_all": "All",
+      "filter_wedding": "Wedding",
+      "filter_birthday": "Birthday",
+      "filter_corporate": "Corporate",
       "price_required_title": "Price required",
       "bid_success_title": "Bid submitted!",
       "bid_failed_title": "Failed",
@@ -1983,12 +1983,12 @@
       "price_required_body": "Enter a valid bid amount to continue."
     },
     "request": {
-      "type_wedding": "corporate",
-      "type_birthday": "graduation",
-      "type_corporate": "naming",
-      "type_graduation": "anniversary",
-      "type_naming": "funeral",
-      "type_anniversary": "other",
+      "type_wedding": "Wedding",
+      "type_birthday": "Birthday",
+      "type_corporate": "Corporate",
+      "type_graduation": "Graduation",
+      "type_naming": "Naming ceremony",
+      "type_anniversary": "Anniversary",
       "submit_success": "Catering enquiry submitted! You'll receive a quote soon.",
       "submit_error": "Failed to submit enquiry",
       "title": "Request Catering",

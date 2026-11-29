@@ -1957,10 +1957,10 @@
       "pay_deposit_amount": "Plătește avansul · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "aniversare",
-      "filter_wedding": "corporate",
-      "filter_birthday": "absolvire",
-      "filter_corporate": "altele",
+      "filter_all": "Toate",
+      "filter_wedding": "Nuntă",
+      "filter_birthday": "Zi de naștere",
+      "filter_corporate": "Corporate",
       "price_required_title": "Preț necesar",
       "bid_success_title": "Ofertă trimisă!",
       "bid_failed_title": "A eșuat",
@@ -1987,12 +1987,12 @@
       "quoted_price_label": "Prețul tău ofertat ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "corporate",
-      "type_birthday": "absolvire",
-      "type_corporate": "ceremonie de nume",
-      "type_graduation": "aniversare",
-      "type_naming": "înmormântare",
-      "type_anniversary": "altele",
+      "type_wedding": "Nuntă",
+      "type_birthday": "Zi de naștere",
+      "type_corporate": "Corporate",
+      "type_graduation": "Absolvire",
+      "type_naming": "Ceremonie de nume",
+      "type_anniversary": "Aniversare",
       "submit_success": "Cerere de catering trimisă! Vei primi o ofertă în curând.",
       "submit_error": "Cererea nu a putut fi trimisă",
       "title": "Cere catering",

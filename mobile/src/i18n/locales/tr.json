@@ -1319,10 +1319,10 @@
       "pay_deposit_amount": "Kapora öde · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "doğum günü",
-      "filter_wedding": "kurumsal",
-      "filter_birthday": "mezuniyet",
-      "filter_corporate": "diğer",
+      "filter_all": "Tümü",
+      "filter_wedding": "Düğün",
+      "filter_birthday": "Doğum günü",
+      "filter_corporate": "Kurumsal",
       "price_required_title": "Fiyat gerekli",
       "bid_success_title": "Teklif gönderildi!",
       "bid_failed_title": "Başarısız",
@@ -1349,12 +1349,12 @@
       "quoted_price_label": "Teklif ettiğin fiyat ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "kurumsal",
-      "type_birthday": "mezuniyet",
-      "type_corporate": "isim günü",
-      "type_graduation": "yıl dönümü",
-      "type_naming": "cenaze",
-      "type_anniversary": "diğer",
+      "type_wedding": "Düğün",
+      "type_birthday": "Doğum günü",
+      "type_corporate": "Kurumsal",
+      "type_graduation": "Mezuniyet",
+      "type_naming": "İsim koyma töreni",
+      "type_anniversary": "Yıl dönümü",
       "submit_success": "İkram talebi gönderildi! Kısa süre içinde bir teklif alacaksın.",
       "submit_error": "Talep gönderilemedi",
       "title": "İkram Talep Et",

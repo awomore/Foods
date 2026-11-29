@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "支付定金 · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "生日",
-      "filter_wedding": "企业",
-      "filter_birthday": "毕业",
-      "filter_corporate": "其他",
+      "filter_all": "全部",
+      "filter_wedding": "婚礼",
+      "filter_birthday": "生日",
+      "filter_corporate": "企业活动",
       "price_required_title": "需要价格",
       "bid_success_title": "竞标已提交!",
       "bid_failed_title": "失败",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "你的报价（{{currency}}）*"
     },
     "request": {
-      "type_wedding": "企业",
-      "type_birthday": "毕业",
-      "type_corporate": "命名礼",
-      "type_graduation": "周年纪念",
-      "type_naming": "葬礼",
-      "type_anniversary": "其他",
+      "type_wedding": "婚礼",
+      "type_birthday": "生日",
+      "type_corporate": "企业活动",
+      "type_graduation": "毕业",
+      "type_naming": "命名礼",
+      "type_anniversary": "周年纪念",
       "submit_success": "宴会咨询已提交!你很快就会收到报价。",
       "submit_error": "提交咨询失败",
       "title": "申请宴会服务",

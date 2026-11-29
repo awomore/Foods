@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "Anzahlung leisten · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "geburtstag",
-      "filter_wedding": "firmenfeier",
-      "filter_birthday": "abschlussfeier",
-      "filter_corporate": "sonstiges",
+      "filter_all": "Alle",
+      "filter_wedding": "Hochzeit",
+      "filter_birthday": "Geburtstag",
+      "filter_corporate": "Firmenfeier",
       "price_required_title": "Preis erforderlich",
       "bid_success_title": "Gebot abgegeben!",
       "bid_failed_title": "Fehlgeschlagen",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "Dein Angebotspreis ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "firmenfeier",
-      "type_birthday": "abschlussfeier",
-      "type_corporate": "namensgebung",
-      "type_graduation": "jubiläum",
-      "type_naming": "trauerfeier",
-      "type_anniversary": "sonstiges",
+      "type_wedding": "Hochzeit",
+      "type_birthday": "Geburtstag",
+      "type_corporate": "Firmenfeier",
+      "type_graduation": "Abschlussfeier",
+      "type_naming": "Namensgebung",
+      "type_anniversary": "Jubiläum",
       "submit_success": "Catering-Anfrage eingereicht! Du erhältst bald ein Angebot.",
       "submit_error": "Anfrage konnte nicht eingereicht werden",
       "title": "Catering anfragen",

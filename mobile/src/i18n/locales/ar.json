@@ -1969,10 +1969,10 @@
       "pay_deposit_amount": "ادفع العربون · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "عيد ميلاد",
-      "filter_wedding": "شركات",
-      "filter_birthday": "تخرج",
-      "filter_corporate": "أخرى",
+      "filter_all": "الكل",
+      "filter_wedding": "زفاف",
+      "filter_birthday": "عيد ميلاد",
+      "filter_corporate": "مناسبة شركات",
       "price_required_title": "السعر مطلوب",
       "bid_success_title": "تم تقديم العرض!",
       "bid_failed_title": "فشل",
@@ -1999,12 +1999,12 @@
       "quoted_price_label": "السعر المعروض منك ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "شركات",
-      "type_birthday": "تخرج",
-      "type_corporate": "تسمية",
-      "type_graduation": "ذكرى سنوية",
-      "type_naming": "جنازة",
-      "type_anniversary": "أخرى",
+      "type_wedding": "زفاف",
+      "type_birthday": "عيد ميلاد",
+      "type_corporate": "مناسبة شركات",
+      "type_graduation": "تخرج",
+      "type_naming": "حفل تسمية",
+      "type_anniversary": "ذكرى سنوية",
       "submit_success": "تم إرسال استفسار التموين! ستتلقى عرض سعر قريبًا.",
       "submit_error": "فشل إرسال الاستفسار",
       "title": "طلب تموين",

@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "Lipa amana · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "siku ya kuzaliwa",
-      "filter_wedding": "kampuni",
-      "filter_birthday": "mahafali",
-      "filter_corporate": "nyingine",
+      "filter_all": "Yote",
+      "filter_wedding": "Harusi",
+      "filter_birthday": "Siku ya kuzaliwa",
+      "filter_corporate": "Kampuni",
       "price_required_title": "Bei inahitajika",
       "bid_success_title": "Zabuni imewasilishwa!",
       "bid_failed_title": "Imeshindwa",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "Bei yako ya nukuu ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "kampuni",
-      "type_birthday": "mahafali",
-      "type_corporate": "kutoa jina",
-      "type_graduation": "kumbukumbu ya ndoa",
-      "type_naming": "msiba",
-      "type_anniversary": "nyingine",
+      "type_wedding": "Harusi",
+      "type_birthday": "Siku ya kuzaliwa",
+      "type_corporate": "Kampuni",
+      "type_graduation": "Mahafali",
+      "type_naming": "Kutoa jina",
+      "type_anniversary": "Kumbukumbu ya ndoa",
       "submit_success": "Ombi la upishi limewasilishwa! Utapokea nukuu hivi karibuni.",
       "submit_error": "Imeshindwa kuwasilisha ombi",
       "title": "Omba Upishi",

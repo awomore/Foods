@@ -1813,10 +1813,10 @@
       "pay_deposit_amount": "Внести предоплату · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "день рождения",
-      "filter_wedding": "корпоратив",
-      "filter_birthday": "выпускной",
-      "filter_corporate": "другое",
+      "filter_all": "Все",
+      "filter_wedding": "Свадьба",
+      "filter_birthday": "День рождения",
+      "filter_corporate": "Корпоратив",
       "price_required_title": "Требуется цена",
       "bid_success_title": "Ставка отправлена!",
       "bid_failed_title": "Ошибка",
@@ -1843,12 +1843,12 @@
       "quoted_price_label": "Ваша цена ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "корпоратив",
-      "type_birthday": "выпускной",
-      "type_corporate": "наречение имени",
-      "type_graduation": "годовщина",
-      "type_naming": "похороны",
-      "type_anniversary": "другое",
+      "type_wedding": "Свадьба",
+      "type_birthday": "День рождения",
+      "type_corporate": "Корпоратив",
+      "type_graduation": "Выпускной",
+      "type_naming": "Наречение имени",
+      "type_anniversary": "Годовщина",
       "submit_success": "Запрос на кейтеринг отправлен! Вскоре вы получите смету.",
       "submit_error": "Не удалось отправить запрос",
       "title": "Запросить кейтеринг",

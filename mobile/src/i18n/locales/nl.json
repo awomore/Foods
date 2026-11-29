@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "Aanbetaling betalen · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "verjaardag",
-      "filter_wedding": "zakelijk",
-      "filter_birthday": "afstuderen",
-      "filter_corporate": "overig",
+      "filter_all": "Alles",
+      "filter_wedding": "Bruiloft",
+      "filter_birthday": "Verjaardag",
+      "filter_corporate": "Zakelijk",
       "price_required_title": "Prijs vereist",
       "bid_success_title": "Bod ingediend!",
       "bid_failed_title": "Mislukt",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "Jouw offerteprijs ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "zakelijk",
-      "type_birthday": "afstuderen",
-      "type_corporate": "naamgevingsfeest",
-      "type_graduation": "jubileum",
-      "type_naming": "begrafenis",
-      "type_anniversary": "overig",
+      "type_wedding": "Bruiloft",
+      "type_birthday": "Verjaardag",
+      "type_corporate": "Zakelijk",
+      "type_graduation": "Afstuderen",
+      "type_naming": "Naamgevingsfeest",
+      "type_anniversary": "Jubileum",
       "submit_success": "Cateringaanvraag ingediend! Je ontvangt binnenkort een offerte.",
       "submit_error": "Aanvraag indienen mislukt",
       "title": "Catering aanvragen",

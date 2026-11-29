@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "예약금 결제 · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "생일",
-      "filter_wedding": "기업",
-      "filter_birthday": "졸업",
-      "filter_corporate": "기타",
+      "filter_all": "전체",
+      "filter_wedding": "결혼식",
+      "filter_birthday": "생일",
+      "filter_corporate": "기업 행사",
       "price_required_title": "가격 입력 필요",
       "bid_success_title": "입찰 완료!",
       "bid_failed_title": "실패",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "견적 금액({{currency}}) *"
     },
     "request": {
-      "type_wedding": "기업",
-      "type_birthday": "졸업",
-      "type_corporate": "명명식",
-      "type_graduation": "기념일",
-      "type_naming": "장례",
-      "type_anniversary": "기타",
+      "type_wedding": "결혼식",
+      "type_birthday": "생일",
+      "type_corporate": "기업 행사",
+      "type_graduation": "졸업",
+      "type_naming": "명명식",
+      "type_anniversary": "기념일",
       "submit_success": "케이터링 문의가 접수됐어요! 곧 견적을 받아보실 거예요.",
       "submit_error": "문의 제출에 실패했어요",
       "title": "케이터링 요청하기",

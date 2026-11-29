@@ -1957,10 +1957,10 @@
       "pay_deposit_amount": "Pagar sinal · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "aniversário",
-      "filter_wedding": "corporativo",
-      "filter_birthday": "formatura",
-      "filter_corporate": "outro",
+      "filter_all": "Todos",
+      "filter_wedding": "Casamento",
+      "filter_birthday": "Aniversário",
+      "filter_corporate": "Corporativo",
       "price_required_title": "Preço obrigatório",
       "bid_success_title": "Lance enviado!",
       "bid_failed_title": "Falhou",
@@ -1987,12 +1987,12 @@
       "quoted_price_label": "Seu preço orçado ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "corporativo",
-      "type_birthday": "formatura",
-      "type_corporate": "cerimônia de nome",
-      "type_graduation": "aniversário de casamento",
-      "type_naming": "funeral",
-      "type_anniversary": "outro",
+      "type_wedding": "Casamento",
+      "type_birthday": "Aniversário",
+      "type_corporate": "Corporativo",
+      "type_graduation": "Formatura",
+      "type_naming": "Cerimônia de nome",
+      "type_anniversary": "Aniversário de casamento",
       "submit_success": "Solicitação de buffet enviada! Você receberá um orçamento em breve.",
       "submit_error": "Falha ao enviar solicitação",
       "title": "Solicitar Buffet",

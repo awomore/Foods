@@ -6,7 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { cateringApi, type CateringEventType } from '../../src/api/catering';
+import { cateringApi, cateringTypeLabel, type CateringEventType } from '../../src/api/catering';
 import { Fonts, Spacing, Radius, Shadow } from '../../src/constants/theme';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { useFeedback } from '../../src/components/feedback';
@@ -131,7 +131,7 @@ export default function CateringMarketplaceScreen() {
             {bidModal && (
               <View style={{ backgroundColor: C.bg, borderRadius: 12, padding: 12, gap: 4 }}>
                 <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.textInk }}>
-                  {bidModal.event_name ?? bidModal.event_type}
+                  {bidModal.event_name ?? cateringTypeLabel(t, bidModal.event_type)}
                 </Text>
                 <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft }}>
                   {t('catering.marketplace.guests_and_date', { count: bidModal.guest_count, date: fmtDate(bidModal.event_date) })}
@@ -233,7 +233,7 @@ export default function CateringMarketplaceScreen() {
                   </View>
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={styles.briefTitle}>
-                      {brief.event_name ?? brief.event_type.charAt(0).toUpperCase() + brief.event_type.slice(1)}
+                      {brief.event_name ?? cateringTypeLabel(t, brief.event_type)}
                     </Text>
                     <Text style={styles.briefMeta}>
                       {t('catering.marketplace.guests_and_date', { count: brief.guest_count, date: fmtDate(brief.event_date) })}

@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "Đặt cọc · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "sinh nhật",
-      "filter_wedding": "công ty",
-      "filter_birthday": "tốt nghiệp",
-      "filter_corporate": "khác",
+      "filter_all": "Tất cả",
+      "filter_wedding": "Đám cưới",
+      "filter_birthday": "Sinh nhật",
+      "filter_corporate": "Công ty",
       "price_required_title": "Cần nhập giá",
       "bid_success_title": "Đã gửi giá thầu!",
       "bid_failed_title": "Thất bại",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "Giá bạn báo ({{currency}}) *"
     },
     "request": {
-      "type_wedding": "công ty",
-      "type_birthday": "tốt nghiệp",
-      "type_corporate": "đặt tên",
-      "type_graduation": "kỷ niệm",
-      "type_naming": "tang lễ",
-      "type_anniversary": "khác",
+      "type_wedding": "Đám cưới",
+      "type_birthday": "Sinh nhật",
+      "type_corporate": "Công ty",
+      "type_graduation": "Tốt nghiệp",
+      "type_naming": "Đặt tên",
+      "type_anniversary": "Kỷ niệm",
       "submit_success": "Đã gửi yêu cầu tổ chức tiệc! Bạn sẽ sớm nhận được báo giá.",
       "submit_error": "Không thể gửi yêu cầu",
       "title": "Yêu cầu tổ chức tiệc",

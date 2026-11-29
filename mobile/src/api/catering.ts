@@ -8,6 +8,12 @@ export type CateringEventType =
   | 'wedding' | 'birthday' | 'corporate' | 'funeral'
   | 'naming' | 'graduation' | 'anniversary' | 'other';
 
+/** An event type's name in the app's language (the same labels as the request picker). */
+export function cateringTypeLabel(t: (key: string, opts?: any) => string, type: string): string {
+  const fallback = type.replace(/_/g, ' ');
+  return t(`catering.request.type_${type}`, { defaultValue: fallback.charAt(0).toUpperCase() + fallback.slice(1) });
+}
+
 export interface TimelineItem {
   label: string;
   description?: string;

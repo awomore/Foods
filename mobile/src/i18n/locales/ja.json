@@ -1953,10 +1953,10 @@
       "pay_deposit_amount": "手付金を支払う · {{amount}}"
     },
     "marketplace": {
-      "filter_all": "誕生日",
-      "filter_wedding": "企業イベント",
-      "filter_birthday": "卒業式",
-      "filter_corporate": "その他",
+      "filter_all": "すべて",
+      "filter_wedding": "結婚式",
+      "filter_birthday": "誕生日",
+      "filter_corporate": "企業イベント",
       "price_required_title": "価格が必要です",
       "bid_success_title": "入札を送信しました！",
       "bid_failed_title": "失敗",
@@ -1983,12 +1983,12 @@
       "quoted_price_label": "見積金額（{{currency}}）*"
     },
     "request": {
-      "type_wedding": "企業イベント",
-      "type_birthday": "卒業式",
-      "type_corporate": "命名式",
-      "type_graduation": "記念日",
-      "type_naming": "葬儀",
-      "type_anniversary": "その他",
+      "type_wedding": "結婚式",
+      "type_birthday": "誕生日",
+      "type_corporate": "企業イベント",
+      "type_graduation": "卒業式",
+      "type_naming": "命名式",
+      "type_anniversary": "記念日",
       "submit_success": "ケータリングの問い合わせを送信しました！まもなく見積もりが届きます。",
       "submit_error": "問い合わせを送信できませんでした",
       "title": "ケータリングをリクエスト",

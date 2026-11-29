@@ -235,7 +235,24 @@
     "title": "Notifiche",
     "mark_read": "Segna tutto come letto",
     "empty": "Nessuna notifica ancora",
-    "empty_sub": "Ti avviseremo quando succede qualcosa con i tuoi ordini."
+    "empty_sub": "Ti avviseremo quando succede qualcosa con i tuoi ordini.",
+    "server": {
+      "accepted_title": "Ordine accettato!",
+      "accepted_body": "Il tuo ordine è stato accettato.",
+      "preparing_title": "Si cucina",
+      "preparing_body": "Il tuo pasto è in preparazione.",
+      "ready_title": "Il tuo pasto è pronto!",
+      "ready_body": "Il cibo è pronto e aspetta il ritiro.",
+      "out_for_delivery_title": "In consegna",
+      "out_for_delivery_body": "Il tuo ordine è stato ritirato.",
+      "in_transit_title": "Sta arrivando",
+      "in_transit_body": "Il tuo ordine è in viaggio verso di te.",
+      "delivered_title": "Consegnato!",
+      "delivered_body": "Il tuo pasto è stato consegnato. Buon appetito!",
+      "cancelled_title": "Ordine annullato",
+      "cancelled_body": "Il tuo ordine è stato annullato.",
+      "cancelled_by_cook_body": "La cucina ha annullato il tuo ordine."
+    }
   },
   "orders": {
     "title": "I tuoi ordini",
@@ -721,7 +738,16 @@
     "insights_later": "I tuoi approfondimenti appariranno man mano che cresci.",
     "to_next": "ordini al prossimo livello",
     "duplicate": "Duplica per domani",
-    "pulse": "Battito"
+    "pulse": "Battito",
+    "level_prep_kitchen": "Aiuto cuoco",
+    "level_line_cook": "Cuoco di linea",
+    "level_head_chef": "Capo chef",
+    "level_master_chef": "Maestro chef",
+    "level_legend": "Leggenda",
+    "level_hall_of_fame": "Albo d’oro",
+    "orders_to_level_one": "Manca {{count}} ordine a {{level}}",
+    "orders_to_level_other": "Mancano {{count}} ordini a {{level}}",
+    "orders_to_level_many": "Mancano {{count}} ordini a {{level}}"
   },
   "cook_orders": {
     "title": "Ordini",
@@ -1692,10 +1718,10 @@
     "discover": "Scopri i cuochi",
     "live": "· In diretta",
     "notify_about": "Avvisami di",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Nuovi piatti",
+    "pref_posts": "Nuovi post",
+    "pref_flash_sale": "Offerte lampo",
+    "pref_surprise_drop": "Sorprese",
     "unfollow_error": "Impossibile smettere di seguire"
   },
   "gifting": {
@@ -2697,7 +2723,8 @@
     "creator_type_sub": "Seleziona tutte le opzioni pertinenti. Determinano la tua vetrina e il modo in cui i clienti ti scoprono.",
     "open_tiktok_failed": "Impossibile aprire TikTok. Prova il metodo del codice in bio qui sotto.",
     "open_twitter_failed": "Impossibile aprire X. Riprova.",
-    "open_instagram_failed": "Impossibile aprire Instagram. Riprova."
+    "open_instagram_failed": "Impossibile aprire Instagram. Riprova.",
+    "step_count": "Passo {{current}} di {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutrizionista",

@@ -282,7 +282,24 @@
     "title": "通知",
     "mark_read": "全部标为已读",
     "empty": "暂无通知",
-    "empty_sub": "当您的订单有任何动态时，我们会通知您。"
+    "empty_sub": "当您的订单有任何动态时，我们会通知您。",
+    "server": {
+      "accepted_title": "订单已接受！",
+      "accepted_body": "厨师已接受您的订单。",
+      "preparing_title": "开始烹饪",
+      "preparing_body": "厨师已开始准备您的餐点。",
+      "ready_title": "您的餐点已做好！",
+      "ready_body": "餐点已备好，等待取餐。",
+      "out_for_delivery_title": "开始配送",
+      "out_for_delivery_body": "您的订单已被取走。",
+      "in_transit_title": "配送中",
+      "in_transit_body": "您的订单正在送往您处。",
+      "delivered_title": "已送达！",
+      "delivered_body": "您的餐点已送达，请慢用！",
+      "cancelled_title": "订单已取消",
+      "cancelled_body": "您的订单已取消。",
+      "cancelled_by_cook_body": "厨师已取消您的订单。"
+    }
   },
   "orders": {
     "title": "您的订单",
@@ -768,7 +785,15 @@
     "insights_later": "随着你的成长，这里会显示更多洞察。",
     "to_next": "单即可升级",
     "duplicate": "复制到明天",
-    "pulse": "动态脉搏"
+    "pulse": "动态脉搏",
+    "level_prep_kitchen": "备菜学徒",
+    "level_line_cook": "炒锅厨师",
+    "level_head_chef": "主厨",
+    "level_master_chef": "大师级主厨",
+    "level_legend": "传奇",
+    "level_hall_of_fame": "名人堂",
+    "orders_to_level_one": "再完成 {{count}} 单即可升至{{level}}",
+    "orders_to_level_other": "再完成 {{count}} 单即可升至{{level}}"
   },
   "cook_orders": {
     "title": "订单",
@@ -1689,10 +1714,10 @@
     "discover": "发现厨师",
     "live": "· 直播中",
     "notify_about": "通知我关于",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "新菜品",
+    "pref_posts": "新动态",
+    "pref_flash_sale": "限时特惠",
+    "pref_surprise_drop": "惊喜上新",
     "unfollow_error": "无法取消关注"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "选择所有适用项。这将决定你的店铺样式以及顾客如何发现你。",
     "open_tiktok_failed": "无法打开 TikTok。请尝试下方的简介验证码方式。",
     "open_twitter_failed": "无法打开 X，请重试。",
-    "open_instagram_failed": "无法打开 Instagram，请重试。"
+    "open_instagram_failed": "无法打开 Instagram，请重试。",
+    "step_count": "第 {{current}}/{{total}} 步"
   },
   "health_specs": {
     "nutritionist": "营养师",

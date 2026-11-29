@@ -341,7 +341,7 @@ export default function CookOnboardingScreen() {
       <View style={styles.root}>
         <SafeAreaView>
           <View style={styles.topBar}>
-            <Text style={styles.step}>Step {step} of {totalSteps}</Text>
+            <Text style={styles.step}>{t('cook_onboarding.step_count', { current: step, total: totalSteps })}</Text>
             <View style={styles.progress}>
               <View style={[styles.progressFill, { width: `${(step / totalSteps) * 100}%` }]} />
             </View>

@@ -4,6 +4,8 @@ const { orchestrator } = require('./orchestrator');
 const { postOrderCapture } = require('./orderCapture');
 const { PaymentError, verifyPayment, consumeClaim } = require('./claims');
 const { settleCheckoutTips } = require('./tips');
+const { insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 /**
  * Confirm the card orders paid by one gateway charge.
@@ -89,12 +91,9 @@ async function confirmOrderCharge(sql, reference, { providerTxId, verify } = {})
       RETURNING id, customer_id
     `;
     for (const row of cancelled) {
-      await sql`
-        INSERT INTO notifications (user_id, type, title, body, data)
-        VALUES (${row.customer_id}, 'order_cancelled', 'Order cancelled',
-                'Your payment did not match this order. Contact support if you were charged.',
-                ${{ order_id: row.id }}::jsonb)
-      `.catch(() => {});
+      await insertNotification(row.customer_id, 'order_cancelled',
+        msg('order.cancelled.title'), msg('order.cancelled.payment_mismatch'),
+        { order_id: row.id }, sql).catch(() => {});
     }
     await settleCheckoutTips(sql, reference, { voidAll: true });
     return { outcome: 'mismatch', orders: cancelled, reason };
@@ -114,12 +113,9 @@ async function confirmOrderCharge(sql, reference, { providerTxId, verify } = {})
     await sql.begin(s => postOrderCapture(s, row, { sourceAccountType: 'gateway_clearing' })).catch(err => {
       console.error(`[Payments] ledger capture failed for order ${row.id} (confirmation stands):`, err.message);
     });
-    await sql`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      VALUES (${row.customer_id}, 'order_payment_confirmed',
-              'Payment confirmed', 'Your payment was received. Waiting for cook to accept.',
-              ${{ order_id: row.id }}::jsonb)
-    `.catch(() => {});
+    await insertNotification(row.customer_id, 'order_payment_confirmed',
+      msg('payment.confirmed.title'), msg('payment.confirmed.body'),
+      { order_id: row.id }, sql).catch(() => {});
   }
   return { outcome: 'confirmed', orders: confirmed };
 }

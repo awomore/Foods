@@ -235,7 +235,24 @@
     "title": "Benachrichtigungen",
     "mark_read": "Alle als gelesen markieren",
     "empty": "Noch keine Benachrichtigungen",
-    "empty_sub": "Wir informieren dich, wenn etwas mit deinen Bestellungen passiert."
+    "empty_sub": "Wir informieren dich, wenn etwas mit deinen Bestellungen passiert.",
+    "server": {
+      "accepted_title": "Bestellung angenommen!",
+      "accepted_body": "Deine Bestellung wurde angenommen.",
+      "preparing_title": "Es wird gekocht",
+      "preparing_body": "Dein Essen wird jetzt zubereitet.",
+      "ready_title": "Dein Essen ist fertig!",
+      "ready_body": "Das Essen ist fertig und wartet auf Abholung.",
+      "out_for_delivery_title": "In Zustellung",
+      "out_for_delivery_body": "Deine Bestellung wurde abgeholt.",
+      "in_transit_title": "Auf dem Weg",
+      "in_transit_body": "Deine Bestellung ist auf dem Weg zu dir.",
+      "delivered_title": "Geliefert!",
+      "delivered_body": "Dein Essen wurde geliefert. Guten Appetit!",
+      "cancelled_title": "Bestellung storniert",
+      "cancelled_body": "Deine Bestellung wurde storniert.",
+      "cancelled_by_cook_body": "Die Küche hat deine Bestellung storniert."
+    }
   },
   "orders": {
     "title": "Deine Bestellungen",
@@ -721,7 +738,15 @@
     "insights_later": "Deine Insights erscheinen, während du wächst.",
     "to_next": "Bestellungen bis zur nächsten Stufe",
     "duplicate": "Für morgen duplizieren",
-    "pulse": "Puls"
+    "pulse": "Puls",
+    "level_prep_kitchen": "Vorbereitungsküche",
+    "level_line_cook": "Postenkoch",
+    "level_head_chef": "Küchenchef",
+    "level_master_chef": "Meisterkoch",
+    "level_legend": "Legende",
+    "level_hall_of_fame": "Ruhmeshalle",
+    "orders_to_level_one": "Noch {{count}} Bestellung bis {{level}}",
+    "orders_to_level_other": "Noch {{count}} Bestellungen bis {{level}}"
   },
   "cook_orders": {
     "title": "Bestellungen",
@@ -1689,10 +1714,10 @@
     "discover": "Köche entdecken",
     "live": "· Jetzt live",
     "notify_about": "Benachrichtige mich über",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Neue Gerichte",
+    "pref_posts": "Neue Beiträge",
+    "pref_flash_sale": "Blitzangebote",
+    "pref_surprise_drop": "Überraschungen",
     "unfollow_error": "Entfolgen fehlgeschlagen"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Wähle alles Zutreffende aus. Das prägt dein Schaufenster und wie Kunden dich finden.",
     "open_tiktok_failed": "TikTok konnte nicht geöffnet werden. Probier unten die Bio-Code-Methode.",
     "open_twitter_failed": "X konnte nicht geöffnet werden. Bitte versuch es erneut.",
-    "open_instagram_failed": "Instagram konnte nicht geöffnet werden. Bitte versuch es erneut."
+    "open_instagram_failed": "Instagram konnte nicht geöffnet werden. Bitte versuch es erneut.",
+    "step_count": "Schritt {{current}} von {{total}}"
   },
   "health_specs": {
     "nutritionist": "Ernährungsberater",

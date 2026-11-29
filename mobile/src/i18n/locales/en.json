@@ -377,7 +377,24 @@
     "title": "Notifications",
     "mark_read": "Mark all read",
     "empty": "No notifications yet",
-    "empty_sub": "We'll let you know when something happens with your orders."
+    "empty_sub": "We'll let you know when something happens with your orders.",
+    "server": {
+      "accepted_title": "Order accepted!",
+      "accepted_body": "Your cook has accepted your order.",
+      "preparing_title": "Cooking started",
+      "preparing_body": "Your cook has started preparing your meal.",
+      "ready_title": "Your meal is ready!",
+      "ready_body": "Food is ready and waiting for pickup.",
+      "out_for_delivery_title": "Out for delivery",
+      "out_for_delivery_body": "Your order has been picked up.",
+      "in_transit_title": "It's on its way",
+      "in_transit_body": "Your order is heading to you.",
+      "delivered_title": "Delivered!",
+      "delivered_body": "Your meal has been delivered. Enjoy!",
+      "cancelled_title": "Order cancelled",
+      "cancelled_body": "Your order has been cancelled.",
+      "cancelled_by_cook_body": "The cook has cancelled your order."
+    }
   },
   "orders": {
     "title": "Your orders",
@@ -894,7 +911,15 @@
     "insights_later": "Your insights will appear as you grow.",
     "to_next": "orders to next level",
     "duplicate": "Duplicate for tomorrow",
-    "pulse": "Pulse"
+    "pulse": "Pulse",
+    "level_prep_kitchen": "Prep Kitchen",
+    "level_line_cook": "Line Cook",
+    "level_head_chef": "Head Chef",
+    "level_master_chef": "Master Chef",
+    "level_legend": "Legend",
+    "level_hall_of_fame": "Hall of Fame",
+    "orders_to_level_one": "{{count}} order to {{level}}",
+    "orders_to_level_other": "{{count}} orders to {{level}}"
   },
   "cook_orders": {
     "title": "Orders",
@@ -1689,10 +1714,10 @@
     "discover": "Discover cooks",
     "live": "· Live",
     "notify_about": "Notify me about",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "New dishes",
+    "pref_posts": "New posts",
+    "pref_flash_sale": "Flash sales",
+    "pref_surprise_drop": "Surprise drops",
     "unfollow_error": "Could not unfollow"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Select all that apply. This shapes your storefront and how customers discover you.",
     "open_tiktok_failed": "Could not open TikTok. Try the bio-code method below.",
     "open_twitter_failed": "Could not open X. Please try again.",
-    "open_instagram_failed": "Could not open Instagram. Please try again."
+    "open_instagram_failed": "Could not open Instagram. Please try again.",
+    "step_count": "Step {{current}} of {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionist",

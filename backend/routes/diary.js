@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
-const { notifyAndPush } = require('../services/push');
+const { notifyAndPush, insertNotification } = require('../services/push');
+const { msg, diaryTitle } = require('../notifications/i18n');
 
 function resolveUserId(req) {
   if (!req.headers.authorization) return null;
@@ -257,13 +258,11 @@ router.post('/', authenticate, async (req, res) => {
       `;
       if (followers.length > 0) {
         const [cookInfo] = await sql`SELECT display_name FROM cook_profiles WHERE id = ${cookId}`;
-        const cookName = cookInfo?.display_name ?? 'Your cook';
-        const typeLabel = post_type.replace(/_/g, ' ');
         for (const f of followers) {
           notifyAndPush(
             f.customer_id,
             'diary_post',
-            cookName + ' shared a ' + typeLabel,
+            diaryTitle(post_type, cookInfo?.display_name),
             body.slice(0, 100),
             { cook_id: cookId, post_id: post.id },
           ).catch(() => {});
@@ -437,16 +436,10 @@ router.post('/:postId/comments', authenticate, async (req, res) => {
     `;
     if (post && post.cook_user_id !== req.user.id) {
       const commenter = await sql`SELECT full_name FROM users WHERE id = ${req.user.id}`;
-      const name = commenter[0]?.full_name ?? 'Someone';
-      await sql`
-        INSERT INTO notifications (user_id, type, title, body, data)
-        VALUES (
-          ${post.cook_user_id}, 'post_comment',
-          ${name + ' commented on your post'},
-          ${body.trim().slice(0, 100)},
-          ${{ cook_id: post.cook_id, post_id: req.params.postId }}::jsonb
-        )
-      `;
+      await insertNotification(post.cook_user_id, 'post_comment',
+        msg('diary.comment.title', { name: commenter[0]?.full_name ?? msg('common.someone') }),
+        body.trim().slice(0, 100),
+        { cook_id: post.cook_id, post_id: req.params.postId });
     }
 
     res.status(201).json({ comment: enriched });

@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const ledger = require('./ledger');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 /**
  * Settle a payout that the gateway confirms SUCCEEDED (transfer.completed /
@@ -42,8 +43,8 @@ async function settlePayoutSuccess(sql, payoutId) {
 
   if (settled && cookUserId) {
     await notifyAndPush(
-      cookUserId, 'payout_completed', 'Payout completed',
-      `Your payout of ${amount} ${currency} has landed in your bank account.`,
+      cookUserId, 'payout_completed', msg('payout.completed.title'),
+      msg('payout.completed.body', { amount: `${amount} ${currency}` }),
       { payout_id: payoutId, type: 'payout_completed' },
     ).catch(() => {});
   }
@@ -112,8 +113,7 @@ async function settlePayoutFailure(sql, payoutId, reason = 'Transfer failed at g
 
   if (settled && cookUserId) {
     await notifyAndPush(
-      cookUserId, 'payout_failed', 'Payout failed',
-      'We could not complete your payout. The amount is back in your balance — please try again or contact support.',
+      cookUserId, 'payout_failed', msg('payout.failed.title'), msg('payout.failed.body'),
       { payout_id: payoutId, type: 'payout_failed' },
     ).catch(() => {});
   }

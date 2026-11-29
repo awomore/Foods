@@ -235,7 +235,24 @@
     "title": "Уведомления",
     "mark_read": "Отметить всё как прочитанное",
     "empty": "Пока нет уведомлений",
-    "empty_sub": "Мы сообщим вам о любых изменениях в ваших заказах."
+    "empty_sub": "Мы сообщим вам о любых изменениях в ваших заказах.",
+    "server": {
+      "accepted_title": "Заказ принят!",
+      "accepted_body": "Ваш заказ принят.",
+      "preparing_title": "Готовим",
+      "preparing_body": "Ваше блюдо готовится.",
+      "ready_title": "Ваш заказ готов!",
+      "ready_body": "Еда готова и ждёт, когда её заберут.",
+      "out_for_delivery_title": "Передан в доставку",
+      "out_for_delivery_body": "Ваш заказ забрали.",
+      "in_transit_title": "В пути",
+      "in_transit_body": "Ваш заказ едет к вам.",
+      "delivered_title": "Доставлено!",
+      "delivered_body": "Ваш заказ доставлен. Приятного аппетита!",
+      "cancelled_title": "Заказ отменён",
+      "cancelled_body": "Ваш заказ отменён.",
+      "cancelled_by_cook_body": "Кухня отменила ваш заказ."
+    }
   },
   "orders": {
     "title": "Ваши заказы",
@@ -721,7 +738,17 @@
     "insights_later": "Ваша аналитика появится по мере роста.",
     "to_next": "заказов до следующего уровня",
     "duplicate": "Дублировать на завтра",
-    "pulse": "Пульс"
+    "pulse": "Пульс",
+    "level_prep_kitchen": "Заготовщик",
+    "level_line_cook": "Повар",
+    "level_head_chef": "Шеф-повар",
+    "level_master_chef": "Мастер-шеф",
+    "level_legend": "Легенда",
+    "level_hall_of_fame": "Зал славы",
+    "orders_to_level_one": "Ещё {{count}} заказ до уровня «{{level}}»",
+    "orders_to_level_other": "Ещё {{count}} заказа до уровня «{{level}}»",
+    "orders_to_level_few": "Ещё {{count}} заказа до уровня «{{level}}»",
+    "orders_to_level_many": "Ещё {{count}} заказов до уровня «{{level}}»"
   },
   "cook_orders": {
     "title": "Заказы",
@@ -1547,10 +1574,10 @@
     "discover": "Найти поваров",
     "live": "· В эфире",
     "notify_about": "Уведомлять меня о",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Новые блюда",
+    "pref_posts": "Новые публикации",
+    "pref_flash_sale": "Флеш-распродажи",
+    "pref_surprise_drop": "Сюрпризы",
     "unfollow_error": "Не удалось отписаться"
   },
   "gifting": {
@@ -2701,7 +2728,8 @@
     "creator_type_sub": "Выберите всё подходящее. От этого зависят ваша витрина и то, как вас находят покупатели.",
     "open_tiktok_failed": "Не удалось открыть TikTok. Попробуйте способ с кодом в описании ниже.",
     "open_twitter_failed": "Не удалось открыть X. Попробуйте снова.",
-    "open_instagram_failed": "Не удалось открыть Instagram. Попробуйте снова."
+    "open_instagram_failed": "Не удалось открыть Instagram. Попробуйте снова.",
+    "step_count": "Шаг {{current}} из {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionist",

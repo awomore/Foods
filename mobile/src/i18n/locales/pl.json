@@ -235,7 +235,24 @@
     "title": "Powiadomienia",
     "mark_read": "Oznacz wszystko jako przeczytane",
     "empty": "Jeszcze brak powiadomień",
-    "empty_sub": "Damy Ci znać, gdy coś się wydarzy z Twoimi zamówieniami."
+    "empty_sub": "Damy Ci znać, gdy coś się wydarzy z Twoimi zamówieniami.",
+    "server": {
+      "accepted_title": "Zamówienie przyjęte!",
+      "accepted_body": "Twoje zamówienie zostało przyjęte.",
+      "preparing_title": "Gotowanie rozpoczęte",
+      "preparing_body": "Twój posiłek jest przygotowywany.",
+      "ready_title": "Twój posiłek jest gotowy!",
+      "ready_body": "Jedzenie jest gotowe i czeka na odbiór.",
+      "out_for_delivery_title": "W doręczeniu",
+      "out_for_delivery_body": "Twoje zamówienie zostało odebrane.",
+      "in_transit_title": "Już jedzie",
+      "in_transit_body": "Twoje zamówienie jest w drodze do Ciebie.",
+      "delivered_title": "Dostarczono!",
+      "delivered_body": "Twój posiłek został dostarczony. Smacznego!",
+      "cancelled_title": "Zamówienie anulowane",
+      "cancelled_body": "Twoje zamówienie zostało anulowane.",
+      "cancelled_by_cook_body": "Kuchnia anulowała Twoje zamówienie."
+    }
   },
   "orders": {
     "title": "Twoje zamówienia",
@@ -664,7 +681,17 @@
     "insights_later": "Twoje statystyki pojawią się wraz z rozwojem.",
     "to_next": "zamówień do następnego poziomu",
     "duplicate": "Powiel na jutro",
-    "pulse": "Puls"
+    "pulse": "Puls",
+    "level_prep_kitchen": "Pomoc kuchenna",
+    "level_line_cook": "Kucharz",
+    "level_head_chef": "Szef kuchni",
+    "level_master_chef": "Mistrz kuchni",
+    "level_legend": "Legenda",
+    "level_hall_of_fame": "Galeria sław",
+    "orders_to_level_one": "Jeszcze {{count}} zamówienie do poziomu {{level}}",
+    "orders_to_level_other": "Jeszcze {{count}} zamówienia do poziomu {{level}}",
+    "orders_to_level_few": "Jeszcze {{count}} zamówienia do poziomu {{level}}",
+    "orders_to_level_many": "Jeszcze {{count}} zamówień do poziomu {{level}}"
   },
   "cook_orders": {
     "title": "Zamówienia",
@@ -1695,10 +1722,10 @@
     "discover": "Odkryj kucharzy",
     "live": "· Na żywo",
     "notify_about": "Powiadamiaj mnie o",
-    "pref_new_menu": "powiadom_nowe_menu",
-    "pref_posts": "powiadom_wpis_dziennika",
-    "pref_flash_sale": "powiadom_wyprzedaz_blyskawiczna",
-    "pref_surprise_drop": "powiadom_niespodzianka",
+    "pref_new_menu": "Nowe dania",
+    "pref_posts": "Nowe posty",
+    "pref_flash_sale": "Błyskawiczne promocje",
+    "pref_surprise_drop": "Niespodzianki",
     "unfollow_error": "Nie udało się przestać obserwować"
   },
   "gifting": {
@@ -2701,7 +2728,8 @@
     "creator_type_sub": "Zaznacz wszystkie pasujące. To kształtuje Twoją witrynę i sposób, w jaki klienci Cię znajdują.",
     "open_tiktok_failed": "Nie udało się otworzyć TikToka. Wypróbuj poniżej metodę z kodem w bio.",
     "open_twitter_failed": "Nie udało się otworzyć X. Spróbuj ponownie.",
-    "open_instagram_failed": "Nie udało się otworzyć Instagrama. Spróbuj ponownie."
+    "open_instagram_failed": "Nie udało się otworzyć Instagrama. Spróbuj ponownie.",
+    "step_count": "Krok {{current}} z {{total}}"
   },
   "health_specs": {
     "nutritionist": "Dietetyk kliniczny",

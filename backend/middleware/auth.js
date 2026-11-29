@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { sql } = require('../supabase/db');
+const { normalizeLang } = require('../notifications/i18n');
 
 /**
  * A creator's account (role 'cook') can also order from other creators: the
@@ -22,6 +23,19 @@ function applyActiveMode(req, user) {
 }
 
 /**
+ * The app sends its current language as `X-App-Language` on every request.
+ * Notifications are written in users.language_preference, so keep it current:
+ * one write when the language changes, nothing otherwise. Requests without the
+ * header (older builds, the web, admin) leave it alone.
+ */
+function rememberLanguage(req, userId, stored) {
+  const lang = normalizeLang(req.headers['x-app-language']);
+  if (!lang || lang === stored) return;
+  sql`UPDATE users SET language_preference = ${lang} WHERE id = ${userId}`
+    .catch(e => console.error('[Auth] language update failed:', e.message));
+}
+
+/**
  * Authenticate request using JWT token from Authorization header.
  * Sets req.user with { id, role, phone, full_name }
  */
@@ -36,14 +50,15 @@ async function authenticate(req, res, next) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const users = await sql`
-      SELECT id, full_name, phone, role, is_active
+      SELECT id, full_name, phone, role, is_active, language_preference
       FROM users WHERE id = ${decoded.userId}
     `;
-    const user = users[0];
+    const { language_preference, ...user } = users[0] ?? {};
 
-    if (!user) return res.status(401).json({ error: 'Invalid token' });
+    if (!user.id) return res.status(401).json({ error: 'Invalid token' });
     if (!user.is_active) return res.status(403).json({ error: 'Account is deactivated' });
 
+    rememberLanguage(req, user.id, language_preference);
     req.user = applyActiveMode(req, user);
     next();
   } catch (err) {

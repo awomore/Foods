@@ -1,6 +1,7 @@
 'use strict';
 const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 async function checkDelayedOrders() {
   try {
@@ -18,8 +19,8 @@ async function checkDelayedOrders() {
       notifyAndPush(
         order.customer_id,
         'delivery_delayed',
-        'Delivery running a little late',
-        "Your order is taking longer than expected. We'll let you know as soon as it's on its way.",
+        msg('order.delayed.title'),
+        msg('order.delayed.body'),
         { order_id: order.id }
       ).catch(() => {});
     }

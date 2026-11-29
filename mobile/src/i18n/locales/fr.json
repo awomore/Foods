@@ -283,7 +283,24 @@
     "title": "Notifications",
     "mark_read": "Tout marquer comme lu",
     "empty": "Aucune notification pour l'instant",
-    "empty_sub": "Nous vous informerons quand quelque chose se passe avec vos commandes."
+    "empty_sub": "Nous vous informerons quand quelque chose se passe avec vos commandes.",
+    "server": {
+      "accepted_title": "Commande acceptée !",
+      "accepted_body": "Votre commande a été acceptée.",
+      "preparing_title": "En cuisine",
+      "preparing_body": "Votre repas est en cours de préparation.",
+      "ready_title": "Votre repas est prêt !",
+      "ready_body": "Le repas est prêt et attend d'être récupéré.",
+      "out_for_delivery_title": "En livraison",
+      "out_for_delivery_body": "Votre commande a été récupérée.",
+      "in_transit_title": "En route",
+      "in_transit_body": "Votre commande est en route vers vous.",
+      "delivered_title": "Livré !",
+      "delivered_body": "Votre repas a été livré. Bon appétit !",
+      "cancelled_title": "Commande annulée",
+      "cancelled_body": "Votre commande a été annulée.",
+      "cancelled_by_cook_body": "La cuisine a annulé votre commande."
+    }
   },
   "orders": {
     "title": "Vos commandes",
@@ -800,7 +817,16 @@
     "insights_later": "Vos statistiques apparaîtront au fur et à mesure de votre croissance.",
     "to_next": "commandes avant le niveau suivant",
     "duplicate": "Dupliquer pour demain",
-    "pulse": "Pouls"
+    "pulse": "Pouls",
+    "level_prep_kitchen": "Commis",
+    "level_line_cook": "Chef de partie",
+    "level_head_chef": "Chef de cuisine",
+    "level_master_chef": "Grand chef",
+    "level_legend": "Légende",
+    "level_hall_of_fame": "Panthéon",
+    "orders_to_level_one": "Plus que {{count}} commande avant {{level}}",
+    "orders_to_level_other": "Plus que {{count}} commandes avant {{level}}",
+    "orders_to_level_many": "Plus que {{count}} commandes avant {{level}}"
   },
   "cook_orders": {
     "title": "Commandes",
@@ -1692,10 +1718,10 @@
     "discover": "Découvrir des cuisiniers",
     "live": "· En direct",
     "notify_about": "Me notifier à propos de",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Nouveaux plats",
+    "pref_posts": "Nouvelles publications",
+    "pref_flash_sale": "Ventes flash",
+    "pref_surprise_drop": "Surprises",
     "unfollow_error": "Impossible de ne plus suivre"
   },
   "gifting": {
@@ -2697,7 +2723,8 @@
     "creator_type_sub": "Sélectionnez tout ce qui s'applique. Cela façonne votre vitrine et la façon dont les clients vous découvrent.",
     "open_tiktok_failed": "Impossible d'ouvrir TikTok. Essayez la méthode du code en bio ci-dessous.",
     "open_twitter_failed": "Impossible d'ouvrir X. Veuillez réessayer.",
-    "open_instagram_failed": "Impossible d'ouvrir Instagram. Veuillez réessayer."
+    "open_instagram_failed": "Impossible d'ouvrir Instagram. Veuillez réessayer.",
+    "step_count": "Étape {{current}} sur {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionniste",

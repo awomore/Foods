@@ -196,15 +196,20 @@ export default function HomeScreen() {
   // ── Behavioral signal emission ───────────────────────────────────────────────
   const tappedCookIds = useRef<Set<string>>(new Set());
 
+  // FlatList throws ("Changing onViewableItemsChanged on the fly is not
+  // supported") if this callback changes after mount, so it must never be
+  // rebuilt: read the signed-in user through a ref instead of a dependency.
+  const signedInRef = useRef(!!user);
+  signedInRef.current = !!user;
   const onViewableItemsChanged = useCallback(({ changed }: { changed: Array<{ item: any; isViewable: boolean }> }) => {
-    if (!user) return;
+    if (!signedInRef.current) return;
     changed.forEach(({ item: li, isViewable }) => {
       // When a cook card leaves the viewport without being tapped → card_skip
       if (!isViewable && li.type === 'cook' && !tappedCookIds.current.has(li.cook.id)) {
         homeFeedApi.emitSignal('cook', li.cook.id, 'card_skip').catch(() => {});
       }
     });
-  }, [user]);
+  }, []);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 });
 
@@ -875,7 +880,7 @@ function CookCardItem({ cook, onPress }: { cook: CookCardType; onPress: () => vo
           </>
         )}
         <Ionicons name="star" size={11} color={C.spice} />
-        <Text style={styles.statLabel}>{cook.average_rating?.toFixed(1)}</Text>
+        <Text style={styles.statLabel}>{Number(cook.average_rating ?? 0).toFixed(1)}</Text>
         <Text style={styles.dot}>·</Text>
         <Text style={styles.statLabel}>{t('home.followers_count', { count: followers })}</Text>
       </View>

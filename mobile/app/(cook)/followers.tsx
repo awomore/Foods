@@ -275,7 +275,7 @@ export default function FollowerAnalytics() {
           <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
             <Ionicons name="arrow-back" size={22} color={C.textInk} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>{t('cook_followers.title')}</Text>
+          <Text style={styles.headerTitle} numberOfLines={1}>{t('cook_followers.title')}</Text>
           <TouchableOpacity
             onPress={() => setShowMessageModal(true)}
             style={{ backgroundColor: C.cream, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginRight: 8, flexDirection: 'row', alignItems: 'center', gap: 4 }}
@@ -283,9 +283,9 @@ export default function FollowerAnalytics() {
             <Ionicons name="megaphone-outline" size={14} color={C.spice} />
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 12, color: C.spiceText }}>{t('cook_followers.message')}</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => router.push('/(cook)/analytics' as any)}>
+          <TouchableOpacity onPress={() => router.push('/(cook)/analytics' as any)} style={{ flexShrink: 1, maxWidth: '30%' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-              <Text style={styles.linkText}>{t('cook_followers.full_hub')}</Text>
+              <Text style={[styles.linkText, { flexShrink: 1 }]} numberOfLines={2}>{t('cook_followers.full_hub')}</Text>
               <Ionicons name="chevron-forward" size={13} color={C.spice} />
             </View>
           </TouchableOpacity>

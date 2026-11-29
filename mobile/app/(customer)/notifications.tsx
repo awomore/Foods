@@ -10,6 +10,7 @@ import { Fonts, Spacing, Radius } from '../../src/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { relativeTime } from '../../src/utils/format';
+import { localizeNotification } from '../../src/utils/notificationText';
 import { SkeletonNotification } from '../../src/components/ui/Skeleton';
 
 export default function NotificationsScreen() {
@@ -72,10 +73,10 @@ export default function NotificationsScreen() {
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
             <Ionicons name="chevron-back" size={22} color={C.textInk} />
           </TouchableOpacity>
-          <Text style={styles.pageTitle}>{t('notifications.title')}</Text>
+          <Text style={styles.pageTitle} numberOfLines={1}>{t('notifications.title')}</Text>
           {unreadCount > 0 && (
             <TouchableOpacity onPress={handleMarkAllRead} style={styles.markAllBtn}>
-              <Text style={styles.markAllText}>{t('notifications.mark_read')}</Text>
+              <Text style={styles.markAllText} numberOfLines={2}>{t('notifications.mark_read')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -102,6 +103,7 @@ export default function NotificationsScreen() {
           notifications.map((n, i) => {
             const cfg = (TYPE_ICON as any)[n.type] ?? TYPE_ICON.system;
             const isLast = i === notifications.length - 1;
+            const text = localizeNotification(n, t);
             return (
               <TouchableOpacity
                 key={n.id}
@@ -114,10 +116,10 @@ export default function NotificationsScreen() {
                 </View>
                 <View style={{ flex: 1, gap: 3 }}>
                   <View style={styles.titleRow}>
-                    <Text style={styles.title} numberOfLines={1}>{n.title}</Text>
+                    <Text style={styles.title} numberOfLines={1}>{text.title}</Text>
                     {!n.is_read && <View style={styles.unreadDot} />}
                   </View>
-                  <Text style={styles.body} numberOfLines={2}>{n.body}</Text>
+                  <Text style={styles.body} numberOfLines={2}>{text.body}</Text>
                   <Text style={styles.time}>{relativeTime(n.created_at)}</Text>
                 </View>
               </TouchableOpacity>
@@ -137,8 +139,8 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   },
   backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.bgCook, alignItems: 'center', justifyContent: 'center' },
   pageTitle: { fontFamily: Fonts.serif, fontSize: 22, color: C.textInk, flex: 1 },
-  markAllBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 40, borderWidth: 1, borderColor: C.borderWarm },
-  markAllText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.bodySoft },
+  markAllBtn: { flexShrink: 1, maxWidth: '50%', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 40, borderWidth: 1, borderColor: C.borderWarm },
+  markAllText: { fontFamily: Fonts.sansMedium, fontSize: 12, color: C.bodySoft, textAlign: 'center' },
 
   item: {
     flexDirection: 'row', gap: 12, paddingHorizontal: Spacing.lg, paddingVertical: 14,

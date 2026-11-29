@@ -7,6 +7,8 @@ const { creditWallet } = require('../payments/walletCredit');
 const { toMinor } = require('../payments/money');
 
 const { sql } = require('../supabase/db');
+const { insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 const guard = [authenticate, roleGuard('admin')];
 
@@ -301,15 +303,9 @@ router.post('/orders/:id/refund', ...guard, async (req, res) => {
       RETURNING id, status, total_amount, customer_id, payment_tx_ref
     `;
 
-    await sql`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      VALUES (
-        ${order.customer_id}, 'order_refunded',
-        'Order refunded',
-        'Your order has been refunded. Funds will be returned within 3-5 business days.',
-        ${sql.json({ order_id: order.id, reason: reason ?? null })}
-      )
-    `.catch(() => {});
+    await insertNotification(order.customer_id, 'order_refunded',
+      msg('order.refunded.title'), msg('order.refunded.body'),
+      { order_id: order.id, reason: reason ?? null }).catch(() => {});
 
     res.json({ order: updated, flw_refund: fwResult?.data ?? null, message: 'Refund initiated' });
   } catch (err) {
@@ -358,13 +354,12 @@ router.patch('/payouts/:id/process', ...guard, async (req, res) => {
     await sql`UPDATE meal_plan_meals SET payout_status = 'paid' WHERE payout_batch_id = ${batch}`;
     await sql`UPDATE creator_sales   SET payout_status = 'paid' WHERE payout_batch_id = ${batch}`;
 
-    await sql`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      SELECT c.user_id, 'payout_processed', 'Payout sent',
-        ${'Your payout of ' + rows[0].currency_code + ' ' + rows[0].amount + ' has been sent.'},
-        ${sql.json({ payout_id: rows[0].id })}
-      FROM cook_profiles c WHERE c.id = ${rows[0].cook_id}
-    `.catch(() => {});
+    const [payoutCook] = await sql`SELECT user_id FROM cook_profiles WHERE id = ${rows[0].cook_id}`.catch(() => []);
+    if (payoutCook) {
+      await insertNotification(payoutCook.user_id, 'payout_processed', msg('payout.sent.title'),
+        msg('payout.sent.body', { amount: `${rows[0].currency_code} ${rows[0].amount}` }),
+        { payout_id: rows[0].id }).catch(() => {});
+    }
 
     res.json({ payout: rows[0] });
   } catch (err) {
@@ -971,8 +966,10 @@ router.post('/dispatch/assign', ...guard, async (req, res) => {
 
     // Notify rider
     const { notifyAndPush } = require('../services/push');
-    notifyAndPush(rider.user_id, 'order_assigned', 'New delivery assigned!',
-      `Admin assigned you an order to ${updated.delivery_address ?? 'delivery address'}.`,
+    notifyAndPush(rider.user_id, 'order_assigned', msg('delivery.assigned.title'),
+      updated.delivery_address
+        ? msg('delivery.assigned.body', { address: updated.delivery_address })
+        : msg('delivery.assigned.body_no_address'),
       { type: 'order_assigned', order_id }
     ).catch(() => {});
 

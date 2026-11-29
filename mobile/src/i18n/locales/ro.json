@@ -235,7 +235,24 @@
     "title": "Notificări",
     "mark_read": "Marchează tot ca citit",
     "empty": "Nicio notificare deocamdată",
-    "empty_sub": "Te vom anunța când se întâmplă ceva cu comenzile tale."
+    "empty_sub": "Te vom anunța când se întâmplă ceva cu comenzile tale.",
+    "server": {
+      "accepted_title": "Comandă acceptată!",
+      "accepted_body": "Comanda ta a fost acceptată.",
+      "preparing_title": "Se gătește",
+      "preparing_body": "Masa ta este în curs de pregătire.",
+      "ready_title": "Masa ta e gata!",
+      "ready_body": "Mâncarea este gata și așteaptă să fie ridicată.",
+      "out_for_delivery_title": "În livrare",
+      "out_for_delivery_body": "Comanda ta a fost preluată.",
+      "in_transit_title": "Pe drum",
+      "in_transit_body": "Comanda ta este în drum spre tine.",
+      "delivered_title": "Livrată!",
+      "delivered_body": "Masa ta a fost livrată. Poftă bună!",
+      "cancelled_title": "Comandă anulată",
+      "cancelled_body": "Comanda ta a fost anulată.",
+      "cancelled_by_cook_body": "Bucătăria ți-a anulat comanda."
+    }
   },
   "orders": {
     "title": "Comenzile tale",
@@ -664,7 +681,16 @@
     "insights_later": "Statisticile tale vor apărea pe măsură ce crești.",
     "to_next": "comenzi până la nivelul următor",
     "duplicate": "Duplică pentru mâine",
-    "pulse": "Puls"
+    "pulse": "Puls",
+    "level_prep_kitchen": "Ajutor de bucătar",
+    "level_line_cook": "Bucătar de linie",
+    "level_head_chef": "Bucătar-șef",
+    "level_master_chef": "Maestru bucătar",
+    "level_legend": "Legendă",
+    "level_hall_of_fame": "Galeria celebrităților",
+    "orders_to_level_one": "Încă {{count}} comandă până la {{level}}",
+    "orders_to_level_other": "Încă {{count}} de comenzi până la {{level}}",
+    "orders_to_level_few": "Încă {{count}} comenzi până la {{level}}"
   },
   "cook_orders": {
     "title": "Comenzi",
@@ -1692,10 +1718,10 @@
     "discover": "Descoperă bucătari",
     "live": "· În direct",
     "notify_about": "Notifică-mă despre",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Preparate noi",
+    "pref_posts": "Postări noi",
+    "pref_flash_sale": "Oferte fulger",
+    "pref_surprise_drop": "Surprize",
     "unfollow_error": "Nu s-a putut anula urmărirea"
   },
   "gifting": {
@@ -2697,7 +2723,8 @@
     "creator_type_sub": "Alege tot ce se potrivește. Asta îți definește vitrina și felul în care te descoperă clienții.",
     "open_tiktok_failed": "Nu s-a putut deschide TikTok. Încearcă metoda cu codul în bio de mai jos.",
     "open_twitter_failed": "Nu s-a putut deschide X. Încearcă din nou.",
-    "open_instagram_failed": "Nu s-a putut deschide Instagram. Încearcă din nou."
+    "open_instagram_failed": "Nu s-a putut deschide Instagram. Încearcă din nou.",
+    "step_count": "Pasul {{current}} din {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutriționist",

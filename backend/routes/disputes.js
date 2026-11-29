@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { msg } = require('../notifications/i18n');
 const { DISPUTE_WINDOW_HOURS, DISPUTE_WINDOW_MS } = require('../utils/disputeWindow');
 
 // ── POST /api/disputes — file a dispute ───────────────────────────────────────
@@ -270,12 +271,13 @@ router.patch('/:id/resolve', authenticate, async (req, res) => {
 
     // Notify customer of resolution
     const { notifyAndPush } = require('../services/push');
-    const refundNote = refund_amount ? ` A refund has been initiated.` : '';
+    // The resolution is written by a person, so it stays as written; the
+    // refund line is ours and is translated.
     notifyAndPush(
       dispute.customer_id,
       'dispute_resolved',
-      'Dispute resolved',
-      `${resolution}${refundNote}`,
+      msg('dispute.resolved.title'),
+      refund_amount ? msg('dispute.resolved.body_refund', { resolution }) : resolution,
       { dispute_id: req.params.id, order_id: dispute.order_id }
     ).catch(() => {});
 

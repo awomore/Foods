@@ -235,7 +235,24 @@
     "title": "Сповіщення",
     "mark_read": "Відмітити все як прочитане",
     "empty": "Поки що немає сповіщень",
-    "empty_sub": "Ми повідомимо вас, коли щось станеться з вашими замовленнями."
+    "empty_sub": "Ми повідомимо вас, коли щось станеться з вашими замовленнями.",
+    "server": {
+      "accepted_title": "Замовлення прийнято!",
+      "accepted_body": "Ваше замовлення прийнято.",
+      "preparing_title": "Готуємо",
+      "preparing_body": "Ваша страва готується.",
+      "ready_title": "Ваше замовлення готове!",
+      "ready_body": "Їжа готова й чекає, щоб її забрали.",
+      "out_for_delivery_title": "Передано в доставку",
+      "out_for_delivery_body": "Ваше замовлення забрали.",
+      "in_transit_title": "У дорозі",
+      "in_transit_body": "Ваше замовлення прямує до вас.",
+      "delivered_title": "Доставлено!",
+      "delivered_body": "Ваше замовлення доставлено. Смачного!",
+      "cancelled_title": "Замовлення скасовано",
+      "cancelled_body": "Ваше замовлення скасовано.",
+      "cancelled_by_cook_body": "Кухня скасувала ваше замовлення."
+    }
   },
   "orders": {
     "title": "Ваші замовлення",
@@ -664,7 +681,17 @@
     "insights_later": "Ваша аналітика з'явиться в міру зростання.",
     "to_next": "замовлень до наступного рівня",
     "duplicate": "Дублювати на завтра",
-    "pulse": "Пульс"
+    "pulse": "Пульс",
+    "level_prep_kitchen": "Заготівельник",
+    "level_line_cook": "Кухар",
+    "level_head_chef": "Шеф-кухар",
+    "level_master_chef": "Майстер-шеф",
+    "level_legend": "Легенда",
+    "level_hall_of_fame": "Зала слави",
+    "orders_to_level_one": "Ще {{count}} замовлення до рівня «{{level}}»",
+    "orders_to_level_other": "Ще {{count}} замовлення до рівня «{{level}}»",
+    "orders_to_level_few": "Ще {{count}} замовлення до рівня «{{level}}»",
+    "orders_to_level_many": "Ще {{count}} замовлень до рівня «{{level}}»"
   },
   "cook_orders": {
     "title": "Замовлення",
@@ -1695,10 +1722,10 @@
     "discover": "Знайти кухарів",
     "live": "· В ефірі",
     "notify_about": "Сповіщати мене про",
-    "pref_new_menu": "нове_меню",
-    "pref_posts": "дописи_щоденника",
-    "pref_flash_sale": "блискавична_знижка",
-    "pref_surprise_drop": "несподіваний_дроп",
+    "pref_new_menu": "Нові страви",
+    "pref_posts": "Нові дописи",
+    "pref_flash_sale": "Флеш-розпродажі",
+    "pref_surprise_drop": "Сюрпризи",
     "unfollow_error": "Не вдалося відписатись"
   },
   "gifting": {
@@ -2701,7 +2728,8 @@
     "creator_type_sub": "Виберіть усе, що підходить. Від цього залежить ваша вітрина і те, як вас знаходять клієнти.",
     "open_tiktok_failed": "Не вдалося відкрити TikTok. Спробуйте спосіб із кодом в описі нижче.",
     "open_twitter_failed": "Не вдалося відкрити X. Спробуйте ще раз.",
-    "open_instagram_failed": "Не вдалося відкрити Instagram. Спробуйте ще раз."
+    "open_instagram_failed": "Не вдалося відкрити Instagram. Спробуйте ще раз.",
+    "step_count": "Крок {{current}} з {{total}}"
   },
   "health_specs": {
     "nutritionist": "Нутриціолог",

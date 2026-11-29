@@ -235,7 +235,24 @@
     "title": "通知",
     "mark_read": "すべて既読にする",
     "empty": "通知はまだありません",
-    "empty_sub": "注文に動きがあったらお知らせします。"
+    "empty_sub": "注文に動きがあったらお知らせします。",
+    "server": {
+      "accepted_title": "注文が受け付けられました！",
+      "accepted_body": "シェフが注文を受け付けました。",
+      "preparing_title": "調理開始",
+      "preparing_body": "シェフが料理の準備を始めました。",
+      "ready_title": "料理ができました！",
+      "ready_body": "料理が完成し、受け取りを待っています。",
+      "out_for_delivery_title": "配達に出発",
+      "out_for_delivery_body": "注文が引き取られました。",
+      "in_transit_title": "配達中",
+      "in_transit_body": "注文がお届け先に向かっています。",
+      "delivered_title": "お届け完了！",
+      "delivered_body": "料理が届きました。お召し上がりください！",
+      "cancelled_title": "注文がキャンセルされました",
+      "cancelled_body": "注文はキャンセルされました。",
+      "cancelled_by_cook_body": "シェフが注文をキャンセルしました。"
+    }
   },
   "orders": {
     "title": "注文履歴",
@@ -664,7 +681,15 @@
     "insights_later": "成長とともにインサイトが表示されます。",
     "to_next": "件で次のレベルへ",
     "duplicate": "明日用に複製",
-    "pulse": "パルス"
+    "pulse": "パルス",
+    "level_prep_kitchen": "下ごしらえ",
+    "level_line_cook": "ラインコック",
+    "level_head_chef": "料理長",
+    "level_master_chef": "マスターシェフ",
+    "level_legend": "レジェンド",
+    "level_hall_of_fame": "殿堂入り",
+    "orders_to_level_one": "{{level}}まであと{{count}}件の注文",
+    "orders_to_level_other": "{{level}}まであと{{count}}件の注文"
   },
   "cook_orders": {
     "title": "注文",
@@ -1689,10 +1714,10 @@
     "discover": "料理人を探す",
     "live": "· ライブ配信中",
     "notify_about": "通知を受け取る項目",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "新しい料理",
+    "pref_posts": "新しい投稿",
+    "pref_flash_sale": "フラッシュセール",
+    "pref_surprise_drop": "サプライズ販売",
     "unfollow_error": "フォローを解除できませんでした"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "該当するものをすべて選んでください。ストアの構成や、お客様があなたを見つける方法に反映されます。",
     "open_tiktok_failed": "TikTokを開けませんでした。下のプロフィールコードの方法をお試しください。",
     "open_twitter_failed": "Xを開けませんでした。もう一度お試しください。",
-    "open_instagram_failed": "Instagramを開けませんでした。もう一度お試しください。"
+    "open_instagram_failed": "Instagramを開けませんでした。もう一度お試しください。",
+    "step_count": "ステップ{{current}}／{{total}}"
   },
   "health_specs": {
     "nutritionist": "栄養士",

@@ -128,6 +128,8 @@ async function request<T>(
     headers['Authorization'] = `Bearer ${token}`;
   }
   if (_activeMode) headers['X-Active-Mode'] = _activeMode;
+  // The server writes notifications (in-app and push) in this language.
+  if (i18n.language) headers['X-App-Language'] = i18n.language;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

@@ -164,7 +164,7 @@ export default function MealArchiveScreen() {
               <View style={[styles.statCell, styles.statCellBorder]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
                   <Ionicons name="star" size={13} color={C.spice} />
-                  <Text style={styles.statNum}>{item.avg_rating > 0 ? item.avg_rating.toFixed(1) : '—'}</Text>
+                  <Text style={styles.statNum}>{Number(item.avg_rating) > 0 ? Number(item.avg_rating).toFixed(1) : '—'}</Text>
                 </View>
                 <Text style={styles.statLabel}>{t('meal_archive.reviews_count', { count: item.review_count })}</Text>
               </View>

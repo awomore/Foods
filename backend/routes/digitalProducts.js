@@ -3,6 +3,7 @@ const router = express.Router();
 const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
 const { recordSale } = require('../payments/creatorSales');
@@ -190,11 +191,10 @@ router.post('/:id/purchase', authenticate, async (req, res) => {
         `;
         const [cookRow] = await sql`SELECT user_id FROM cook_profiles WHERE id = ${product.cook_id}`;
         if (cookRow) {
-          const buyerName = req.user.full_name ?? 'Someone';
           await notifyAndPush(
             cookRow.user_id, 'product_sale',
-            'New sale!',
-            `${buyerName} just bought "${product.title}"`,
+            msg('product.sale.title'),
+            msg('product.sale.body', { name: req.user.full_name ?? msg('common.someone'), product: product.title }),
             { product_id: product.id }
           );
         }

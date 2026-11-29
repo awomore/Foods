@@ -235,7 +235,24 @@
     "title": "การแจ้งเตือน",
     "mark_read": "ทำเครื่องหมายว่าอ่านทั้งหมด",
     "empty": "ยังไม่มีการแจ้งเตือน",
-    "empty_sub": "เราจะแจ้งให้คุณทราบเมื่อมีความเคลื่อนไหวเกี่ยวกับออเดอร์ของคุณ"
+    "empty_sub": "เราจะแจ้งให้คุณทราบเมื่อมีความเคลื่อนไหวเกี่ยวกับออเดอร์ของคุณ",
+    "server": {
+      "accepted_title": "รับออเดอร์แล้ว!",
+      "accepted_body": "เชฟรับออเดอร์ของคุณแล้ว",
+      "preparing_title": "เริ่มทำอาหารแล้ว",
+      "preparing_body": "เชฟเริ่มเตรียมอาหารของคุณแล้ว",
+      "ready_title": "อาหารของคุณพร้อมแล้ว!",
+      "ready_body": "อาหารพร้อมแล้วและรอการรับ",
+      "out_for_delivery_title": "กำลังออกไปส่ง",
+      "out_for_delivery_body": "ออเดอร์ของคุณถูกรับไปแล้ว",
+      "in_transit_title": "กำลังเดินทาง",
+      "in_transit_body": "ออเดอร์ของคุณกำลังไปหาคุณ",
+      "delivered_title": "ส่งถึงแล้ว!",
+      "delivered_body": "อาหารของคุณส่งถึงแล้ว ทานให้อร่อยนะ!",
+      "cancelled_title": "ยกเลิกออเดอร์แล้ว",
+      "cancelled_body": "ออเดอร์ของคุณถูกยกเลิกแล้ว",
+      "cancelled_by_cook_body": "เชฟยกเลิกออเดอร์ของคุณแล้ว"
+    }
   },
   "orders": {
     "title": "คำสั่งซื้อของคุณ",
@@ -664,7 +681,15 @@
     "insights_later": "ข้อมูลเชิงลึกของคุณจะปรากฏขึ้นเมื่อคุณเติบโต",
     "to_next": "ออเดอร์ก่อนถึงระดับถัดไป",
     "duplicate": "ทำซ้ำสำหรับพรุ่งนี้",
-    "pulse": "ความเคลื่อนไหว"
+    "pulse": "ความเคลื่อนไหว",
+    "level_prep_kitchen": "ครัวเตรียม",
+    "level_line_cook": "กุ๊กประจำไลน์",
+    "level_head_chef": "หัวหน้าเชฟ",
+    "level_master_chef": "มาสเตอร์เชฟ",
+    "level_legend": "ตำนาน",
+    "level_hall_of_fame": "หอเกียรติยศ",
+    "orders_to_level_one": "อีก {{count}} ออเดอร์จะถึง{{level}}",
+    "orders_to_level_other": "อีก {{count}} ออเดอร์จะถึง{{level}}"
   },
   "cook_orders": {
     "title": "คำสั่งซื้อ",
@@ -1689,10 +1714,10 @@
     "discover": "ค้นพบพ่อครัวแม่ครัว",
     "live": "· ไลฟ์อยู่",
     "notify_about": "แจ้งเตือนฉันเกี่ยวกับ",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "เมนูใหม่",
+    "pref_posts": "โพสต์ใหม่",
+    "pref_flash_sale": "แฟลชเซล",
+    "pref_surprise_drop": "ของเซอร์ไพรส์",
     "unfollow_error": "เลิกติดตามไม่สำเร็จ"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "เลือกทุกข้อที่ตรงกับคุณ สิ่งนี้จะกำหนดหน้าร้านของคุณและวิธีที่ลูกค้าค้นพบคุณ",
     "open_tiktok_failed": "เปิด TikTok ไม่สำเร็จ ลองวิธีใช้รหัสในไบโอด้านล่าง",
     "open_twitter_failed": "เปิด X ไม่สำเร็จ โปรดลองอีกครั้ง",
-    "open_instagram_failed": "เปิด Instagram ไม่สำเร็จ โปรดลองอีกครั้ง"
+    "open_instagram_failed": "เปิด Instagram ไม่สำเร็จ โปรดลองอีกครั้ง",
+    "step_count": "ขั้นตอนที่ {{current}} จาก {{total}}"
   },
   "health_specs": {
     "nutritionist": "นักโภชนาการ",

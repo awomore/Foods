@@ -6,6 +6,7 @@ const { PaymentError } = require('../payments/claims');
 const { QuoteError } = require('../mealPlans/quote');
 const { validatePlanInput, buildQuote, purchasePlan, markDelivered, cancelPlan } = require('../mealPlans/service');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 // Vendor-priced meal plans a customer can split across vendors (mealPlans/).
 // Buying stays off until MEAL_PLANS_AVAILABLE=true: the cook and customer screens
@@ -100,8 +101,10 @@ router.post('/meals/:id/delivered', authenticate, async (req, res) => {
     if (!meal) return res.status(409).json({ error: 'That meal is not waiting to be delivered' });
     const [order] = await sql`SELECT buyer_id FROM meal_plan_orders WHERE id = ${meal.order_id}`;
     if (order) {
-      notifyAndPush(order.buyer_id, 'meal_plan_delivered', 'Meal delivered',
-        `${cook.display_name ?? 'Your cook'} delivered today's ${meal.slot}.`, { type: 'meal_plan_delivered', order_id: meal.order_id }).catch(() => {});
+      const slotKey = ['breakfast', 'lunch', 'dinner'].includes(meal.slot) ? meal.slot : 'meal';
+      notifyAndPush(order.buyer_id, 'meal_plan_delivered', msg('meal_plan.delivered.title'),
+        msg(`meal_plan.delivered.${slotKey}`, { cook: cook.display_name ?? msg('common.your_cook') }),
+        { type: 'meal_plan_delivered', order_id: meal.order_id }).catch(() => {});
     }
     res.json({ meal });
   } catch (err) { fail(res, err, 'Failed to mark the meal delivered'); }
@@ -151,8 +154,7 @@ router.post('/purchase', authenticate, async (req, res) => {
         SELECT DISTINCT cp.user_id FROM meal_plan_segments s JOIN cook_profiles cp ON cp.id = s.cook_id WHERE s.order_id = ${result.order.id}
       `.catch(() => []);
       for (const c of cooks) {
-        notifyAndPush(c.user_id, 'meal_plan_booked', 'New meal plan booked',
-          'A customer booked meals with you. Check your meal plan schedule.', { type: 'meal_plan_booked', order_id: result.order.id }).catch(() => {});
+        notifyAndPush(c.user_id, 'meal_plan_booked', msg('meal_plan.booked.title'), msg('meal_plan.booked.body'), { type: 'meal_plan_booked', order_id: result.order.id }).catch(() => {});
       }
     }
     res.status(result.already_applied ? 200 : 201).json({ order: result.order, already_applied: !!result.already_applied });

@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const { DEFAULT_CURRENCY, normalizeCurrency, cookCurrency } = require('../utils/currency');
 
 // Helper: increment weekly public counter, reset if new week
@@ -193,16 +195,10 @@ router.post('/', authenticate, async (req, res) => {
       const [cookOwner] = await sql`SELECT user_id, display_name FROM cook_profiles WHERE id = ${c.cook_id}`;
       if (cookOwner) {
         const [cravingUser] = await sql`SELECT full_name FROM users WHERE id = ${req.user.id}`;
-        await sql`
-          INSERT INTO notifications (user_id, type, title, body, data)
-          VALUES (
-            ${cookOwner.user_id}, 'new_craving',
-            ${'Someone is craving your food!'},
-            ${(cravingUser?.full_name ?? 'A customer') + ' is craving ' + dish_title},
-            ${{ craving_id: c.id, menu_item_id: c.menu_item_id ?? null }}::jsonb
-          )
-          ON CONFLICT DO NOTHING
-        `;
+        await insertNotification(cookOwner.user_id, 'new_craving',
+          msg('craving.new.title'),
+          msg('craving.new.body', { name: cravingUser?.full_name ?? msg('common.a_customer'), dish: dish_title }),
+          { craving_id: c.id, menu_item_id: c.menu_item_id ?? null });
       }
     }
 
@@ -231,15 +227,10 @@ router.post('/:id/fulfill', authenticate, async (req, res) => {
 
     // Notify the craving owner
     const giver = await sql`SELECT full_name FROM users WHERE id = ${req.user.id}`;
-    await sql`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      VALUES (
-        ${craving[0].user_id}, 'craving_fulfilled',
-        ${(giver[0]?.full_name ?? 'Someone') + ' gifted your craving!'},
-        ${'Your craving for ' + craving[0].dish_title + ' has been fulfilled!'},
-        ${{ craving_id: req.params.id, fulfilled_by: req.user.id, user_id: craving[0].user_id }}::jsonb
-      )
-    `;
+    await insertNotification(craving[0].user_id, 'craving_fulfilled',
+      msg('craving.gifted.title', { name: giver[0]?.full_name ?? msg('common.someone') }),
+      msg('craving.gifted.body', { dish: craving[0].dish_title }),
+      { craving_id: req.params.id, fulfilled_by: req.user.id, user_id: craving[0].user_id });
 
     res.json({ craving: updated[0] });
   } catch (err) {
@@ -291,15 +282,10 @@ router.patch('/:id/cook-notify', authenticate, async (req, res) => {
     // If toggling on, notify the craving owner
     if (notify) {
       const cookInfo = await sql`SELECT display_name FROM cook_profiles WHERE id = ${cooks[0].id}`;
-      await sql`
-        INSERT INTO notifications (user_id, type, title, body, data)
-        VALUES (
-          ${craving[0].user_id}, 'cook_notify',
-          ${(cookInfo[0]?.display_name ?? 'A cook') + ' is making your craving soon!'},
-          ${'Your craving for ' + craving[0].dish_title + ' will be available soon. Stay tuned!'},
-          ${{ craving_id: req.params.id, cook_id: cooks[0].id }}::jsonb
-        )
-      `;
+      await insertNotification(craving[0].user_id, 'cook_notify',
+        msg('craving.coming.title', { cook: cookInfo[0]?.display_name ?? msg('common.a_cook') }),
+        msg('craving.coming.body', { dish: craving[0].dish_title }),
+        { craving_id: req.params.id, cook_id: cooks[0].id });
     }
 
     res.json({ craving: updated[0] });

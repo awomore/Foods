@@ -3,6 +3,8 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { notifyWatchers } = require('./notifyAvailable');
+const { insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 // ── GET /api/menu/cook/:cookId ──────────────────────────────────────────────
 router.get('/cook/:cookId', async (req, res) => {
@@ -186,16 +188,9 @@ router.patch('/:id', authenticate, async (req, res) => {
       `;
       if (cravings.length > 0) {
         for (const cr of cravings) {
-          await sql`
-            INSERT INTO notifications (user_id, type, title, body, data)
-            VALUES (
-              ${cr.user_id}, 'craving_available',
-              ${'Your craving is available!'},
-              ${cr.dish_title + ' is now available to order'},
-              ${{ menu_item_id: item.id, cook_id: item.cook_id }}::jsonb
-            )
-            ON CONFLICT DO NOTHING
-          `;
+          await insertNotification(cr.user_id, 'craving_available',
+            msg('craving.available.title'), msg('craving.available.body', { dish: cr.dish_title }),
+            { menu_item_id: item.id, cook_id: item.cook_id });
         }
       }
     }

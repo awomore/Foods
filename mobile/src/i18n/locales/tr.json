@@ -235,7 +235,24 @@
     "title": "Bildirimler",
     "mark_read": "Tümünü okundu işaretle",
     "empty": "Henüz bildirim yok",
-    "empty_sub": "Siparişlerinle ilgili bir şey olduğunda sana haber vereceğiz."
+    "empty_sub": "Siparişlerinle ilgili bir şey olduğunda sana haber vereceğiz.",
+    "server": {
+      "accepted_title": "Sipariş kabul edildi!",
+      "accepted_body": "Siparişin kabul edildi.",
+      "preparing_title": "Pişirme başladı",
+      "preparing_body": "Yemeğin hazırlanıyor.",
+      "ready_title": "Yemeğin hazır!",
+      "ready_body": "Yemek hazır ve teslim alınmayı bekliyor.",
+      "out_for_delivery_title": "Teslimata çıktı",
+      "out_for_delivery_body": "Siparişin teslim alındı.",
+      "in_transit_title": "Yolda",
+      "in_transit_body": "Siparişin sana doğru geliyor.",
+      "delivered_title": "Teslim edildi!",
+      "delivered_body": "Yemeğin teslim edildi. Afiyet olsun!",
+      "cancelled_title": "Sipariş iptal edildi",
+      "cancelled_body": "Siparişin iptal edildi.",
+      "cancelled_by_cook_body": "Mutfak siparişini iptal etti."
+    }
   },
   "orders": {
     "title": "Siparişlerin",
@@ -664,7 +681,15 @@
     "insights_later": "Büyüdükçe içgörülerin burada görünecek.",
     "to_next": "siparişle sonraki seviyeye",
     "duplicate": "Yarın için kopyala",
-    "pulse": "Pulse"
+    "pulse": "Pulse",
+    "level_prep_kitchen": "Hazırlık Mutfağı",
+    "level_line_cook": "Hat Aşçısı",
+    "level_head_chef": "Şef",
+    "level_master_chef": "Usta Şef",
+    "level_legend": "Efsane",
+    "level_hall_of_fame": "Şöhretler Listesi",
+    "orders_to_level_one": "{{level}} seviyesine {{count}} sipariş kaldı",
+    "orders_to_level_other": "{{level}} seviyesine {{count}} sipariş kaldı"
   },
   "cook_orders": {
     "title": "Siparişler",
@@ -2059,7 +2084,8 @@
     "creator_type_sub": "Uygun olanların hepsini seç. Bu, vitrinini ve müşterilerin seni nasıl keşfedeceğini belirler.",
     "open_tiktok_failed": "TikTok açılamadı. Aşağıdaki biyografi kodu yöntemini dene.",
     "open_twitter_failed": "X açılamadı. Lütfen tekrar dene.",
-    "open_instagram_failed": "Instagram açılamadı. Lütfen tekrar dene."
+    "open_instagram_failed": "Instagram açılamadı. Lütfen tekrar dene.",
+    "step_count": "Adım {{current}}/{{total}}"
   },
   "health_specs": {
     "nutritionist": "Beslenme Uzmanı",
@@ -3277,10 +3303,10 @@
     "discover": "Aşçıları keşfet",
     "live": "· Yayında",
     "notify_about": "Şunlar için bildir",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Yeni yemekler",
+    "pref_posts": "Yeni gönderiler",
+    "pref_flash_sale": "Flaş indirimler",
+    "pref_surprise_drop": "Sürprizler",
     "unfollow_error": "Takipten çıkılamadı"
   },
   "connected_accounts": {

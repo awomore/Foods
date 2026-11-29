@@ -3,6 +3,8 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { scoreStory } = require('../services/ranking');
+const { notifyMany, notifyUsers } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 
@@ -183,38 +185,24 @@ router.post('/', authenticate, async (req, res) => {
     // Notify followers for time-sensitive story types
     const notifyTypes = ['flash_sale', 'cooking_now'];
     if (notifyTypes.includes(type)) {
+      // Every follower gets the in-app row, each in their own language, and a
+      // push on each registered device. (This used to join push tokens into the
+      // follower list: followers with no device got no in-app row either, and a
+      // follower with two devices got two rows — the bug cooks.js /live fixed.)
       const followers = await sql`
-        SELECT f.customer_id, pt.token
+        SELECT DISTINCT f.customer_id
         FROM follows f
-        JOIN push_tokens pt ON pt.user_id = f.customer_id
         WHERE f.cook_id = ${cookId}
           AND f.notify_flash_sale = true
       `;
       if (followers.length > 0) {
         const [cookInfo] = await sql`SELECT display_name FROM cook_profiles WHERE id = ${cookId}`;
-        const cookName = cookInfo?.display_name ?? 'A cook';
-        const titles = { flash_sale: 'Flash Sale!', cooking_now: 'Cooking Now!' };
-        const bodies = {
-          flash_sale:   `${cookName} just posted a flash sale — grab it before it's gone`,
-          cooking_now:  `${cookName} is cooking right now`,
-        };
-        for (const f of followers) {
-          await sql`
-            INSERT INTO notifications (user_id, type, title, body, data)
-            VALUES (
-              ${f.customer_id}, ${type},
-              ${titles[type]},
-              ${bodies[type]},
-              ${{ cook_id: cookId, story_id: story.id }}::jsonb
-            )
-          `;
-        }
-        const tokens = followers.map(f => f.token).filter(Boolean);
-        sendPushNotifications(tokens, {
-          title: titles[type],
-          body: bodies[type],
-          data: { type, cook_id: cookId, story_id: story.id },
-        });
+        const cook = cookInfo?.display_name ?? msg('common.a_cook');
+        notifyMany(
+          followers.map(f => f.customer_id), type,
+          msg(`story.${type}.title`), msg(`story.${type}.body`, { cook }),
+          { type, cook_id: cookId, story_id: story.id },
+        ).catch(e => console.error('[stories] notify followers failed:', e.message));
       }
     }
 
@@ -261,11 +249,10 @@ router.post('/:id/react', authenticate, async (req, res) => {
     `;
     if (story) {
       const [sender]  = await sql`SELECT full_name, username FROM users WHERE id = ${userId}`;
-      const tokens    = await sql`SELECT token FROM push_tokens WHERE user_id = ${story.cook_user_id}`;
-      const name      = sender?.username || sender?.full_name || 'Someone';
-      await sendPushNotifications(tokens.map(t => t.token), {
-        title: `${emoji} ${name}`,
-        body:  'Reacted to your story',
+      const name      = sender?.username || sender?.full_name || msg('common.someone');
+      await notifyUsers([story.cook_user_id], {
+        title: msg('story.reaction.title', { emoji, name }),
+        body:  msg('story.reaction.body'),
         data:  { type: 'story_reaction', story_id: storyId },
       });
     }

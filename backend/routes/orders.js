@@ -4,7 +4,8 @@ const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { disputeWindowClosesAt: disputeWindowClosesAt_ } = require('../utils/disputeWindow');
 const analytics = require('../services/analytics');
-const { notifyUsers, notifyAndPush } = require('../services/push');
+const { notifyUsers, notifyAndPush, insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const fez   = require('../services/fezDelivery');
 const relay = require('../services/relayDelivery');
 
@@ -298,12 +299,9 @@ router.post('/', authenticate, async (req, res) => {
       if (isWalletPaid) {
         await sql.begin(s => postOrderCapture(s, order[0], { sourceAccountType: 'wallet_clearing' }))
           .catch(err => console.error(`[Order] wallet capture failed for order ${order[0].id} (order stands):`, err.message));
-        await sql`
-          INSERT INTO notifications (user_id, type, title, body, data)
-          VALUES (${req.user.id}, 'order_payment_confirmed', 'Payment confirmed',
-                  'Your wallet payment was received. Waiting for cook to accept.',
-                  ${{ order_id: order[0].id }}::jsonb)
-        `.catch(() => {});
+        await insertNotification(req.user.id, 'order_payment_confirmed',
+          msg('payment.confirmed.title'), msg('payment.confirmed.wallet_body'),
+          { order_id: order[0].id }).catch(() => {});
       }
 
       // Analytics: fire-and-forget (never awaited — must not block the response)
@@ -367,8 +365,8 @@ router.post('/', authenticate, async (req, res) => {
       notifyUsers(
         cookUserIds.map(r => r.user_id),
         {
-          title: 'New order received!',
-          body: `You have ${itemCount} new item${itemCount > 1 ? 's' : ''} to prepare.`,
+          title: msg('order.new.title'),
+          body: msg('order.new.body', { count: itemCount }),
           data: { type: 'new_order', order_id: createdOrders[0].id },
         }
       ).catch(() => {});
@@ -760,8 +758,10 @@ router.patch('/:id/status', authenticate, async (req, res) => {
           if (riderUserIds.length) {
             const { notifyUsers } = require('../services/push');
             await notifyUsers(riderUserIds, {
-              title: 'New delivery available',
-              body: `Order ready for pickup in ${updated[0]?.recipient_state ?? 'your area'} — tap to claim`,
+              title: msg('delivery.available.title'),
+              body: updated[0]?.recipient_state
+                ? msg('delivery.available.body', { area: updated[0].recipient_state })
+                : msg('delivery.available.body_no_area'),
               data: { type: 'new_delivery_available', orderId: order.id },
             });
           }
@@ -819,8 +819,8 @@ router.patch('/:id/status', authenticate, async (req, res) => {
         notifyAndPush(
           customerId,
           'review_request',
-          'How was your meal?',
-          'Rate your order and help others discover great food on FOODS.',
+          msg('order.review.title'),
+          msg('order.review.body'),
           { order_id: orderId, type: 'review_request', cook_id: cookId }
         ).catch(() => {});
       }, 2 * 60 * 60 * 1000);
@@ -829,11 +829,11 @@ router.patch('/:id/status', authenticate, async (req, res) => {
       ;(async () => {
         try {
           const MILESTONES = [
-            { count: 10,   level: 'Line Cook', next: 25 },
-            { count: 25,   level: 'Head Chef', next: 100 },
-            { count: 100,  level: 'Master Chef', next: 500 },
-            { count: 500,  level: 'Legend', next: 2000 },
-            { count: 2000, level: 'Hall of Fame', next: null },
+            { count: 10,   level: 'Line Cook', key: 'line_cook', next: 25 },
+            { count: 25,   level: 'Head Chef', key: 'head_chef', next: 100 },
+            { count: 100,  level: 'Master Chef', key: 'master_chef', next: 500 },
+            { count: 500,  level: 'Legend', key: 'legend', next: 2000 },
+            { count: 2000, level: 'Hall of Fame', key: 'hall_of_fame', next: null },
           ];
           const countRow = await sql`
             SELECT COUNT(*)::int AS n FROM orders
@@ -845,10 +845,10 @@ router.patch('/:id/status', authenticate, async (req, res) => {
             await notifyAndPush(
               cookUserRow[0].user_id,
               'kitchen_milestone',
-              `${total} orders delivered!`,
+              msg('milestone.title', { total }),
               total < 2000
-                ? `You've hit ${total} orders — you're now a ${milestone.level}. Next level: ${milestone.next} orders.`
-                : `You're in the Hall of Fame. ${total} orders delivered. Legendary.`,
+                ? msg('milestone.body', { total, level: msg(`milestone.level.${milestone.key}`), next: milestone.next })
+                : msg('milestone.body_top', { total }),
               { type: 'milestone', count: total, level: milestone.level }
             );
           }
@@ -875,15 +875,19 @@ router.patch('/:id/status', authenticate, async (req, res) => {
       }).catch(() => {});
     }
 
-    // In-app + push notifications for customer-visible milestones
+    // In-app + push notifications for customer-visible milestones, in the
+    // customer's language. Rows written in English before the server knew the
+    // reader's language are still translated by the app, which matches the
+    // English text (mobile/src/utils/notificationText.ts) — keep the English
+    // copy of these in notifications/locales/en.json unchanged.
     const notifMessages = {
-      accepted:         { title: 'Order accepted!',     body: 'Your cook has accepted your order.' },
-      preparing:        { title: 'Cooking started',     body: 'Your cook has started preparing your meal.' },
-      ready:            { title: 'Your meal is ready!', body: 'Food is ready and waiting for pickup.' },
-      out_for_delivery: { title: 'Out for delivery',    body: 'Your order has been picked up.' },
-      in_transit:       { title: "It's on its way",     body: 'Your order is heading to you.' },
-      delivered:        { title: 'Delivered!',          body: 'Your meal has been delivered. Enjoy!' },
-      cancelled:        { title: 'Order cancelled',     body: isCustomer ? 'Your order has been cancelled.' : 'The cook has cancelled your order.' },
+      accepted:         { title: msg('order.accepted.title'),         body: msg('order.accepted.body') },
+      preparing:        { title: msg('order.preparing.title'),        body: msg('order.preparing.body') },
+      ready:            { title: msg('order.ready.title'),            body: msg('order.ready.body') },
+      out_for_delivery: { title: msg('order.out_for_delivery.title'), body: msg('order.out_for_delivery.body') },
+      in_transit:       { title: msg('order.in_transit.title'),       body: msg('order.in_transit.body') },
+      delivered:        { title: msg('order.delivered.title'),        body: msg('order.delivered.body') },
+      cancelled:        { title: msg('order.cancelled.title'),        body: msg(isCustomer ? 'order.cancelled.body' : 'order.cancelled.by_cook') },
     };
     const msg = notifMessages[status];
     if (msg) {
@@ -904,8 +908,8 @@ router.patch('/:id/status', authenticate, async (req, res) => {
         notifyAndPush(
           cookUserRow[0].user_id,
           'order_cancelled_by_customer',
-          'Order cancelled',
-          'A customer has cancelled their order.',
+          msg('order.cancelled.title'),
+          msg('order.cancelled.by_customer'),
           { order_id: order.id, type: 'order_cancelled_by_customer' }
         ).catch(() => {});
       }
@@ -965,8 +969,8 @@ router.post('/:id/confirm-receipt', authenticate, async (req, res) => {
     notifyAndPush(
       order.customer_id,
       'order_delivered',
-      'Receipt confirmed!',
-      'Thanks for confirming. Enjoy your meal!',
+      msg('order.receipt.title'),
+      msg('order.receipt.body'),
       { order_id: order.id, type: 'order_delivered' }
     ).catch(() => {});
 
@@ -1136,8 +1140,8 @@ router.post('/:id/cancel', authenticate, async (req, res) => {
 
     // Notify cook
     const { notifyAndPush } = require('../services/push');
-    notifyAndPush(order.cook_user_id, 'order_cancelled', 'Order cancelled',
-      `A customer has cancelled their order.`,
+    notifyAndPush(order.cook_user_id, 'order_cancelled', msg('order.cancelled.title'),
+      msg('order.cancelled.by_customer'),
       { type: 'order_cancelled', order_id: order.id }
     ).catch(() => {});
 

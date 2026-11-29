@@ -235,7 +235,24 @@
     "title": "Notificaciones",
     "mark_read": "Marcar todo como leído",
     "empty": "Sin notificaciones aún",
-    "empty_sub": "Te avisaremos cuando pase algo con tus pedidos."
+    "empty_sub": "Te avisaremos cuando pase algo con tus pedidos.",
+    "server": {
+      "accepted_title": "¡Pedido aceptado!",
+      "accepted_body": "Tu pedido ha sido aceptado.",
+      "preparing_title": "Ya se está cocinando",
+      "preparing_body": "Tu comida se está preparando.",
+      "ready_title": "¡Tu comida está lista!",
+      "ready_body": "La comida está lista y esperando a que la recojan.",
+      "out_for_delivery_title": "En reparto",
+      "out_for_delivery_body": "Tu pedido ya fue recogido.",
+      "in_transit_title": "Va en camino",
+      "in_transit_body": "Tu pedido está de camino hacia ti.",
+      "delivered_title": "¡Entregado!",
+      "delivered_body": "Tu comida ha sido entregada. ¡Buen provecho!",
+      "cancelled_title": "Pedido cancelado",
+      "cancelled_body": "Tu pedido ha sido cancelado.",
+      "cancelled_by_cook_body": "La cocina ha cancelado tu pedido."
+    }
   },
   "orders": {
     "title": "Tus pedidos",
@@ -721,7 +738,16 @@
     "insights_later": "Tus estadísticas aparecerán a medida que crezcas.",
     "to_next": "pedidos para el siguiente nivel",
     "duplicate": "Duplicar para mañana",
-    "pulse": "Pulso"
+    "pulse": "Pulso",
+    "level_prep_kitchen": "Ayudante de cocina",
+    "level_line_cook": "Cocinero de línea",
+    "level_head_chef": "Jefe de cocina",
+    "level_master_chef": "Chef maestro",
+    "level_legend": "Leyenda",
+    "level_hall_of_fame": "Salón de la fama",
+    "orders_to_level_one": "Falta {{count}} pedido para {{level}}",
+    "orders_to_level_other": "Faltan {{count}} pedidos para {{level}}",
+    "orders_to_level_many": "Faltan {{count}} pedidos para {{level}}"
   },
   "cook_orders": {
     "title": "Pedidos",
@@ -1692,10 +1718,10 @@
     "discover": "Descubrir cocineros",
     "live": "· En vivo",
     "notify_about": "Notificarme sobre",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Platos nuevos",
+    "pref_posts": "Publicaciones nuevas",
+    "pref_flash_sale": "Ofertas flash",
+    "pref_surprise_drop": "Sorpresas",
     "unfollow_error": "No se pudo dejar de seguir"
   },
   "gifting": {
@@ -2697,7 +2723,8 @@
     "creator_type_sub": "Selecciona todos los que apliquen. Esto define tu tienda y cómo te descubren los clientes.",
     "open_tiktok_failed": "No se pudo abrir TikTok. Prueba el método del código en la bio, abajo.",
     "open_twitter_failed": "No se pudo abrir X. Inténtalo de nuevo.",
-    "open_instagram_failed": "No se pudo abrir Instagram. Inténtalo de nuevo."
+    "open_instagram_failed": "No se pudo abrir Instagram. Inténtalo de nuevo.",
+    "step_count": "Paso {{current}} de {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutricionista",

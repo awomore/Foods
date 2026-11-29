@@ -235,7 +235,24 @@
     "title": "Notifikasi",
     "mark_read": "Tandai semua sudah dibaca",
     "empty": "Belum ada notifikasi",
-    "empty_sub": "Kami akan kabari kalau ada sesuatu terjadi dengan pesananmu."
+    "empty_sub": "Kami akan kabari kalau ada sesuatu terjadi dengan pesananmu.",
+    "server": {
+      "accepted_title": "Pesanan diterima!",
+      "accepted_body": "Pesananmu sudah diterima.",
+      "preparing_title": "Mulai dimasak",
+      "preparing_body": "Makananmu sedang disiapkan.",
+      "ready_title": "Makananmu sudah siap!",
+      "ready_body": "Makanan sudah siap dan menunggu diambil.",
+      "out_for_delivery_title": "Sedang diantar",
+      "out_for_delivery_body": "Pesananmu sudah diambil.",
+      "in_transit_title": "Dalam perjalanan",
+      "in_transit_body": "Pesananmu sedang menuju ke kamu.",
+      "delivered_title": "Terkirim!",
+      "delivered_body": "Makananmu sudah diantar. Selamat menikmati!",
+      "cancelled_title": "Pesanan dibatalkan",
+      "cancelled_body": "Pesananmu sudah dibatalkan.",
+      "cancelled_by_cook_body": "Dapur membatalkan pesananmu."
+    }
   },
   "orders": {
     "title": "Pesanan Anda",
@@ -664,7 +681,15 @@
     "insights_later": "Insightmu akan muncul seiring kamu berkembang.",
     "to_next": "pesanan menuju level berikutnya",
     "duplicate": "Duplikat untuk besok",
-    "pulse": "Denyut"
+    "pulse": "Denyut",
+    "level_prep_kitchen": "Dapur Persiapan",
+    "level_line_cook": "Juru Masak",
+    "level_head_chef": "Kepala Koki",
+    "level_master_chef": "Koki Ahli",
+    "level_legend": "Legenda",
+    "level_hall_of_fame": "Galeri Ketenaran",
+    "orders_to_level_one": "{{count}} pesanan lagi menuju {{level}}",
+    "orders_to_level_other": "{{count}} pesanan lagi menuju {{level}}"
   },
   "cook_orders": {
     "title": "Pesanan",
@@ -1689,10 +1714,10 @@
     "discover": "Temukan koki",
     "live": "· Siaran Langsung",
     "notify_about": "Beritahu aku tentang",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "Hidangan baru",
+    "pref_posts": "Postingan baru",
+    "pref_flash_sale": "Promo kilat",
+    "pref_surprise_drop": "Kejutan",
     "unfollow_error": "Gagal berhenti mengikuti"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Pilih semua yang sesuai. Ini menentukan tampilan tokomu dan cara pelanggan menemukanmu.",
     "open_tiktok_failed": "Gagal membuka TikTok. Coba metode kode bio di bawah.",
     "open_twitter_failed": "Gagal membuka X. Silakan coba lagi.",
-    "open_instagram_failed": "Gagal membuka Instagram. Silakan coba lagi."
+    "open_instagram_failed": "Gagal membuka Instagram. Silakan coba lagi.",
+    "step_count": "Langkah {{current}} dari {{total}}"
   },
   "health_specs": {
     "nutritionist": "Ahli Gizi",

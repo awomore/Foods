@@ -237,7 +237,7 @@ export default function CourseDetailScreen() {
             {course.rating > 0 && (
               <View style={styles.statItem}>
                 <Ionicons name="star" size={14} color={C.ember} />
-                <Text style={styles.statText}>{course.rating.toFixed(1)}</Text>
+                <Text style={styles.statText}>{Number(course.rating ?? 0).toFixed(1)}</Text>
               </View>
             )}
           </View>

@@ -282,7 +282,24 @@
     "title": "通知",
     "mark_read": "全部標為已讀",
     "empty": "暫無通知",
-    "empty_sub": "當您的訂單有任何動態時，我們會通知您。"
+    "empty_sub": "當您的訂單有任何動態時，我們會通知您。",
+    "server": {
+      "accepted_title": "訂單已接受！",
+      "accepted_body": "廚師已接受您的訂單。",
+      "preparing_title": "開始烹飪",
+      "preparing_body": "廚師已開始準備您的餐點。",
+      "ready_title": "您的餐點已做好！",
+      "ready_body": "餐點已備好，等待取餐。",
+      "out_for_delivery_title": "開始配送",
+      "out_for_delivery_body": "您的訂單已被取走。",
+      "in_transit_title": "配送中",
+      "in_transit_body": "您的訂單正在送往您處。",
+      "delivered_title": "已送達！",
+      "delivered_body": "您的餐點已送達，請慢用！",
+      "cancelled_title": "訂單已取消",
+      "cancelled_body": "您的訂單已取消。",
+      "cancelled_by_cook_body": "廚師已取消您的訂單。"
+    }
   },
   "orders": {
     "title": "您的訂單",
@@ -768,7 +785,15 @@
     "insights_later": "隨著你的成長，這裡會顯示更多洞察。",
     "to_next": "單即可升級",
     "duplicate": "複製到明天",
-    "pulse": "動態脈搏"
+    "pulse": "動態脈搏",
+    "level_prep_kitchen": "備菜學徒",
+    "level_line_cook": "炒鍋廚師",
+    "level_head_chef": "主廚",
+    "level_master_chef": "大師級主廚",
+    "level_legend": "傳奇",
+    "level_hall_of_fame": "名人堂",
+    "orders_to_level_one": "再完成 {{count}} 筆訂單即可升至{{level}}",
+    "orders_to_level_other": "再完成 {{count}} 筆訂單即可升至{{level}}"
   },
   "cook_orders": {
     "title": "訂單",
@@ -1689,10 +1714,10 @@
     "discover": "發現廚師",
     "live": "· 直播中",
     "notify_about": "通知我關於",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "新菜色",
+    "pref_posts": "新貼文",
+    "pref_flash_sale": "限時特賣",
+    "pref_surprise_drop": "驚喜上架",
     "unfollow_error": "無法取消追蹤"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "選擇所有適用項目。這會決定你的商店頁面，以及顧客如何發現你。",
     "open_tiktok_failed": "無法開啟 TikTok。請改用下方的簡介驗證碼方式。",
     "open_twitter_failed": "無法開啟 X，請再試一次。",
-    "open_instagram_failed": "無法開啟 Instagram，請再試一次。"
+    "open_instagram_failed": "無法開啟 Instagram，請再試一次。",
+    "step_count": "第 {{current}}/{{total}} 步"
   },
   "health_specs": {
     "nutritionist": "營養師",

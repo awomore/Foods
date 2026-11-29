@@ -3,6 +3,8 @@
 const { sql } = require('../supabase/db');
 const { orchestrator } = require('../payments/orchestrator');
 const { confirmOrderCharge } = require('../payments/confirmOrderCharge');
+const { insertNotification } = require('./push');
+const { msg } = require('../notifications/i18n');
 
 /**
  * Reconcile orders stuck in `pending_payment` past the payment window.
@@ -81,12 +83,9 @@ async function reconcilePendingPayments({ verifyCharge, olderThanMs = 15 * 60 * 
       RETURNING id, customer_id
     `;
     if (!rows.length) continue;
-    await sqlClient`
-      INSERT INTO notifications (user_id, type, title, body, data)
-      VALUES (${rows[0].customer_id}, 'order_cancelled',
-              'Order cancelled', 'Your order was cancelled because payment was not completed in time.',
-              ${{ order_id: id }}::jsonb)
-    `.catch(() => {});
+    await insertNotification(rows[0].customer_id, 'order_cancelled',
+      msg('order.cancelled.title'), msg('order.cancelled.payment_timeout'),
+      { order_id: id }, sqlClient).catch(() => {});
     cancelled++;
   }
 

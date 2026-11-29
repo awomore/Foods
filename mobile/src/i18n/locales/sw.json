@@ -235,7 +235,24 @@
     "title": "Arifa",
     "mark_read": "Weka yote kama imesomwa",
     "empty": "Hakuna arifa bado",
-    "empty_sub": "Tutakujulisha kitu kikitokea kwenye maagizo yako."
+    "empty_sub": "Tutakujulisha kitu kikitokea kwenye maagizo yako.",
+    "server": {
+      "accepted_title": "Agizo limekubaliwa!",
+      "accepted_body": "Mpishi amekubali agizo lako.",
+      "preparing_title": "Upishi umeanza",
+      "preparing_body": "Mpishi ameanza kuandaa mlo wako.",
+      "ready_title": "Mlo wako uko tayari!",
+      "ready_body": "Chakula kiko tayari na kinasubiri kuchukuliwa.",
+      "out_for_delivery_title": "Agizo limetumwa",
+      "out_for_delivery_body": "Agizo lako limechukuliwa.",
+      "in_transit_title": "Liko njiani",
+      "in_transit_body": "Agizo lako linakuja kwako.",
+      "delivered_title": "Limefikishwa!",
+      "delivered_body": "Mlo wako umefikishwa. Furahia!",
+      "cancelled_title": "Agizo limeghairiwa",
+      "cancelled_body": "Agizo lako limeghairiwa.",
+      "cancelled_by_cook_body": "Mpishi ameghairi agizo lako."
+    }
   },
   "orders": {
     "title": "Maagizo yako",
@@ -664,7 +681,15 @@
     "insights_later": "Maarifa yako yataonekana unapokua.",
     "to_next": "maagizo kufikia ngazi ijayo",
     "duplicate": "Nakili kwa ajili ya kesho",
-    "pulse": "Mapigo"
+    "pulse": "Mapigo",
+    "level_prep_kitchen": "Jiko la Maandalizi",
+    "level_line_cook": "Mpishi Msaidizi",
+    "level_head_chef": "Mpishi Mkuu",
+    "level_master_chef": "Mpishi Bingwa",
+    "level_legend": "Gwiji",
+    "level_hall_of_fame": "Ukumbi wa Umaarufu",
+    "orders_to_level_one": "Oda {{count}} zaidi hadi {{level}}",
+    "orders_to_level_other": "Oda {{count}} zaidi hadi {{level}}"
   },
   "cook_orders": {
     "title": "Maagizo",
@@ -1689,10 +1714,10 @@
     "discover": "Gundua wapishi",
     "live": "· Hewani",
     "notify_about": "Niarifu kuhusu",
-    "pref_new_menu": "arifu_menyu_mpya",
-    "pref_posts": "arifu_chapisho_la_shajara",
-    "pref_flash_sale": "arifu_mauzo_ya_ghafla",
-    "pref_surprise_drop": "arifu_kutolewa_kwa_mshangao",
+    "pref_new_menu": "Vyakula vipya",
+    "pref_posts": "Machapisho mapya",
+    "pref_flash_sale": "Ofa za ghafla",
+    "pref_surprise_drop": "Vya kushtukiza",
     "unfollow_error": "Imeshindwa kuacha kufuata"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Chagua zote zinazokuhusu. Hii inaunda duka lako na jinsi wateja wanavyokugundua.",
     "open_tiktok_failed": "Imeshindwa kufungua TikTok. Jaribu njia ya msimbo wa wasifu hapo chini.",
     "open_twitter_failed": "Imeshindwa kufungua X. Tafadhali jaribu tena.",
-    "open_instagram_failed": "Imeshindwa kufungua Instagram. Tafadhali jaribu tena."
+    "open_instagram_failed": "Imeshindwa kufungua Instagram. Tafadhali jaribu tena.",
+    "step_count": "Hatua {{current}} kati ya {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionist",

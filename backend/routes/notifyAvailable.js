@@ -3,6 +3,7 @@ const router  = express.Router();
 const { sql } = require('../supabase/db');
 const { authenticate } = require('../middleware/auth');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 // POST /api/notify-available/:menu_item_id  — register interest
 router.post('/:menu_item_id', authenticate, async (req, res) => {
@@ -69,8 +70,8 @@ async function notifyWatchers(menuItemId) {
       await notifyAndPush(
         user_id,
         'dish_available',
-        'Your dish is back!',
-        `"${dishTitle}" is available again — order now before it sells out.`,
+        msg('dish.available.title'),
+        msg('dish.available.body', { dish: dishTitle }),
         { menu_item_id: menuItemId, type: 'dish_available' }
       ).catch(() => {});
     }

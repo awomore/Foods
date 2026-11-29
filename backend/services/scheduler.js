@@ -4,6 +4,8 @@ const { sql } = require('../supabase/db');
 const { sendAdminAlert } = require('./email');
 const { reconcilePendingPayments } = require('./reconcilePayments');
 const { reconcileProcessingPayouts } = require('./reconcilePayouts');
+const { notifyMany } = require('./push');
+const { diaryTitle } = require('../notifications/i18n');
 
 function start() {
   console.log('FOODSbyme scheduler started');
@@ -121,19 +123,13 @@ function start() {
         `;
         if (!followers.length) continue;
         const [cookInfo] = await sql`SELECT display_name FROM cook_profiles WHERE id = ${post.cook_id}`;
-        const cookName = cookInfo?.display_name ?? 'Your cook';
-        const typeLabel = (post.post_type ?? '').replace(/_/g, ' ');
-        for (const f of followers) {
-          await sql`
-            INSERT INTO notifications (user_id, type, title, body, data)
-            VALUES (
-              ${f.customer_id}, 'diary_post',
-              ${cookName + ' shared a ' + typeLabel},
-              ${(post.body ?? '').slice(0, 100)},
-              ${{ cook_id: post.cook_id, post_id: post.id }}::jsonb
-            )
-          `;
-        }
+        await notifyMany(
+          followers.map(f => f.customer_id), 'diary_post',
+          diaryTitle(post.post_type, cookInfo?.display_name),
+          (post.body ?? '').slice(0, 100),
+          { cook_id: post.cook_id, post_id: post.id },
+          { push: false },
+        );
       }
       if (due.length) console.log(`Published ${due.length} scheduled posts`);
     } catch (err) {

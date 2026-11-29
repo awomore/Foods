@@ -235,7 +235,24 @@
     "title": "Thông báo",
     "mark_read": "Đánh dấu tất cả đã đọc",
     "empty": "Chưa có thông báo",
-    "empty_sub": "Chúng tôi sẽ báo cho bạn khi có gì đó xảy ra với đơn hàng của bạn."
+    "empty_sub": "Chúng tôi sẽ báo cho bạn khi có gì đó xảy ra với đơn hàng của bạn.",
+    "server": {
+      "accepted_title": "Đơn hàng đã được nhận!",
+      "accepted_body": "Đầu bếp đã nhận đơn hàng của bạn.",
+      "preparing_title": "Bắt đầu nấu",
+      "preparing_body": "Đầu bếp đang chuẩn bị món ăn của bạn.",
+      "ready_title": "Món ăn đã sẵn sàng!",
+      "ready_body": "Món ăn đã sẵn sàng và đang chờ được lấy.",
+      "out_for_delivery_title": "Đang giao hàng",
+      "out_for_delivery_body": "Đơn hàng của bạn đã được lấy.",
+      "in_transit_title": "Đang trên đường",
+      "in_transit_body": "Đơn hàng đang trên đường đến với bạn.",
+      "delivered_title": "Đã giao!",
+      "delivered_body": "Món ăn của bạn đã được giao. Chúc ngon miệng!",
+      "cancelled_title": "Đơn hàng đã bị hủy",
+      "cancelled_body": "Đơn hàng của bạn đã bị hủy.",
+      "cancelled_by_cook_body": "Đầu bếp đã hủy đơn hàng của bạn."
+    }
   },
   "orders": {
     "title": "Đơn hàng của bạn",
@@ -664,7 +681,15 @@
     "insights_later": "Thông tin chi tiết của bạn sẽ hiện khi bạn phát triển hơn.",
     "to_next": "đơn nữa để lên cấp",
     "duplicate": "Nhân bản cho ngày mai",
-    "pulse": "Nhịp độ"
+    "pulse": "Nhịp độ",
+    "level_prep_kitchen": "Bếp sơ chế",
+    "level_line_cook": "Đầu bếp phụ",
+    "level_head_chef": "Bếp trưởng",
+    "level_master_chef": "Đầu bếp bậc thầy",
+    "level_legend": "Huyền thoại",
+    "level_hall_of_fame": "Đại sảnh danh vọng",
+    "orders_to_level_one": "Còn {{count}} đơn nữa để lên {{level}}",
+    "orders_to_level_other": "Còn {{count}} đơn nữa để lên {{level}}"
   },
   "cook_orders": {
     "title": "Đơn hàng",
@@ -1689,10 +1714,10 @@
     "discover": "Khám phá đầu bếp",
     "live": "· Đang phát trực tiếp",
     "notify_about": "Thông báo cho tôi về",
-    "pref_new_menu": "thông_báo_thực_đơn_mới",
-    "pref_posts": "thông_báo_bài_viết_nhật_ký",
-    "pref_flash_sale": "thông_báo_flash_sale",
-    "pref_surprise_drop": "thông_báo_ra_mắt_bất_ngờ",
+    "pref_new_menu": "Món mới",
+    "pref_posts": "Bài đăng mới",
+    "pref_flash_sale": "Giảm giá chớp nhoáng",
+    "pref_surprise_drop": "Món bất ngờ",
     "unfollow_error": "Không bỏ theo dõi được"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Chọn tất cả mục phù hợp. Lựa chọn này định hình gian hàng của bạn và cách khách hàng tìm thấy bạn.",
     "open_tiktok_failed": "Không mở được TikTok. Hãy thử cách dùng mã trong tiểu sử bên dưới.",
     "open_twitter_failed": "Không mở được X. Vui lòng thử lại.",
-    "open_instagram_failed": "Không mở được Instagram. Vui lòng thử lại."
+    "open_instagram_failed": "Không mở được Instagram. Vui lòng thử lại.",
+    "step_count": "Bước {{current}}/{{total}}"
   },
   "health_specs": {
     "nutritionist": "Chuyên gia dinh dưỡng",

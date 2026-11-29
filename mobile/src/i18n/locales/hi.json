@@ -235,7 +235,24 @@
     "title": "सूचनाएं",
     "mark_read": "सभी को पढ़ा हुआ चिह्नित करें",
     "empty": "अभी कोई सूचना नहीं",
-    "empty_sub": "आपके ऑर्डर से जुड़ी किसी भी बात पर हम आपको बताएंगे।"
+    "empty_sub": "आपके ऑर्डर से जुड़ी किसी भी बात पर हम आपको बताएंगे।",
+    "server": {
+      "accepted_title": "ऑर्डर स्वीकार हो गया!",
+      "accepted_body": "शेफ ने आपका ऑर्डर स्वीकार कर लिया है।",
+      "preparing_title": "खाना बनना शुरू",
+      "preparing_body": "शेफ ने आपका खाना बनाना शुरू कर दिया है।",
+      "ready_title": "आपका खाना तैयार है!",
+      "ready_body": "खाना तैयार है और पिकअप का इंतज़ार कर रहा है।",
+      "out_for_delivery_title": "डिलीवरी के लिए निकला",
+      "out_for_delivery_body": "आपका ऑर्डर उठा लिया गया है।",
+      "in_transit_title": "रास्ते में है",
+      "in_transit_body": "आपका ऑर्डर आपकी ओर आ रहा है।",
+      "delivered_title": "डिलीवर हो गया!",
+      "delivered_body": "आपका खाना डिलीवर हो गया है। आनंद लें!",
+      "cancelled_title": "ऑर्डर रद्द",
+      "cancelled_body": "आपका ऑर्डर रद्द कर दिया गया है।",
+      "cancelled_by_cook_body": "शेफ ने आपका ऑर्डर रद्द कर दिया है।"
+    }
   },
   "orders": {
     "title": "आपके ऑर्डर",
@@ -721,7 +738,15 @@
     "insights_later": "जैसे-जैसे आप बढ़ेंगे, आपकी जानकारियां दिखने लगेंगी।",
     "to_next": "अगले स्तर तक ऑर्डर",
     "duplicate": "कल के लिए कॉपी करें",
-    "pulse": "पल्स"
+    "pulse": "पल्स",
+    "level_prep_kitchen": "प्रेप किचन",
+    "level_line_cook": "लाइन कुक",
+    "level_head_chef": "हेड शेफ़",
+    "level_master_chef": "मास्टर शेफ़",
+    "level_legend": "लीजेंड",
+    "level_hall_of_fame": "हॉल ऑफ़ फ़ेम",
+    "orders_to_level_one": "{{level}} तक {{count}} ऑर्डर बाकी",
+    "orders_to_level_other": "{{level}} तक {{count}} ऑर्डर बाकी"
   },
   "cook_orders": {
     "title": "ऑर्डर",
@@ -1689,10 +1714,10 @@
     "discover": "कुक खोजें",
     "live": "· लाइव",
     "notify_about": "मुझे इसके बारे में सूचित करें",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "नए व्यंजन",
+    "pref_posts": "नई पोस्ट",
+    "pref_flash_sale": "फ़्लैश सेल",
+    "pref_surprise_drop": "सरप्राइज़ ड्रॉप",
     "unfollow_error": "अनफॉलो नहीं हो सका"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "जो भी लागू हों, सब चुनें। इससे आपका स्टोरफ़्रंट तय होता है और ग्राहक आपको कैसे खोजते हैं।",
     "open_tiktok_failed": "TikTok नहीं खुल सका। नीचे दिया बायो-कोड तरीका आज़माएं।",
     "open_twitter_failed": "X नहीं खुल सका। कृपया फिर से कोशिश करें।",
-    "open_instagram_failed": "Instagram नहीं खुल सका। कृपया फिर से कोशिश करें।"
+    "open_instagram_failed": "Instagram नहीं खुल सका। कृपया फिर से कोशिश करें।",
+    "step_count": "चरण {{current}}/{{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionist",

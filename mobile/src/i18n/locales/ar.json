@@ -286,7 +286,24 @@
     "title": "الإشعارات",
     "mark_read": "تعليم الكل كمقروء",
     "empty": "لا إشعارات بعد",
-    "empty_sub": "سنخبرك عندما يحدث شيء بخصوص طلباتك."
+    "empty_sub": "سنخبرك عندما يحدث شيء بخصوص طلباتك.",
+    "server": {
+      "accepted_title": "تم قبول الطلب!",
+      "accepted_body": "تم قبول طلبك.",
+      "preparing_title": "بدأ الطهي",
+      "preparing_body": "يجري تحضير وجبتك الآن.",
+      "ready_title": "وجبتك جاهزة!",
+      "ready_body": "الطعام جاهز وبانتظار الاستلام.",
+      "out_for_delivery_title": "خرج للتوصيل",
+      "out_for_delivery_body": "تم استلام طلبك من المطبخ.",
+      "in_transit_title": "في الطريق",
+      "in_transit_body": "طلبك في طريقه إليك.",
+      "delivered_title": "تم التوصيل!",
+      "delivered_body": "تم توصيل وجبتك. بالهناء والشفاء!",
+      "cancelled_title": "تم إلغاء الطلب",
+      "cancelled_body": "تم إلغاء طلبك.",
+      "cancelled_by_cook_body": "ألغى المطبخ طلبك."
+    }
   },
   "orders": {
     "title": "طلباتك",
@@ -772,7 +789,19 @@
     "insights_later": "ستظهر رؤاك مع نموك.",
     "to_next": "طلبات للمستوى التالي",
     "duplicate": "نسخ لغدًا",
-    "pulse": "النبض"
+    "pulse": "النبض",
+    "level_prep_kitchen": "مطبخ التحضير",
+    "level_line_cook": "طاهٍ مساعد",
+    "level_head_chef": "رئيس الطهاة",
+    "level_master_chef": "طاهٍ محترف",
+    "level_legend": "أسطورة",
+    "level_hall_of_fame": "قاعة المشاهير",
+    "orders_to_level_one": "طلب واحد ({{count}}) حتى {{level}}",
+    "orders_to_level_other": "{{count}} طلب حتى {{level}}",
+    "orders_to_level_zero": "{{count}} طلب حتى {{level}}",
+    "orders_to_level_two": "طلبان ({{count}}) حتى {{level}}",
+    "orders_to_level_few": "{{count}} طلبات حتى {{level}}",
+    "orders_to_level_many": "{{count}} طلبًا حتى {{level}}"
   },
   "cook_orders": {
     "title": "الطلبات",
@@ -1701,10 +1730,10 @@
     "discover": "اكتشف الطهاة",
     "live": "· مباشر",
     "notify_about": "أشعرني بشأن",
-    "pref_new_menu": "إشعار_قائمة_جديدة",
-    "pref_posts": "إشعار_منشور_يوميات",
-    "pref_flash_sale": "إشعار_عرض_خاطف",
-    "pref_surprise_drop": "إشعار_طرح_مفاجئ",
+    "pref_new_menu": "أطباق جديدة",
+    "pref_posts": "منشورات جديدة",
+    "pref_flash_sale": "عروض خاطفة",
+    "pref_surprise_drop": "مفاجآت",
     "unfollow_error": "تعذر إلغاء المتابعة"
   },
   "gifting": {
@@ -2709,7 +2738,8 @@
     "creator_type_sub": "اختر كل ما ينطبق. يحدد هذا شكل متجرك وكيف يكتشفك العملاء.",
     "open_tiktok_failed": "تعذّر فتح TikTok. جرّب طريقة رمز النبذة أدناه.",
     "open_twitter_failed": "تعذّر فتح X. يرجى المحاولة مجددًا.",
-    "open_instagram_failed": "تعذّر فتح Instagram. يرجى المحاولة مجددًا."
+    "open_instagram_failed": "تعذّر فتح Instagram. يرجى المحاولة مجددًا.",
+    "step_count": "الخطوة {{current}} من {{total}}"
   },
   "health_specs": {
     "nutritionist": "أخصائي تغذية",

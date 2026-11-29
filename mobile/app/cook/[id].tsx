@@ -400,7 +400,7 @@ export default function StorefrontScreen() {
               </View>
               {cook.average_rating > 0 && (
                 <View style={styles.stat}>
-                  <Text style={styles.statValue}>{cook.average_rating.toFixed(1)} ★</Text>
+                  <Text style={styles.statValue}>{Number(cook.average_rating ?? 0).toFixed(1)} ★</Text>
                   <Text style={styles.statLabel}>{t('cook_public.rating')}</Text>
                 </View>
               )}
@@ -1134,7 +1134,7 @@ function ReviewsTab({ reviews, cook, C, styles, t }: any) {
     <View style={{ gap: Spacing.md }}>
       {cook.average_rating > 0 && (
         <View style={styles.ratingBanner}>
-          <Text style={styles.ratingBig}>{cook.average_rating.toFixed(1)}</Text>
+          <Text style={styles.ratingBig}>{Number(cook.average_rating ?? 0).toFixed(1)}</Text>
           <View>
             <Text style={styles.ratingStars}>
               {'★'.repeat(Math.round(cook.average_rating))}{'☆'.repeat(5 - Math.round(cook.average_rating))}

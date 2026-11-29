@@ -283,7 +283,24 @@
     "title": "Notificações",
     "mark_read": "Marcar tudo como lido",
     "empty": "Sem notificações ainda",
-    "empty_sub": "Avisaremos quando algo acontecer com seus pedidos."
+    "empty_sub": "Avisaremos quando algo acontecer com seus pedidos.",
+    "server": {
+      "accepted_title": "Pedido aceito!",
+      "accepted_body": "Seu pedido foi aceito.",
+      "preparing_title": "Preparo iniciado",
+      "preparing_body": "Sua refeição está sendo preparada.",
+      "ready_title": "Sua refeição está pronta!",
+      "ready_body": "A comida está pronta e aguardando a retirada.",
+      "out_for_delivery_title": "Saiu para entrega",
+      "out_for_delivery_body": "Seu pedido foi retirado.",
+      "in_transit_title": "A caminho",
+      "in_transit_body": "Seu pedido está a caminho de você.",
+      "delivered_title": "Entregue!",
+      "delivered_body": "Sua refeição foi entregue. Bom apetite!",
+      "cancelled_title": "Pedido cancelado",
+      "cancelled_body": "Seu pedido foi cancelado.",
+      "cancelled_by_cook_body": "A cozinha cancelou seu pedido."
+    }
   },
   "orders": {
     "title": "Seus pedidos",
@@ -769,7 +786,16 @@
     "insights_later": "Seus insights vão aparecer conforme você cresce.",
     "to_next": "pedidos para o próximo nível",
     "duplicate": "Duplicar para amanhã",
-    "pulse": "Pulso"
+    "pulse": "Pulso",
+    "level_prep_kitchen": "Ajudante de cozinha",
+    "level_line_cook": "Cozinheiro de linha",
+    "level_head_chef": "Chef de cozinha",
+    "level_master_chef": "Mestre-cuca",
+    "level_legend": "Lenda",
+    "level_hall_of_fame": "Hall da fama",
+    "orders_to_level_one": "Falta {{count}} pedido para {{level}}",
+    "orders_to_level_other": "Faltam {{count}} pedidos para {{level}}",
+    "orders_to_level_many": "Faltam {{count}} pedidos para {{level}}"
   },
   "cook_orders": {
     "title": "Encomendas",
@@ -1692,10 +1718,10 @@
     "discover": "Descobrir cozinheiras",
     "live": "· Ao vivo",
     "notify_about": "Notificar sobre",
-    "pref_new_menu": "notificar_novo_cardapio",
-    "pref_posts": "notificar_publicacao_diario",
-    "pref_flash_sale": "notificar_promocao_relampago",
-    "pref_surprise_drop": "notificar_lancamento_surpresa",
+    "pref_new_menu": "Novos pratos",
+    "pref_posts": "Novas publicações",
+    "pref_flash_sale": "Promoções relâmpago",
+    "pref_surprise_drop": "Surpresas",
     "unfollow_error": "Não foi possível deixar de seguir"
   },
   "gifting": {
@@ -2697,7 +2723,8 @@
     "creator_type_sub": "Selecione todos que se aplicam. Isso define sua loja e como os clientes encontram você.",
     "open_tiktok_failed": "Não foi possível abrir o TikTok. Experimente o método do código na bio abaixo.",
     "open_twitter_failed": "Não foi possível abrir o X. Tente novamente.",
-    "open_instagram_failed": "Não foi possível abrir o Instagram. Tente novamente."
+    "open_instagram_failed": "Não foi possível abrir o Instagram. Tente novamente.",
+    "step_count": "Etapa {{current}} de {{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutricionista",

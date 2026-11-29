@@ -235,7 +235,24 @@
     "title": "ማሳወቂያዎች",
     "mark_read": "ሁሉንም እንደተነበበ ምልክት አድርግ",
     "empty": "እስካሁን ምንም ማሳወቂያ የለም",
-    "empty_sub": "ስለ ትዕዛዞችህ ነገር ሲፈጠር እናሳውቅሃለን።"
+    "empty_sub": "ስለ ትዕዛዞችህ ነገር ሲፈጠር እናሳውቅሃለን።",
+    "server": {
+      "accepted_title": "ትዕዛዝ ተቀባይነት አግኝቷል!",
+      "accepted_body": "ትዕዛዝህ ተቀባይነት አግኝቷል።",
+      "preparing_title": "ማብሰል ተጀምሯል",
+      "preparing_body": "ምግብህ እየተዘጋጀ ነው።",
+      "ready_title": "ምግብህ ዝግጁ ነው!",
+      "ready_body": "ምግቡ ዝግጁ ሆኖ እንዲወሰድ እየጠበቀ ነው።",
+      "out_for_delivery_title": "ለማድረስ ወጥቷል",
+      "out_for_delivery_body": "ትዕዛዝህ ተወስዷል።",
+      "in_transit_title": "በመንገድ ላይ ነው",
+      "in_transit_body": "ትዕዛዝህ ወዳንተ እየመጣ ነው።",
+      "delivered_title": "ደርሷል!",
+      "delivered_body": "ምግብህ ደርሷል። መልካም ምግብ!",
+      "cancelled_title": "ትዕዛዝ ተሰርዟል",
+      "cancelled_body": "ትዕዛዝህ ተሰርዟል።",
+      "cancelled_by_cook_body": "ምግብ አብሳዩ ትዕዛዝህን ሰርዟል።"
+    }
   },
   "orders": {
     "title": "ትዕዛዞችዎ",
@@ -664,7 +681,15 @@
     "insights_later": "እየተስፋፋህ ስትሄድ ግንዛቤዎችህ ይታያሉ።",
     "to_next": "ትዕዛዞች ወደ ቀጣይ ደረጃ",
     "duplicate": "ለነገ ቅዳ",
-    "pulse": "የልብ ትርታ"
+    "pulse": "የልብ ትርታ",
+    "level_prep_kitchen": "የዝግጅት ኩሽና",
+    "level_line_cook": "ረዳት ምግብ አብሳይ",
+    "level_head_chef": "ዋና ሼፍ",
+    "level_master_chef": "ማስተር ሼፍ",
+    "level_legend": "አፈ ታሪክ",
+    "level_hall_of_fame": "የክብር አዳራሽ",
+    "orders_to_level_one": "እስከ {{level}} {{count}} ትዕዛዝ ቀርቷል",
+    "orders_to_level_other": "እስከ {{level}} {{count}} ትዕዛዝ ቀርቷል"
   },
   "cook_orders": {
     "title": "ትዕዛዞች",
@@ -1689,10 +1714,10 @@
     "discover": "አብሳዮችን አግኝ",
     "live": "· በቀጥታ",
     "notify_about": "አሳውቀኝ ስለ",
-    "pref_new_menu": "notify_new_menu",
-    "pref_posts": "notify_diary_post",
-    "pref_flash_sale": "notify_flash_sale",
-    "pref_surprise_drop": "notify_surprise_drop",
+    "pref_new_menu": "አዲስ ምግቦች",
+    "pref_posts": "አዲስ ልጥፎች",
+    "pref_flash_sale": "ፈጣን ቅናሾች",
+    "pref_surprise_drop": "ድንገተኛ ምግቦች",
     "unfollow_error": "መከተል ማቆም አልተቻለም"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "የሚመለከቱህን ሁሉ ምረጥ። ይህ የመደብር ገጽህን እና ደንበኞች እንዴት እንደሚያገኙህ ይወስናል።",
     "open_tiktok_failed": "TikTokን መክፈት አልተቻለም። ከታች ያለውን የbio-ኮድ ዘዴ ሞክር።",
     "open_twitter_failed": "Xን መክፈት አልተቻለም። እባክህ እንደገና ሞክር።",
-    "open_instagram_failed": "Instagramን መክፈት አልተቻለም። እባክህ እንደገና ሞክር።"
+    "open_instagram_failed": "Instagramን መክፈት አልተቻለም። እባክህ እንደገና ሞክር።",
+    "step_count": "ደረጃ {{current}} ከ{{total}}"
   },
   "health_specs": {
     "nutritionist": "Nutritionist",

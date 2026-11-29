@@ -29,6 +29,34 @@ const LOCALES = { '234': 'en-NG', '254': 'sw-KE', '20': 'ar-EG', '33': 'fr-FR', 
   '39': 'it-IT', '31': 'nl-NL', '48': 'pl-PL', '40': 'ro-RO', '880': 'bn-BD', '251': 'am-ET' };
 const COUNTRIES = CALLING_CODES.map(([cc, cur]) => ({ cc: cc.slice(1), cur, locale: LOCALES[cc.slice(1)] ?? 'en' }));
 
+// --langs all: localization run. Tester k speaks app language k % 24, from a
+// country where that language is spoken, so every language gets the same share
+// of testers and each sees its own region's dates and money.
+const LANG_CCS = {
+  en: ['234', '233', '254', '27', '44', '1', '61', '353', '1876', '65', '63', '260', '256'],
+  fr: ['33', '225', '221', '237', '226', '243', '241', '32', '41', '509'],
+  pt: ['55', '351', '244', '258'],
+  es: ['34', '52', '54', '57', '56', '51', '506', '502', '591', '598'],
+  ar: ['20', '971', '966', '974', '965', '962', '961', '964'],
+  ru: ['7', '375', '996'], zh: ['86'], 'zh-Hant': ['886', '852', '853'], hi: ['91'], de: ['49', '41'],
+  it: ['39'], nl: ['31', '32', '597'], tr: ['90'], ja: ['81'], ko: ['82'], id: ['62'], pl: ['48'],
+  ro: ['40', '373'], uk: ['380'], vi: ['84'], th: ['66'], sw: ['255', '254', '256'], am: ['251'], bn: ['880'],
+};
+const L10N = arg('langs', '') === 'all';
+const L10N_OUT = arg('l10n-out', 'l10n-api.json');
+const curByCc = Object.fromEntries(CALLING_CODES.map(([cc, cur]) => [cc.slice(1), cur]));
+const { countryForPhone } = require('../../utils/countries');
+function l10nCountry(k) {
+  const langs = Object.keys(LANG_CCS); const lang = langs[k % langs.length];
+  const list = LANG_CCS[lang]; const cc = list[Math.floor(k / langs.length) % list.length];
+  const iso = countryForPhone(`+${cc}7${'0'.repeat(8)}`) ?? 'US';
+  return { cc, cur: curByCc[cc], lang, iso, locale: lang === 'zh-Hant' ? `zh-Hant-${iso}` : `${lang}-${iso}` };
+}
+// Every human-readable sentence the server sent a tester ("error"/"message"),
+// by language: the app shows these unchanged, so they are on-screen text too.
+const serverText = {};   // text -> {n, langs:{lang:n}, endpoints:Set, statuses:Set}
+const testers = [];
+
 // ── Metrics ─────────────────────────────────────────────────────────────────
 const lat = {};          // endpoint -> [ms]
 const codes = {};        // endpoint -> {status: n}
@@ -56,6 +84,13 @@ async function call(vu, method, path, body, { token = vu.token, step = path, exp
   } catch (e) { status = e.name === 'TimeoutError' ? 'timeout' : 'neterr'; json = { error: e.message }; }
   const ms = performance.now() - t;
   requests++;
+  if (L10N && json && typeof json === 'object') {
+    for (const f of ['error', 'message']) {
+      const s = json[f]; if (typeof s !== 'string' || !/[a-z]{3}/i.test(s)) continue;
+      const e = (serverText[s] ??= { n: 0, langs: {}, endpoints: new Set(), statuses: new Set() });
+      e.n++; e.langs[vu.lang] = (e.langs[vu.lang] ?? 0) + 1; e.endpoints.add(key); e.statuses.add(status);
+    }
+  }
   (lat[key] ??= []).push(ms);
   (codes[key] ??= {})[status] = (codes[key][status] ?? 0) + 1;
   if (!expect.includes(status)) throw new StepError(step, status, json);
@@ -214,12 +249,16 @@ const MIX = [['food', 40], ['browse', 22], ['wallet', 10], ['digital', 12], ['gi
 const pickFlow = () => { let r = Math.random() * 100; for (const [f, w] of MIX) { if ((r -= w) < 0) return f; } return 'browse'; };
 
 async function runTester(serial, country, flow) {
-  const vu = { serial, cc: country.cc, cur: country.cur, locale: country.locale,
+  const vu = { serial, cc: country.cc, cur: country.cur, locale: country.locale, lang: country.lang ?? country.locale.split('-')[0],
     phone: `+${country.cc}7${String(serial).padStart(8, '0')}`, ip: `10.${(serial >> 16) & 255}.${(serial >> 8) & 255}.${serial & 255}` };
+  const rec = L10N ? { serial, lang: vu.lang, locale: vu.locale, iso: country.iso, cc: vu.cc, cur: vu.cur, flow, ok: false } : null;
+  if (rec) testers.push(rec);
   try {
     await signUp(vu);
+    if (rec) rec.userId = vu.userId;
     if (flow !== 'creator') await call(vu, 'POST', '/api/auth/set-role', { role: 'customer' }, { step: 'set-role' });
     await JOURNEYS[flow](vu);
+    if (rec) rec.ok = true;
     (flows[flow] ??= { ok: 0, fail: 0 }).ok++; (byCountry[vu.cc] ??= { ok: 0, fail: 0 }).ok++;
   } catch (e) {
     (flows[flow] ??= { ok: 0, fail: 0 }).fail++; (byCountry[vu.cc] ??= { ok: 0, fail: 0 }).fail++;
@@ -277,7 +316,7 @@ function print(s) {
     }
   } else {
     const n = Number(arg('testers', 100000)); const c = Number(arg('concurrency', 150));
-    const tasks = Array.from({ length: n }, (_, k) => { const serial = START + k; const country = COUNTRIES[k % COUNTRIES.length]; const f = pickFlow(); return () => runTester(serial, country, f); });
+    const tasks = Array.from({ length: n }, (_, k) => { const serial = START + k; const country = L10N ? l10nCountry(k) : COUNTRIES[k % COUNTRIES.length]; const f = pickFlow(); return () => runTester(serial, country, f); });
     const t0 = Date.now();
     const tick = setInterval(() => { const done = Object.values(flows).reduce((s, f) => s + f.ok + f.fail, 0); const fl = Object.values(flows).reduce((s, f) => s + f.fail, 0);
       console.log(`[${Math.round((Date.now() - t0) / 1000)}s] ${done}/${n} testers · ${fl} failed · ${Math.round(requests / ((Date.now() - t0) / 1000))} req/s`); }, 30000);
@@ -286,6 +325,12 @@ function print(s) {
   }
   if (MODE !== 'ramp') print(reports[reports.length - 1]);
   fs.writeFileSync(OUT, JSON.stringify(reports, null, 1));
+  if (L10N) {
+    const text = Object.entries(serverText).sort((a, b) => b[1].n - a[1].n)
+      .map(([t, v]) => ({ text: t, n: v.n, langs: v.langs, endpoints: [...v.endpoints], statuses: [...v.statuses] }));
+    fs.writeFileSync(L10N_OUT, JSON.stringify({ testers, serverText: text }, null, 1));
+    console.log(`l10n: ${testers.length} testers, ${text.length} distinct server sentences → ${L10N_OUT}`);
+  }
   console.log(`\nreport: ${OUT}`);
   await sql.end();
 })().catch(async (e) => { console.error('run failed:', e); await sql.end(); process.exit(1); });

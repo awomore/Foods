@@ -3,6 +3,11 @@ const router   = express.Router();
 const { authenticate, requireRole } = require('../middleware/auth');
 const { sql }  = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
+
+/** "Your application was not approved[: reason]" — the reason is the reviewer's own words. */
+const rejectedBody = reason =>
+  reason ? msg('application.rejected.body_reason', { reason }) : msg('application.rejected.body');
 const { orchestrator } = require('../payments/orchestrator');
 const { publicIdTypes, validateId } = require('../utils/nationalIds');
 const { storePrivateImage, privateImageUrl } = require('../utils/privateDocuments');
@@ -249,12 +254,12 @@ router.patch('/operators/:id/review', authenticate, async (req, res) => {
 
     // Notify the operator
     if (rows[0].user_id) {
-      const title = status === 'approved' ? 'Fleet approved!' : status === 'rejected' ? 'Fleet application update' : 'Account suspended';
+      const title = msg(status === 'approved' ? 'fleet.approved.title' : status === 'rejected' ? 'fleet.rejected.title' : 'fleet.suspended.title');
       const body  = status === 'approved'
-        ? 'Your fleet has been approved. You can now receive delivery orders.'
+        ? msg('fleet.approved.body')
         : status === 'rejected'
-        ? `Your application was not approved${rejection_reason ? ': ' + rejection_reason : '.'}`
-        : 'Your fleet account has been suspended. Contact support.';
+        ? rejectedBody(rejection_reason)
+        : msg('fleet.suspended.body');
       notifyAndPush(rows[0].user_id, `fleet_${status}`, title, body, { type: `fleet_${status}` }).catch(() => {});
     }
 
@@ -289,10 +294,8 @@ router.patch('/riders/:id/review', authenticate, async (req, res) => {
     `;
 
     if (rows[0].user_id) {
-      const title = status === 'approved' ? 'Rider approved!' : 'Rider application update';
-      const body  = status === 'approved'
-        ? 'Your rider profile is approved. Download the FOODS Rider app to start receiving orders.'
-        : `Your application was not approved${rejection_reason ? ': ' + rejection_reason : '.'}`;
+      const title = msg(status === 'approved' ? 'rider.approved.title' : 'rider.rejected.title');
+      const body  = status === 'approved' ? msg('rider.approved.body') : rejectedBody(rejection_reason);
       notifyAndPush(rows[0].user_id, `rider_${status}`, title, body, { type: `rider_${status}` }).catch(() => {});
     }
 
@@ -806,8 +809,9 @@ router.patch('/riders/:id/kyc', authenticate, async (req, res) => {
     if (rider.user_id) {
       const ok = decision === 'verified';
       notifyAndPush(rider.user_id, `rider_kyc_${decision}`,
-        ok ? 'ID verified' : 'ID not verified',
-        ok ? 'Your ID has been verified.' : `We couldn't verify your ID${reason ? ': ' + reason : '.'} You can submit it again from your profile.`,
+        msg(ok ? 'rider.kyc_verified.title' : 'rider.kyc_rejected.title'),
+        ok ? msg('rider.kyc_verified.body')
+          : reason ? msg('rider.kyc_rejected.body_reason', { reason }) : msg('rider.kyc_rejected.body'),
         { type: `rider_kyc_${decision}` }).catch(() => {});
     }
     res.json({ rider });

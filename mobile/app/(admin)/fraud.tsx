@@ -240,7 +240,7 @@ export default function FraudDashboardScreen() {
                       <Ionicons name="warning" size={16} color={C.errorFg} />
                       <View style={{ flex: 1 }}>
                         <Text style={styles.flaggedName}>{cook.display_name}</Text>
-                        <Text style={styles.riskSub}>Score: {cook.reliability_score?.toFixed(0) ?? '—'}</Text>
+                        <Text style={styles.riskSub}>Score: {cook.reliability_score != null ? Number(cook.reliability_score).toFixed(0) : '—'}</Text>
                       </View>
                       <View style={styles.flaggedBadge}>
                         <Text style={styles.flaggedCount}>{cook.dispute_count} disputes</Text>

@@ -235,7 +235,24 @@
     "title": "Meldingen",
     "mark_read": "Alles als gelezen markeren",
     "empty": "Nog geen meldingen",
-    "empty_sub": "We laten het je weten zodra er iets gebeurt met je bestellingen."
+    "empty_sub": "We laten het je weten zodra er iets gebeurt met je bestellingen.",
+    "server": {
+      "accepted_title": "Bestelling geaccepteerd!",
+      "accepted_body": "Je bestelling is geaccepteerd.",
+      "preparing_title": "Er wordt gekookt",
+      "preparing_body": "Je maaltijd wordt nu bereid.",
+      "ready_title": "Je maaltijd is klaar!",
+      "ready_body": "Het eten is klaar en wacht om opgehaald te worden.",
+      "out_for_delivery_title": "Wordt bezorgd",
+      "out_for_delivery_body": "Je bestelling is opgehaald.",
+      "in_transit_title": "Onderweg",
+      "in_transit_body": "Je bestelling is onderweg naar je.",
+      "delivered_title": "Bezorgd!",
+      "delivered_body": "Je maaltijd is bezorgd. Eet smakelijk!",
+      "cancelled_title": "Bestelling geannuleerd",
+      "cancelled_body": "Je bestelling is geannuleerd.",
+      "cancelled_by_cook_body": "De keuken heeft je bestelling geannuleerd."
+    }
   },
   "orders": {
     "title": "Jouw bestellingen",
@@ -664,7 +681,15 @@
     "insights_later": "Je inzichten verschijnen naarmate je groeit.",
     "to_next": "bestellingen tot volgend niveau",
     "duplicate": "Dupliceren voor morgen",
-    "pulse": "Pols"
+    "pulse": "Pols",
+    "level_prep_kitchen": "Keukenhulp",
+    "level_line_cook": "Lijnkok",
+    "level_head_chef": "Chef-kok",
+    "level_master_chef": "Meesterkok",
+    "level_legend": "Legende",
+    "level_hall_of_fame": "Eregalerij",
+    "orders_to_level_one": "Nog {{count}} bestelling tot {{level}}",
+    "orders_to_level_other": "Nog {{count}} bestellingen tot {{level}}"
   },
   "cook_orders": {
     "title": "Bestellingen",
@@ -1689,10 +1714,10 @@
     "discover": "Koks ontdekken",
     "live": "· Nu live",
     "notify_about": "Meldingen ontvangen over",
-    "pref_new_menu": "melding_nieuw_menu",
-    "pref_posts": "melding_dagboekpost",
-    "pref_flash_sale": "melding_flitsactie",
-    "pref_surprise_drop": "melding_verrassingsdrop",
+    "pref_new_menu": "Nieuwe gerechten",
+    "pref_posts": "Nieuwe berichten",
+    "pref_flash_sale": "Flitsaanbiedingen",
+    "pref_surprise_drop": "Verrassingen",
     "unfollow_error": "Kon niet ontvolgen"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "Kies alles wat van toepassing is. Dit bepaalt je winkelpagina en hoe klanten je vinden.",
     "open_tiktok_failed": "TikTok openen mislukt. Probeer de bio-codemethode hieronder.",
     "open_twitter_failed": "X openen mislukt. Probeer het opnieuw.",
-    "open_instagram_failed": "Instagram openen mislukt. Probeer het opnieuw."
+    "open_instagram_failed": "Instagram openen mislukt. Probeer het opnieuw.",
+    "step_count": "Stap {{current}} van {{total}}"
   },
   "health_specs": {
     "nutritionist": "Voedingsdeskundige",

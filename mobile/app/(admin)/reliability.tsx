@@ -126,7 +126,7 @@ export default function ReliabilityScreen() {
                     <View style={styles.scoreHeader}>
                       <View style={[styles.scoreBadge, { backgroundColor: scoreColor(row.score) + '22' }]}>
                         <Text style={[styles.scoreNum, { color: scoreColor(row.score) }]}>
-                          {row.score.toFixed(0)}
+                          {Number(row.score ?? 0).toFixed(0)}
                         </Text>
                       </View>
                       <View style={{ flex: 1 }}>

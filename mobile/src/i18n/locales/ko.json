@@ -235,7 +235,24 @@
     "title": "알림",
     "mark_read": "모두 읽음으로 표시",
     "empty": "아직 알림이 없어요",
-    "empty_sub": "주문에 변동사항이 생기면 알려드릴게요."
+    "empty_sub": "주문에 변동사항이 생기면 알려드릴게요.",
+    "server": {
+      "accepted_title": "주문이 수락되었어요!",
+      "accepted_body": "셰프가 주문을 수락했어요.",
+      "preparing_title": "조리 시작",
+      "preparing_body": "셰프가 음식을 준비하기 시작했어요.",
+      "ready_title": "음식이 준비됐어요!",
+      "ready_body": "음식이 준비되어 픽업을 기다리고 있어요.",
+      "out_for_delivery_title": "배달 출발",
+      "out_for_delivery_body": "주문이 픽업되었어요.",
+      "in_transit_title": "배달 중",
+      "in_transit_body": "주문이 고객님께 가고 있어요.",
+      "delivered_title": "배달 완료!",
+      "delivered_body": "음식이 배달되었어요. 맛있게 드세요!",
+      "cancelled_title": "주문 취소",
+      "cancelled_body": "주문이 취소되었어요.",
+      "cancelled_by_cook_body": "셰프가 주문을 취소했어요."
+    }
   },
   "orders": {
     "title": "주문 내역",
@@ -664,7 +681,15 @@
     "insights_later": "성장하면서 인사이트가 표시될 거예요.",
     "to_next": "건이면 다음 등급",
     "duplicate": "내일용으로 복제",
-    "pulse": "펄스"
+    "pulse": "펄스",
+    "level_prep_kitchen": "준비 주방",
+    "level_line_cook": "라인 쿡",
+    "level_head_chef": "헤드 셰프",
+    "level_master_chef": "마스터 셰프",
+    "level_legend": "레전드",
+    "level_hall_of_fame": "명예의 전당",
+    "orders_to_level_one": "{{level}}까지 주문 {{count}}건 남음",
+    "orders_to_level_other": "{{level}}까지 주문 {{count}}건 남음"
   },
   "cook_orders": {
     "title": "주문",
@@ -1689,10 +1714,10 @@
     "discover": "요리사 둘러보기",
     "live": "· 라이브",
     "notify_about": "다음에 대해 알림받기",
-    "pref_new_menu": "새 메뉴 알림",
-    "pref_posts": "다이어리 게시물 알림",
-    "pref_flash_sale": "깜짝 할인 알림",
-    "pref_surprise_drop": "깜짝 신메뉴 알림",
+    "pref_new_menu": "새 메뉴",
+    "pref_posts": "새 게시물",
+    "pref_flash_sale": "반짝 세일",
+    "pref_surprise_drop": "깜짝 판매",
     "unfollow_error": "언팔로우할 수 없어요"
   },
   "gifting": {
@@ -2693,7 +2718,8 @@
     "creator_type_sub": "해당하는 항목을 모두 선택하세요. 스토어 구성과 고객이 나를 발견하는 방식에 반영돼요.",
     "open_tiktok_failed": "TikTok을 열지 못했어요. 아래의 소개란 코드 방식을 이용해 보세요.",
     "open_twitter_failed": "X를 열지 못했어요. 다시 시도해 주세요.",
-    "open_instagram_failed": "Instagram을 열지 못했어요. 다시 시도해 주세요."
+    "open_instagram_failed": "Instagram을 열지 못했어요. 다시 시도해 주세요.",
+    "step_count": "{{total}}단계 중 {{current}}단계"
   },
   "health_specs": {
     "nutritionist": "영양사",

@@ -6,7 +6,8 @@ const { phoneKey } = require('../utils/phone');
 const { DEFAULT_CURRENCY, currencyForPhone, normalizeCurrency } = require('../utils/currency');
 const { countryForPhone } = require('../utils/countries');
 const { creatorTypesError } = require('../utils/creatorTypes');
-const { sendPushNotifications } = require('./stories');
+const { sendPushByLang } = require('../services/push');
+const { msg, render, langsOf } = require('../notifications/i18n');
 const { verifiedHandleFor, publicSocialStanding, liveUrl } = require('./socialVerify');
 
 // Both GET routes below are public (shared links resolve through /:id) and
@@ -483,33 +484,36 @@ router.patch('/:id/live', authenticate, async (req, res) => {
         WHERE f.cook_id = ${id} AND f.notify_live = true
       `;
       const tokenRows = followers.length ? await sql`
-        SELECT DISTINCT pt.token
+        SELECT DISTINCT pt.token, u.language_preference AS lang
         FROM push_tokens pt
         JOIN follows f ON f.customer_id = pt.user_id
+        JOIN users u ON u.id = pt.user_id
         WHERE f.cook_id = ${id} AND f.notify_live = true AND pt.token IS NOT NULL
       ` : [];
 
       if (followers.length > 0) {
-        const cookName = cook.display_name ?? 'A cook';
+        const cookName = cook.display_name ?? msg('common.a_cook');
 
         // Only promise a stream when there is one to watch. The old copy said
         // "tap to watch and order in real-time" for every kitchen that opened,
         // and nothing streamed — a broken promise on every notification.
         const platformName = platform === 'tiktok' ? 'TikTok' : 'Instagram';
         const title = platform
-          ? `${cookName} is live on ${platformName}`
-          : `${cookName}'s kitchen is open`;
+          ? msg('live.title_platform', { cook: cookName, platform: platformName })
+          : msg('live.title_open', { cook: cookName });
         const body = platform
-          ? `Tap to watch on ${platformName}, then order here.`
-          : 'Cooking now — see what is available.';
+          ? msg('live.body_platform', { platform: platformName })
+          : msg('live.body_open');
 
-        // In-app notifications
+        // In-app notifications, each in the follower's language
+        const langs = await langsOf(followers.map(f => f.customer_id));
         for (const f of followers) {
+          const lang = langs.get(f.customer_id) ?? 'en';
           await sql`
             INSERT INTO notifications (user_id, type, title, body, data)
             VALUES (
               ${f.customer_id}, 'cook_live',
-              ${title}, ${body},
+              ${render(title, lang)}, ${render(body, lang)},
               ${{ cook_id: id, story_id: story.id, live_platform: platform, watch_url: watchUrl }}::jsonb
             )
           `;
@@ -517,12 +521,11 @@ router.patch('/:id/live', authenticate, async (req, res) => {
 
         // Push notifications (fire-and-forget) — only to followers who have a
         // device registered, which is a strict subset of those notified in-app.
-        const tokens = tokenRows.map(t => t.token);
-        if (tokens.length) sendPushNotifications(tokens, {
+        if (tokenRows.length) sendPushByLang(tokenRows, {
           title,
           body,
           data: { type: 'cook_live', cook_id: id, live_platform: platform, watch_url: watchUrl },
-        });
+        }).catch(() => {});
       }
     }
 

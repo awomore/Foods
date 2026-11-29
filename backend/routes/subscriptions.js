@@ -3,6 +3,7 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
 const { recordSale } = require('../payments/creatorSales');
@@ -134,8 +135,8 @@ router.post('/subscribe', authenticate, async (req, res) => {
     // Tell the creator: a member's benefits are theirs to deliver.
     sql`SELECT user_id FROM cook_profiles WHERE id = ${tier.cook_id}`
       .then(([cook]) => cook && notifyAndPush(
-        cook.user_id, 'new_subscriber', 'New member',
-        `${req.user.full_name ?? 'Someone'} joined ${tier.name}`,
+        cook.user_id, 'new_subscriber', msg('subscription.new.title'),
+        msg('subscription.new.body', { name: req.user.full_name ?? msg('common.someone'), tier: tier.name }),
         { tier_id, subscriber_id: req.user.id },
       ))
       .catch(() => {});

@@ -3,6 +3,7 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const { orchestrator } = require('../payments/orchestrator');
 const ledger = require('../payments/ledger');
 const { toMinor, fromMinor } = require('../payments/money');
@@ -389,8 +390,8 @@ router.post('/payout', authenticate, async (req, res) => {
         notifyAndPush(
           req.user.id,
           'payout_failed',
-          'Payout failed',
-          'We could not process your payout. Please try again or contact support.',
+          msg('payout.failed.title'),
+          msg('payout.failed.request_body'),
           { payout_id: payout[0].id, type: 'payout_failed' }
         ).catch(() => {});
       }

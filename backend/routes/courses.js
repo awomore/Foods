@@ -7,6 +7,7 @@ const { toMinor } = require('../payments/money');
 const { PaymentError, verifyPayment, consumeClaim } = require('../payments/claims');
 const { recordSale } = require('../payments/creatorSales');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 function stripLessonVideos(course) {
   if (!Array.isArray(course?.lessons)) return course;
@@ -245,8 +246,8 @@ router.post('/:id/enroll', authenticate, async (req, res) => {
       notifyAndPush(
         cookOwner.user_id,
         'course_enrollment',
-        'New student enrolled!',
-        (cookOwner.student_name ?? 'Someone') + ' enrolled in ' + course.title,
+        msg('course.enrolled.title'),
+        msg('course.enrolled.body', { name: cookOwner.student_name ?? msg('common.someone'), course: course.title }),
         { course_id: req.params.id, student_id: req.user.id },
       ).catch(() => {});
     }

@@ -3,9 +3,11 @@ const router   = express.Router();
 const { sql }  = require('../supabase/db');
 const { authenticate } = require('../middleware/auth');
 const { notifyAndPush } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const crypto   = require('crypto');
 
 const REFERRAL_REWARD_NGN = 2000;
+const rewardLabel = () => `₦${REFERRAL_REWARD_NGN.toLocaleString('en-NG')}`;
 
 function generateCode(userId) {
   return 'FOODS-' + crypto.createHash('sha256')
@@ -84,8 +86,8 @@ router.post('/track', async (req, res) => {
     notifyAndPush(
       referrer.id,
       'referral_signup',
-      'Someone joined via your link!',
-      `A new cook signed up with your referral code. Keep sharing to earn ₦${REFERRAL_REWARD_NGN.toLocaleString()}.`,
+      msg('referral.signup.title'),
+      msg('referral.signup.body', { amount: rewardLabel() }),
       { type: 'referral_signup', new_user_id }
     ).catch(() => {});
 
@@ -120,8 +122,8 @@ router.post('/qualify/:referral_id', authenticate, async (req, res) => {
     notifyAndPush(
       ref.referrer_id,
       'referral_rewarded',
-      `You earned ₦${REFERRAL_REWARD_NGN.toLocaleString()}!`,
-      'Your referral qualified and your reward has been added to your wallet.',
+      msg('referral.rewarded.title', { amount: rewardLabel() }),
+      msg('referral.rewarded.body'),
       { type: 'referral_rewarded', amount: REFERRAL_REWARD_NGN }
     ).catch(() => {});
 

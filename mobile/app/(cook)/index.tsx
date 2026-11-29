@@ -24,13 +24,13 @@ import { Bone } from '../../src/components/ui/Skeleton';
 import { useCookCurrency } from '../../src/context/CurrencyContext';
 
 // ─── Kitchen Level system ─────────────────────────────────────────────────────
-type KitchenLevel = { name: string; minOrders: number; color: string; icon: string };
+type KitchenLevel = { key: string; minOrders: number; color: string; icon: string };
 const KITCHEN_LEVELS: KitchenLevel[] = [
-  { name: 'Prep Kitchen', minOrders: 0,    color: '#6B7280', icon: 'restaurant-outline' },
-  { name: 'Line Cook',    minOrders: 25,   color: '#FF6B35', icon: 'flame-outline' },
-  { name: 'Head Chef',    minOrders: 100,  color: '#2A5FBF', icon: 'ribbon-outline' },
-  { name: 'Master Chef',  minOrders: 500,  color: '#2E8B3F', icon: 'star-outline' },
-  { name: 'Legend',       minOrders: 2000, color: '#FF8A5C', icon: 'trophy-outline' },
+  { key: 'prep_kitchen', minOrders: 0,    color: '#6B7280', icon: 'restaurant-outline' },
+  { key: 'line_cook',    minOrders: 25,   color: '#FF6B35', icon: 'flame-outline' },
+  { key: 'head_chef',    minOrders: 100,  color: '#2A5FBF', icon: 'ribbon-outline' },
+  { key: 'master_chef',  minOrders: 500,  color: '#2E8B3F', icon: 'star-outline' },
+  { key: 'legend',       minOrders: 2000, color: '#FF8A5C', icon: 'trophy-outline' },
 ];
 
 function getKitchenLevel(totalOrders: number): { current: KitchenLevel; next: KitchenLevel | null; progress: number } {
@@ -112,11 +112,11 @@ export default function CookStudio() {
   const [milestone, setMilestone]       = useState<{ count: number; level: string; icon: string } | null>(null);
 
   const MILESTONES = [
-    { count: 10,   level: 'Line Cook',    icon: 'flame-outline' },
-    { count: 25,   level: 'Head Chef',    icon: 'ribbon-outline' },
-    { count: 100,  level: 'Master Chef',  icon: 'star-outline' },
-    { count: 500,  level: 'Legend',       icon: 'trophy-outline' },
-    { count: 2000, level: 'Hall of Fame', icon: 'medal-outline' },
+    { count: 10,   level: 'line_cook',    icon: 'flame-outline' },
+    { count: 25,   level: 'head_chef',    icon: 'ribbon-outline' },
+    { count: 100,  level: 'master_chef',  icon: 'star-outline' },
+    { count: 500,  level: 'legend',       icon: 'trophy-outline' },
+    { count: 2000, level: 'hall_of_fame', icon: 'medal-outline' },
   ];
 
   const feedback = useFeedback();
@@ -251,7 +251,7 @@ export default function CookStudio() {
             <Ionicons name={(milestone?.icon ?? 'trophy-outline') as any} size={52} color={C.spice} />
             <Text style={{ fontFamily: Fonts.serif, fontSize: 26, color: C.textInk, textAlign: 'center' }}>{milestone?.count} {t('cook_home.orders_exclaim')}</Text>
             <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: C.spiceText, textAlign: 'center' }}>
-              {t('cook_home.youre_now')} {milestone?.level}
+              {t('cook_home.youre_now')} {milestone ? t(`cook_home.level_${milestone.level}`) : ''}
             </Text>
             <Text style={{ fontFamily: Fonts.sans, fontSize: 13, color: C.bodySoft, textAlign: 'center', lineHeight: 20 }}>
               {t('cook_home.milestone_msg')}
@@ -282,10 +282,10 @@ export default function CookStudio() {
           </View>
           <View style={{ flex: 1, gap: 4 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Text style={[styles.levelName, { color: kitchenLevel.color }]}>{kitchenLevel.name}</Text>
+              <Text style={[styles.levelName, { color: kitchenLevel.color }]}>{t(`cook_home.level_${kitchenLevel.key}`)}</Text>
               {nextLevel && (
                 <Text style={styles.levelNext}>
-                  {nextLevel.minOrders - totalOrders} orders to {nextLevel.name}
+                  {t('cook_home.orders_to_level', { count: nextLevel.minOrders - totalOrders, level: t(`cook_home.level_${nextLevel.key}`) })}
                 </Text>
               )}
             </View>

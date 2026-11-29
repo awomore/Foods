@@ -4,6 +4,8 @@ const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const { orchestrator } = require('../payments/orchestrator');
 const { confirmOrderCharge } = require('../payments/confirmOrderCharge');
+const { insertNotification } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 const { settlePayoutSuccess, settlePayoutFailure, resolvePayoutId } = require('../payments/payoutSettlement');
 
 // Gateway calls now go through the payment orchestrator (payments/orchestrator.js),
@@ -193,12 +195,8 @@ async function handleWebhook(provider, req, res) {
         RETURNING id, customer_id
       `;
       for (const row of rows) {
-        await sql`
-          INSERT INTO notifications (user_id, type, title, body, data)
-          VALUES (${row.customer_id}, 'payment_failed',
-                  'Payment failed', 'Your payment was unsuccessful. Tap to retry.',
-                  ${{ order_id: row.id }}::jsonb)
-        `;
+        await insertNotification(row.customer_id, 'payment_failed',
+          msg('payment.failed.title'), msg('payment.failed.body'), { order_id: row.id });
       }
       console.log('[Webhook] Payment failed for tx_ref:', tx_ref, '— orders updated:', rows.length);
     }

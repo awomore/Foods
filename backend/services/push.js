@@ -1,13 +1,21 @@
 'use strict';
 const { sql } = require('../supabase/db');
+const { render, langOf, langsOf, needsLang, normalizeLang } = require('../notifications/i18n');
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const EXPO_CHUNK_SIZE = 100;
 
+/*
+ * Titles and bodies may be plain strings or msg(key, params) from
+ * notifications/i18n.js. A msg() is rendered in each recipient's language
+ * (users.language_preference); plain strings — what people wrote themselves,
+ * like a diary post or a broadcast — are sent as they are.
+ */
+
 /**
  * Send push notifications via Expo Push API.
  * tokens   — array of Expo push tokens
- * payload  — { title, body, data? }
+ * payload  — { title, body, data? } (already rendered: plain strings)
  */
 async function sendPush(tokens, payload) {
   if (!tokens.length) return;
@@ -41,35 +49,87 @@ async function sendPush(tokens, payload) {
 }
 
 /**
- * Look up push tokens for one or more user IDs and send them a notification.
- * Silently skips users with no push token.
+ * Push to tokens whose owners' languages are known: rows of { token, lang }.
+ * Sends one batch per language.
+ */
+async function sendPushByLang(rows, { title, body, data }) {
+  const byLang = new Map();
+  for (const r of rows) {
+    if (!r.token) continue;
+    const lang = normalizeLang(r.lang) ?? 'en';
+    if (!byLang.has(lang)) byLang.set(lang, []);
+    byLang.get(lang).push(r.token);
+  }
+  for (const [lang, tokens] of byLang) {
+    await sendPush(tokens, { title: render(title, lang), body: render(body, lang), data });
+  }
+}
+
+/**
+ * Look up push tokens for one or more user IDs and send them a notification,
+ * each in their own language. Silently skips users with no push token.
  */
 async function notifyUsers(userIds, payload) {
   if (!userIds.length) return;
   try {
     const rows = await sql`
-      SELECT token AS push_token FROM push_tokens
-      WHERE user_id = ANY(${userIds}::uuid[]) AND token != ''
+      SELECT pt.token, u.language_preference AS lang
+      FROM push_tokens pt JOIN users u ON u.id = pt.user_id
+      WHERE pt.user_id = ANY(${userIds}::uuid[]) AND pt.token != ''
     `;
-    const tokens = rows.map(r => r.push_token);
-    if (tokens.length) await sendPush(tokens, payload);
+    if (rows.length) await sendPushByLang(rows, payload);
   } catch (e) {
     console.error('[push] notifyUsers error:', e.message);
   }
 }
 
 /**
+ * Insert an in-app notification row (no push), in the user's language.
+ * client: a sql client to write with (e.g. a transaction); defaults to the pool.
+ */
+async function insertNotification(userId, type, title, body, data = {}, client = sql) {
+  const lang = needsLang(title, body) ? await langOf(userId) : 'en';
+  await client`
+    INSERT INTO notifications (user_id, type, title, body, data)
+    VALUES (${userId}, ${type}, ${render(title, lang)}, ${render(body, lang)}, ${data}::jsonb)
+  `;
+}
+
+/**
  * Insert an in-app notification row AND send a push notification in parallel.
  */
 async function notifyAndPush(userId, type, title, body, data = {}) {
+  const lang = needsLang(title, body) ? await langOf(userId) : 'en';
+  const t = render(title, lang);
+  const b = render(body, lang);
+
   const notifInsert = sql`
     INSERT INTO notifications (user_id, type, title, body, data)
-    VALUES (${userId}, ${type}, ${title}, ${body}, ${data}::jsonb)
+    VALUES (${userId}, ${type}, ${t}, ${b}, ${data}::jsonb)
   `.catch(e => console.error('[push] notif insert error:', e.message));
 
-  const pushSend = notifyUsers([userId], { title, body, data });
+  const pushSend = notifyUsers([userId], { title: t, body: b, data });
 
   await Promise.all([notifInsert, pushSend]);
 }
 
-module.exports = { sendPush, notifyUsers, notifyAndPush };
+/**
+ * The same notification to many users (e.g. a cook's followers): one in-app
+ * row each, in each user's language, and — unless push is false — a push to
+ * every device they have registered.
+ */
+async function notifyMany(userIds, type, title, body, data = {}, { push = true } = {}) {
+  const ids = [...new Set(userIds)];
+  if (!ids.length) return;
+  const langs = needsLang(title, body) ? await langsOf(ids) : new Map();
+  for (const id of ids) {
+    const lang = langs.get(id) ?? 'en';
+    await sql`
+      INSERT INTO notifications (user_id, type, title, body, data)
+      VALUES (${id}, ${type}, ${render(title, lang)}, ${render(body, lang)}, ${data}::jsonb)
+    `.catch(e => console.error('[push] notif insert error:', e.message));
+  }
+  if (push) await notifyUsers(ids, { title, body, data });
+}
+
+module.exports = { sendPush, sendPushByLang, notifyUsers, notifyAndPush, insertNotification, notifyMany };

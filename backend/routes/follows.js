@@ -3,7 +3,8 @@ const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
 const analytics = require('../services/analytics');
-const { notifyAndPush } = require('../services/push');
+const { notifyAndPush, notifyMany } = require('../services/push');
+const { msg } = require('../notifications/i18n');
 
 // ── GET /api/follows ────────────────────────────────────────────────────────
 // Get all cooks the authenticated customer follows, with full cook card data
@@ -43,6 +44,101 @@ router.get('/', authenticate, async (req, res) => {
   }
 });
 
+// ── POST /api/follows/broadcast  (cook notifies followers — new-menu | flash-sale | segment) ─
+// Must stay above POST /:cookId, or Express routes 'broadcast' there as a cook id.
+router.post('/broadcast', authenticate, async (req, res) => {
+  try {
+    const cooks = await sql`SELECT id, display_name FROM cook_profiles WHERE user_id = ${req.user.id}`;
+    if (!cooks.length) return res.status(403).json({ error: 'Cook profile required' });
+    const cook = cooks[0];
+
+    const { type, message, discount_pct, segment } = req.body;
+
+    let followerRows;
+    if (type === 'flash_sale') {
+      followerRows = await sql`
+        SELECT f.customer_id
+        FROM follows f JOIN users u ON u.id = f.customer_id
+        WHERE f.cook_id = ${cook.id} AND f.notify_flash_sale = true AND u.is_active
+      `;
+    } else if (type === 'new_menu') {
+      followerRows = await sql`
+        SELECT f.customer_id
+        FROM follows f JOIN users u ON u.id = f.customer_id
+        WHERE f.cook_id = ${cook.id} AND f.notify_new_menu = true AND u.is_active
+      `;
+    } else if (type === 'segment' && segment) {
+      let extraWhere;
+      if (segment === 'vip') {
+        extraWhere = sql`
+          AND (
+            (SELECT COALESCE(SUM(o.total_amount),0) FROM orders o
+             WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
+               AND o.status IN ('delivered','completed')) >= 50000
+            OR
+            (SELECT COUNT(*) FROM orders o
+             WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
+               AND o.status IN ('delivered','completed')) >= 10
+          )
+        `;
+      } else if (segment === 'inactive') {
+        extraWhere = sql`
+          AND NOT EXISTS (
+            SELECT 1 FROM orders o
+            WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
+              AND o.status IN ('delivered','completed')
+              AND o.created_at >= NOW() - INTERVAL '30 days'
+          )
+        `;
+      } else if (segment === 'new') {
+        extraWhere = sql`AND f.created_at >= NOW() - INTERVAL '14 days'`;
+      } else {
+        extraWhere = sql``;
+      }
+      followerRows = await sql`
+        SELECT f.customer_id
+        FROM follows f JOIN users u ON u.id = f.customer_id
+        WHERE f.cook_id = ${cook.id} AND u.is_active
+          ${extraWhere}
+      `;
+    } else {
+      return res.status(400).json({ error: 'type required: new_menu | flash_sale | segment' });
+    }
+
+    if (!followerRows.length) return res.json({ sent: 0 });
+
+    // The cook's own message is sent as written; our default copy is
+    // translated into each follower's language.
+    let title, body, notifType;
+    if (type === 'new_menu') {
+      title     = msg('broadcast.new_menu.title', { cook: cook.display_name });
+      body      = message ?? msg('broadcast.new_menu.body');
+      notifType = 'new_menu';
+    } else if (type === 'flash_sale') {
+      title     = msg('broadcast.flash_sale.title', { cook: cook.display_name });
+      body      = message ?? (discount_pct
+        ? msg('broadcast.flash_sale.body_pct', { pct: discount_pct })
+        : msg('broadcast.flash_sale.body'));
+      notifType = 'flash_sale';
+    } else {
+      title     = `${cook.display_name}`;
+      body      = message ?? msg('broadcast.segment.body');
+      notifType = 'segment_broadcast';
+    }
+
+    const data = { cook_id: cook.id, type: notifType };
+    // One in-app row per follower and a push to each of their devices, each in
+    // the follower's own language (push_tokens; users.push_token is no longer set).
+    notifyMany(followerRows.map(r => r.customer_id), notifType, title, body, data)
+      .catch(e => console.error('[broadcast] notify failed:', e.message));
+
+    res.json({ sent: followerRows.length });
+  } catch (err) {
+    console.error('[broadcast]', err);
+    res.status(500).json({ error: 'Broadcast failed' });
+  }
+});
+
 // ── POST /api/follows/:cookId ───────────────────────────────────────────────
 router.post('/:cookId', authenticate, async (req, res) => {
   try {
@@ -71,8 +167,8 @@ router.post('/:cookId', authenticate, async (req, res) => {
         notifyAndPush(
           cookOwner.user_id,
           'new_follower',
-          'New follower!',
-          (follower?.full_name ?? 'Someone') + ' is now following your kitchen',
+          msg('follower.new.title'),
+          msg('follower.new.body', { name: follower?.full_name ?? msg('common.someone') }),
           { follower_id: req.user.id },
         ).catch(() => {});
       }
@@ -123,109 +219,6 @@ router.get('/:cookId/status', authenticate, async (req, res) => {
     res.json({ is_following: rows.length > 0, follow: rows[0] ?? null });
   } catch (err) {
     res.status(500).json({ error: 'Failed to check follow status' });
-  }
-});
-
-// ── POST /api/follows/broadcast  (cook notifies followers — new-menu | flash-sale | segment) ─
-router.post('/broadcast', authenticate, async (req, res) => {
-  try {
-    const cooks = await sql`SELECT id, display_name FROM cook_profiles WHERE user_id = ${req.user.id}`;
-    if (!cooks.length) return res.status(403).json({ error: 'Cook profile required' });
-    const cook = cooks[0];
-
-    const { type, message, discount_pct, segment } = req.body;
-
-    let followerRows;
-    if (type === 'flash_sale') {
-      followerRows = await sql`
-        SELECT f.customer_id, u.push_token
-        FROM follows f JOIN users u ON u.id = f.customer_id
-        WHERE f.cook_id = ${cook.id} AND f.notify_flash_sale = true
-          AND u.push_token IS NOT NULL AND u.push_token != ''
-      `;
-    } else if (type === 'new_menu') {
-      followerRows = await sql`
-        SELECT f.customer_id, u.push_token
-        FROM follows f JOIN users u ON u.id = f.customer_id
-        WHERE f.cook_id = ${cook.id} AND f.notify_new_menu = true
-          AND u.push_token IS NOT NULL AND u.push_token != ''
-      `;
-    } else if (type === 'segment' && segment) {
-      let extraWhere;
-      if (segment === 'vip') {
-        extraWhere = sql`
-          AND (
-            (SELECT COALESCE(SUM(o.total_amount),0) FROM orders o
-             WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
-               AND o.status IN ('delivered','completed')) >= 50000
-            OR
-            (SELECT COUNT(*) FROM orders o
-             WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
-               AND o.status IN ('delivered','completed')) >= 10
-          )
-        `;
-      } else if (segment === 'inactive') {
-        extraWhere = sql`
-          AND NOT EXISTS (
-            SELECT 1 FROM orders o
-            WHERE o.customer_id = f.customer_id AND o.cook_id = ${cook.id}
-              AND o.status IN ('delivered','completed')
-              AND o.created_at >= NOW() - INTERVAL '30 days'
-          )
-        `;
-      } else if (segment === 'new') {
-        extraWhere = sql`AND f.created_at >= NOW() - INTERVAL '14 days'`;
-      } else {
-        extraWhere = sql``;
-      }
-      followerRows = await sql`
-        SELECT f.customer_id, u.push_token
-        FROM follows f JOIN users u ON u.id = f.customer_id
-        WHERE f.cook_id = ${cook.id}
-          AND u.push_token IS NOT NULL AND u.push_token != ''
-          ${extraWhere}
-      `;
-    } else {
-      return res.status(400).json({ error: 'type required: new_menu | flash_sale | segment' });
-    }
-
-    if (!followerRows.length) return res.json({ sent: 0 });
-
-    let title, body, notifType;
-    if (type === 'new_menu') {
-      title     = `${cook.display_name} has a new menu!`;
-      body      = message ?? "Fresh dishes just added — come see what's cooking.";
-      notifType = 'new_menu';
-    } else if (type === 'flash_sale') {
-      const pct = discount_pct ? `${discount_pct}% off` : 'special prices';
-      title     = `Flash sale — ${cook.display_name}`;
-      body      = message ?? `Limited time: ${pct} on selected dishes.`;
-      notifType = 'flash_sale';
-    } else {
-      title     = `${cook.display_name}`;
-      body      = message ?? 'You have a message from your favourite cook.';
-      notifType = 'segment_broadcast';
-    }
-
-    const data = { cook_id: cook.id, type: notifType };
-    const { sendPush } = require('../services/push');
-    const tokens = followerRows.map(r => r.push_token).filter(Boolean);
-    sendPush(tokens, { title, body, data }).catch(() => {});
-
-    // In-app notifications (fire-and-forget)
-    ;(async () => {
-      for (const row of followerRows) {
-        await sql`
-          INSERT INTO notifications (user_id, type, title, body, data)
-          VALUES (${row.customer_id}, ${notifType}, ${title}, ${body}, ${data}::jsonb)
-        `.catch(() => {});
-      }
-    })();
-
-    res.json({ sent: followerRows.length });
-  } catch (err) {
-    console.error('[broadcast]', err);
-    res.status(500).json({ error: 'Broadcast failed' });
   }
 });
 

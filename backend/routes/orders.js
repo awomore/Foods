@@ -889,14 +889,14 @@ router.patch('/:id/status', authenticate, async (req, res) => {
       delivered:        { title: msg('order.delivered.title'),        body: msg('order.delivered.body') },
       cancelled:        { title: msg('order.cancelled.title'),        body: msg(isCustomer ? 'order.cancelled.body' : 'order.cancelled.by_cook') },
     };
-    const msg = notifMessages[status];
-    if (msg) {
+    const note = notifMessages[status];
+    if (note) {
       // Notify customer (fire-and-forget — never block the response)
       notifyAndPush(
         order.customer_id,
         `order_${status}`,
-        msg.title,
-        msg.body,
+        note.title,
+        note.body,
         { order_id: order.id, type: `order_${status}` }
       ).catch(() => {});
     }

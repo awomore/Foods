@@ -22,7 +22,7 @@
  * An order that was never paid (cancelled from pending_payment) is left alone.
  */
 
-const { toMinor } = require('./money');
+const { toMinor, fromMinor } = require('./money');
 const { orchestrator } = require('./orchestrator');
 const { creditWallet } = require('./walletCredit');
 
@@ -157,4 +157,134 @@ async function refundCancelledOrder(sql, order, { previousStatus, reason = 'Orde
   return { refunded: true, to, amount };
 }
 
-module.exports = { refundCancelledOrder, postOrderRefundReversal, wasPaid, PAID_STATUSES };
+/** Move `amount` back to the customer: wallet orders to the wallet, card orders to the card or, failing that, the wallet. */
+async function returnMoney(sql, order, { amount, amountMinor, currency, ref }) {
+  const toWallet = async () => {
+    const w = await sql.begin(tx => creditWallet(tx, {
+      userId: order.customer_id, amountMinor, currency, ref, description: 'Order refunded',
+    }));
+    return w.credited ? { to: 'wallet' } : { error: w.reason ?? 'wallet credit failed' };
+  };
+  if (order.payment_method === 'wallet') return toWallet();
+  const reference = order.flutterwave_tx_ref ?? null;
+  const providerTxId = order.flutterwave_tx_id ? String(order.flutterwave_tx_id) : null;
+  if (providerTxId || reference) {
+    let refund;
+    try {
+      refund = await orchestrator.refund({ providerTxId, reference }, { amount, currency });
+    } catch (e) {
+      // The gateway may have made the refund before the connection failed.
+      // Crediting the wallet too could pay the customer twice.
+      return { error: `The payment provider did not answer (${e.message}). Check whether it made the refund before retrying.`, unknown: true };
+    }
+    if (refund.accepted) return { to: 'card' };
+    console.warn(`[Refund] gateway refund failed for order ${order.id} (${refund.failureReason ?? refund.code}); crediting wallet`);
+  }
+  return toWallet();
+}
+
+/** Reverse part of an order's capture: the creator's share, then the platform's. */
+async function postPartialRefund(sql, order, { amountMinor, creatorMinor }) {
+  const ledger = require('./ledger');
+  const crypto = require('crypto');
+  const ref = `order-partial-refund:${order.id}`;
+  const [captured] = await sql`SELECT 1 FROM ledger_entries WHERE ref = ${`order-capture:${order.id}`} LIMIT 1`;
+  const [already] = await sql`SELECT 1 FROM ledger_entries WHERE ref = ${ref} LIMIT 1`;
+  if (!captured || already) return;
+  const [released] = await sql`SELECT 1 FROM ledger_entries WHERE ref = ${`escrow-release:${order.id}`} LIMIT 1`;
+  const currency = order.currency_code ?? 'NGN';
+  await sql.begin(async sql => {
+    const gateway = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'gateway_clearing', currency });
+    const legs = [{ accountId: gateway, direction: 'credit', amount_minor: amountMinor }];
+    if (creatorMinor > 0) {
+      const acct = await ledger.ensureAccount(sql, { ownerType: 'cook', ownerId: order.cook_id, accountType: released ? 'earnings' : 'escrow', currency });
+      legs.push({ accountId: acct, direction: 'debit', amount_minor: creatorMinor });
+    }
+    if (amountMinor > creatorMinor) {
+      const rev = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'revenue', currency });
+      legs.push({ accountId: rev, direction: 'debit', amount_minor: amountMinor - creatorMinor });
+    }
+    await ledger.post(sql, { transactionId: crypto.randomUUID(), currency, entryType: 'order_refund', description: 'Order partly refunded', ref, legs });
+  });
+}
+
+/**
+ * An admin refunds a paid order, in full or in part: the Refund button and a
+ * dispute decided for the customer. Cancelled orders go through
+ * refundCancelledOrder. An order is refunded once (refunded_at).
+ *
+ * Full: the order becomes 'refunded', so it can't be paid out. Partial: it
+ * keeps its status and the creator's payout shrinks by the same proportion.
+ * The claim takes the creator's payout lock, so a payout can't be calculated
+ * on one amount and settled on another. If the creator was already paid, the
+ * refund still happens and `creatorAlreadyPaid` says so.
+ *
+ * @param {{amount?:number, reason?:string}} opts amount in major units; omit for a full refund
+ * @returns {Promise<{refunded:boolean, to?:string, amount?:number, creatorAlreadyPaid?:boolean, status?:number, error?:string}>}
+ */
+async function refundPaidOrder(sql, orderId, { amount, reason = 'Refunded by support' } = {}) {
+  const claim = await sql.begin(async tx => {
+    const [o] = await tx`SELECT cook_id FROM orders WHERE id = ${orderId}`;
+    if (!o) return { status: 404, error: 'Order not found' };
+    await tx`SELECT pg_advisory_xact_lock(('x' || md5(${o.cook_id}))::bit(64)::bigint)`;
+    const [order] = await tx`SELECT * FROM orders WHERE id = ${orderId} FOR UPDATE`;
+    if (order.refunded_at || order.status === 'refunded') return { status: 409, error: 'This order has already been refunded' };
+    if (!PAID_STATUSES.has(order.status) && !['delivered', 'completed'].includes(order.status)) {
+      return { status: 409, error: 'This order was never paid, so there is nothing to refund' };
+    }
+    if (order.payout_status === 'queued') return { status: 409, error: "The creator's payout for this order is being sent. Try again when it finishes." };
+
+    const currency = order.currency_code ?? 'NGN';
+    const totalMinor = Number(order.total_amount_minor ?? 0) || toMinor(Number(order.total_amount), currency);
+    const amountMinor = amount == null ? totalMinor : Number.isFinite(Number(amount)) ? toMinor(Number(amount), currency) : 0;
+    if (!Number.isFinite(amountMinor) || amountMinor <= 0 || amountMinor > totalMinor) {
+      return { status: 400, error: 'The refund must be more than zero and no more than the order total' };
+    }
+    const full = amountMinor === totalMinor;
+    const paid = order.payout_status === 'paid';
+    const payoutMinor = Number(order.cook_payout_minor ?? 0) || toMinor(Number(order.cook_payout ?? 0), currency);
+    const creatorMinor = full || paid ? 0 : Math.round(payoutMinor * amountMinor / totalMinor);
+    const major = fromMinor(amountMinor, currency);
+    await tx`
+      UPDATE orders SET status = ${full ? 'refunded' : order.status}, refunded_at = NOW(), refund_reason = ${reason},
+        refund_amount = ${major}, refund_amount_minor = ${amountMinor},
+        cook_payout = ${creatorMinor ? fromMinor(payoutMinor - creatorMinor, currency) : order.cook_payout},
+        cook_payout_minor = ${creatorMinor ? payoutMinor - creatorMinor : order.cook_payout_minor},
+        updated_at = NOW()
+      WHERE id = ${orderId}
+    `;
+    return { order, currency, amountMinor, amount: major, full, paid, creatorMinor };
+  });
+  if (claim.error) return { refunded: false, status: claim.status, error: claim.error };
+
+  const { order, currency, amountMinor, full, paid, creatorMinor } = claim;
+  const moved = await returnMoney(sql, order, { amount: claim.amount, amountMinor, currency, ref: `order-refund:${order.id}` })
+    .catch(e => ({ error: e.message }));
+  if (moved.unknown) {
+    // Keep the claim: a retry could refund twice. A person has to check.
+    console.error(`[Refund] order ${order.id}: outcome unknown — ${moved.error}`);
+    return { refunded: false, status: 502, error: moved.error, unknown: true };
+  }
+  if (!moved.to) {
+    await sql`
+      UPDATE orders SET status = ${order.status}, refunded_at = NULL, refund_reason = ${order.refund_reason},
+        refund_amount = NULL, refund_amount_minor = NULL,
+        cook_payout = ${order.cook_payout}, cook_payout_minor = ${order.cook_payout_minor}, updated_at = NOW()
+      WHERE id = ${order.id}
+    `;
+    console.error(`[Refund] order ${order.id}: no refund made — ${moved.error}`);
+    return { refunded: false, status: 502, error: moved.error };
+  }
+
+  const onLedgerError = e => console.error(`[Refund] ledger reversal failed for order ${order.id} (refund stands):`, e.message);
+  if (full) await postOrderRefundReversal(sql, order).catch(onLedgerError);
+  else await postPartialRefund(sql, order, { amountMinor, creatorMinor }).catch(onLedgerError);
+  await sql`
+    UPDATE escrow_holds SET status = ${full ? 'refunded' : 'partial_refund'}, refund_amount = ${claim.amount},
+      released_at = NOW(), payout_blocked = false
+    WHERE order_id = ${order.id}
+  `.catch(() => {});
+  return { refunded: true, to: moved.to, amount: claim.amount, creatorAlreadyPaid: paid };
+}
+
+module.exports = { refundPaidOrder, refundCancelledOrder, postOrderRefundReversal, wasPaid, PAID_STATUSES };

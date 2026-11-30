@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
-const { msg } = require('../notifications/i18n');
+const { resolveDispute } = require('../payments/disputeResolution');
 const { DISPUTE_WINDOW_HOURS, DISPUTE_WINDOW_MS } = require('../utils/disputeWindow');
 
 // ── POST /api/disputes — file a dispute ───────────────────────────────────────
@@ -15,7 +15,7 @@ router.post('/', authenticate, async (req, res) => {
 
     // Verify order belongs to caller
     const orders = await sql`
-      SELECT o.id, o.cook_id, o.customer_id, o.total_amount, o.status, o.delivered_at,
+      SELECT o.id, o.cook_id, o.customer_id, o.total_amount, o.status, o.delivered_at, o.refunded_at,
              o.dispute_window_closes_at, cp.id AS cook_profile_id
       FROM orders o
       JOIN cook_profiles cp ON cp.id = o.cook_id
@@ -31,7 +31,10 @@ router.post('/', authenticate, async (req, res) => {
     if (existing.length) return res.status(409).json({ error: 'An open dispute already exists for this order' });
 
     // Enforce the dispute window for delivered orders (utils/disputeWindow)
-    if (order.status === 'delivered') {
+    if (order.refunded_at || ['pending_payment', 'payment_failed', 'cancelled', 'refunded'].includes(order.status)) {
+      return res.status(409).json({ error: 'Only a paid order that has not been refunded can be disputed' });
+    }
+    if (['delivered', 'completed'].includes(order.status)) {
       // Phase 7 orders carry dispute_window_closes_at; older rows fall back to delivered_at + the window
       const windowCloses = order.dispute_window_closes_at
         ? new Date(order.dispute_window_closes_at)
@@ -223,71 +226,9 @@ router.post('/:id/messages', authenticate, async (req, res) => {
 router.patch('/:id/resolve', authenticate, async (req, res) => {
   try {
     if (req.user.role !== 'admin') return res.status(403).json({ error: 'Admin only' });
-
-    const { resolution, resolution_type, refund_amount } = req.body;
-    if (!resolution || !resolution_type) {
-      return res.status(400).json({ error: 'resolution and resolution_type required' });
-    }
-
-    const disputes = await sql`SELECT * FROM disputes WHERE id = ${req.params.id}`;
-    if (!disputes.length) return res.status(404).json({ error: 'Dispute not found' });
-    const dispute = disputes[0];
-
-    const [updated] = await sql`
-      UPDATE disputes SET
-        status = 'resolved',
-        resolution = ${resolution},
-        resolution_type = ${resolution_type},
-        refund_amount = ${refund_amount ?? null},
-        admin_id = ${req.user.id},
-        resolved_at = NOW(),
-        updated_at = NOW()
-      WHERE id = ${req.params.id}
-      RETURNING *
-    `;
-
-    // Release or refund escrow
-    if (resolution_type === 'full_refund') {
-      await sql`
-        UPDATE escrow_holds SET status = 'refunded', released_at = NOW(), payout_blocked = false
-        WHERE order_id = ${dispute.order_id}
-      `;
-      await sql`UPDATE orders SET status = 'refunded' WHERE id = ${dispute.order_id}`;
-    } else if (resolution_type === 'partial_refund' && refund_amount) {
-      await sql`
-        UPDATE escrow_holds SET
-          status = 'partial_refund',
-          refund_amount = ${refund_amount},
-          released_at = NOW(),
-          payout_blocked = false
-        WHERE order_id = ${dispute.order_id}
-      `;
-    } else if (resolution_type === 'no_refund') {
-      await sql`
-        UPDATE escrow_holds SET status = 'released', released_at = NOW(), payout_blocked = false
-        WHERE order_id = ${dispute.order_id}
-      `;
-    }
-
-    // Notify customer of resolution
-    const { notifyAndPush } = require('../services/push');
-    // The resolution is written by a person, so it stays as written; the
-    // refund line is ours and is translated.
-    notifyAndPush(
-      dispute.customer_id,
-      'dispute_resolved',
-      msg('dispute.resolved.title'),
-      refund_amount ? msg('dispute.resolved.body_refund', { resolution }) : resolution,
-      { dispute_id: req.params.id, order_id: dispute.order_id }
-    ).catch(() => {});
-
-    // Trigger reliability recompute for both parties (fire-and-forget)
-    const { _recompute } = require('./reliability');
-    _recompute(dispute.customer_id).catch(() => {});
-    const cookUserRow = await sql`SELECT user_id FROM cook_profiles WHERE id = ${dispute.cook_id} LIMIT 1`;
-    if (cookUserRow[0]) _recompute(cookUserRow[0].user_id).catch(() => {});
-
-    res.json({ dispute: updated });
+    const r = await resolveDispute(sql, req.params.id, { ...req.body, adminId: req.user.id });
+    if (r.error) return res.status(r.status).json({ error: r.error });
+    res.json({ dispute: r.dispute, refund: r.refund });
   } catch (err) {
     console.error('dispute resolve:', err);
     res.status(500).json({ error: 'Failed to resolve dispute' });

@@ -2,12 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { roleGuard } = require('../middleware/roleGuard');
-const { orchestrator } = require('../payments/orchestrator');
-const { creditWallet } = require('../payments/walletCredit');
-const { toMinor } = require('../payments/money');
+const { refundPaidOrder, refundCancelledOrder } = require('../payments/orderRefund');
+const { resolveDispute } = require('../payments/disputeResolution');
 
 const { sql } = require('../supabase/db');
-const { insertNotification } = require('../services/push');
+const { insertNotification, notifyAndPush } = require('../services/push');
 const { msg } = require('../notifications/i18n');
 
 const guard = [authenticate, roleGuard('admin')];
@@ -255,59 +254,24 @@ router.patch('/orders/:id/status', ...guard, async (req, res) => {
 router.post('/orders/:id/refund', ...guard, async (req, res) => {
   try {
     const { reason, amount } = req.body;
-    const orders = await sql`
-      SELECT id, status, total_amount, customer_id, currency_code, flutterwave_tx_id,
-             -- orders record the charge in flutterwave_tx_ref; payment_tx_ref is legacy
-             COALESCE(payment_tx_ref, flutterwave_tx_ref) AS payment_tx_ref
-      FROM orders WHERE id = ${req.params.id}
-    `;
-    if (!orders.length) return res.status(404).json({ error: 'Order not found' });
-    const order = orders[0];
+    const [order] = await sql`SELECT * FROM orders WHERE id = ${req.params.id}`;
+    if (!order) return res.status(404).json({ error: 'Order not found' });
 
-    // Resolve the gateway transaction ID if not stored directly
-    let flwTxId = order.flutterwave_tx_id;
-    if (!flwTxId && order.payment_tx_ref) {
-      const looked = await orchestrator.verifyCharge({ reference: order.payment_tx_ref });
-      if (!looked.devMode) flwTxId = looked.providerTxId ?? null;
-    }
-
-    let fwResult = null;
-    if (flwTxId) {
-      const refund = await orchestrator.refund(
-        { providerTxId: String(flwTxId), reference: order.payment_tx_ref },
-        { amount: amount ?? undefined, currency: order.currency_code ?? 'NGN' },
-      );
-      if (!refund.accepted && refund.code === 'NOT_REFUNDABLE') {
-        // The gateway can't return this payment (e.g. a Bachs NGN bank transfer,
-        // or one already refunded once): credit the customer's wallet instead.
-        const currency = order.currency_code ?? 'NGN';
-        const wallet = await creditWallet(sql, {
-          userId: order.customer_id, amountMinor: toMinor(amount ?? order.total_amount, currency), currency,
-          ref: `order-refund:${order.id}`, description: 'Order refunded',
-        });
-        if (!wallet.credited) return res.status(502).json({ error: 'Refund failed', detail: `${refund.failureReason}; ${wallet.reason}` });
-        fwResult = { accepted: true, refundedTo: 'wallet' };
-      } else if (!refund.accepted) {
-        return res.status(502).json({
-          error: 'Refund failed',
-          detail: refund.failureReason ?? 'Unknown error',
-        });
-      } else {
-        fwResult = refund.devMode ? null : refund;
+    let refund;
+    if (order.status === 'cancelled') {
+      refund = await refundCancelledOrder(sql, order, { reason: reason ?? 'Refunded by support' });
+      if (!refund.refunded) {
+        return res.status(refund.skipped ? 409 : 502).json({ error: refund.skipped === 'never paid'
+          ? 'This order was never paid, so there is nothing to refund' : refund.skipped ? 'This order has already been refunded' : 'Refund failed', detail: refund.error });
       }
+    } else {
+      refund = await refundPaidOrder(sql, order.id, { amount, reason });
+      if (!refund.refunded) return res.status(refund.status ?? 502).json({ error: refund.error ?? 'Refund failed' });
+      notifyAndPush(order.customer_id, 'order_refunded', msg('order.refunded.title'), msg('order.refunded.body'),
+        { order_id: order.id, refunded_to: refund.to, type: 'order_refunded' }).catch(() => {});
     }
-
-    const [updated] = await sql`
-      UPDATE orders SET status = 'refunded', updated_at = NOW()
-      WHERE id = ${req.params.id}
-      RETURNING id, status, total_amount, customer_id, payment_tx_ref
-    `;
-
-    await insertNotification(order.customer_id, 'order_refunded',
-      msg('order.refunded.title'), msg('order.refunded.body'),
-      { order_id: order.id, reason: reason ?? null }).catch(() => {});
-
-    res.json({ order: updated, flw_refund: fwResult?.data ?? null, message: 'Refund initiated' });
+    const [updated] = await sql`SELECT id, status, total_amount, customer_id, refund_amount FROM orders WHERE id = ${order.id}`;
+    res.json({ order: updated, refund, message: 'Refund initiated' });
   } catch (err) {
     console.error('admin refund error:', err);
     res.status(500).json({ error: 'Failed to process refund' });
@@ -455,35 +419,11 @@ router.get('/disputes', ...guard, async (req, res) => {
 
 router.patch('/disputes/:id/resolve', ...guard, async (req, res) => {
   try {
-    const { resolution, resolution_type, refund_amount } = req.body;
-    if (!resolution || !resolution_type) {
-      return res.status(400).json({ error: 'resolution and resolution_type required' });
-    }
-
-    const disputes = await sql`SELECT * FROM disputes WHERE id = ${req.params.id}`;
-    if (!disputes.length) return res.status(404).json({ error: 'Dispute not found' });
-    const dispute = disputes[0];
-
-    const [updated] = await sql`
-      UPDATE disputes SET
-        status = 'resolved', resolution = ${resolution},
-        resolution_type = ${resolution_type},
-        refund_amount = ${refund_amount ?? null},
-        admin_id = ${req.user.id}, resolved_at = NOW(), updated_at = NOW()
-      WHERE id = ${req.params.id} RETURNING *
-    `;
-
-    if (resolution_type === 'full_refund') {
-      await sql`UPDATE escrow_holds SET status = 'refunded', released_at = NOW(), payout_blocked = false WHERE order_id = ${dispute.order_id}`;
-      await sql`UPDATE orders SET status = 'refunded' WHERE id = ${dispute.order_id}`;
-    } else if (resolution_type === 'no_refund') {
-      await sql`UPDATE escrow_holds SET status = 'released', released_at = NOW(), payout_blocked = false WHERE order_id = ${dispute.order_id}`;
-    } else if (resolution_type === 'partial_refund' && refund_amount) {
-      await sql`UPDATE escrow_holds SET status = 'partial_refund', refund_amount = ${refund_amount}, released_at = NOW(), payout_blocked = false WHERE order_id = ${dispute.order_id}`;
-    }
-
-    res.json({ dispute: updated });
+    const r = await resolveDispute(sql, req.params.id, { ...req.body, adminId: req.user.id });
+    if (r.error) return res.status(r.status).json({ error: r.error });
+    res.json({ dispute: r.dispute, refund: r.refund });
   } catch (err) {
+    console.error('dispute resolve:', err);
     res.status(500).json({ error: 'Failed to resolve dispute' });
   }
 });
@@ -870,7 +810,7 @@ router.get('/refunds', ...guard, async (req, res) => {
     const rows = await sql`
       SELECT d.id AS dispute_id, d.refund_amount, d.resolution_type,
              d.resolved_at, d.order_id,
-             o.total_amount, o.currency_code, o.payment_tx_ref,
+             o.total_amount, o.currency_code, o.flutterwave_tx_ref AS payment_tx_ref,
              u.full_name AS customer_name, u.phone AS customer_phone
       FROM disputes d
       JOIN orders o ON o.id = d.order_id

@@ -8,10 +8,16 @@ const { orchestrator } = require('../payments/orchestrator');
 const ledger = require('../payments/ledger');
 const { toMinor, fromMinor } = require('../payments/money');
 const crypto = require('crypto');
+const { DISPUTE_WINDOW_HOURS } = require('../utils/disputeWindow');
+
+// An order is payable once its dispute window has closed and no dispute is open on it.
+const ORDER_PAYABLE = (sql) => sql`payout_status = 'pending' AND status IN ('delivered', 'completed')
+  AND COALESCE(dispute_window_closes_at, COALESCE(delivered_at, updated_at) + ${`${DISPUTE_WINDOW_HOURS} hours`}::interval) <= NOW()
+  AND NOT EXISTS (SELECT 1 FROM disputes d WHERE d.order_id = orders.id AND d.status NOT IN ('resolved', 'closed'))`;
 
 /**
  * What a payout requested now would pay the cook, in their currency: delivered
- * orders, tips, delivered meal-plan meals past their 24-hour complaint window,
+ * orders past their dispute window, tips, delivered meal-plan meals past their 24-hour complaint window,
  * and digital sales (recipe books, courses, memberships) past their 24-hour
  * hold. The payout request and the earnings screen both read this, so the
  * balance a cook sees is the balance they can withdraw.
@@ -21,7 +27,7 @@ async function payableBalance(sql, cook) {
   const [orders, tips, meals, digital] = await Promise.all([
     sql`SELECT COALESCE(SUM(cook_payout), 0) AS amount,
                COALESCE(SUM(cook_payout_minor), 0) AS amount_minor
-        FROM orders WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
+        FROM orders WHERE cook_id = ${cook.id} AND ${ORDER_PAYABLE(sql)}`,
     sql`SELECT COALESCE(SUM(amount), 0) AS amount
         FROM tips WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
     sql`SELECT COALESCE(SUM(payout_minor), 0) AS amount_minor
@@ -104,7 +110,7 @@ router.get('/', authenticate, async (req, res) => {
     // Lifetime
     const lifetime = await sql`
       SELECT COALESCE(SUM(cook_payout), 0) AS total FROM orders
-      WHERE cook_id = ${cookId} AND status = 'delivered'
+      WHERE cook_id = ${cookId} AND status IN ('delivered', 'completed')
     `;
 
     // Digital sales (recipe books, courses, memberships), in the cook's currency
@@ -198,6 +204,26 @@ router.post('/payout', authenticate, async (req, res) => {
     }
 
     // Phase 7: Require Flutterwave bank verification before payout
+    // Changing the account clears the verification, so check the saved one now.
+    // Only Nigerian accounts can be looked up; the bank's own name replaces the typed one.
+    if (!cook.bank_verified && cook.bank_code && /^\d{10}$/.test(cook.bank_account_number) && (cook.currency_code ?? 'NGN') === 'NGN') {
+      let resolved = null;
+      try {
+        resolved = await orchestrator.verifyBankAccount({ accountNumber: cook.bank_account_number, bankCode: cook.bank_code }, { country: 'NG' });
+      } catch (e) {
+        console.error('Payout bank check failed:', e.message);
+        return res.status(503).json({ error: 'We could not check your bank account right now. Please try again shortly.', code: 'BANK_CHECK_UNAVAILABLE' });
+      }
+      if (resolved?.account_name) {
+        const [ok] = await sql`
+          UPDATE cook_profiles SET bank_verified = true, bank_verified_at = NOW(), bank_account_name = ${resolved.account_name}
+          WHERE id = ${cook.id} AND bank_account_number = ${cook.bank_account_number} AND bank_code = ${cook.bank_code}
+          RETURNING bank_account_name
+        `;
+        if (ok) { cook.bank_verified = true; cook.bank_account_name = ok.bank_account_name; }
+      }
+    }
+
     if (!cook.bank_verified) {
       return res.status(403).json({
         error: 'Bank account not verified. Please verify your account number via Settings before requesting a payout.',
@@ -278,7 +304,7 @@ router.post('/payout', authenticate, async (req, res) => {
         // Mark orders and tips as payout queued atomically within the transaction
         await Promise.all([
           sql`UPDATE orders SET payout_status = 'queued', payout_batch_id = ${payoutRows[0].id}
-              WHERE cook_id = ${cook.id} AND payout_status = 'pending' AND status = 'delivered'`,
+              WHERE cook_id = ${cook.id} AND ${ORDER_PAYABLE(sql)}`,
           sql`UPDATE tips SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}
               WHERE cook_id = ${cook.id} AND payout_status = 'pending'`,
           sql`UPDATE meal_plan_meals SET payout_status = 'queued', payout_batch_id = ${String(payoutRows[0].id)}

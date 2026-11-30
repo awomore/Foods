@@ -283,6 +283,9 @@ router.patch('/:id', authenticate, async (req, res) => {
         tiktok_handle            = COALESCE(${tiktok_handle ?? null},  tiktok_handle),
         youtube_url              = COALESCE(${youtube_url ?? null},    youtube_url),
         twitter_handle           = COALESCE(${twitter_handle ?? null}, twitter_handle),
+        bank_verified = CASE WHEN COALESCE(${bank_account_number ?? null}, bank_account_number) IS DISTINCT FROM bank_account_number
+                               OR COALESCE(${bank_code ?? null}, bank_code) IS DISTINCT FROM bank_code
+                             THEN false ELSE bank_verified END,
         bank_name                = COALESCE(${bank_name ?? null},      bank_name),
         bank_code                = COALESCE(${bank_code ?? null},      bank_code),
         bank_account_number      = COALESCE(${bank_account_number ?? null}, bank_account_number),
@@ -362,6 +365,9 @@ router.post('/onboard', authenticate, async (req, res) => {
           location = COALESCE(${location ?? null}, location),
           admin_area = COALESCE(${admin_area ?? null}, admin_area),
           bio = COALESCE(${bio ?? null}, bio),
+          bank_verified = CASE WHEN COALESCE(${bank_account_number ?? null}, bank_account_number) IS DISTINCT FROM bank_account_number
+                                 OR COALESCE(${bank_code ?? null}, bank_code) IS DISTINCT FROM bank_code
+                               THEN false ELSE bank_verified END,
           bank_name = COALESCE(${bank_name ?? null}, bank_name),
           bank_code = COALESCE(${bank_code ?? null}, bank_code),
           bank_account_number = COALESCE(${bank_account_number ?? null}, bank_account_number),

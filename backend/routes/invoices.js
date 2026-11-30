@@ -122,18 +122,18 @@ router.patch('/:id/send', authenticate, async (req, res) => {
 router.patch('/:id/paid', authenticate, async (req, res) => {
   try {
     const { tx_ref, paid_amount } = req.body;
-    const rows = await sql`SELECT * FROM invoices WHERE id = ${req.params.id}`;
-    if (!rows.length) return res.status(404).json({ error: 'Invoice not found' });
-    const inv = rows[0];
+    const [inv] = await sql`SELECT * FROM invoices WHERE id = ${req.params.id}`;
+    if (!inv) return res.status(404).json({ error: 'Invoice not found' });
 
-    const cookRow = req.user.account_role === 'cook'
-      ? await sql`SELECT id FROM cook_profiles WHERE user_id = ${req.user.id} LIMIT 1`
-      : [];
-    const isParty = inv.customer_id === req.user.id || inv.cook_id === cookRow[0]?.id;
-    if (!isParty) return res.status(403).json({ error: 'Access denied' });
+    // Invoices are settled outside the app, so only the creator who issued one
+    // can say it was paid: no charge backs the customer's word.
+    const [own] = await sql`SELECT 1 FROM cook_profiles WHERE id = ${inv.cook_id} AND user_id = ${req.user.id}`;
+    if (!own) return res.status(403).json({ error: 'Only the creator who sent this invoice can mark it as paid' });
+    if (!['sent', 'overdue', 'partial'].includes(inv.status)) return res.status(409).json({ error: 'Only an unpaid invoice that has been sent can be marked as paid' });
 
-    const amount = paid_amount ?? inv.total;
-    const newStatus = amount >= inv.total ? 'paid' : 'partial';
+    const amount = Number(paid_amount ?? inv.total);
+    if (!(amount > 0)) return res.status(400).json({ error: 'Invalid paid_amount' });
+    const newStatus = amount >= Number(inv.total) ? 'paid' : 'partial';
 
     const [updated] = await sql`
       UPDATE invoices SET

@@ -9,6 +9,7 @@ import { invoicesApi, type Invoice } from '../../src/api/invoices';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, Shadow } from '../../src/constants/theme';
 import { useFeedback } from '../../src/components/feedback';
+import { useAuth } from '../../src/context/AuthContext';
 import { Bone } from '../../src/components/ui/Skeleton';
 import { relativeTime } from '../../src/utils/format';
 import { useTranslation } from 'react-i18next';
@@ -31,6 +32,7 @@ export default function InvoiceDetailScreen() {
   const feedback = useFeedback();
   const { t } = useTranslation();
 
+  const { user } = useAuth();
   const [invoice, setInvoice] = useState<Invoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing]   = useState(false);
@@ -200,7 +202,7 @@ export default function InvoiceDetailScreen() {
               </TouchableOpacity>
             </>
           )}
-          {invoice.status === 'sent' && (
+          {invoice.status === 'sent' && user?.id !== invoice.customer_id && (
             <TouchableOpacity style={[styles.actionBtn, styles.primaryBtn, acting && { opacity: 0.6 }]} onPress={handleMarkPaid} disabled={acting}>
               {acting ? <ActivityIndicator size="small" color={C.canvas} /> : <Text style={styles.primaryBtnText}>{t('invoice.detail.mark_paid_btn')}</Text>}
             </TouchableOpacity>

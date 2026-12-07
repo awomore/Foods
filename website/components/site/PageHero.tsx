@@ -13,6 +13,8 @@ type PageHeroProps = {
   image?: string;
   imageAlt?: string;
   align?: 'left' | 'center';
+  /** Shown above the kicker, e.g. the app icon on the legal pages. */
+  mark?: React.ReactNode;
 };
 
 function CtaButton({ cta }: { cta: Cta }) {
@@ -33,7 +35,7 @@ function CtaButton({ cta }: { cta: Cta }) {
 }
 
 /** Dark, premium inner-page hero. Optional background image. */
-export default function PageHero({ kicker, title, intro, ctas, image, imageAlt, align = 'left' }: PageHeroProps) {
+export default function PageHero({ kicker, title, intro, ctas, image, imageAlt, align = 'left', mark }: PageHeroProps) {
   const center = align === 'center';
   return (
     <section className="relative bg-ink text-cream overflow-hidden grain">
@@ -49,6 +51,7 @@ export default function PageHero({ kicker, title, intro, ctas, image, imageAlt, 
 
       <div className={`container-x relative pt-36 pb-20 md:pt-44 md:pb-28 ${center ? 'text-center' : ''}`}>
         <div className={center ? 'max-w-3xl mx-auto' : 'max-w-3xl'}>
+          {mark && <div className={`mb-8 flex ${center ? 'justify-center' : ''}`}>{mark}</div>}
           <FadeUp>
             <Kicker className={center ? 'justify-center' : ''}>{kicker}</Kicker>
           </FadeUp>

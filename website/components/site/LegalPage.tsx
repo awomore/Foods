@@ -6,13 +6,32 @@ import { fmt } from '@/lib/i18n/rich';
 import { formatDate } from '@/lib/i18n/date';
 import type { LegalDoc } from '@/lib/legal';
 
+/**
+ * The app icon and name, large, at the top of every legal page. TikTok's app
+ * review requires the submitted app icon at the top of the Privacy Policy and
+ * Terms pages; keep it here, unanimated, so it is visible on first paint.
+ */
+function AppMark() {
+  return (
+    <span dir="ltr" className="inline-flex items-center gap-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/app-icon-192.png" alt="FOODSbyme app icon" width={72} height={72} className="h-[72px] w-[72px] rounded-[18px] ring-1 ring-cream/15" />
+      <span className="font-serif text-[28px] font-extrabold tracking-[-0.03em] text-cream">
+        FOODS<span className="font-normal text-cream/60">byme</span>
+      </span>
+    </span>
+  );
+}
+
 /** A legal document: translated title and framing, English body. */
 export default function LegalPage({ lang, title, intro, doc }: { lang: Locale; title: string; intro: string; doc: LegalDoc }) {
   const t = getDict(lang).legal;
   const [before, after] = t.questions.split('{email}');
   return (
     <Shell lang={lang}>
-      <PageHero kicker={t.kicker} title={title} intro={`${fmt(t.updated, { date: formatDate(doc.updated, lang) })}. ${intro}`} />
+      <PageHero
+        mark={<AppMark />}
+        kicker={t.kicker} title={title} intro={`${fmt(t.updated, { date: formatDate(doc.updated, lang) })}. ${intro}`} />
       <EnglishOnlyNote lang={lang} text={t.notice} />
       <section className="bg-cream py-16 md:py-24">
         <div className="container-x max-w-2xl" lang="en" dir="ltr">

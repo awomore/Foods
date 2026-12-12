@@ -1,0 +1,17 @@
+# Security headers on every page. On 2026-12-12 foodsbyme.com sent only HSTS.
+# Netlify reads this file from the publish folder (next export copies public/
+# into out/), the same way it reads _redirects beside it.
+#
+# No framing by other sites (clickjacking), no content-type sniffing, no
+# plugins, and the browser features the site never uses switched off: it finds
+# the visitor's country from the IP at the edge, not from the browser.
+#
+# Scripts are NOT restricted here. A script-src policy has to list every
+# analytics, font and inline script, and a mistake silently breaks the site, so
+# add that as Content-Security-Policy-Report-Only first. (Same as skodz.com.)
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=()

@@ -123,7 +123,23 @@ async function refundCancelledOrder(sql, order, { previousStatus, reason = 'Orde
       const providerTxId = order.flutterwave_tx_id ? String(order.flutterwave_tx_id) : null;
       let refund = null;
       if (providerTxId || reference) {
-        refund = await orchestrator.refund({ providerTxId, reference }, { amount, currency }).catch(e => ({ accepted: false, failureReason: e.message }));
+        try {
+          refund = await orchestrator.refund({ providerTxId, reference }, { amount, currency });
+        } catch (e) {
+          // No readable answer: the gateway may already have refunded the card.
+          // Crediting the wallet too could pay the customer twice, and releasing
+          // the claim would let a retry do the same. Keep the claim; a person
+          // checks the gateway.
+          console.error(`[Refund] order ${order.id}: gateway refund outcome unknown — ${e.message}`);
+          require('../services/email').sendAdminAlert(
+            `[FOODSbyme] Refund outcome unknown for order ${order.id}`,
+            `The gateway did not answer a refund of ${currency} ${amount.toFixed(2)} for order ${order.id} ` +
+            `(tx_ref ${reference ?? '-'}, transaction ${providerTxId ?? '-'}): ${e.message}\n\n` +
+            'The order is marked refunded so it cannot be refunded twice. Check the transaction in the gateway dashboard: ' +
+            'if no refund was made, refund the card there or credit the customer\'s wallet.',
+          ).catch(() => {});
+          return { refunded: false, unknown: true, error: e.message };
+        }
       }
       if (refund?.accepted) to = 'card';
       else {

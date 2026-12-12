@@ -18,7 +18,9 @@ const EXPO_CHUNK_SIZE = 100;
  * payload  — { title, body, data? } (already rendered: plain strings)
  */
 async function sendPush(tokens, payload) {
-  if (!tokens.length) return;
+  tokens = (tokens ?? []).filter(Boolean);
+  const result = { ok: 0, failed: 0, invalidTokens: [] };
+  if (!tokens.length) return result;
 
   const messages = tokens.map(t => ({
     to: t,
@@ -41,11 +43,36 @@ async function sendPush(tokens, payload) {
       if (!res.ok) {
         const text = await res.text();
         console.error('[push] Expo push error:', res.status, text);
+        result.failed += chunk.length;
+        continue;
       }
+      // Expo answers 200 even when it refuses individual messages: the outcome
+      // is per ticket in data[], in the order the messages were sent. Ignoring
+      // it made every send look successful (Skodz found this 2026-09-05).
+      const json = await res.json().catch(() => null);
+      const tickets = Array.isArray(json?.data) ? json.data : [];
+      chunk.forEach((m, j) => {
+        const ticket = tickets[j];
+        if (ticket?.status === 'ok') { result.ok += 1; return; }
+        result.failed += 1;
+        const reason = ticket?.details?.error ?? 'unknown';
+        // The app was uninstalled or the token reissued: it will never deliver.
+        if (reason === 'DeviceNotRegistered') result.invalidTokens.push(m.to);
+        else console.warn('[push] Expo refused a message:', reason, ticket?.message ?? '');
+      });
     } catch (e) {
       console.error('[push] Network error sending push:', e.message);
+      result.failed += chunk.length;
     }
   }
+
+  // Drop dead tokens so they stop being sent to and stop counting as reachable.
+  if (result.invalidTokens.length) {
+    await sql`DELETE FROM push_tokens WHERE token = ANY(${result.invalidTokens}::text[])`
+      .then(r => console.log(`[push] removed ${r.count} dead push token(s)`))
+      .catch(e => console.error('[push] could not remove dead tokens:', e.message));
+  }
+  return result;
 }
 
 /**

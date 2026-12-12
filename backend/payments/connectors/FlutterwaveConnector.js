@@ -2,6 +2,40 @@ const { PaymentConnector } = require('../PaymentConnector');
 
 const FW_BASE = 'https://api.flutterwave.com/v3';
 
+// Flutterwave acknowledges a refund it has queued with an HTTP 400 whose body is
+//   { status: "error", data: { message: "Refund request successfully logged" } }
+// The refund IS accepted and processes. Reading it as a rejection makes callers
+// fall back to a wallet credit on top of the real card refund, paying the
+// customer twice. (Seen live on Skodz, 2026-07-13; some replies are a 200 with
+// the same message.)
+const REFUND_LOGGED_RE = /refund request successfully logged/i;
+
+/**
+ * POST to Flutterwave and return { httpStatus, body }. Throws an error with
+ * code CONNECTOR_OUTCOME_UNKNOWN when the request may have reached Flutterwave
+ * but no readable answer came back (network failure, timeout, an HTML error
+ * page). For money-moving calls that means "it may have happened": the caller
+ * must not treat it as a rejection and try another way to pay.
+ */
+async function postForOutcome(url, headers, payload) {
+  let res;
+  try {
+    res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
+  } catch (e) {
+    const err = new Error(`No answer from Flutterwave (${e.message})`);
+    err.code = 'CONNECTOR_OUTCOME_UNKNOWN';
+    throw err;
+  }
+  const text = await res.text().catch(() => '');
+  try {
+    return { httpStatus: res.status, body: JSON.parse(text) };
+  } catch {
+    const err = new Error(`Unreadable answer from Flutterwave (HTTP ${res.status})`);
+    err.code = 'CONNECTOR_OUTCOME_UNKNOWN';
+    throw err;
+  }
+}
+
 /**
  * FlutterwaveConnector — the current FOODS payment rail, extracted verbatim from
  * routes/payments.js, routes/wallet.js and routes/earnings.js into the shared
@@ -110,10 +144,12 @@ class FlutterwaveConnector extends PaymentConnector {
    * @param {{amount:number,currency:string,reference:string,narration?:string}} money
    */
   async payout(dest, money) {
-    const fwRes = await fetch(`${FW_BASE}/transfers`, {
-      method: 'POST',
-      headers: this._authHeaders({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({
+    // Throws CONNECTOR_OUTCOME_UNKNOWN when the transfer may have been made but
+    // the answer was lost. Only a readable refusal comes back as accepted:false.
+    const { httpStatus, body: fwData } = await postForOutcome(
+      `${FW_BASE}/transfers`,
+      this._authHeaders({ 'Content-Type': 'application/json' }),
+      {
         account_bank: dest.bankCode,
         account_number: dest.accountNumber,
         amount: money.amount,
@@ -121,9 +157,13 @@ class FlutterwaveConnector extends PaymentConnector {
         currency: money.currency,
         reference: money.reference,
         beneficiary_name: dest.accountName ?? undefined,
-      }),
-    });
-    const fwData = await fwRes.json().catch(() => ({ status: 'error' }));
+      },
+    );
+    if (httpStatus >= 500 && fwData.status !== 'success') {
+      const err = new Error(`Flutterwave answered HTTP ${httpStatus}: ${fwData.message ?? 'no message'}`);
+      err.code = 'CONNECTOR_OUTCOME_UNKNOWN';
+      throw err;
+    }
 
     if (fwData.status === 'success') {
       return { accepted: true, providerTransferId: fwData.data?.id != null ? String(fwData.data.id) : undefined };
@@ -139,15 +179,25 @@ class FlutterwaveConnector extends PaymentConnector {
    */
   async refund(charge, money = {}) {
     const body = money.amount != null ? { amount: money.amount } : {};
-    const fwRes = await fetch(`${FW_BASE}/transactions/${charge.providerTxId}/refund`, {
-      method: 'POST',
-      headers: this._authHeaders({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify(body),
-    });
-    const fwData = await fwRes.json().catch(() => ({ status: 'error' }));
+    // Throws CONNECTOR_OUTCOME_UNKNOWN when the refund may have been made but
+    // the answer was lost: crediting the wallet as well could pay twice.
+    const { httpStatus, body: fwData } = await postForOutcome(
+      `${FW_BASE}/transactions/${charge.providerTxId}/refund`,
+      this._authHeaders({ 'Content-Type': 'application/json' }),
+      body,
+    );
 
     if (fwData.status === 'success') {
       return { accepted: true, providerTransferId: fwData.data?.id != null ? String(fwData.data.id) : undefined };
+    }
+    const ack = fwData.data?.message ?? fwData.message;
+    if (typeof ack === 'string' && REFUND_LOGGED_RE.test(ack)) {
+      return { accepted: true, providerTransferId: fwData.data?.id != null ? String(fwData.data.id) : undefined };
+    }
+    if (httpStatus >= 500) {
+      const err = new Error(`Flutterwave answered HTTP ${httpStatus}: ${fwData.message ?? 'no message'}`);
+      err.code = 'CONNECTOR_OUTCOME_UNKNOWN';
+      throw err;
     }
     return { accepted: false, failureReason: fwData.message ?? 'Refund rejected by Flutterwave' };
   }

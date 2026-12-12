@@ -327,8 +327,16 @@ router.post('/payout', authenticate, async (req, res) => {
 
     // Attempt payout transfer through the orchestrator if bank details are configured
     if (cook.bank_account_number && cook.bank_code) {
+      // Three outcomes, and only one of them may put the money back:
+      //   accepted        → processing; the webhook / reconciliation settles it.
+      //   refused         → failed; orders back to pending so the cook can retry.
+      //   outcome unknown → the transfer may have left (timeout, lost answer).
+      //     Reverting would let the cook request it again under a NEW reference
+      //     and be paid twice (the Skodz withdrawal bug). Leave it processing,
+      //     which blocks another request, and alert a person to check.
+      let transferResult;
       try {
-        const transferResult = await orchestrator.payout(
+        transferResult = await orchestrator.payout(
           {
             bankCode: cook.bank_code,
             accountNumber: cook.bank_account_number,
@@ -341,13 +349,33 @@ router.post('/payout', authenticate, async (req, res) => {
             narration: `FOODSbyme payout - ${payout[0].id}`,
           },
         );
-        if (transferResult.accepted) {
-          // Store the gateway transfer id + our reference so the transfer webhook
-          // and the payout-reconciliation cron can correlate this payout and
-          // advance it processing → completed / failed. (Column is
-          // `flutterwave_transfer_id`; a prior `fw_transfer_id` typo referenced a
-          // non-existent column, which threw here and mis-marked every accepted
-          // transfer as failed — reverting orders and risking a double payout.)
+      } catch (e) {
+        if (e.code !== 'CONNECTOR_OUTCOME_UNKNOWN') {
+          transferResult = { accepted: false, failureReason: e.message };
+        } else {
+          console.error(`[Payout] payout ${payout[0].id}: transfer outcome unknown —`, e.message);
+          await sql`
+            UPDATE payouts
+            SET status = 'processing', flutterwave_transfer_ref = ${`payout_${payout[0].id}`},
+                failure_reason = ${`Outcome unknown, check the gateway: ${e.message}`}
+            WHERE id = ${payout[0].id}
+          `.catch(err => console.error(`[Payout] could not mark payout ${payout[0].id} in doubt:`, err.message));
+          require('../services/email').sendAdminAlert(
+            `[FOODSbyme] Payout ${payout[0].id} outcome unknown`,
+            `A transfer of ${cook.currency_code ?? 'NGN'} ${(amount - instant_fee).toFixed(2)} to cook ${cook.id} ` +
+            `(reference payout_${payout[0].id}) got no readable answer from the gateway: ${e.message}\n\n` +
+            'The payout is held as processing so the cook cannot request it again. Find the reference in the gateway ' +
+            'dashboard: if the transfer exists, set the payout\'s flutterwave_transfer_id so reconciliation settles it; ' +
+            'if it does not, mark the payout failed and set its orders, tips, meal-plan meals and sales back to pending.',
+          ).catch(() => {});
+          transferResult = null;
+        }
+      }
+
+      if (transferResult?.accepted) {
+        // The money has left. Nothing from here on may revert the payout: a
+        // failed write is logged, and reconciliation can still find it by id.
+        try {
           await sql`
             UPDATE payouts
             SET status                   = 'processing',
@@ -355,42 +383,46 @@ router.post('/payout', authenticate, async (req, res) => {
                 flutterwave_transfer_ref = ${`payout_${payout[0].id}`}
             WHERE id = ${payout[0].id}
           `;
-
-          // Phase 3 slice 3c — mirror the payout into the ledger: the cook's
-          // earnings drain into the gateway as the money leaves for the bank.
-          // Only the orders portion is ledgered (tips and instant_fee are not
-          // yet modeled in the ledger). Posted only once the transfer is
-          // accepted, so a failed/reverted payout leaves earnings intact — no
-          // reversal needed. Best-effort: never blocks the payout.
-          if (ordersAmountMinor > 0) {
-            const currency = cook.currency_code ?? 'NGN';
-            await sql.begin(async sql => {
-              const earnings = await ledger.ensureAccount(sql, { ownerType: 'cook', ownerId: cook.id, accountType: 'earnings', currency });
-              const gateway  = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'gateway_clearing', currency });
-              await ledger.post(sql, {
-                transactionId: crypto.randomUUID(),
-                currency,
-                entryType: 'payout',
-                description: 'Cook payout',
-                ref: `payout:${payout[0].id}`,
-                legs: [
-                  { accountId: earnings, direction: 'debit',  amount_minor: ordersAmountMinor },
-                  { accountId: gateway,  direction: 'credit', amount_minor: ordersAmountMinor },
-                ],
-              });
-            }).catch(err => {
-              console.error(`[Payout] Ledger draw-down failed for payout ${payout[0].id} (payout stands):`, err.message);
-            });
-          }
-        } else {
-          throw new Error(transferResult.failureReason ?? 'Transfer rejected by payment provider');
+        } catch (err) {
+          console.error(`[Payout] payout ${payout[0].id} was accepted (transfer ${transferResult.providerTransferId}) but could not be marked processing:`, err.message);
         }
-      } catch (e) {
-        console.error('Flutterwave transfer error:', e);
-        // Mark payout failed and restore orders to pending so cook can retry
+      }
+
+      if (transferResult?.accepted && ordersAmountMinor > 0) {
+        // Phase 3 slice 3c — mirror the payout into the ledger: the cook's
+        // earnings drain into the gateway as the money leaves for the bank.
+        // Only the orders portion is ledgered (tips and instant_fee are not
+        // yet modeled in the ledger). Posted only once the transfer is
+        // accepted, so a failed/reverted payout leaves earnings intact — no
+        // reversal needed. Best-effort: never blocks the payout.
+        const currency = cook.currency_code ?? 'NGN';
+        await sql.begin(async sql => {
+          const earnings = await ledger.ensureAccount(sql, { ownerType: 'cook', ownerId: cook.id, accountType: 'earnings', currency });
+          const gateway  = await ledger.ensureAccount(sql, { ownerType: 'platform', accountType: 'gateway_clearing', currency });
+          await ledger.post(sql, {
+            transactionId: crypto.randomUUID(),
+            currency,
+            entryType: 'payout',
+            description: 'Cook payout',
+            ref: `payout:${payout[0].id}`,
+            legs: [
+              { accountId: earnings, direction: 'debit',  amount_minor: ordersAmountMinor },
+              { accountId: gateway,  direction: 'credit', amount_minor: ordersAmountMinor },
+            ],
+          });
+        }).catch(err => {
+          console.error(`[Payout] Ledger draw-down failed for payout ${payout[0].id} (payout stands):`, err.message);
+        });
+      }
+
+      if (transferResult && !transferResult.accepted) {
+        // The gateway refused, so no money left: mark the payout failed and
+        // restore orders to pending so the cook can retry.
+        const reason = transferResult.failureReason ?? 'Transfer rejected by payment provider';
+        console.error(`[Payout] payout ${payout[0].id} refused:`, reason);
         await sql`
           UPDATE payouts
-          SET status = 'failed', failure_reason = ${e.message ?? 'Transfer error'}
+          SET status = 'failed', failure_reason = ${reason}
           WHERE id = ${payout[0].id}
         `.catch(() => {});
         await sql`

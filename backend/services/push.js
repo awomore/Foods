@@ -1,6 +1,7 @@
 'use strict';
 const { sql } = require('../supabase/db');
 const { render, langOf, langsOf, needsLang, normalizeLang } = require('../notifications/i18n');
+const pushDelivery = require('./pushDelivery');
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const EXPO_CHUNK_SIZE = 100;
@@ -16,10 +17,12 @@ const EXPO_CHUNK_SIZE = 100;
  * Send push notifications via Expo Push API.
  * tokens   — array of Expo push tokens
  * payload  — { title, body, data? } (already rendered: plain strings)
+ * Returns counts, and tickets: Map token -> { status: 'ok'|'error', id?, reason? }
+ * (a token missing from it was never answered: network or HTTP error).
  */
 async function sendPush(tokens, payload) {
   tokens = (tokens ?? []).filter(Boolean);
-  const result = { ok: 0, failed: 0, invalidTokens: [] };
+  const result = { ok: 0, failed: 0, invalidTokens: [], tickets: new Map() };
   if (!tokens.length) return result;
 
   const messages = tokens.map(t => ({
@@ -53,9 +56,14 @@ async function sendPush(tokens, payload) {
       const tickets = Array.isArray(json?.data) ? json.data : [];
       chunk.forEach((m, j) => {
         const ticket = tickets[j];
-        if (ticket?.status === 'ok') { result.ok += 1; return; }
+        if (ticket?.status === 'ok') {
+          result.ok += 1;
+          result.tickets.set(m.to, { status: 'ok', id: ticket.id });
+          return;
+        }
         result.failed += 1;
         const reason = ticket?.details?.error ?? 'unknown';
+        result.tickets.set(m.to, { status: 'error', reason });
         // The app was uninstalled or the token reissued: it will never deliver.
         if (reason === 'DeviceNotRegistered') result.invalidTokens.push(m.to);
         else console.warn('[push] Expo refused a message:', reason, ticket?.message ?? '');
@@ -77,9 +85,10 @@ async function sendPush(tokens, payload) {
 
 /**
  * Push to tokens whose owners' languages are known: rows of { token, lang }.
- * Sends one batch per language.
+ * Sends one batch per language. Returns every ticket: Map token -> ticket.
  */
 async function sendPushByLang(rows, { title, body, data }) {
+  const tickets = new Map();
   const byLang = new Map();
   for (const r of rows) {
     if (!r.token) continue;
@@ -88,23 +97,43 @@ async function sendPushByLang(rows, { title, body, data }) {
     byLang.get(lang).push(r.token);
   }
   for (const [lang, tokens] of byLang) {
-    await sendPush(tokens, { title: render(title, lang), body: render(body, lang), data });
+    const r = await sendPush(tokens, { title: render(title, lang), body: render(body, lang), data });
+    for (const [t, ticket] of r.tickets) tickets.set(t, ticket);
   }
+  return tickets;
 }
 
 /**
  * Look up push tokens for one or more user IDs and send them a notification,
- * each in their own language. Silently skips users with no push token.
+ * each in their own language.
+ * type: the notification type, default payload.data.type. For the types in
+ * pushDelivery.EMAIL_FALLBACK_TYPES the outcome is recorded per device, and a
+ * person no phone reached (or who has none) gets the same message by email.
+ * Everyone else with no push token is skipped, as before.
  */
-async function notifyUsers(userIds, payload) {
+async function notifyUsers(userIds, payload, { type = payload?.data?.type } = {}) {
+  userIds = [...new Set((userIds ?? []).filter(Boolean))];
   if (!userIds.length) return;
   try {
     const rows = await sql`
-      SELECT pt.token, u.language_preference AS lang
+      SELECT pt.token, pt.user_id, u.language_preference AS lang
       FROM push_tokens pt JOIN users u ON u.id = pt.user_id
       WHERE pt.user_id = ANY(${userIds}::uuid[]) AND pt.token != ''
     `;
-    if (rows.length) await sendPushByLang(rows, payload);
+    const tickets = rows.length ? await sendPushByLang(rows, payload) : new Map();
+    if (!pushDelivery.wantsEmail(type)) return;
+
+    const tokensByUser = new Map();
+    for (const r of rows) {
+      if (!tokensByUser.has(r.user_id)) tokensByUser.set(r.user_id, []);
+      tokensByUser.get(r.user_id).push(r.token);
+    }
+    const langs = await langsOf(userIds);
+    const recipients = userIds.map(id => {
+      const lang = langs.get(id) ?? 'en';
+      return { userId: id, lang, title: render(payload.title, lang), body: render(payload.body, lang) };
+    });
+    await pushDelivery.recordSends({ type, recipients, tokensByUser, tickets });
   } catch (e) {
     console.error('[push] notifyUsers error:', e.message);
   }
@@ -135,7 +164,7 @@ async function notifyAndPush(userId, type, title, body, data = {}) {
     VALUES (${userId}, ${type}, ${t}, ${b}, ${data}::jsonb)
   `.catch(e => console.error('[push] notif insert error:', e.message));
 
-  const pushSend = notifyUsers([userId], { title: t, body: b, data });
+  const pushSend = notifyUsers([userId], { title: t, body: b, data }, { type });
 
   await Promise.all([notifInsert, pushSend]);
 }

@@ -50,6 +50,8 @@
   "dish.available.title": "Preparatul tău s-a întors!",
   "dispute.resolved.body_refund": "{{resolution}} A fost inițiată o rambursare.",
   "dispute.resolved.title": "Dispută rezolvată",
+  "email.fallback.open": "Deschide aplicația FOODS ca să vezi detaliile.",
+  "email.fallback.why": "Primești acest e-mail pentru că notificarea nu a putut ajunge pe telefonul tău. Ca s-o primești pe telefon, deschide FOODS și permite notificările.",
   "fleet.approved.body": "Flota ta a fost aprobată. Acum poți primi comenzi de livrare.",
   "fleet.approved.title": "Flotă aprobată!",
   "fleet.rejected.title": "Noutăți despre cererea de flotă",

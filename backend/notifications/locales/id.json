@@ -50,6 +50,8 @@
   "dish.available.title": "Hidanganmu kembali!",
   "dispute.resolved.body_refund": "{{resolution}} Pengembalian dana sudah diproses.",
   "dispute.resolved.title": "Sengketa selesai",
+  "email.fallback.open": "Buka aplikasi FOODS untuk melihat detailnya.",
+  "email.fallback.why": "Kamu menerima email ini karena notifikasinya tidak sampai ke ponselmu. Agar masuk ke ponsel, buka FOODS dan izinkan notifikasi.",
   "fleet.approved.body": "Armadamu sudah disetujui. Sekarang kamu bisa menerima pesanan pengiriman.",
   "fleet.approved.title": "Armada disetujui!",
   "fleet.rejected.title": "Kabar pendaftaran armadamu",

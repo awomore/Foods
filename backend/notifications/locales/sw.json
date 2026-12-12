@@ -50,6 +50,8 @@
   "dish.available.title": "Chakula chako kimerudi!",
   "dispute.resolved.body_refund": "{{resolution}} Urejeshaji wa pesa umeanzishwa.",
   "dispute.resolved.title": "Mzozo umetatuliwa",
+  "email.fallback.open": "Fungua programu ya FOODS uone maelezo.",
+  "email.fallback.why": "Umepokea barua pepe hii kwa sababu arifa haikuweza kufika kwenye simu yako. Ili uipate kwenye simu, fungua FOODS na uruhusu arifa.",
   "fleet.approved.body": "Kikosi chako kimeidhinishwa. Sasa unaweza kupokea maagizo ya uwasilishaji.",
   "fleet.approved.title": "Kikosi kimeidhinishwa!",
   "fleet.rejected.title": "Taarifa kuhusu ombi lako la kikosi",

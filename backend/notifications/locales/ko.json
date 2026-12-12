@@ -50,6 +50,8 @@
   "dish.available.title": "그 요리가 돌아왔어요!",
   "dispute.resolved.body_refund": "{{resolution}} 환불이 시작되었어요.",
   "dispute.resolved.title": "분쟁이 해결되었어요",
+  "email.fallback.open": "자세한 내용은 FOODS 앱에서 확인해 보세요.",
+  "email.fallback.why": "이 알림이 휴대폰에 전달되지 않아 이메일로 보내드려요. 휴대폰으로 받으려면 FOODS를 열고 알림을 허용해 주세요.",
   "fleet.approved.body": "배송팀이 승인되었어요. 이제 배달 주문을 받을 수 있어요.",
   "fleet.approved.title": "배송팀 승인 완료!",
   "fleet.rejected.title": "배송팀 신청 관련 안내",

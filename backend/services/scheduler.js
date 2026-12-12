@@ -410,6 +410,27 @@ function start() {
     }
   });
 
+  // ── Every 5 minutes: did the pushes that matter arrive? ──────────────────────
+  // Reads Apple/Google receipts through Expo; a send that failed on every
+  // phone gets one email (services/pushDelivery.js).
+  cron.schedule('*/5 * * * *', async () => {
+    try {
+      await require('./pushDelivery').checkReceipts();
+    } catch (err) {
+      console.error('Push receipt check failed:', err.message);
+    }
+  });
+
+  // ── Daily 03:45: push delivery rows hold message text; keep them 7 days ──────
+  cron.schedule('45 3 * * *', async () => {
+    try {
+      const { deliveries } = await require('./pushDelivery').purgeOld();
+      if (deliveries) console.log(`[push-receipts] ${deliveries} old delivery row(s) removed`);
+    } catch (err) {
+      console.error('Push delivery purge failed:', err.message);
+    }
+  });
+
   // ── Every hour: Admin anomaly detection ──────────────────────────────────────
   // Fires an email alert when: dispute rate spikes, payouts fail repeatedly,
   // or a single customer places an abnormal number of orders (card-testing signal).

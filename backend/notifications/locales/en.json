@@ -50,6 +50,8 @@
   "dish.available.title": "Your dish is back!",
   "dispute.resolved.body_refund": "{{resolution}} A refund has been initiated.",
   "dispute.resolved.title": "Dispute resolved",
+  "email.fallback.open": "Open the FOODS app to see the details.",
+  "email.fallback.why": "You're getting this email because this notification couldn't reach your phone. To get it on your phone, open FOODS and allow notifications.",
   "fleet.approved.body": "Your fleet has been approved. You can now receive delivery orders.",
   "fleet.approved.title": "Fleet approved!",
   "fleet.rejected.title": "Fleet application update",

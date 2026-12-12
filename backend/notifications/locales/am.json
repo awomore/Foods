@@ -50,6 +50,8 @@
   "dish.available.title": "ምግብህ ተመልሷል!",
   "dispute.resolved.body_refund": "{{resolution}} ገንዘብ መመለስ ተጀምሯል።",
   "dispute.resolved.title": "አለመግባባቱ ተፈትቷል",
+  "email.fallback.open": "ዝርዝሩን ለማየት የFOODS መተግበሪያን ክፈት።",
+  "email.fallback.why": "ይህ ማሳወቂያ ስልክህ ላይ መድረስ ስላልቻለ በኢሜይል ልከንልሃል። ስልክህ ላይ ለማግኘት FOODSን ክፈትና ማሳወቂያዎችን ፍቀድ።",
   "fleet.approved.body": "የተሽከርካሪ ቡድንህ ጸድቋል። አሁን የማድረስ ትዕዛዞችን መቀበል ትችላለህ።",
   "fleet.approved.title": "የተሽከርካሪ ቡድን ጸድቋል!",
   "fleet.rejected.title": "ስለ ቡድን ማመልከቻህ ማሳሰቢያ",

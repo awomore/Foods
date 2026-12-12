@@ -50,6 +50,8 @@
   "dish.available.title": "عاد طبقك!",
   "dispute.resolved.body_refund": "{{resolution}} تم بدء استرداد المبلغ.",
   "dispute.resolved.title": "تمت تسوية النزاع",
+  "email.fallback.open": "افتح تطبيق FOODS لرؤية التفاصيل.",
+  "email.fallback.why": "وصلك هذا البريد لأن هذا الإشعار لم يتمكن من الوصول إلى هاتفك. لتلقيه على هاتفك، افتح FOODS واسمح بالإشعارات.",
   "fleet.approved.body": "تمت الموافقة على أسطولك. يمكنك الآن استقبال طلبات التوصيل.",
   "fleet.approved.title": "تمت الموافقة على الأسطول!",
   "fleet.rejected.title": "تحديث بشأن طلب الأسطول",

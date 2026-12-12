@@ -50,6 +50,8 @@
   "dish.available.title": "Twoje danie wróciło!",
   "dispute.resolved.body_refund": "{{resolution}} Zwrot pieniędzy został zlecony.",
   "dispute.resolved.title": "Spór rozstrzygnięty",
+  "email.fallback.open": "Otwórz aplikację FOODS, aby zobaczyć szczegóły.",
+  "email.fallback.why": "Dostajesz ten e-mail, bo powiadomienie nie dotarło na Twój telefon. Aby dostawać je na telefonie, otwórz FOODS i zezwól na powiadomienia.",
   "fleet.approved.body": "Twoja flota została zatwierdzona. Możesz już przyjmować dostawy.",
   "fleet.approved.title": "Flota zatwierdzona!",
   "fleet.rejected.title": "Aktualizacja wniosku floty",

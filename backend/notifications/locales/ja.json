@@ -50,6 +50,8 @@
   "dish.available.title": "あの料理が戻ってきました！",
   "dispute.resolved.body_refund": "{{resolution}} 返金を開始しました。",
   "dispute.resolved.title": "問題が解決しました",
+  "email.fallback.open": "詳細はFOODSアプリでご確認ください。",
+  "email.fallback.why": "この通知がスマートフォンに届かなかったため、メールでお知らせしています。スマートフォンで受け取るには、FOODSを開いて通知を許可してください。",
   "fleet.approved.body": "フリートが承認されました。配達の注文を受けられるようになりました。",
   "fleet.approved.title": "フリートが承認されました！",
   "fleet.rejected.title": "フリート申請に関するお知らせ",

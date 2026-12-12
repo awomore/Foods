@@ -50,6 +50,8 @@
   "dish.available.title": "Món của bạn đã trở lại!",
   "dispute.resolved.body_refund": "{{resolution}} Đã bắt đầu hoàn tiền.",
   "dispute.resolved.title": "Tranh chấp đã được giải quyết",
+  "email.fallback.open": "Mở ứng dụng FOODS để xem chi tiết.",
+  "email.fallback.why": "Bạn nhận được email này vì thông báo không đến được điện thoại của bạn. Để nhận trên điện thoại, hãy mở FOODS và cho phép thông báo.",
   "fleet.approved.body": "Đội xe của bạn đã được duyệt. Bây giờ bạn có thể nhận đơn giao hàng.",
   "fleet.approved.title": "Đội xe đã được duyệt!",
   "fleet.rejected.title": "Cập nhật về đơn đăng ký đội xe",

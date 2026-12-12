@@ -50,6 +50,8 @@
   "dish.available.title": "आपकी डिश वापस आ गई!",
   "dispute.resolved.body_refund": "{{resolution}} रिफ़ंड शुरू कर दिया गया है।",
   "dispute.resolved.title": "विवाद सुलझ गया",
+  "email.fallback.open": "विवरण देखने के लिए FOODS ऐप खोलें।",
+  "email.fallback.why": "यह सूचना आपके फ़ोन तक नहीं पहुँच सकी, इसलिए आपको यह ईमेल भेजा गया है। इसे फ़ोन पर पाने के लिए FOODS खोलें और सूचनाओं की अनुमति दें।",
   "fleet.approved.body": "आपकी फ़्लीट स्वीकृत हो गई है। अब आप डिलीवरी ऑर्डर ले सकते हैं।",
   "fleet.approved.title": "फ़्लीट स्वीकृत!",
   "fleet.rejected.title": "फ़्लीट आवेदन पर अपडेट",

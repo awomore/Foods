@@ -50,6 +50,8 @@
   "dish.available.title": "Je gerecht is terug!",
   "dispute.resolved.body_refund": "{{resolution}} Er is een terugbetaling gestart.",
   "dispute.resolved.title": "Geschil opgelost",
+  "email.fallback.open": "Open de FOODS-app om de details te zien.",
+  "email.fallback.why": "Je krijgt deze e-mail omdat de melding je telefoon niet kon bereiken. Wil je hem op je telefoon krijgen? Open FOODS en sta meldingen toe.",
   "fleet.approved.body": "Je vloot is goedgekeurd. Je kunt nu bezorgopdrachten ontvangen.",
   "fleet.approved.title": "Vloot goedgekeurd!",
   "fleet.rejected.title": "Update over je vlootaanvraag",

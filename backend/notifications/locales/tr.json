@@ -50,6 +50,8 @@
   "dish.available.title": "Yemeğin geri döndü!",
   "dispute.resolved.body_refund": "{{resolution}} İade işlemi başlatıldı.",
   "dispute.resolved.title": "Anlaşmazlık çözüldü",
+  "email.fallback.open": "Ayrıntıları görmek için FOODS uygulamasını aç.",
+  "email.fallback.why": "Bildirim telefonuna ulaşamadığı için bu e-postayı aldın. Telefonunda almak için FOODS’u aç ve bildirimlere izin ver.",
   "fleet.approved.body": "Filon onaylandı. Artık teslimat siparişleri alabilirsin.",
   "fleet.approved.title": "Filo onaylandı!",
   "fleet.rejected.title": "Filo başvurunla ilgili güncelleme",

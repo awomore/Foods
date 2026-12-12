@@ -50,6 +50,8 @@
   "dish.available.title": "你想吃的菜回来了！",
   "dispute.resolved.body_refund": "{{resolution}} 退款已启动。",
   "dispute.resolved.title": "纠纷已解决",
+  "email.fallback.open": "打开 FOODS 应用查看详情。",
+  "email.fallback.why": "这条通知未能送达你的手机，所以你收到了这封邮件。如需在手机上收到通知，请打开 FOODS 并允许通知。",
   "fleet.approved.body": "你的车队已通过审核，现在可以接收配送订单了。",
   "fleet.approved.title": "车队已通过审核！",
   "fleet.rejected.title": "车队申请进度更新",

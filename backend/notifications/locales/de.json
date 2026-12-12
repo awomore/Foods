@@ -50,6 +50,8 @@
   "dish.available.title": "Dein Gericht ist zurück!",
   "dispute.resolved.body_refund": "{{resolution}} Eine Rückerstattung wurde veranlasst.",
   "dispute.resolved.title": "Streitfall gelöst",
+  "email.fallback.open": "Öffne die FOODS App, um die Details zu sehen.",
+  "email.fallback.why": "Du bekommst diese E-Mail, weil die Benachrichtigung dein Handy nicht erreicht hat. Damit sie auf deinem Handy ankommt, öffne FOODS und erlaube Benachrichtigungen.",
   "fleet.approved.body": "Deine Flotte wurde freigegeben. Du kannst jetzt Lieferaufträge erhalten.",
   "fleet.approved.title": "Flotte freigegeben!",
   "fleet.rejected.title": "Neuigkeiten zu deiner Flotten-Bewerbung",

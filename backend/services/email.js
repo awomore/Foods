@@ -38,4 +38,35 @@ async function sendAdminAlert(subject, body) {
   }
 }
 
-module.exports = { sendAdminAlert };
+/**
+ * Email to a user (not the admin), through Resend. The Gmail account above is
+ * for alerts to ourselves only: it is a personal mailbox with a 500-a-day limit.
+ * Off until RESEND_API_KEY is set; the sending domain (EMAIL_FROM) must be
+ * verified in Resend first or every send is refused.
+ * Returns { ok, error? }; never throws.
+ */
+let _resend = null;
+const userEmailEnabled = () => Boolean(process.env.RESEND_API_KEY);
+
+async function sendUserEmail({ to, subject, text, html }) {
+  if (!userEmailEnabled()) return { ok: false, error: 'RESEND_API_KEY not set' };
+  try {
+    if (!_resend) {
+      const { Resend } = require('resend');
+      _resend = new Resend(process.env.RESEND_API_KEY);
+    }
+    const { error } = await _resend.emails.send({
+      from: process.env.EMAIL_FROM || 'FOODS <notifications@foodsbyme.com>',
+      to,
+      subject,
+      text,
+      html,
+    });
+    if (error) return { ok: false, error: error.message ?? String(error) };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+module.exports = { sendAdminAlert, sendUserEmail, userEmailEnabled };

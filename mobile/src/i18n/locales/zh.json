@@ -3885,5 +3885,11 @@
     "add_button_one": "添加 {{count}} 张照片",
     "photo_count_other": "{{count}} 张照片",
     "photo_count_one": "{{count}} 张照片"
+  },
+  "picker": {
+    "not_on_device_title": "这张照片不在你的手机上",
+    "not_on_device_body": "它存储在 iCloud 中。请先在“照片”中打开一次以下载，然后重试，或选择其他照片。",
+    "failed_title": "无法打开你的照片",
+    "failed_body": "请重试，或选择其他照片。"
   }
 }

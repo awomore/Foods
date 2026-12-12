@@ -13,7 +13,7 @@ import { useColors, type AppColors } from '../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, FontSize, Shadow } from '../src/constants/theme';
 import { fleetApi, type OperatorType, type VehicleType } from '../src/api/fleet';
 import { useFeedback } from '../src/components/feedback';
-import { uploadApi } from '../src/api/upload';
+import { launchLibrary, uploadImage } from '../src/utils/imageUpload';
 import { useTranslation } from 'react-i18next';
 
 export default function RegisterFleetScreen() {
@@ -83,23 +83,19 @@ export default function RegisterFleetScreen() {
     try {
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
-        feedback.toast(t('register_fleet.photo_access_denied'), 'error');
+        feedback.error(t('register_fleet.photo_access_denied'));
         return;
       }
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        quality: 0.85,
-        base64: true,
-      });
+      // No base64: a full-size photo as base64 JSON is several MB and timed
+      // out on mobile data. uploadImage downscales and sends a multipart file.
+      const result = await launchLibrary({ mediaTypes: ['images'], quality: 0.85 });
       if (result.canceled || !result.assets?.[0]) return;
       setUploading(true);
       const asset = result.assets[0];
-      const ext = asset.uri.split('.').pop() ?? 'jpg';
-      const mime = `image/${ext === 'jpg' ? 'jpeg' : ext}`;
-      const uploadRes = await uploadApi.uploadBase64(`data:${mime};base64,${asset.base64}`, 'fleet-docs');
+      const uploadRes = await uploadImage({ uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg' }, 'fleet-docs');
       setter(uploadRes.url);
     } catch {
-      feedback.toast(t('register_fleet.upload_failed'), 'error');
+      feedback.error(t('register_fleet.upload_failed'));
     } finally {
       setUploading(false);
     }

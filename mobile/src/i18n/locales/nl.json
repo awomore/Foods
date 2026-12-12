@@ -3885,5 +3885,11 @@
     "add_button_other": "{{count}} foto's toevoegen",
     "photo_count_one": "{{count}} foto",
     "photo_count_other": "{{count}} foto's"
+  },
+  "picker": {
+    "not_on_device_title": "Die foto staat niet op je telefoon",
+    "not_on_device_body": "Hij staat in iCloud. Open hem één keer in Foto's om hem te downloaden en probeer het daarna opnieuw, of kies een andere foto.",
+    "failed_title": "Je foto's konden niet worden geopend",
+    "failed_body": "Probeer het opnieuw of kies een andere foto."
   }
 }

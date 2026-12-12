@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { storiesApi, type StoryType, STORY_TYPE_LABELS } from '../../api/stories';
-import { pickImage, uploadImage, type PickResult } from '../../utils/imageUpload';
+import { pickImage, uploadImage, launchLibrary, type PickResult } from '../../utils/imageUpload';
 import { useColors } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { useFeedback } from '../feedback';
@@ -73,7 +73,7 @@ export default function StoryCreator({ visible, onClose, onCreated }: Props) {
   async function handlePickVideo() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') return;
-    const result = await ImagePicker.launchImageLibraryAsync({
+    const result = await launchLibrary({
       mediaTypes: ['videos'],
       allowsEditing: false,
       quality: 0.8,

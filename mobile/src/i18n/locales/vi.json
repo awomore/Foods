@@ -3885,5 +3885,11 @@
     "add_button_one": "Thêm {{count}} ảnh",
     "photo_count_other": "{{count}} ảnh",
     "photo_count_one": "{{count}} ảnh"
+  },
+  "picker": {
+    "not_on_device_title": "Ảnh đó không có trên điện thoại của bạn",
+    "not_on_device_body": "Ảnh được lưu trên iCloud. Hãy mở ảnh một lần trong Ảnh để tải xuống, rồi thử lại, hoặc chọn ảnh khác.",
+    "failed_title": "Không thể mở ảnh của bạn",
+    "failed_body": "Vui lòng thử lại hoặc chọn ảnh khác."
   }
 }

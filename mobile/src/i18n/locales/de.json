@@ -3885,5 +3885,11 @@
     "add_button_other": "{{count}} Fotos hinzufügen",
     "photo_count_one": "{{count}} Foto",
     "photo_count_other": "{{count}} Fotos"
+  },
+  "picker": {
+    "not_on_device_title": "Dieses Foto ist nicht auf deinem Handy",
+    "not_on_device_body": "Es liegt in iCloud. Öffne es einmal in Fotos, um es herunterzuladen, und versuche es dann erneut – oder wähle ein anderes Foto.",
+    "failed_title": "Deine Fotos konnten nicht geöffnet werden",
+    "failed_body": "Bitte versuche es erneut oder wähle ein anderes Foto."
   }
 }

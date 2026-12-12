@@ -1,6 +1,7 @@
 import React, {
-  createContext, useContext, useRef, useState, useCallback, useMemo,
+  createContext, useContext, useRef, useState, useCallback, useMemo, useEffect,
 } from 'react';
+import { setPickerFailureNotifier } from '../../utils/imageUpload';
 import { View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ToastStack, type ToastItem, type ToastType } from './Toast';
@@ -64,6 +65,10 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
 
   const error = useCallback((title: string, message?: string) =>
     toast({ type: 'error', title, message }), [toast]);
+
+  // A photo picker that fails (an iCloud photo that won't download) returns
+  // nothing to its screen; this is how the person still hears why.
+  useEffect(() => setPickerFailureNotifier(({ title, body }) => error(title, body)), [error]);
 
   const warn = useCallback((title: string, message?: string) =>
     toast({ type: 'warning', title, message }), [toast]);

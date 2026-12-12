@@ -14,7 +14,7 @@ import { Fonts, Spacing, Radius, FontSize, Shadow } from '../src/constants/theme
 import { fleetApi, type VehicleType, type KycType, type IdTypeOption } from '../src/api/fleet';
 import { COUNTRIES, deviceCountry, type Country } from '../src/constants/countries';
 import { useFeedback } from '../src/components/feedback';
-import { uploadApi } from '../src/api/upload';
+import { launchLibrary, uploadImage, shrinkImageToDataUri } from '../src/utils/imageUpload';
 import { useTranslation } from 'react-i18next';
 
 export default function RegisterRiderScreen() {
@@ -109,17 +109,13 @@ export default function RegisterRiderScreen() {
         feedback.toast({ type: 'error', title: t('register_rider.photo_access_denied') });
         return;
       }
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        quality: 0.85,
-        base64: true,
-      });
+      // No base64: a full-size photo as base64 JSON is several MB and timed
+      // out on mobile data. uploadImage downscales and sends a multipart file.
+      const result = await launchLibrary({ mediaTypes: ['images'], quality: 0.85 });
       if (result.canceled || !result.assets?.[0]) return;
       setUploading(true);
       const asset = result.assets[0];
-      const ext = asset.uri.split('.').pop() ?? 'jpg';
-      const mime = `image/${ext === 'jpg' ? 'jpeg' : ext}`;
-      const uploadRes = await uploadApi.uploadBase64(`data:${mime};base64,${asset.base64}`, 'fleet-docs');
+      const uploadRes = await uploadImage({ uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg' }, 'fleet-docs');
       setter(uploadRes.url);
     } catch {
       feedback.toast({ type: 'error', title: t('register_rider.upload_failed') });
@@ -146,16 +142,17 @@ export default function RegisterRiderScreen() {
         feedback.toast({ type: 'error', title: t('register_rider.photo_access_denied') });
         return;
       }
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        quality: 0.7,
-        base64: true,
-      });
-      if (result.canceled || !result.assets?.[0]?.base64) return;
+      const result = await launchLibrary({ mediaTypes: ['images'], quality: 0.7 });
+      if (result.canceled || !result.assets?.[0]) return;
       const asset = result.assets[0];
-      const ext = (asset.uri.split('.').pop() ?? 'jpg').toLowerCase();
-      const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
-      setIdPhoto(`data:${mime};base64,${asset.base64}`);
+      // The private KYC endpoint takes a data URI. Downscaled first: a
+      // full-size ID photo as base64 is several MB and timed out on mobile data.
+      const dataUri = await shrinkImageToDataUri(asset.uri, asset.width);
+      if (!dataUri) {
+        feedback.toast({ type: 'error', title: t('register_rider.upload_failed') });
+        return;
+      }
+      setIdPhoto(dataUri);
     } catch {
       feedback.toast({ type: 'error', title: t('register_rider.upload_failed') });
     }

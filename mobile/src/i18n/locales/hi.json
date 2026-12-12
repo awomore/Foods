@@ -3885,5 +3885,11 @@
     "add_button_other": "{{count}} फ़ोटो जोड़ें",
     "photo_count_one": "{{count}} फ़ोटो",
     "photo_count_other": "{{count}} फ़ोटो"
+  },
+  "picker": {
+    "not_on_device_title": "वह फ़ोटो आपके फ़ोन पर नहीं है",
+    "not_on_device_body": "यह iCloud में सेव है। इसे डाउनलोड करने के लिए Photos में एक बार खोलें, फिर दोबारा कोशिश करें, या कोई दूसरी फ़ोटो चुनें।",
+    "failed_title": "आपकी फ़ोटो नहीं खुल सकीं",
+    "failed_body": "कृपया दोबारा कोशिश करें, या कोई दूसरी फ़ोटो चुनें।"
   }
 }

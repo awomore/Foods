@@ -12,6 +12,7 @@ import * as Haptics from 'expo-haptics';
 import { customerPostsApi } from '../src/api/customerPosts';
 import { cooksApi, type CookCard } from '../src/api/cooks';
 import { uploadApi } from '../src/api/upload';
+import { launchLibrary, launchCamera, shrinkImage } from '../src/utils/imageUpload';
 import { useFeedback } from '../src/components/feedback';
 import { useAuth } from '../src/context/AuthContext';
 import { Fonts, Spacing, Radius, Shadow, FontSize } from '../src/constants/theme';
@@ -43,7 +44,7 @@ export default function CustomerPostScreen() {
 
   const pickMedia = async (mediaTypes: ImagePicker.ImagePickerOptions['mediaTypes']) => {
     const isVideoOnly = Array.isArray(mediaTypes) && mediaTypes.length === 1 && mediaTypes[0] === 'videos';
-    const result = await ImagePicker.launchImageLibraryAsync({
+    const result = await launchLibrary({
       mediaTypes,
       allowsMultipleSelection: !isVideoOnly,
       quality: 0.85,
@@ -65,7 +66,7 @@ export default function CustomerPostScreen() {
       feedback.warn(t('post.permission_needed'), t('post.permission_needed_body'));
       return;
     }
-    const result = await ImagePicker.launchCameraAsync({
+    const result = await launchCamera({
       mediaTypes: ['images', 'videos'],
       quality: 0.85,
     });
@@ -106,7 +107,8 @@ export default function CustomerPostScreen() {
             const { url } = await uploadApi.uploadVideo(form);
             videoUrl = url;
           } else {
-            form.append('file', { uri: m.uri, type: 'image/jpeg', name: 'photo.jpg' } as any);
+            const small = await shrinkImage(m.uri);
+            form.append('file', { uri: small.uri, type: small.mimeType, name: 'photo.jpg' } as any);
             form.append('folder', 'posts');
             const { url } = await uploadApi.upload(form);
             photoUrls.push(url);

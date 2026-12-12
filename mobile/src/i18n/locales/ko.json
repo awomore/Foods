@@ -3885,5 +3885,11 @@
     "add_button_one": "사진 {{count}}장 추가",
     "photo_count_other": "사진 {{count}}장",
     "photo_count_one": "사진 {{count}}장"
+  },
+  "picker": {
+    "not_on_device_title": "이 사진은 휴대폰에 없습니다",
+    "not_on_device_body": "iCloud에 저장되어 있습니다. 사진 앱에서 한 번 열어 다운로드한 다음 다시 시도하거나 다른 사진을 선택하세요.",
+    "failed_title": "사진을 열 수 없습니다",
+    "failed_body": "다시 시도하거나 다른 사진을 선택하세요."
   }
 }

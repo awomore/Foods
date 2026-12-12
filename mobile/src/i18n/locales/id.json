@@ -3885,5 +3885,11 @@
     "add_button_one": "Tambah {{count}} foto",
     "photo_count_other": "{{count}} foto",
     "photo_count_one": "{{count}} foto"
+  },
+  "picker": {
+    "not_on_device_title": "Foto itu tidak ada di ponsel Anda",
+    "not_on_device_body": "Foto tersimpan di iCloud. Buka sekali di Foto untuk mengunduhnya, lalu coba lagi, atau pilih foto lain.",
+    "failed_title": "Tidak dapat membuka foto Anda",
+    "failed_body": "Silakan coba lagi, atau pilih foto lain."
   }
 }

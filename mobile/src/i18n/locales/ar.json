@@ -4001,5 +4001,11 @@
     "photo_count_few": "{{count}} صور",
     "photo_count_many": "{{count}} صورة",
     "photo_count_other": "{{count}} صورة"
+  },
+  "picker": {
+    "not_on_device_title": "هذه الصورة ليست على هاتفك",
+    "not_on_device_body": "إنها محفوظة في iCloud. افتحها مرة واحدة في تطبيق الصور لتنزيلها، ثم حاول مرة أخرى، أو اختر صورة أخرى.",
+    "failed_title": "تعذّر فتح صورك",
+    "failed_body": "يرجى المحاولة مرة أخرى، أو اختيار صورة مختلفة."
   }
 }

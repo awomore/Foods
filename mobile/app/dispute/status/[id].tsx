@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { disputesApi, type Dispute, type DisputeEvidence, type DisputeMessage } from '../../../src/api/disputes';
 import { uploadApi } from '../../../src/api/upload';
+import { launchLibrary, shrinkImage } from '../../../src/utils/imageUpload';
 import { useColors, type AppColors } from '../../../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, Shadow, FontSize } from '../../../src/constants/theme';
 import { useFeedback } from '../../../src/components/feedback';
@@ -81,7 +82,7 @@ export default function DisputeStatusScreen() {
       feedback.error(t('dispute.permission_required'), t('dispute.permission_required_body'));
       return;
     }
-    const result = await ImagePicker.launchImageLibraryAsync({
+    const result = await launchLibrary({
       mediaTypes: ['images'],
       quality: 0.8,
     });
@@ -89,8 +90,9 @@ export default function DisputeStatusScreen() {
     setUploadingEvidence(true);
     try {
       const asset = result.assets[0];
+      const small = await shrinkImage(asset.uri, asset.width);
       const formData = new FormData();
-      formData.append('file', { uri: asset.uri, type: asset.mimeType ?? 'image/jpeg', name: `evidence-${Date.now()}.jpg` } as any);
+      formData.append('file', { uri: small.uri, type: small.mimeType, name: `evidence-${Date.now()}.jpg` } as any);
       const { url } = await uploadApi.upload(formData);
       const { evidence: ev } = await disputesApi.addEvidence(id!, {
         file_url: url,

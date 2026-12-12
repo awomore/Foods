@@ -3914,5 +3914,11 @@
     "photo_count_one": "{{count}} foto",
     "photo_count_many": "{{count}} fotos",
     "photo_count_other": "{{count}} fotos"
+  },
+  "picker": {
+    "not_on_device_title": "Essa foto não está no seu telemóvel",
+    "not_on_device_body": "Está guardada no iCloud. Abra-a uma vez em Fotos para a transferir e tente novamente, ou escolha outra foto.",
+    "failed_title": "Não foi possível abrir as suas fotos",
+    "failed_body": "Tente novamente ou escolha outra foto."
   }
 }

@@ -12,6 +12,7 @@ import { Fonts, Spacing, Radius } from '../../src/constants/theme';
 import { useFeedback } from '../../src/components/feedback';
 import { coursesApi, type CourseLesson } from '../../src/api/courses';
 import { uploadApi } from '../../src/api/upload';
+import { launchLibrary } from '../../src/utils/imageUpload';
 import { useTranslation } from 'react-i18next';
 import { useCookCurrency } from '../../src/context/CurrencyContext';
 
@@ -86,7 +87,7 @@ export default function CourseCreateScreen() {
   async function pickVideo(lessonId: string) {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') return;
-    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['videos'], allowsEditing: false, quality: 0.8 });
+    const result = await launchLibrary({ mediaTypes: ['videos'], allowsEditing: false, quality: 0.8 });
     if (result.canceled || !result.assets?.[0]) return;
     const asset = result.assets[0];
     setUploadingId(lessonId);

@@ -3885,5 +3885,11 @@
     "add_button_one": "写真を {{count}} 枚追加",
     "photo_count_other": "写真 {{count}} 枚",
     "photo_count_one": "写真 {{count}} 枚"
+  },
+  "picker": {
+    "not_on_device_title": "その写真はスマートフォンにありません",
+    "not_on_device_body": "iCloud に保存されています。「写真」で一度開いてダウンロードしてから、もう一度お試しいただくか、別の写真を選んでください。",
+    "failed_title": "写真を開けませんでした",
+    "failed_body": "もう一度お試しいただくか、別の写真を選んでください。"
   }
 }

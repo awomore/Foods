@@ -3914,5 +3914,11 @@
     "photo_count_one": "{{count}} foto",
     "photo_count_many": "{{count}} fotos",
     "photo_count_other": "{{count}} fotos"
+  },
+  "picker": {
+    "not_on_device_title": "Esa foto no está en tu teléfono",
+    "not_on_device_body": "Está guardada en iCloud. Ábrela una vez en Fotos para descargarla y vuelve a intentarlo, o elige otra foto.",
+    "failed_title": "No se pudieron abrir tus fotos",
+    "failed_body": "Inténtalo de nuevo o elige otra foto."
   }
 }

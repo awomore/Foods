@@ -3914,5 +3914,11 @@
     "photo_count_one": "{{count}} fotografie",
     "photo_count_few": "{{count}} fotografii",
     "photo_count_other": "{{count}} de fotografii"
+  },
+  "picker": {
+    "not_on_device_title": "Fotografia nu este pe telefonul tău",
+    "not_on_device_body": "Este stocată în iCloud. Deschide-o o dată în Poze pentru a o descărca, apoi încearcă din nou sau alege altă fotografie.",
+    "failed_title": "Fotografiile tale nu au putut fi deschise",
+    "failed_body": "Încearcă din nou sau alege altă fotografie."
   }
 }

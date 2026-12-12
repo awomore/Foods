@@ -3885,5 +3885,11 @@
     "add_button_other": "Ongeza picha {{count}}",
     "photo_count_one": "Picha {{count}}",
     "photo_count_other": "Picha {{count}}"
+  },
+  "picker": {
+    "not_on_device_title": "Picha hiyo haipo kwenye simu yako",
+    "not_on_device_body": "Imehifadhiwa kwenye iCloud. Ifungue mara moja kwenye Picha ili kuipakua, kisha ujaribu tena, au uchague picha nyingine.",
+    "failed_title": "Imeshindwa kufungua picha zako",
+    "failed_body": "Tafadhali jaribu tena, au uchague picha nyingine."
   }
 }

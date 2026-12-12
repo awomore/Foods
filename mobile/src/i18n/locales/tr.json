@@ -3885,5 +3885,11 @@
     "add_button_other": "{{count}} fotoğraf ekle",
     "photo_count_one": "{{count}} fotoğraf",
     "photo_count_other": "{{count}} fotoğraf"
+  },
+  "picker": {
+    "not_on_device_title": "Bu fotoğraf telefonunda değil",
+    "not_on_device_body": "iCloud'da saklanıyor. İndirmek için Fotoğraflar'da bir kez aç, sonra tekrar dene ya da başka bir fotoğraf seç.",
+    "failed_title": "Fotoğrafların açılamadı",
+    "failed_body": "Lütfen tekrar dene ya da başka bir fotoğraf seç."
   }
 }

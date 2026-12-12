@@ -108,6 +108,44 @@ const money = { amount: 5000, currency: 'NGN', reference: 'payout_x' };
   const p2 = await sendPush(['t1', 't2'], { title: 'x', body: 'y' });
   check('push: an HTTP failure counts every message as failed', p2.ok === 0 && p2.failed === 2, p2);
 
+  // ── Webhook: a delivery that fails mid-way does not block its retry ───────
+  // A fake database that enforces processed_webhooks' unique key, and an
+  // orders UPDATE that fails the first time (a dropped connection).
+  const seen = new Set();
+  let updateCalls = 0;
+  const hookSql = (strings, ...v) => {
+    const q = strings.join('?');
+    if (/INSERT INTO processed_webhooks/.test(q)) {
+      const k = v.join('|');
+      if (seen.has(k)) { const e = new Error('duplicate key value violates unique constraint'); e.code = '23505'; return Promise.reject(e); }
+      seen.add(k); return Promise.resolve([]);
+    }
+    if (/DELETE FROM processed_webhooks/.test(q)) { seen.delete(v.join('|')); return Promise.resolve([]); }
+    if (/UPDATE orders/.test(q)) { updateCalls++; return updateCalls === 1 ? Promise.reject(new Error('Connection terminated')) : Promise.resolve([]); }
+    return Promise.resolve([]);
+  };
+  const dbPath = require.resolve('../supabase/db');
+  require(dbPath);
+  require.cache[dbPath].exports = { ...require.cache[dbPath].exports, sql: hookSql };
+  orchestrator.ingestWebhook = () => ({ ok: true, event: { type: 'charge.failed', reference: 'FBM-9', dedupeKey: 'FBM-9' } });
+  const paymentsRouter = require('../routes/payments');
+  const hook = paymentsRouter.stack.find(l => l.route?.path === '/webhook').route.stack[0].handle;
+  const deliver = async () => {
+    const out = {};
+    const res = { status(c) { out.code = c; return res; }, send(b) { out.body = b; return res; } };
+    await hook({ headers: {}, body: { event: 'charge.completed' } }, res);
+    return out;
+  };
+  const errLog = console.error; console.error = () => {};
+  const first = await deliver();
+  console.error = errLog;
+  check('webhook: a failure mid-way answers 500 so the gateway retries', first.code === 500, first);
+  check('webhook: the failed delivery releases its dedupe row', seen.size === 0, [...seen]);
+  const retry = await deliver();
+  check('webhook: the retry is processed, not skipped as a duplicate', retry.code === 200 && updateCalls === 2, { retry, updateCalls });
+  const dup = await deliver();
+  check('webhook: a true duplicate after success is still skipped', dup.code === 200 && updateCalls === 2, { dup, updateCalls });
+
   console.log(`\n${checks - fails}/${checks} passed`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

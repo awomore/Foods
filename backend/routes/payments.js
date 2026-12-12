@@ -142,6 +142,12 @@ router.post('/webhook', (req, res) => handleWebhook('flutterwave', req, res));
 router.post('/webhook/bachs', (req, res) => handleWebhook('bachs', req, res));
 
 async function handleWebhook(provider, req, res) {
+  // Set once this delivery has written its processed_webhooks row. If handling
+  // then fails, the row is removed again before answering 500: otherwise the
+  // gateway's retry would read as a duplicate and the event (a failed charge,
+  // a settled or failed payout) would be lost for good. Re-running is safe:
+  // every handler below changes a row only from the status it expects.
+  let claim = null;
   try {
     const result = orchestrator.ingestWebhook(provider, req.headers, req.body, { rawBody: req.rawBody });
 
@@ -161,6 +167,7 @@ async function handleWebhook(provider, req, res) {
         INSERT INTO processed_webhooks (provider, event_type, reference)
         VALUES (${provider}, ${rawEventType}, ${event.dedupeKey})
       `;
+      claim = { provider, eventType: rawEventType, reference: event.dedupeKey };
     } catch (dupErr) {
       const msg = String(dupErr?.message ?? dupErr);
       if (dupErr?.code === '23505' || msg.includes('unique') || msg.includes('duplicate')) {
@@ -222,6 +229,12 @@ async function handleWebhook(provider, req, res) {
     res.status(200).send('OK');
   } catch (err) {
     console.error('Webhook error:', err);
+    if (claim) {
+      await sql`
+        DELETE FROM processed_webhooks
+        WHERE provider = ${claim.provider} AND event_type = ${claim.eventType} AND reference = ${claim.reference}
+      `.catch(delErr => console.error('[Webhook] Could not release dedupe row; the retry will be skipped:', claim, delErr.message));
+    }
     res.status(500).send('Error');
   }
 }

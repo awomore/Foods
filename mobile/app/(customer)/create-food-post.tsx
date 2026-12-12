@@ -6,7 +6,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
 import * as Haptics from 'expo-haptics';
 import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, Shadow } from '../../src/constants/theme';
@@ -93,11 +92,7 @@ export default function CreateFoodPostScreen() {
   }
 
   const pickPhotos = useCallback(async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      feedback.warn(t('create_post.permission_title'), t('create_post.permission_body'));
-      return;
-    }
+    // No photo-access request: the system picker needs none (see utils/imageUpload).
     const result = await launchLibrary({
       mediaTypes: ['images'],
       allowsMultipleSelection: true,
@@ -107,18 +102,21 @@ export default function CreateFoodPostScreen() {
     if (result.canceled) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setUploading(true);
+    const uploaded: string[] = [];
     try {
-      const uploaded: string[] = [];
       for (const asset of result.assets) {
         const formData = new FormData();
-        const small = await shrinkImage(asset.uri, asset.width);
+        const small = await shrinkImage(asset.uri, asset.width, asset.height);
         formData.append('file', { uri: small.uri, type: small.mimeType, name: `food-post-${Date.now()}.jpg` } as any);
         const res = await uploadApi.upload(formData);
         if (res.url) uploaded.push(res.url);
       }
-      setPhotos(prev => [...prev, ...uploaded].slice(0, MAX_PHOTOS));
     } catch { feedback.error(t('create_post.upload_failed'), t('create_post.upload_failed_body')); }
-    finally { setUploading(false); }
+    finally {
+      // Photos that went up before a failure are kept, not thrown away with it.
+      setPhotos(prev => [...prev, ...uploaded].slice(0, MAX_PHOTOS));
+      setUploading(false);
+    }
   }, [photos.length]);
 
   const removePhoto = useCallback((index: number) => {

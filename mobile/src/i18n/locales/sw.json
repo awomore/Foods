@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Picha hiyo haipo kwenye simu yako",
     "not_on_device_body": "Imehifadhiwa kwenye iCloud. Ifungue mara moja kwenye Picha ili kuipakua, kisha ujaribu tena, au uchague picha nyingine.",
     "failed_title": "Imeshindwa kufungua picha zako",
-    "failed_body": "Tafadhali jaribu tena, au uchague picha nyingine."
+    "failed_body": "Tafadhali jaribu tena, au uchague picha nyingine.",
+    "camera_denied_title": "Ruhusa ya kamera imezimwa",
+    "camera_denied_body": "Ili kupiga picha, ruhusu FOODS kutumia kamera kwenye Mipangilio ya simu yako. Unaweza pia kuchagua picha kutoka kwenye maktaba yako."
   }
 }

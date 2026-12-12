@@ -9,6 +9,9 @@ export interface PickResult {
   /** Kept for callers that still read it; no longer requested from the picker. */
   base64?: string;
   mimeType: string;
+  /** Pixel size as the picker reports it, so shrinking can bound the longer edge. */
+  width?: number;
+  height?: number;
 }
 
 // ── Opening the picker ───────────────────────────────────────────────────────
@@ -26,8 +29,15 @@ export interface PickResult {
 //    message. These wrappers never throw: a failure comes back as a cancelled
 //    result (with `failure` set), and the person is told what happened through
 //    the notifier FeedbackProvider registers, so no screen has to remember to.
+//
+// Permissions follow the same rule. The library needs none: iOS 14+ opens the
+// system picker out of process and Android uses the system photo picker, so
+// asking for photo access first only added a way to fail. A person who had
+// tapped "Don't Allow" got a button that did nothing, though the picker would
+// have worked. So launchLibrary asks for nothing. The camera does need
+// permission; launchCamera asks for it and, when refused, says so.
 
-export type PickerFailure = 'not_on_device' | 'failed';
+export type PickerFailure = 'not_on_device' | 'failed' | 'camera_denied';
 export type LaunchResult = ImagePicker.ImagePickerResult & { failure?: PickerFailure };
 
 // What iOS says when the photo exists only in iCloud and could not be fetched.
@@ -66,9 +76,18 @@ export async function launchLibrary(options: ImagePicker.ImagePickerOptions = {}
   }
 }
 
-/** The camera, with failures returned, never thrown. */
+/**
+ * The camera, after asking for camera permission. Failures are returned, never
+ * thrown; a refusal tells the person how to turn the camera on.
+ */
 export async function launchCamera(options: ImagePicker.ImagePickerOptions = {}): Promise<LaunchResult> {
   try {
+    const { granted } = await ImagePicker.requestCameraPermissionsAsync();
+    if (!granted) {
+      // The person's choice, not a fault: told, not reported to Sentry.
+      notifyFailure?.(pickerFailureMessage('camera_denied'));
+      return { canceled: true, assets: null, failure: 'camera_denied' };
+    }
     return await ImagePicker.launchCameraAsync(options);
   } catch (err) {
     return failed(err, 'camera');
@@ -77,16 +96,16 @@ export async function launchCamera(options: ImagePicker.ImagePickerOptions = {})
 
 /** Title and body to show for a picker failure. */
 export function pickerFailureMessage(failure: PickerFailure): { title: string; body: string } {
-  return failure === 'not_on_device'
-    ? { title: i18n.t('picker.not_on_device_title'), body: i18n.t('picker.not_on_device_body') }
-    : { title: i18n.t('picker.failed_title'), body: i18n.t('picker.failed_body') };
+  if (failure === 'not_on_device') return { title: i18n.t('picker.not_on_device_title'), body: i18n.t('picker.not_on_device_body') };
+  if (failure === 'camera_denied') return { title: i18n.t('picker.camera_denied_title'), body: i18n.t('picker.camera_denied_body') };
+  return { title: i18n.t('picker.failed_title'), body: i18n.t('picker.failed_body') };
 }
+
+const toPick = (a: ImagePicker.ImagePickerAsset): PickResult =>
+  ({ uri: a.uri, mimeType: a.mimeType ?? 'image/jpeg', width: a.width, height: a.height });
 
 /** Open the device image library and return the picked asset's URI. */
 export async function pickImage(): Promise<PickResult | null> {
-  const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (status !== 'granted') return null;
-
   const result = await launchLibrary({
     mediaTypes: ['images'],
     allowsEditing: true,
@@ -95,19 +114,14 @@ export async function pickImage(): Promise<PickResult | null> {
   });
 
   if (result.canceled || !result.assets?.[0]) return null;
-  const asset = result.assets[0];
-
-  return { uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg' };
+  return toPick(result.assets[0]);
 }
 
 /**
  * Pick several photos from the library at once (no crop step: the system
- * picker cannot crop a multi-selection). Returns [] when cancelled or denied.
+ * picker cannot crop a multi-selection). Returns [] when cancelled.
  */
 export async function pickImages(limit = 30): Promise<PickResult[]> {
-  const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (status !== 'granted') return [];
-
   const result = await launchLibrary({
     mediaTypes: ['images'],
     allowsMultipleSelection: true,
@@ -117,14 +131,11 @@ export async function pickImages(limit = 30): Promise<PickResult[]> {
   });
 
   if (result.canceled || !result.assets?.length) return [];
-  return result.assets.slice(0, limit).map((a) => ({ uri: a.uri, mimeType: a.mimeType ?? 'image/jpeg' }));
+  return result.assets.slice(0, limit).map(toPick);
 }
 
 /** Open the camera and return the captured photo's URI. */
 export async function takePhoto(): Promise<PickResult | null> {
-  const { status } = await ImagePicker.requestCameraPermissionsAsync();
-  if (status !== 'granted') return null;
-
   const result = await launchCamera({
     allowsEditing: true,
     aspect: [4, 3],
@@ -132,9 +143,7 @@ export async function takePhoto(): Promise<PickResult | null> {
   });
 
   if (result.canceled || !result.assets?.[0]) return null;
-  const asset = result.assets[0];
-
-  return { uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg' };
+  return toPick(result.assets[0]);
 }
 
 // ── Uploading ────────────────────────────────────────────────────────────────
@@ -152,14 +161,29 @@ const MAX_EDGE = 1600;
 const JPEG_QUALITY = 0.72;
 
 /**
- * Downscale a photo to at most MAX_EDGE wide and re-encode it as JPEG. Never
- * enlarges: a photo already narrower keeps its size. Falls back to the
- * original if the manipulator can't read it, rather than blocking the user.
+ * The resize that brings the LONGER edge down to MAX_EDGE, or none when the
+ * photo already fits. Bounding only the width let a portrait photo through at
+ * 1600 x 2133 and a tall screenshot at any height, and a photo of unknown size
+ * was always resized to 1600 wide, which enlarged small ones.
  */
-export async function shrinkImage(uri: string, width?: number): Promise<{ uri: string; mimeType: string }> {
+async function fitResize(uri: string, width?: number, height?: number) {
+  if (!width || !height) {
+    // Size unknown: read it from a re-encode without resizing. Rare: every
+    // picker result carries its size.
+    ({ width, height } = await manipulateAsync(uri, [], { compress: 1, format: SaveFormat.JPEG }));
+  }
+  if (Math.max(width, height) <= MAX_EDGE) return [];
+  return [{ resize: width >= height ? { width: MAX_EDGE } : { height: MAX_EDGE } }];
+}
+
+/**
+ * Downscale a photo so its longer edge is at most MAX_EDGE and re-encode it as
+ * JPEG. Never enlarges. Falls back to the original if the manipulator can't
+ * read it, rather than blocking the user.
+ */
+export async function shrinkImage(uri: string, width?: number, height?: number): Promise<{ uri: string; mimeType: string }> {
   try {
-    const resize = width && width <= MAX_EDGE ? [] : [{ resize: { width: MAX_EDGE } }];
-    const out = await manipulateAsync(uri, resize, { compress: JPEG_QUALITY, format: SaveFormat.JPEG });
+    const out = await manipulateAsync(uri, await fitResize(uri, width, height), { compress: JPEG_QUALITY, format: SaveFormat.JPEG });
     return { uri: out.uri, mimeType: 'image/jpeg' };
   } catch {
     return { uri, mimeType: 'image/jpeg' };
@@ -170,10 +194,9 @@ export async function shrinkImage(uri: string, width?: number): Promise<{ uri: s
  * The same, as a `data:image/jpeg;base64,...` URI, for the endpoints that
  * take one (the private ID-document upload). Null if the photo can't be read.
  */
-export async function shrinkImageToDataUri(uri: string, width?: number): Promise<string | null> {
+export async function shrinkImageToDataUri(uri: string, width?: number, height?: number): Promise<string | null> {
   try {
-    const resize = width && width <= MAX_EDGE ? [] : [{ resize: { width: MAX_EDGE } }];
-    const out = await manipulateAsync(uri, resize, { compress: JPEG_QUALITY, format: SaveFormat.JPEG, base64: true });
+    const out = await manipulateAsync(uri, await fitResize(uri, width, height), { compress: JPEG_QUALITY, format: SaveFormat.JPEG, base64: true });
     return out.base64 ? `data:image/jpeg;base64,${out.base64}` : null;
   } catch {
     return null;
@@ -182,7 +205,7 @@ export async function shrinkImageToDataUri(uri: string, width?: number): Promise
 
 /** Resize a picked/taken image and upload it. Returns the hosted URL + Cloudinary public_id. */
 export async function uploadImage(picked: PickResult, folder = 'foodsbyme'): Promise<UploadResult> {
-  const { uri } = await shrinkImage(picked.uri);
+  const { uri } = await shrinkImage(picked.uri, picked.width, picked.height);
   const form = new FormData();
   form.append('file', { uri, name: 'upload.jpg', type: 'image/jpeg' } as any);
   form.append('folder', folder);

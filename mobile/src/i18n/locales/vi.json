@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Ảnh đó không có trên điện thoại của bạn",
     "not_on_device_body": "Ảnh được lưu trên iCloud. Hãy mở ảnh một lần trong Ảnh để tải xuống, rồi thử lại, hoặc chọn ảnh khác.",
     "failed_title": "Không thể mở ảnh của bạn",
-    "failed_body": "Vui lòng thử lại hoặc chọn ảnh khác."
+    "failed_body": "Vui lòng thử lại hoặc chọn ảnh khác.",
+    "camera_denied_title": "Quyền truy cập máy ảnh đang tắt",
+    "camera_denied_body": "Để chụp ảnh, hãy cho phép FOODS sử dụng máy ảnh trong Cài đặt của điện thoại. Bạn cũng có thể chọn ảnh từ thư viện."
   }
 }

@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Dieses Foto ist nicht auf deinem Handy",
     "not_on_device_body": "Es liegt in iCloud. Öffne es einmal in Fotos, um es herunterzuladen, und versuche es dann erneut – oder wähle ein anderes Foto.",
     "failed_title": "Deine Fotos konnten nicht geöffnet werden",
-    "failed_body": "Bitte versuche es erneut oder wähle ein anderes Foto."
+    "failed_body": "Bitte versuche es erneut oder wähle ein anderes Foto.",
+    "camera_denied_title": "Kamerazugriff ist aus",
+    "camera_denied_body": "Um ein Foto aufzunehmen, erlaube FOODS in den Einstellungen deines Handys, die Kamera zu nutzen. Du kannst auch ein Foto aus deiner Mediathek wählen."
   }
 }

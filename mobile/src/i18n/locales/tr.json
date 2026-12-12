@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Bu fotoğraf telefonunda değil",
     "not_on_device_body": "iCloud'da saklanıyor. İndirmek için Fotoğraflar'da bir kez aç, sonra tekrar dene ya da başka bir fotoğraf seç.",
     "failed_title": "Fotoğrafların açılamadı",
-    "failed_body": "Lütfen tekrar dene ya da başka bir fotoğraf seç."
+    "failed_body": "Lütfen tekrar dene ya da başka bir fotoğraf seç.",
+    "camera_denied_title": "Kamera erişimi kapalı",
+    "camera_denied_body": "Fotoğraf çekmek için telefonunun Ayarlar'ından FOODS'un kamerayı kullanmasına izin ver. Arşivinden bir fotoğraf da seçebilirsin."
   }
 }

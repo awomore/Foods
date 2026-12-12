@@ -3890,6 +3890,8 @@
     "not_on_device_title": "这张照片不在你的手机上",
     "not_on_device_body": "它存储在 iCloud 中。请先在“照片”中打开一次以下载，然后重试，或选择其他照片。",
     "failed_title": "无法打开你的照片",
-    "failed_body": "请重试，或选择其他照片。"
+    "failed_body": "请重试，或选择其他照片。",
+    "camera_denied_title": "相机权限已关闭",
+    "camera_denied_body": "如需拍照，请在手机“设置”中允许 FOODS 使用相机。你也可以从相册中选择照片。"
   }
 }

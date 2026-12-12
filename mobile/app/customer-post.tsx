@@ -20,7 +20,7 @@ import { useColors, type AppColors } from '../src/context/ThemeContext';
 import Avatar from '../src/components/ui/Avatar';
 import { useTranslation } from 'react-i18next';
 
-type MediaItem = { uri: string; type: 'photo' | 'video' };
+type MediaItem = { uri: string; type: 'photo' | 'video'; width?: number; height?: number };
 
 export default function CustomerPostScreen() {
   const router = useRouter();
@@ -54,6 +54,8 @@ export default function CustomerPostScreen() {
       const items: MediaItem[] = result.assets.map(a => ({
         uri: a.uri,
         type: (a.type === 'video' ? 'video' : 'photo') as 'photo' | 'video',
+        width: a.width,
+        height: a.height,
       }));
       setMedia(prev => [...prev, ...items].slice(0, 8));
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -61,18 +63,14 @@ export default function CustomerPostScreen() {
   };
 
   const openCamera = async () => {
-    const { status } = await ImagePicker.requestCameraPermissionsAsync();
-    if (status !== 'granted') {
-      feedback.warn(t('post.permission_needed'), t('post.permission_needed_body'));
-      return;
-    }
+    // launchCamera asks for camera permission and explains a refusal.
     const result = await launchCamera({
       mediaTypes: ['images', 'videos'],
       quality: 0.85,
     });
     if (!result.canceled && result.assets[0]) {
       const a = result.assets[0];
-      setMedia(prev => [...prev, { uri: a.uri, type: (a.type === 'video' ? 'video' : 'photo') as 'video' | 'photo' }].slice(0, 8));
+      setMedia(prev => [...prev, { uri: a.uri, type: (a.type === 'video' ? 'video' : 'photo') as 'video' | 'photo', width: a.width, height: a.height }].slice(0, 8));
     }
   };
 
@@ -107,7 +105,7 @@ export default function CustomerPostScreen() {
             const { url } = await uploadApi.uploadVideo(form);
             videoUrl = url;
           } else {
-            const small = await shrinkImage(m.uri);
+            const small = await shrinkImage(m.uri, m.width, m.height);
             form.append('file', { uri: small.uri, type: small.mimeType, name: 'photo.jpg' } as any);
             form.append('folder', 'posts');
             const { url } = await uploadApi.upload(form);

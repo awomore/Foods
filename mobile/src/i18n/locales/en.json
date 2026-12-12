@@ -3890,6 +3890,8 @@
     "not_on_device_title": "That photo isn't on your phone",
     "not_on_device_body": "It's stored in iCloud. Open it once in Photos to download it, then try again, or choose another photo.",
     "failed_title": "Couldn't open your photos",
-    "failed_body": "Please try again, or choose a different photo."
+    "failed_body": "Please try again, or choose a different photo.",
+    "camera_denied_title": "Camera access is off",
+    "camera_denied_body": "To take a photo, allow FOODS to use the camera in your phone's Settings. You can also choose a photo from your library."
   }
 }

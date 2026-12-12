@@ -7,7 +7,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
 import { storiesApi, type StoryType, STORY_TYPE_LABELS } from '../../api/stories';
 import { pickImage, uploadImage, launchLibrary, type PickResult } from '../../utils/imageUpload';
 import { useColors } from '../../context/ThemeContext';
@@ -71,8 +70,6 @@ export default function StoryCreator({ visible, onClose, onCreated }: Props) {
   }
 
   async function handlePickVideo() {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== 'granted') return;
     const result = await launchLibrary({
       mediaTypes: ['videos'],
       allowsEditing: false,

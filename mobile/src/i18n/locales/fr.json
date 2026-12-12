@@ -3919,6 +3919,8 @@
     "not_on_device_title": "Cette photo n'est pas sur votre téléphone",
     "not_on_device_body": "Elle est stockée dans iCloud. Ouvrez-la une fois dans Photos pour la télécharger, puis réessayez, ou choisissez une autre photo.",
     "failed_title": "Impossible d'ouvrir vos photos",
-    "failed_body": "Veuillez réessayer ou choisir une autre photo."
+    "failed_body": "Veuillez réessayer ou choisir une autre photo.",
+    "camera_denied_title": "L'accès à l'appareil photo est désactivé",
+    "camera_denied_body": "Pour prendre une photo, autorisez FOODS à utiliser l'appareil photo dans les Réglages de votre téléphone. Vous pouvez aussi choisir une photo dans votre galerie."
   }
 }

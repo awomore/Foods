@@ -3919,6 +3919,8 @@
     "not_on_device_title": "Essa foto não está no seu telemóvel",
     "not_on_device_body": "Está guardada no iCloud. Abra-a uma vez em Fotos para a transferir e tente novamente, ou escolha outra foto.",
     "failed_title": "Não foi possível abrir as suas fotos",
-    "failed_body": "Tente novamente ou escolha outra foto."
+    "failed_body": "Tente novamente ou escolha outra foto.",
+    "camera_denied_title": "O acesso à câmera está desativado",
+    "camera_denied_body": "Para tirar uma foto, permita que o FOODS use a câmera nos Ajustes do seu celular. Você também pode escolher uma foto da sua galeria."
   }
 }

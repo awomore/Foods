@@ -8,7 +8,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import * as ImagePicker from 'expo-image-picker';
 import { useColors, type AppColors } from '../src/context/ThemeContext';
 import { Fonts, Spacing, Radius, FontSize, Shadow } from '../src/constants/theme';
 import { fleetApi, type OperatorType, type VehicleType } from '../src/api/fleet';
@@ -81,18 +80,13 @@ export default function RegisterFleetScreen() {
 
   const pickAndUpload = useCallback(async (setter: (url: string) => void) => {
     try {
-      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!perm.granted) {
-        feedback.error(t('register_fleet.photo_access_denied'));
-        return;
-      }
       // No base64: a full-size photo as base64 JSON is several MB and timed
       // out on mobile data. uploadImage downscales and sends a multipart file.
       const result = await launchLibrary({ mediaTypes: ['images'], quality: 0.85 });
       if (result.canceled || !result.assets?.[0]) return;
       setUploading(true);
       const asset = result.assets[0];
-      const uploadRes = await uploadImage({ uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg' }, 'fleet-docs');
+      const uploadRes = await uploadImage({ uri: asset.uri, mimeType: asset.mimeType ?? 'image/jpeg', width: asset.width, height: asset.height }, 'fleet-docs');
       setter(uploadRes.url);
     } catch {
       feedback.error(t('register_fleet.upload_failed'));

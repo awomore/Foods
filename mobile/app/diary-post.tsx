@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { api } from '../src/api/client';
-import { pickImage, takePhoto, uploadImage } from '../src/utils/imageUpload';
+import { pickImage, takePhoto, uploadImage, type PickResult } from '../src/utils/imageUpload';
 import { Fonts, Spacing, Radius } from '../src/constants/theme';
 import { useColors, type AppColors } from '../src/context/ThemeContext';
 import { useFeedback } from '../src/components/feedback';
@@ -18,8 +18,9 @@ export default function DiaryPostScreen() {
   const { t } = useTranslation();
   const styles = useMemo(() => makeStyles(C), [C]);
   const [body, setBody] = useState('');
-  const [photoUri, setPhotoUri] = useState<string | null>(null);
-  const [photoMime, setPhotoMime] = useState('image/jpeg');
+  // The whole pick, so the upload knows the photo's size and can shrink it right.
+  const [photo, setPhoto] = useState<PickResult | null>(null);
+  const photoUri = photo?.uri ?? null;
   const feedback = useFeedback();
   const [uploading, setUploading] = useState(false);
   const [posting, setPosting] = useState(false);
@@ -36,12 +37,12 @@ export default function DiaryPostScreen() {
 
   async function doCamera() {
     const r = await takePhoto();
-    if (r) { setPhotoUri(r.uri); setPhotoMime(r.mimeType); }
+    if (r) setPhoto(r);
   }
 
   async function doLibrary() {
     const r = await pickImage();
-    if (r) { setPhotoUri(r.uri); setPhotoMime(r.mimeType); }
+    if (r) setPhoto(r);
   }
 
   async function submit() {
@@ -50,10 +51,10 @@ export default function DiaryPostScreen() {
     try {
       let photo_url: string | undefined;
 
-      if (photoUri) {
+      if (photo) {
         setUploading(true);
         try {
-          ({ url: photo_url } = await uploadImage({ uri: photoUri, mimeType: photoMime }, 'diary'));
+          ({ url: photo_url } = await uploadImage(photo, 'diary'));
         } catch (e: any) {
           feedback.warn(t('diary_post.upload_failed'), e?.message ?? e?.error ?? t('diary_post.upload_failed_body'));
         } finally {
@@ -109,7 +110,7 @@ export default function DiaryPostScreen() {
           {photoUri && (
             <View style={styles.photoPreviewWrap}>
               <Image source={{ uri: photoUri }} style={styles.photoPreview} resizeMode="cover" />
-              <TouchableOpacity style={styles.removePhoto} onPress={() => setPhotoUri(null)}>
+              <TouchableOpacity style={styles.removePhoto} onPress={() => setPhoto(null)}>
                 <Ionicons name="close-circle" size={24} color={C.canvas} />
               </TouchableOpacity>
             </View>

@@ -3948,6 +3948,8 @@
     "not_on_device_title": "Tego zdjęcia nie ma na Twoim telefonie",
     "not_on_device_body": "Jest zapisane w iCloud. Otwórz je raz w aplikacji Zdjęcia, aby je pobrać, a potem spróbuj ponownie lub wybierz inne zdjęcie.",
     "failed_title": "Nie udało się otworzyć Twoich zdjęć",
-    "failed_body": "Spróbuj ponownie lub wybierz inne zdjęcie."
+    "failed_body": "Spróbuj ponownie lub wybierz inne zdjęcie.",
+    "camera_denied_title": "Dostęp do aparatu jest wyłączony",
+    "camera_denied_body": "Aby zrobić zdjęcie, zezwól FOODS na używanie aparatu w Ustawieniach telefonu. Możesz też wybrać zdjęcie z galerii."
   }
 }

@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Foto itu tidak ada di ponsel Anda",
     "not_on_device_body": "Foto tersimpan di iCloud. Buka sekali di Foto untuk mengunduhnya, lalu coba lagi, atau pilih foto lain.",
     "failed_title": "Tidak dapat membuka foto Anda",
-    "failed_body": "Silakan coba lagi, atau pilih foto lain."
+    "failed_body": "Silakan coba lagi, atau pilih foto lain.",
+    "camera_denied_title": "Akses kamera nonaktif",
+    "camera_denied_body": "Untuk mengambil foto, izinkan FOODS menggunakan kamera di Pengaturan ponsel Anda. Anda juga bisa memilih foto dari galeri."
   }
 }

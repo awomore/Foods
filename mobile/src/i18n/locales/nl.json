@@ -3890,6 +3890,8 @@
     "not_on_device_title": "Die foto staat niet op je telefoon",
     "not_on_device_body": "Hij staat in iCloud. Open hem één keer in Foto's om hem te downloaden en probeer het daarna opnieuw, of kies een andere foto.",
     "failed_title": "Je foto's konden niet worden geopend",
-    "failed_body": "Probeer het opnieuw of kies een andere foto."
+    "failed_body": "Probeer het opnieuw of kies een andere foto.",
+    "camera_denied_title": "Cameratoegang staat uit",
+    "camera_denied_body": "Sta FOODS in de instellingen van je telefoon toe de camera te gebruiken om een foto te maken. Je kunt ook een foto uit je bibliotheek kiezen."
   }
 }

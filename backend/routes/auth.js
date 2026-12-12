@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { sql } = require('../supabase/db');
 const { phoneKey } = require('../utils/phone');
+const { deletionBlockers, requestDeletion, PENDING_DELETION_MESSAGE } = require('../services/accountDeletion');
 const { createRemoteJWKSet, jwtVerify } = require('jose');
 
 // Apple public keys — cached in-process; jose refreshes on key rotation
@@ -319,6 +320,12 @@ router.post('/verify-otp', async (req, res) => {
     let user = users[0];
     let is_new_user = false;
 
+    // A token for an account being deleted would be refused by every request
+    // after this one; say why instead.
+    if (user?.deletion_requested_at && !user.is_active) {
+      return res.status(403).json({ error: PENDING_DELETION_MESSAGE, code: 'ACCOUNT_PENDING_DELETION' });
+    }
+
     if (!user) {
       // Require T&C acceptance for new registrations
       if (!tos_accepted) {
@@ -525,14 +532,15 @@ router.post('/push-token', authenticate, async (req, res) => {
 router.post('/delete-account', require('../middleware/auth').authenticate, async (req, res) => {
   try {
     const { reason } = req.body;
-    await sql`
-      UPDATE users
-      SET
-        is_active          = false,
-        deletion_requested_at = NOW(),
-        deletion_reason    = ${reason ?? null}
-      WHERE id = ${req.user.id}
-    `;
+    // Refuse while money is still moving for this person (open orders, a payout
+    // being sent, unpaid earnings): deleting would strand it. Then lock the
+    // account and hide a creator's storefront now; services/accountDeletion.js
+    // removes the personal data 30 days later.
+    const blockers = await deletionBlockers(sql, req.user.id);
+    if (blockers.length) {
+      return res.status(409).json({ error: blockers.join('\n\n'), code: 'DELETION_BLOCKED', blockers });
+    }
+    await requestDeletion(sql, req.user.id, reason);
     res.json({ message: 'Account deletion scheduled. Your account will be permanently removed within 30 days.' });
   } catch (err) {
     console.error('Delete account error:', err);
@@ -602,7 +610,10 @@ router.post('/social', async (req, res) => {
     if (byIdentity.length) {
       user = byIdentity[0];
     } else if (verified_email) {
-      const byEmail = await sql`SELECT * FROM users WHERE email = ${verified_email} AND is_active = true LIMIT 1`;
+      // Not filtered on is_active: a suspended account or one being deleted must
+      // be found here and refused below. Filtering it out made the INSERT
+      // further down collide with its email (unique) and answer a 500.
+      const byEmail = await sql`SELECT * FROM users WHERE email = ${verified_email} LIMIT 1`;
       if (byEmail.length) {
         user = byEmail[0];
         // Link this social identity to the existing account
@@ -637,6 +648,9 @@ router.post('/social', async (req, res) => {
     }
 
     if (!user.is_active) {
+      if (user.deletion_requested_at) {
+        return res.status(403).json({ error: PENDING_DELETION_MESSAGE, code: 'ACCOUNT_PENDING_DELETION' });
+      }
       return res.status(403).json({ error: 'Account is inactive. Contact support.' });
     }
 

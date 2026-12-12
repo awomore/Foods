@@ -393,6 +393,23 @@ function start() {
     }
   });
 
+  // ── Daily 03:15: Remove the personal data of accounts deleted 30+ days ago ──
+  // The delete-account route promises removal within 30 days; this keeps it.
+  // Money records stay, shown as "Deleted user". See accountDeletion.js.
+  cron.schedule('15 3 * * *', async () => {
+    try {
+      const { anonymiseDueAccounts } = require('./accountDeletion');
+      const { due, done, failed } = await anonymiseDueAccounts(sql);
+      if (due) console.log(`[AccountDeletion] ${done}/${due} account(s) anonymised${failed.length ? `, ${failed.length} failed` : ''}`);
+      if (failed.length) {
+        await sendAdminAlert('[FOODSbyme] Account deletions failed',
+          `${failed.length} account(s) past their 30 days could not be anonymised and will be retried tomorrow:\n${failed.join('\n')}`);
+      }
+    } catch (err) {
+      console.error('Account anonymisation failed:', err.message);
+    }
+  });
+
   // ── Every hour: Admin anomaly detection ──────────────────────────────────────
   // Fires an email alert when: dispute rate spikes, payouts fail repeatedly,
   // or a single customer places an abnormal number of orders (card-testing signal).

@@ -495,7 +495,13 @@ export default function AccountScreen() {
         confirmLabel: i18n.t('account.delete_my_account'), cancelLabel: i18n.t('common.back'), danger: true,
         onConfirm: async () => {
           try { await authApi.deleteAccount('User requested deletion via app'); await signOut(); router.replace('/(auth)/welcome'); }
-          catch { feedback.error(i18n.t('account.delete_failed'), i18n.t('account.delete_failed_body')); }
+          catch (e: any) {
+            // 409: the server says what has to finish first (an order on its
+            // way, a payout being sent, unpaid earnings). Show that, not a
+            // generic "contact support".
+            feedback.error(i18n.t('account.delete_failed'),
+              e?.status === 409 && e?.message ? e.message : i18n.t('account.delete_failed_body'));
+          }
         },
       }),
     });

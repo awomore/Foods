@@ -42,14 +42,17 @@ router.get('/home', optionalAuth, async (req, res) => {
 
     // ── 2. Candidate generation — approved cooks with creator_score ───────
     let candidates = await loadCandidates(scope);
-    // Nothing in the viewer's country yet: show the best worldwide, and say so.
-    if (!candidates.length && scope.type === 'country') {
+    // Nothing near the viewer, or in their country, yet: show the best
+    // worldwide, and say so. Without this, a viewer who shared their location
+    // anywhere with no kitchen within 80 km got an empty home screen.
+    if (!candidates.length && (scope.type === 'country' || scope.type === 'nearby')) {
       scope = widen(scope);
       candidates = await loadCandidates(scope);
     }
 
     async function loadCandidates(sc) {
       const inCountry = sc.market.length > 0;
+      const nearby = hasGeo && sc.type === 'nearby'; // the 80 km radius applies only here
       return sql`
       SELECT
         cp.*,
@@ -70,7 +73,7 @@ router.get('/home', optionalAuth, async (req, res) => {
       LEFT JOIN creator_score_dimensions csd ON csd.cook_id = cp.id
       WHERE cp.verification_status = 'approved'
         AND (
-          ${!hasGeo}
+          ${!nearby}
           OR (
             cp.latitude IS NOT NULL AND cp.longitude IS NOT NULL
             AND (

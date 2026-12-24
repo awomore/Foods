@@ -35,14 +35,15 @@ router.get('/', optionalAuth, async (req, res) => {
     let scope = resolveFeedScope(req, { hasGeo });
 
     let { cooks, dishes } = await run(scope);
-    // Nothing in the viewer's country: widen to worldwide, and say so.
-    if (!cooks.length && !dishes.length && scope.type === 'country') {
+    // Nothing near the viewer, or in their country: widen to worldwide, and say so.
+    if (!cooks.length && !dishes.length && (scope.type === 'country' || scope.type === 'nearby')) {
       scope = widen(scope);
       ({ cooks, dishes } = await run(scope));
     }
 
     async function run(sc) {
     const inCountry = sc.market.length > 0;
+    const nearby = hasGeo && sc.type === 'nearby'; // the radius applies only here
 
     // ── Search cooks ──────────────────────────────────────────────────────
     const cooks = await sql`
@@ -79,7 +80,7 @@ router.get('/', optionalAuth, async (req, res) => {
         AND (${health === 'true' ? 'true' : null}::boolean IS NULL OR cp.is_health_kitchen = true)
         AND (${new_creators === 'true' ? 'true' : null}::boolean IS NULL OR u.created_at >= NOW() - INTERVAL '30 days')
         AND (
-          ${!hasGeo}
+          ${!nearby}
           OR (
             cp.latitude IS NOT NULL
             AND cp.longitude IS NOT NULL
@@ -146,7 +147,7 @@ router.get('/', optionalAuth, async (req, res) => {
           OR mi.realtime_available = true
         )
         AND (
-          ${!hasGeo}
+          ${!nearby}
           OR (
             cp.latitude IS NOT NULL
             AND cp.longitude IS NOT NULL

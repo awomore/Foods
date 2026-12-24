@@ -1,0 +1,69 @@
+{
+  "appLanguage": "it",
+  "appStoreLocales": [
+    "it"
+  ],
+  "playLocales": [
+    "it-IT"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Cuochi casalinghi e chef",
+    "promotionalText": "Segui i cuochi casalinghi, i panettieri e gli chef privati vicino a te. Scopri cosa si cucina oggi, ordina ciò che preparano e prenotali per la tua tavola.",
+    "keywords": "cucina casalinga,fatto in casa,cibo a domicilio,chef privato,catering,piano pasti,panettiere,ordina",
+    "description": "Ogni piatto ha un creatore. Segui il tuo.\n\nFOODSbyme è la casa dei creatori gastronomici indipendenti: cuochi casalinghi, panettieri e chef privati. Segui le loro cucine, ordina ciò che preparano e prenotali per la tua tavola.\n\nPER CHI AMA IL CIBO\n• Scopri cucine vicino a te e segui i tuoi cuochi preferiti\n• Guarda cosa si cucina oggi e preordina i menu settimanali\n• Crea un piano pasti con i tuoi cuochi preferiti\n• Controlla ingredienti e allergeni prima di ordinare\n• Scegli consegna o ritiro e segui il tuo ordine in diretta\n• Prenota uno chef privato o un catering per il tuo evento\n• Regala pasti e carte regalo alle persone che ami\n\nORDINI PROTETTI\nIl pagamento resta trattenuto finché il cibo non arriva. Segnala un problema entro 24 ore e interveniamo noi.\n\nPER I CREATORI\nCucini per lavoro? Apri la tua cucina su FOODSbyme. Il tuo negozio funziona come una pagina da creatore, con follower, post e un programma settimanale su cui i clienti si organizzano. Ricevi ordini singoli, menu settimanali, piani pasti, catering e prenotazioni di cene private.\n\nPENSATO PER DOVE VIVI\nFOODSbyme parla 24 lingue, mostra i prezzi nella tua valuta e accetta metodi di pagamento locali.\n\nDomande? Scrivici: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Cucina di casa",
+    "shortDescription": "Ordina da cuochi casalinghi, panettieri e chef privati. Segui le cucine che ami.",
+    "fullDescription": "Ogni piatto ha un creatore. Segui il tuo.\n\nFOODSbyme è la casa dei creatori gastronomici indipendenti: cuochi casalinghi, panettieri e chef privati. Segui le loro cucine, ordina ciò che preparano e prenotali per la tua tavola.\n\nPER CHI AMA IL CIBO\n• Scopri cucine vicino a te e segui i tuoi cuochi preferiti\n• Guarda cosa si cucina oggi e preordina i menu settimanali\n• Crea un piano pasti con i tuoi cuochi preferiti\n• Controlla ingredienti e allergeni prima di ordinare\n• Scegli consegna o ritiro e segui il tuo ordine in diretta\n• Prenota uno chef privato o un catering per il tuo evento\n• Regala pasti e carte regalo alle persone che ami\n\nORDINI PROTETTI\nIl pagamento resta trattenuto finché il cibo non arriva. Segnala un problema entro 24 ore e interveniamo noi.\n\nPER I CREATORI\nCucini per lavoro? Apri la tua cucina su FOODSbyme. Il tuo negozio funziona come una pagina da creatore, con follower, post e un programma settimanale su cui i clienti si organizzano. Ricevi ordini singoli, menu settimanali, piani pasti, catering e prenotazioni di cene private. Puoi anche vendere corsi di cucina e ricette digitali.\n\nPENSATO PER DOVE VIVI\nFOODSbyme parla 24 lingue, mostra i prezzi nella tua valuta e accetta metodi di pagamento locali.\n\nDomande? Scrivici: support@foodsbyme.com",
+    "releaseNotes": "Benvenuto su FOODSbyme. Segui creatori gastronomici indipendenti vicino a te, ordina ciò che preparano e prenotali per la tua tavola."
+  },
+  "screenshotCaptions": [
+    "Ogni piatto ha un creatore. Segui il tuo.",
+    "Ordina direttamente dalla cucina",
+    "Sai cosa c'è in ogni piatto",
+    "Pianifica la settimana con i piani pasti",
+    "Prenota uno chef per la tua tavola",
+    "Cucini per lavoro? Apri la tua cucina"
+  ],
+  "source": {
+    "subtitle": "Cuochi casalinghi e chef",
+    "playTitle": "FOODSbyme: Cucina di casa",
+    "playShort": "Ordina da cuochi casalinghi, panettieri e chef privati. Segui le cucine che ami.",
+    "promo": "Segui i cuochi casalinghi, i panettieri e gli chef privati vicino a te. Scopri cosa si cucina oggi, ordina ciò che preparano e prenotali per la tua tavola.",
+    "keywords": "cucina casalinga,fatto in casa,cibo a domicilio,chef privato,catering,piano pasti,panettiere,ordina",
+    "headline": "Ogni piatto ha un creatore. Segui il tuo.",
+    "intro": "FOODSbyme è la casa dei creatori gastronomici indipendenti: cuochi casalinghi, panettieri e chef privati. Segui le loro cucine, ordina ciò che preparano e prenotali per la tua tavola.",
+    "eaterHeading": "PER CHI AMA IL CIBO",
+    "bullets": [
+      "Scopri cucine vicino a te e segui i tuoi cuochi preferiti",
+      "Guarda cosa si cucina oggi e preordina i menu settimanali",
+      "Crea un piano pasti con i tuoi cuochi preferiti",
+      "Controlla ingredienti e allergeni prima di ordinare",
+      "Scegli consegna o ritiro e segui il tuo ordine in diretta",
+      "Prenota uno chef privato o un catering per il tuo evento",
+      "Regala pasti e carte regalo alle persone che ami"
+    ],
+    "protectedHeading": "ORDINI PROTETTI",
+    "protectedBody": "Il pagamento resta trattenuto finché il cibo non arriva. Segnala un problema entro 24 ore e interveniamo noi.",
+    "creatorHeading": "PER I CREATORI",
+    "creatorBody": "Cucini per lavoro? Apri la tua cucina su FOODSbyme. Il tuo negozio funziona come una pagina da creatore, con follower, post e un programma settimanale su cui i clienti si organizzano. Ricevi ordini singoli, menu settimanali, piani pasti, catering e prenotazioni di cene private.",
+    "playCreatorExtra": "Puoi anche vendere corsi di cucina e ricette digitali.",
+    "localHeading": "PENSATO PER DOVE VIVI",
+    "localBody": "FOODSbyme parla 24 lingue, mostra i prezzi nella tua valuta e accetta metodi di pagamento locali.",
+    "help": "Domande? Scrivici:",
+    "releaseNotes": "Benvenuto su FOODSbyme. Segui creatori gastronomici indipendenti vicino a te, ordina ciò che preparano e prenotali per la tua tavola.",
+    "captions": [
+      "Ogni piatto ha un creatore. Segui il tuo.",
+      "Ordina direttamente dalla cucina",
+      "Sai cosa c'è in ogni piatto",
+      "Pianifica la settimana con i piani pasti",
+      "Prenota uno chef per la tua tavola",
+      "Cucini per lavoro? Apri la tua cucina"
+    ]
+  }
+}

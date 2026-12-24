@@ -1,0 +1,71 @@
+{
+  "appLanguage": "fr",
+  "appStoreLocales": [
+    "fr-FR",
+    "fr-CA"
+  ],
+  "playLocales": [
+    "fr-FR",
+    "fr-CA"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Cuisiniers, boulangers, chefs",
+    "promotionalText": "Suivez les cuisiniers amateurs, boulangers et chefs privés près de chez vous. Découvrez ce qui mijote aujourd'hui, commandez et invitez-les à votre table.",
+    "keywords": "cuisine maison,fait maison,livraison repas,chef à domicile,traiteur,plan de repas,boulanger",
+    "description": "Chaque plat a son créateur. Suivez le vôtre.\n\nFOODSbyme est la maison des créateurs culinaires indépendants : cuisiniers amateurs, boulangers et chefs privés. Suivez leurs cuisines, commandez ce qu’ils préparent et invitez-les à votre table.\n\nPOUR LES GOURMANDS\n• Découvrez des cuisines près de chez vous et suivez vos cuisiniers préférés\n• Voyez ce qui se cuisine aujourd'hui et précommandez les menus de la semaine\n• Composez un plan de repas avec vos cuisiniers préférés\n• Vérifiez ingrédients et allergènes avant de commander\n• Choisissez livraison ou retrait, et suivez votre commande en direct\n• Réservez un chef privé ou un traiteur pour votre événement\n• Offrez des repas et des cartes cadeaux à vos proches\n\nCOMMANDES PROTÉGÉES\nLe paiement est conservé jusqu’à l’arrivée du repas. Signalez un problème sous 24 heures et nous intervenons.\n\nPOUR LES CRÉATEURS\nVous vivez de votre cuisine ? Ouvrez votre cuisine sur FOODSbyme. Votre boutique fonctionne comme une page de créateur, avec des abonnés, des publications et un planning hebdomadaire autour duquel vos clients s’organisent. Recevez des commandes à l’unité, des menus de la semaine, des plans de repas, des prestations traiteur et des réservations de dîners privés.\n\nPENSÉ POUR LÀ OÙ VOUS VIVEZ\nFOODSbyme parle 24 langues, affiche les prix dans votre devise et accepte les moyens de paiement locaux.\n\nDes questions ? Écrivez-nous : support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Cuisine maison",
+    "shortDescription": "Commandez à des cuisiniers amateurs, boulangers et chefs privés près de vous.",
+    "fullDescription": "Chaque plat a son créateur. Suivez le vôtre.\n\nFOODSbyme est la maison des créateurs culinaires indépendants : cuisiniers amateurs, boulangers et chefs privés. Suivez leurs cuisines, commandez ce qu’ils préparent et invitez-les à votre table.\n\nPOUR LES GOURMANDS\n• Découvrez des cuisines près de chez vous et suivez vos cuisiniers préférés\n• Voyez ce qui se cuisine aujourd'hui et précommandez les menus de la semaine\n• Composez un plan de repas avec vos cuisiniers préférés\n• Vérifiez ingrédients et allergènes avant de commander\n• Choisissez livraison ou retrait, et suivez votre commande en direct\n• Réservez un chef privé ou un traiteur pour votre événement\n• Offrez des repas et des cartes cadeaux à vos proches\n\nCOMMANDES PROTÉGÉES\nLe paiement est conservé jusqu’à l’arrivée du repas. Signalez un problème sous 24 heures et nous intervenons.\n\nPOUR LES CRÉATEURS\nVous vivez de votre cuisine ? Ouvrez votre cuisine sur FOODSbyme. Votre boutique fonctionne comme une page de créateur, avec des abonnés, des publications et un planning hebdomadaire autour duquel vos clients s’organisent. Recevez des commandes à l’unité, des menus de la semaine, des plans de repas, des prestations traiteur et des réservations de dîners privés. Vous pouvez aussi vendre des cours de cuisine et des recettes numériques.\n\nPENSÉ POUR LÀ OÙ VOUS VIVEZ\nFOODSbyme parle 24 langues, affiche les prix dans votre devise et accepte les moyens de paiement locaux.\n\nDes questions ? Écrivez-nous : support@foodsbyme.com",
+    "releaseNotes": "Bienvenue sur FOODSbyme. Suivez des créateurs culinaires indépendants près de chez vous, commandez ce qu’ils préparent et invitez-les à votre table."
+  },
+  "screenshotCaptions": [
+    "Chaque plat a son créateur. Suivez le vôtre.",
+    "Commandez directement en cuisine",
+    "Sachez ce que contient chaque plat",
+    "Planifiez votre semaine de repas",
+    "Réservez un chef pour votre table",
+    "Vous vivez de votre cuisine ? Lancez-vous"
+  ],
+  "source": {
+    "subtitle": "Cuisiniers, boulangers, chefs",
+    "playTitle": "FOODSbyme: Cuisine maison",
+    "playShort": "Commandez à des cuisiniers amateurs, boulangers et chefs privés près de vous.",
+    "promo": "Suivez les cuisiniers amateurs, boulangers et chefs privés près de chez vous. Découvrez ce qui mijote aujourd'hui, commandez et invitez-les à votre table.",
+    "keywords": "cuisine maison,fait maison,livraison repas,chef à domicile,traiteur,plan de repas,boulanger",
+    "headline": "Chaque plat a son créateur. Suivez le vôtre.",
+    "intro": "FOODSbyme est la maison des créateurs culinaires indépendants : cuisiniers amateurs, boulangers et chefs privés. Suivez leurs cuisines, commandez ce qu’ils préparent et invitez-les à votre table.",
+    "eaterHeading": "POUR LES GOURMANDS",
+    "bullets": [
+      "Découvrez des cuisines près de chez vous et suivez vos cuisiniers préférés",
+      "Voyez ce qui se cuisine aujourd'hui et précommandez les menus de la semaine",
+      "Composez un plan de repas avec vos cuisiniers préférés",
+      "Vérifiez ingrédients et allergènes avant de commander",
+      "Choisissez livraison ou retrait, et suivez votre commande en direct",
+      "Réservez un chef privé ou un traiteur pour votre événement",
+      "Offrez des repas et des cartes cadeaux à vos proches"
+    ],
+    "protectedHeading": "COMMANDES PROTÉGÉES",
+    "protectedBody": "Le paiement est conservé jusqu’à l’arrivée du repas. Signalez un problème sous 24 heures et nous intervenons.",
+    "creatorHeading": "POUR LES CRÉATEURS",
+    "creatorBody": "Vous vivez de votre cuisine ? Ouvrez votre cuisine sur FOODSbyme. Votre boutique fonctionne comme une page de créateur, avec des abonnés, des publications et un planning hebdomadaire autour duquel vos clients s’organisent. Recevez des commandes à l’unité, des menus de la semaine, des plans de repas, des prestations traiteur et des réservations de dîners privés.",
+    "playCreatorExtra": "Vous pouvez aussi vendre des cours de cuisine et des recettes numériques.",
+    "localHeading": "PENSÉ POUR LÀ OÙ VOUS VIVEZ",
+    "localBody": "FOODSbyme parle 24 langues, affiche les prix dans votre devise et accepte les moyens de paiement locaux.",
+    "help": "Des questions ? Écrivez-nous :",
+    "releaseNotes": "Bienvenue sur FOODSbyme. Suivez des créateurs culinaires indépendants près de chez vous, commandez ce qu’ils préparent et invitez-les à votre table.",
+    "captions": [
+      "Chaque plat a son créateur. Suivez le vôtre.",
+      "Commandez directement en cuisine",
+      "Sachez ce que contient chaque plat",
+      "Planifiez votre semaine de repas",
+      "Réservez un chef pour votre table",
+      "Vous vivez de votre cuisine ? Lancez-vous"
+    ]
+  }
+}

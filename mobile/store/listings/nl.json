@@ -1,0 +1,69 @@
+{
+  "appLanguage": "nl",
+  "appStoreLocales": [
+    "nl-NL"
+  ],
+  "playLocales": [
+    "nl-NL"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Thuiskoks, bakkers en chefs",
+    "promotionalText": "Volg thuiskoks, bakkers en privéchefs bij jou in de buurt. Zie wat er vandaag gekookt wordt, bestel wat ze maken en boek ze voor je eigen tafel.",
+    "keywords": "thuiskoken,huisgemaakt,eten bestellen,privékok,catering,maaltijdplan,bakker,maaltijdbezorging",
+    "description": "Elk gerecht heeft een maker. Volg de jouwe.\n\nFOODSbyme is het thuis van onafhankelijke foodcreators: thuiskoks, bakkers en privéchefs. Volg hun keukens, bestel wat ze maken en boek ze voor je eigen tafel.\n\nVOOR FIJNPROEVERS\n• Ontdek keukens bij jou in de buurt en volg je favoriete koks\n• Zie wat er vandaag gekookt wordt en bestel weekmenu's vooruit\n• Stel een maaltijdplan samen met je favoriete koks\n• Bekijk ingrediënten en allergenen voordat je bestelt\n• Kies bezorgen of afhalen en volg je bestelling live\n• Boek een privéchef of catering voor je feest\n• Geef maaltijden en cadeaukaarten aan wie je liefhebt\n\nBESCHERMDE BESTELLINGEN\nDe betaling wordt vastgehouden tot het eten er is. Meld een probleem binnen 24 uur en wij grijpen in.\n\nVOOR CREATORS\nKook je voor je brood? Open je keuken op FOODSbyme. Je winkel werkt als een creatorpagina, met volgers, posts en een weekschema waar je klanten op plannen. Neem losse bestellingen, weekmenu's, maaltijdplannen, catering en boekingen voor privédiners aan.\n\nGEMAAKT VOOR WAAR JIJ WOONT\nFOODSbyme spreekt 24 talen, toont prijzen in jouw valuta en werkt met lokale betaalmethoden.\n\nVragen? Schrijf ons: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Thuiskoks & chefs",
+    "shortDescription": "Bestel bij thuiskoks, bakkers en privéchefs. Volg de keukens waar je van houdt.",
+    "fullDescription": "Elk gerecht heeft een maker. Volg de jouwe.\n\nFOODSbyme is het thuis van onafhankelijke foodcreators: thuiskoks, bakkers en privéchefs. Volg hun keukens, bestel wat ze maken en boek ze voor je eigen tafel.\n\nVOOR FIJNPROEVERS\n• Ontdek keukens bij jou in de buurt en volg je favoriete koks\n• Zie wat er vandaag gekookt wordt en bestel weekmenu's vooruit\n• Stel een maaltijdplan samen met je favoriete koks\n• Bekijk ingrediënten en allergenen voordat je bestelt\n• Kies bezorgen of afhalen en volg je bestelling live\n• Boek een privéchef of catering voor je feest\n• Geef maaltijden en cadeaukaarten aan wie je liefhebt\n\nBESCHERMDE BESTELLINGEN\nDe betaling wordt vastgehouden tot het eten er is. Meld een probleem binnen 24 uur en wij grijpen in.\n\nVOOR CREATORS\nKook je voor je brood? Open je keuken op FOODSbyme. Je winkel werkt als een creatorpagina, met volgers, posts en een weekschema waar je klanten op plannen. Neem losse bestellingen, weekmenu's, maaltijdplannen, catering en boekingen voor privédiners aan. Je kunt ook kooklessen en digitale recepten verkopen.\n\nGEMAAKT VOOR WAAR JIJ WOONT\nFOODSbyme spreekt 24 talen, toont prijzen in jouw valuta en werkt met lokale betaalmethoden.\n\nVragen? Schrijf ons: support@foodsbyme.com",
+    "releaseNotes": "Welkom bij FOODSbyme. Volg onafhankelijke foodcreators bij jou in de buurt, bestel wat ze maken en boek ze voor je eigen tafel."
+  },
+  "screenshotCaptions": [
+    "Elk gerecht heeft een maker. Volg de jouwe.",
+    "Bestel rechtstreeks uit de keuken",
+    "Weet wat er in elk gerecht zit",
+    "Plan je week met maaltijdplannen",
+    "Boek een chef voor je eigen tafel",
+    "Kook je voor je brood? Open je keuken"
+  ],
+  "source": {
+    "subtitle": "Thuiskoks, bakkers en chefs",
+    "playTitle": "FOODSbyme: Thuiskoks & chefs",
+    "playShort": "Bestel bij thuiskoks, bakkers en privéchefs. Volg de keukens waar je van houdt.",
+    "promo": "Volg thuiskoks, bakkers en privéchefs bij jou in de buurt. Zie wat er vandaag gekookt wordt, bestel wat ze maken en boek ze voor je eigen tafel.",
+    "keywords": "thuiskoken,huisgemaakt,eten bestellen,privékok,catering,maaltijdplan,bakker,maaltijdbezorging",
+    "headline": "Elk gerecht heeft een maker. Volg de jouwe.",
+    "intro": "FOODSbyme is het thuis van onafhankelijke foodcreators: thuiskoks, bakkers en privéchefs. Volg hun keukens, bestel wat ze maken en boek ze voor je eigen tafel.",
+    "eaterHeading": "VOOR FIJNPROEVERS",
+    "bullets": [
+      "Ontdek keukens bij jou in de buurt en volg je favoriete koks",
+      "Zie wat er vandaag gekookt wordt en bestel weekmenu's vooruit",
+      "Stel een maaltijdplan samen met je favoriete koks",
+      "Bekijk ingrediënten en allergenen voordat je bestelt",
+      "Kies bezorgen of afhalen en volg je bestelling live",
+      "Boek een privéchef of catering voor je feest",
+      "Geef maaltijden en cadeaukaarten aan wie je liefhebt"
+    ],
+    "protectedHeading": "BESCHERMDE BESTELLINGEN",
+    "protectedBody": "De betaling wordt vastgehouden tot het eten er is. Meld een probleem binnen 24 uur en wij grijpen in.",
+    "creatorHeading": "VOOR CREATORS",
+    "creatorBody": "Kook je voor je brood? Open je keuken op FOODSbyme. Je winkel werkt als een creatorpagina, met volgers, posts en een weekschema waar je klanten op plannen. Neem losse bestellingen, weekmenu's, maaltijdplannen, catering en boekingen voor privédiners aan.",
+    "playCreatorExtra": "Je kunt ook kooklessen en digitale recepten verkopen.",
+    "localHeading": "GEMAAKT VOOR WAAR JIJ WOONT",
+    "localBody": "FOODSbyme spreekt 24 talen, toont prijzen in jouw valuta en werkt met lokale betaalmethoden.",
+    "help": "Vragen? Schrijf ons:",
+    "releaseNotes": "Welkom bij FOODSbyme. Volg onafhankelijke foodcreators bij jou in de buurt, bestel wat ze maken en boek ze voor je eigen tafel.",
+    "captions": [
+      "Elk gerecht heeft een maker. Volg de jouwe.",
+      "Bestel rechtstreeks uit de keuken",
+      "Weet wat er in elk gerecht zit",
+      "Plan je week met maaltijdplannen",
+      "Boek een chef voor je eigen tafel",
+      "Kook je voor je brood? Open je keuken"
+    ]
+  }
+}

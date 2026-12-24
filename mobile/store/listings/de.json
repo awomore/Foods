@@ -1,0 +1,69 @@
+{
+  "appLanguage": "de",
+  "appStoreLocales": [
+    "de-DE"
+  ],
+  "playLocales": [
+    "de-DE"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Hobbyköche, Bäcker & Chefs",
+    "promotionalText": "Folge Hobbyköchen, Bäckerinnen und Privatköchen in deiner Nähe. Sieh, was heute gekocht wird, bestelle, was sie machen, und buche sie für deinen Tisch.",
+    "keywords": "hausmannskost,essen bestellen,privatkoch,catering,essensplan,bäcker,lieferservice,selbstgemacht",
+    "description": "Hinter jedem Gericht steht ein Mensch. Entdecke, wer kocht.\n\nFOODSbyme ist das Zuhause unabhängiger Food-Creator: Hobbyköche, Bäckerinnen und Privatköche. Folge ihren Küchen, bestelle, was sie kochen, und buche sie für deinen Tisch.\n\nFÜR ALLE, DIE GUTES ESSEN LIEBEN\n• Entdecke Küchen in deiner Nähe und folge deinen Lieblingsköchen\n• Sieh, was heute gekocht wird, und bestelle Wochenmenüs vor\n• Stell dir einen Essensplan mit deinen Lieblingsköchen zusammen\n• Prüfe Zutaten und Allergene, bevor du bestellst\n• Wähle Lieferung oder Abholung und verfolge deine Bestellung live\n• Buche einen Privatkoch oder ein Catering für deine Feier\n• Verschenke Mahlzeiten und Geschenkkarten an deine Liebsten\n\nGESCHÜTZTE BESTELLUNGEN\nDie Zahlung wird erst freigegeben, wenn das Essen ankommt. Melde ein Problem innerhalb von 24 Stunden, und wir kümmern uns.\n\nFÜR CREATOR\nDu kochst beruflich? Eröffne deine Küche auf FOODSbyme. Dein Shop funktioniert wie eine Creator-Seite, mit Followern, Beiträgen und einem Wochenplan, nach dem sich deine Kundschaft richtet. Nimm Einzelbestellungen, Wochenmenüs, Essenspläne, Catering und Buchungen für private Dinner an.\n\nGEMACHT FÜR DEINEN ORT\nFOODSbyme spricht 24 Sprachen, zeigt Preise in deiner Währung und unterstützt lokale Zahlungsmethoden.\n\nFragen? Schreib uns: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Hobbyköche & Chefs",
+    "shortDescription": "Bestelle bei Hobbyköchen, Bäckern und Privatköchen in deiner Nähe.",
+    "fullDescription": "Hinter jedem Gericht steht ein Mensch. Entdecke, wer kocht.\n\nFOODSbyme ist das Zuhause unabhängiger Food-Creator: Hobbyköche, Bäckerinnen und Privatköche. Folge ihren Küchen, bestelle, was sie kochen, und buche sie für deinen Tisch.\n\nFÜR ALLE, DIE GUTES ESSEN LIEBEN\n• Entdecke Küchen in deiner Nähe und folge deinen Lieblingsköchen\n• Sieh, was heute gekocht wird, und bestelle Wochenmenüs vor\n• Stell dir einen Essensplan mit deinen Lieblingsköchen zusammen\n• Prüfe Zutaten und Allergene, bevor du bestellst\n• Wähle Lieferung oder Abholung und verfolge deine Bestellung live\n• Buche einen Privatkoch oder ein Catering für deine Feier\n• Verschenke Mahlzeiten und Geschenkkarten an deine Liebsten\n\nGESCHÜTZTE BESTELLUNGEN\nDie Zahlung wird erst freigegeben, wenn das Essen ankommt. Melde ein Problem innerhalb von 24 Stunden, und wir kümmern uns.\n\nFÜR CREATOR\nDu kochst beruflich? Eröffne deine Küche auf FOODSbyme. Dein Shop funktioniert wie eine Creator-Seite, mit Followern, Beiträgen und einem Wochenplan, nach dem sich deine Kundschaft richtet. Nimm Einzelbestellungen, Wochenmenüs, Essenspläne, Catering und Buchungen für private Dinner an. Du kannst auch Kochkurse und digitale Rezepte verkaufen.\n\nGEMACHT FÜR DEINEN ORT\nFOODSbyme spricht 24 Sprachen, zeigt Preise in deiner Währung und unterstützt lokale Zahlungsmethoden.\n\nFragen? Schreib uns: support@foodsbyme.com",
+    "releaseNotes": "Willkommen bei FOODSbyme. Folge unabhängigen Food-Creatorn in deiner Nähe, bestelle, was sie kochen, und buche sie für deinen Tisch."
+  },
+  "screenshotCaptions": [
+    "Hinter jedem Gericht steht ein Mensch.",
+    "Direkt aus der Küche bestellen",
+    "Wisse, was in jedem Gericht steckt",
+    "Plane deine Woche mit Essensplänen",
+    "Buche einen Koch für deinen Tisch",
+    "Du kochst beruflich? Eröffne deine Küche"
+  ],
+  "source": {
+    "subtitle": "Hobbyköche, Bäcker & Chefs",
+    "playTitle": "FOODSbyme: Hobbyköche & Chefs",
+    "playShort": "Bestelle bei Hobbyköchen, Bäckern und Privatköchen in deiner Nähe.",
+    "promo": "Folge Hobbyköchen, Bäckerinnen und Privatköchen in deiner Nähe. Sieh, was heute gekocht wird, bestelle, was sie machen, und buche sie für deinen Tisch.",
+    "keywords": "hausmannskost,essen bestellen,privatkoch,catering,essensplan,bäcker,lieferservice,selbstgemacht",
+    "headline": "Hinter jedem Gericht steht ein Mensch. Entdecke, wer kocht.",
+    "intro": "FOODSbyme ist das Zuhause unabhängiger Food-Creator: Hobbyköche, Bäckerinnen und Privatköche. Folge ihren Küchen, bestelle, was sie kochen, und buche sie für deinen Tisch.",
+    "eaterHeading": "FÜR ALLE, DIE GUTES ESSEN LIEBEN",
+    "bullets": [
+      "Entdecke Küchen in deiner Nähe und folge deinen Lieblingsköchen",
+      "Sieh, was heute gekocht wird, und bestelle Wochenmenüs vor",
+      "Stell dir einen Essensplan mit deinen Lieblingsköchen zusammen",
+      "Prüfe Zutaten und Allergene, bevor du bestellst",
+      "Wähle Lieferung oder Abholung und verfolge deine Bestellung live",
+      "Buche einen Privatkoch oder ein Catering für deine Feier",
+      "Verschenke Mahlzeiten und Geschenkkarten an deine Liebsten"
+    ],
+    "protectedHeading": "GESCHÜTZTE BESTELLUNGEN",
+    "protectedBody": "Die Zahlung wird erst freigegeben, wenn das Essen ankommt. Melde ein Problem innerhalb von 24 Stunden, und wir kümmern uns.",
+    "creatorHeading": "FÜR CREATOR",
+    "creatorBody": "Du kochst beruflich? Eröffne deine Küche auf FOODSbyme. Dein Shop funktioniert wie eine Creator-Seite, mit Followern, Beiträgen und einem Wochenplan, nach dem sich deine Kundschaft richtet. Nimm Einzelbestellungen, Wochenmenüs, Essenspläne, Catering und Buchungen für private Dinner an.",
+    "playCreatorExtra": "Du kannst auch Kochkurse und digitale Rezepte verkaufen.",
+    "localHeading": "GEMACHT FÜR DEINEN ORT",
+    "localBody": "FOODSbyme spricht 24 Sprachen, zeigt Preise in deiner Währung und unterstützt lokale Zahlungsmethoden.",
+    "help": "Fragen? Schreib uns:",
+    "releaseNotes": "Willkommen bei FOODSbyme. Folge unabhängigen Food-Creatorn in deiner Nähe, bestelle, was sie kochen, und buche sie für deinen Tisch.",
+    "captions": [
+      "Hinter jedem Gericht steht ein Mensch.",
+      "Direkt aus der Küche bestellen",
+      "Wisse, was in jedem Gericht steckt",
+      "Plane deine Woche mit Essensplänen",
+      "Buche einen Koch für deinen Tisch",
+      "Du kochst beruflich? Eröffne deine Küche"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "appLanguage": "pt",
+  "appStoreLocales": [
+    "pt-BR",
+    "pt-PT"
+  ],
+  "playLocales": [
+    "pt-BR",
+    "pt-PT"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Cozinheiros caseiros e chefs",
+    "promotionalText": "Siga cozinheiros caseiros, padeiros e chefs particulares perto de você. Veja o que está no fogo hoje, peça o que eles preparam e reserve-os para a sua mesa.",
+    "keywords": "comida caseira,feito em casa,delivery,chef particular,buffet,plano de refeições,padeiro,pedir comida",
+    "description": "Todo prato tem um criador. Siga o seu.\n\nO FOODSbyme é a casa dos criadores gastronômicos independentes: cozinheiros caseiros, padeiros e chefs particulares. Siga as cozinhas deles, peça o que eles preparam e reserve-os para a sua mesa.\n\nPARA QUEM AMA COMIDA\n• Descubra cozinhas perto de você e siga seus cozinheiros favoritos\n• Veja o que está sendo preparado hoje e encomende cardápios semanais\n• Monte um plano de refeições com seus cozinheiros favoritos\n• Confira ingredientes e alérgenos antes de pedir\n• Escolha entrega ou retirada e acompanhe seu pedido ao vivo\n• Reserve um chef particular ou um buffet para o seu evento\n• Presenteie refeições e vales-presente para quem você ama\n\nPEDIDOS PROTEGIDOS\nO pagamento fica retido até a comida chegar. Relate um problema em até 24 horas e a gente resolve.\n\nPARA CRIADORES\nVive de cozinhar? Abra sua cozinha no FOODSbyme. Sua loja funciona como uma página de criador, com seguidores, posts e uma agenda semanal em torno da qual seus clientes se planejam. Receba pedidos avulsos, cardápios semanais, planos de refeições, buffets e reservas de jantares particulares.\n\nFEITO PARA ONDE VOCÊ VIVE\nO FOODSbyme fala 24 idiomas, mostra os preços na sua moeda e aceita formas de pagamento locais.\n\nDúvidas? Escreva para nós: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Comida caseira",
+    "shortDescription": "Peça a cozinheiros caseiros, padeiros e chefs particulares. Siga quem você ama.",
+    "fullDescription": "Todo prato tem um criador. Siga o seu.\n\nO FOODSbyme é a casa dos criadores gastronômicos independentes: cozinheiros caseiros, padeiros e chefs particulares. Siga as cozinhas deles, peça o que eles preparam e reserve-os para a sua mesa.\n\nPARA QUEM AMA COMIDA\n• Descubra cozinhas perto de você e siga seus cozinheiros favoritos\n• Veja o que está sendo preparado hoje e encomende cardápios semanais\n• Monte um plano de refeições com seus cozinheiros favoritos\n• Confira ingredientes e alérgenos antes de pedir\n• Escolha entrega ou retirada e acompanhe seu pedido ao vivo\n• Reserve um chef particular ou um buffet para o seu evento\n• Presenteie refeições e vales-presente para quem você ama\n\nPEDIDOS PROTEGIDOS\nO pagamento fica retido até a comida chegar. Relate um problema em até 24 horas e a gente resolve.\n\nPARA CRIADORES\nVive de cozinhar? Abra sua cozinha no FOODSbyme. Sua loja funciona como uma página de criador, com seguidores, posts e uma agenda semanal em torno da qual seus clientes se planejam. Receba pedidos avulsos, cardápios semanais, planos de refeições, buffets e reservas de jantares particulares. Você também pode vender aulas de culinária e receitas digitais.\n\nFEITO PARA ONDE VOCÊ VIVE\nO FOODSbyme fala 24 idiomas, mostra os preços na sua moeda e aceita formas de pagamento locais.\n\nDúvidas? Escreva para nós: support@foodsbyme.com",
+    "releaseNotes": "Boas-vindas ao FOODSbyme. Siga criadores gastronômicos independentes perto de você, peça o que eles preparam e reserve-os para a sua mesa."
+  },
+  "screenshotCaptions": [
+    "Todo prato tem um criador. Siga o seu.",
+    "Peça direto da cozinha",
+    "Saiba o que tem em cada prato",
+    "Planeje sua semana com planos de refeições",
+    "Reserve um chef para a sua mesa",
+    "Vive de cozinhar? Abra sua cozinha"
+  ],
+  "source": {
+    "subtitle": "Cozinheiros caseiros e chefs",
+    "playTitle": "FOODSbyme: Comida caseira",
+    "playShort": "Peça a cozinheiros caseiros, padeiros e chefs particulares. Siga quem você ama.",
+    "promo": "Siga cozinheiros caseiros, padeiros e chefs particulares perto de você. Veja o que está no fogo hoje, peça o que eles preparam e reserve-os para a sua mesa.",
+    "keywords": "comida caseira,feito em casa,delivery,chef particular,buffet,plano de refeições,padeiro,pedir comida",
+    "headline": "Todo prato tem um criador. Siga o seu.",
+    "intro": "O FOODSbyme é a casa dos criadores gastronômicos independentes: cozinheiros caseiros, padeiros e chefs particulares. Siga as cozinhas deles, peça o que eles preparam e reserve-os para a sua mesa.",
+    "eaterHeading": "PARA QUEM AMA COMIDA",
+    "bullets": [
+      "Descubra cozinhas perto de você e siga seus cozinheiros favoritos",
+      "Veja o que está sendo preparado hoje e encomende cardápios semanais",
+      "Monte um plano de refeições com seus cozinheiros favoritos",
+      "Confira ingredientes e alérgenos antes de pedir",
+      "Escolha entrega ou retirada e acompanhe seu pedido ao vivo",
+      "Reserve um chef particular ou um buffet para o seu evento",
+      "Presenteie refeições e vales-presente para quem você ama"
+    ],
+    "protectedHeading": "PEDIDOS PROTEGIDOS",
+    "protectedBody": "O pagamento fica retido até a comida chegar. Relate um problema em até 24 horas e a gente resolve.",
+    "creatorHeading": "PARA CRIADORES",
+    "creatorBody": "Vive de cozinhar? Abra sua cozinha no FOODSbyme. Sua loja funciona como uma página de criador, com seguidores, posts e uma agenda semanal em torno da qual seus clientes se planejam. Receba pedidos avulsos, cardápios semanais, planos de refeições, buffets e reservas de jantares particulares.",
+    "playCreatorExtra": "Você também pode vender aulas de culinária e receitas digitais.",
+    "localHeading": "FEITO PARA ONDE VOCÊ VIVE",
+    "localBody": "O FOODSbyme fala 24 idiomas, mostra os preços na sua moeda e aceita formas de pagamento locais.",
+    "help": "Dúvidas? Escreva para nós:",
+    "releaseNotes": "Boas-vindas ao FOODSbyme. Siga criadores gastronômicos independentes perto de você, peça o que eles preparam e reserve-os para a sua mesa.",
+    "captions": [
+      "Todo prato tem um criador. Siga o seu.",
+      "Peça direto da cozinha",
+      "Saiba o que tem em cada prato",
+      "Planeje sua semana com planos de refeições",
+      "Reserve um chef para a sua mesa",
+      "Vive de cozinhar? Abra sua cozinha"
+    ]
+  }
+}

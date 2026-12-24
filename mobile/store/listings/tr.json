@@ -1,0 +1,69 @@
+{
+  "appLanguage": "tr",
+  "appStoreLocales": [
+    "tr"
+  ],
+  "playLocales": [
+    "tr-TR"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Ev aşçıları ve özel şefler",
+    "promotionalText": "Yakınındaki ev aşçılarını, fırıncıları ve özel şefleri takip et. Bugün ne pişiyor gör, hazırladıklarını sipariş et ve onları sofrana davet et.",
+    "keywords": "ev yemeği,ev yapımı,yemek siparişi,özel şef,catering,yemek planı,fırıncı,yemek teslimatı",
+    "description": "Her yemeğin bir yaratıcısı vardır. Seninkini takip et.\n\nFOODSbyme, bağımsız yemek üreticilerinin evi: ev aşçıları, fırıncılar ve özel şefler. Mutfaklarını takip et, hazırladıklarını sipariş et ve onları sofrana davet et.\n\nYEMEK SEVENLER İÇİN\n• Yakınındaki mutfakları keşfet ve sevdiğin aşçıları takip et\n• Bugün ne pişiyor gör, haftalık menüleri önceden sipariş et\n• Sevdiğin aşçılarla bir yemek planı oluştur\n• Sipariş vermeden önce içerikleri ve alerjenleri kontrol et\n• Teslimat ya da gel-al seç, siparişini canlı takip et\n• Etkinliğin için özel şef ya da catering ayarla\n• Sevdiklerine yemek ve hediye kartı gönder\n\nKORUNAN SİPARİŞLER\nÖdeme, yemek ulaşana kadar bekletilir. 24 saat içinde bir sorun bildir, gerisini biz hallederiz.\n\nÜRETİCİLER İÇİN\nGeçimini yemekten mi sağlıyorsun? Mutfağını FOODSbyme'da aç. Mağazan bir üretici sayfası gibi çalışır: takipçiler, gönderiler ve müşterilerinin planını ona göre yaptığı haftalık bir program. Tekli siparişler, haftalık menüler, yemek planları, catering ve özel yemek rezervasyonları al.\n\nYAŞADIĞIN YER İÇİN\nFOODSbyme 24 dil konuşur, fiyatları kendi para biriminde gösterir ve yerel ödeme yöntemleriyle çalışır.\n\nSorun mu var? Bize yaz: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Ev Yemekleri",
+    "shortDescription": "Ev aşçılarından, fırıncılardan ve özel şeflerden sipariş ver.",
+    "fullDescription": "Her yemeğin bir yaratıcısı vardır. Seninkini takip et.\n\nFOODSbyme, bağımsız yemek üreticilerinin evi: ev aşçıları, fırıncılar ve özel şefler. Mutfaklarını takip et, hazırladıklarını sipariş et ve onları sofrana davet et.\n\nYEMEK SEVENLER İÇİN\n• Yakınındaki mutfakları keşfet ve sevdiğin aşçıları takip et\n• Bugün ne pişiyor gör, haftalık menüleri önceden sipariş et\n• Sevdiğin aşçılarla bir yemek planı oluştur\n• Sipariş vermeden önce içerikleri ve alerjenleri kontrol et\n• Teslimat ya da gel-al seç, siparişini canlı takip et\n• Etkinliğin için özel şef ya da catering ayarla\n• Sevdiklerine yemek ve hediye kartı gönder\n\nKORUNAN SİPARİŞLER\nÖdeme, yemek ulaşana kadar bekletilir. 24 saat içinde bir sorun bildir, gerisini biz hallederiz.\n\nÜRETİCİLER İÇİN\nGeçimini yemekten mi sağlıyorsun? Mutfağını FOODSbyme'da aç. Mağazan bir üretici sayfası gibi çalışır: takipçiler, gönderiler ve müşterilerinin planını ona göre yaptığı haftalık bir program. Tekli siparişler, haftalık menüler, yemek planları, catering ve özel yemek rezervasyonları al. Yemek kursları ve dijital tarifler de satabilirsin.\n\nYAŞADIĞIN YER İÇİN\nFOODSbyme 24 dil konuşur, fiyatları kendi para biriminde gösterir ve yerel ödeme yöntemleriyle çalışır.\n\nSorun mu var? Bize yaz: support@foodsbyme.com",
+    "releaseNotes": "FOODSbyme'a hoş geldin. Yakınındaki bağımsız yemek üreticilerini takip et, hazırladıklarını sipariş et ve onları sofrana davet et."
+  },
+  "screenshotCaptions": [
+    "Her yemeğin bir yaratıcısı var.",
+    "Doğrudan mutfaktan sipariş ver",
+    "Her yemeğin içinde ne var, bil",
+    "Haftanı yemek planlarıyla planla",
+    "Sofran için bir şef ayarla",
+    "Geçimin yemek mi? Mutfağını aç"
+  ],
+  "source": {
+    "subtitle": "Ev aşçıları ve özel şefler",
+    "playTitle": "FOODSbyme: Ev Yemekleri",
+    "playShort": "Ev aşçılarından, fırıncılardan ve özel şeflerden sipariş ver.",
+    "promo": "Yakınındaki ev aşçılarını, fırıncıları ve özel şefleri takip et. Bugün ne pişiyor gör, hazırladıklarını sipariş et ve onları sofrana davet et.",
+    "keywords": "ev yemeği,ev yapımı,yemek siparişi,özel şef,catering,yemek planı,fırıncı,yemek teslimatı",
+    "headline": "Her yemeğin bir yaratıcısı vardır. Seninkini takip et.",
+    "intro": "FOODSbyme, bağımsız yemek üreticilerinin evi: ev aşçıları, fırıncılar ve özel şefler. Mutfaklarını takip et, hazırladıklarını sipariş et ve onları sofrana davet et.",
+    "eaterHeading": "YEMEK SEVENLER İÇİN",
+    "bullets": [
+      "Yakınındaki mutfakları keşfet ve sevdiğin aşçıları takip et",
+      "Bugün ne pişiyor gör, haftalık menüleri önceden sipariş et",
+      "Sevdiğin aşçılarla bir yemek planı oluştur",
+      "Sipariş vermeden önce içerikleri ve alerjenleri kontrol et",
+      "Teslimat ya da gel-al seç, siparişini canlı takip et",
+      "Etkinliğin için özel şef ya da catering ayarla",
+      "Sevdiklerine yemek ve hediye kartı gönder"
+    ],
+    "protectedHeading": "KORUNAN SİPARİŞLER",
+    "protectedBody": "Ödeme, yemek ulaşana kadar bekletilir. 24 saat içinde bir sorun bildir, gerisini biz hallederiz.",
+    "creatorHeading": "ÜRETİCİLER İÇİN",
+    "creatorBody": "Geçimini yemekten mi sağlıyorsun? Mutfağını FOODSbyme'da aç. Mağazan bir üretici sayfası gibi çalışır: takipçiler, gönderiler ve müşterilerinin planını ona göre yaptığı haftalık bir program. Tekli siparişler, haftalık menüler, yemek planları, catering ve özel yemek rezervasyonları al.",
+    "playCreatorExtra": "Yemek kursları ve dijital tarifler de satabilirsin.",
+    "localHeading": "YAŞADIĞIN YER İÇİN",
+    "localBody": "FOODSbyme 24 dil konuşur, fiyatları kendi para biriminde gösterir ve yerel ödeme yöntemleriyle çalışır.",
+    "help": "Sorun mu var? Bize yaz:",
+    "releaseNotes": "FOODSbyme'a hoş geldin. Yakınındaki bağımsız yemek üreticilerini takip et, hazırladıklarını sipariş et ve onları sofrana davet et.",
+    "captions": [
+      "Her yemeğin bir yaratıcısı var.",
+      "Doğrudan mutfaktan sipariş ver",
+      "Her yemeğin içinde ne var, bil",
+      "Haftanı yemek planlarıyla planla",
+      "Sofran için bir şef ayarla",
+      "Geçimin yemek mi? Mutfağını aç"
+    ]
+  }
+}

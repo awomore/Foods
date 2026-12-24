@@ -1,0 +1,73 @@
+{
+  "appLanguage": "en",
+  "appStoreLocales": [
+    "en-GB",
+    "en-US",
+    "en-AU",
+    "en-CA"
+  ],
+  "playLocales": [
+    "en-US",
+    "en-GB"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Home cooks, bakers & chefs",
+    "promotionalText": "Follow the home cooks, bakers and private chefs near you. See what's cooking today, order what they make, and book them for your table.",
+    "keywords": "home cooking,homemade,food delivery,private chef,catering,meal plan,baker,order food,meal prep",
+    "description": "Every dish has a maker. Follow yours.\n\nFOODSbyme is home to independent food creators: home cooks, bakers and private chefs. Follow their kitchens, order what they make, and book them for your table.\n\nFOR FOOD LOVERS\n• Discover kitchens near you and follow the cooks you love\n• See what's cooking today and pre-order weekly menus\n• Build a meal plan across your favourite cooks\n• Check ingredients and allergens before you order\n• Choose delivery or pickup, and follow your order live\n• Book a private chef or a caterer for your event\n• Send meals and gift cards to the people you love\n\nPROTECTED ORDERS\nPayment is held until the food arrives. Report a problem within 24 hours and we step in.\n\nFOR CREATORS\nCook for a living? Open your kitchen on FOODSbyme. Your storefront works like a creator page, with followers, posts and a weekly schedule people plan around. Take single orders, weekly menus, meal plans, catering and private dining bookings.\n\nMADE FOR WHERE YOU LIVE\nFOODSbyme speaks 24 languages, shows prices in your currency and works with local payment methods.\n\nQuestions? Write to us: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Home Cooks & Chefs",
+    "shortDescription": "Order from home cooks, bakers and private chefs. Follow the kitchens you love.",
+    "fullDescription": "Every dish has a maker. Follow yours.\n\nFOODSbyme is home to independent food creators: home cooks, bakers and private chefs. Follow their kitchens, order what they make, and book them for your table.\n\nFOR FOOD LOVERS\n• Discover kitchens near you and follow the cooks you love\n• See what's cooking today and pre-order weekly menus\n• Build a meal plan across your favourite cooks\n• Check ingredients and allergens before you order\n• Choose delivery or pickup, and follow your order live\n• Book a private chef or a caterer for your event\n• Send meals and gift cards to the people you love\n\nPROTECTED ORDERS\nPayment is held until the food arrives. Report a problem within 24 hours and we step in.\n\nFOR CREATORS\nCook for a living? Open your kitchen on FOODSbyme. Your storefront works like a creator page, with followers, posts and a weekly schedule people plan around. Take single orders, weekly menus, meal plans, catering and private dining bookings. You can also sell cooking classes and digital recipes.\n\nMADE FOR WHERE YOU LIVE\nFOODSbyme speaks 24 languages, shows prices in your currency and works with local payment methods.\n\nQuestions? Write to us: support@foodsbyme.com",
+    "releaseNotes": "Welcome to FOODSbyme. Follow independent food creators near you, order what they make and book them for your table."
+  },
+  "screenshotCaptions": [
+    "Every dish has a maker. Follow yours.",
+    "Order straight from the kitchen",
+    "Know what's in every dish",
+    "Plan your week with meal plans",
+    "Book a chef for your table",
+    "Cook for a living? Open your kitchen"
+  ],
+  "source": {
+    "subtitle": "Home cooks, bakers & chefs",
+    "playTitle": "FOODSbyme: Home Cooks & Chefs",
+    "playShort": "Order from home cooks, bakers and private chefs. Follow the kitchens you love.",
+    "promo": "Follow the home cooks, bakers and private chefs near you. See what's cooking today, order what they make, and book them for your table.",
+    "keywords": "home cooking,homemade,food delivery,private chef,catering,meal plan,baker,order food,meal prep",
+    "headline": "Every dish has a maker. Follow yours.",
+    "intro": "FOODSbyme is home to independent food creators: home cooks, bakers and private chefs. Follow their kitchens, order what they make, and book them for your table.",
+    "eaterHeading": "FOR FOOD LOVERS",
+    "bullets": [
+      "Discover kitchens near you and follow the cooks you love",
+      "See what's cooking today and pre-order weekly menus",
+      "Build a meal plan across your favourite cooks",
+      "Check ingredients and allergens before you order",
+      "Choose delivery or pickup, and follow your order live",
+      "Book a private chef or a caterer for your event",
+      "Send meals and gift cards to the people you love"
+    ],
+    "protectedHeading": "PROTECTED ORDERS",
+    "protectedBody": "Payment is held until the food arrives. Report a problem within 24 hours and we step in.",
+    "creatorHeading": "FOR CREATORS",
+    "creatorBody": "Cook for a living? Open your kitchen on FOODSbyme. Your storefront works like a creator page, with followers, posts and a weekly schedule people plan around. Take single orders, weekly menus, meal plans, catering and private dining bookings.",
+    "playCreatorExtra": "You can also sell cooking classes and digital recipes.",
+    "localHeading": "MADE FOR WHERE YOU LIVE",
+    "localBody": "FOODSbyme speaks 24 languages, shows prices in your currency and works with local payment methods.",
+    "help": "Questions? Write to us:",
+    "releaseNotes": "Welcome to FOODSbyme. Follow independent food creators near you, order what they make and book them for your table.",
+    "captions": [
+      "Every dish has a maker. Follow yours.",
+      "Order straight from the kitchen",
+      "Know what's in every dish",
+      "Plan your week with meal plans",
+      "Book a chef for your table",
+      "Cook for a living? Open your kitchen"
+    ]
+  }
+}

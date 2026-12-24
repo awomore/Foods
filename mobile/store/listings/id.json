@@ -1,0 +1,69 @@
+{
+  "appLanguage": "id",
+  "appStoreLocales": [
+    "id"
+  ],
+  "playLocales": [
+    "id"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Masakan rumahan & koki pribadi",
+    "promotionalText": "Ikuti juru masak rumahan, pembuat roti, dan koki pribadi di dekatmu. Lihat apa yang dimasak hari ini, pesan masakan mereka, dan undang mereka ke mejamu.",
+    "keywords": "masakan rumahan,pesan makanan,koki pribadi,katering,rencana makan,toko roti,antar makanan,homemade",
+    "description": "Di balik setiap hidangan, ada kreatornya. Ikuti kreator favoritmu.\n\nFOODSbyme adalah rumah bagi kreator kuliner independen: juru masak rumahan, pembuat roti, dan koki pribadi. Ikuti dapur mereka, pesan masakan mereka, dan undang mereka memasak untuk mejamu.\n\nUNTUK PENCINTA MAKANAN\n• Temukan dapur di dekatmu dan ikuti juru masak favoritmu\n• Lihat apa yang dimasak hari ini dan pesan menu mingguan lebih awal\n• Susun rencana makan dari juru masak favoritmu\n• Cek bahan dan alergen sebelum memesan\n• Pilih antar atau ambil sendiri, dan pantau pesananmu secara langsung\n• Pesan koki pribadi atau katering untuk acaramu\n• Kirim makanan dan kartu hadiah untuk orang tersayang\n\nPESANAN TERLINDUNGI\nKami menahan pembayaran sampai makanan tiba. Laporkan masalah dalam 24 jam, kami akan turun tangan.\n\nUNTUK KREATOR\nMemasak adalah pekerjaanmu? Buka dapurmu di FOODSbyme. Tokomu berfungsi seperti halaman kreator, dengan pengikut, postingan, dan jadwal mingguan yang jadi patokan pelangganmu. Terima pesanan satuan, menu mingguan, rencana makan, katering, dan pemesanan makan malam pribadi.\n\nDIBUAT UNTUK TEMPATMU\nFOODSbyme tersedia dalam 24 bahasa, menampilkan harga dalam mata uangmu, dan mendukung metode pembayaran lokal.\n\nAda pertanyaan? Tulis ke kami: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Masakan Rumahan",
+    "shortDescription": "Pesan dari juru masak rumahan, pembuat roti, dan koki pribadi di dekatmu.",
+    "fullDescription": "Di balik setiap hidangan, ada kreatornya. Ikuti kreator favoritmu.\n\nFOODSbyme adalah rumah bagi kreator kuliner independen: juru masak rumahan, pembuat roti, dan koki pribadi. Ikuti dapur mereka, pesan masakan mereka, dan undang mereka memasak untuk mejamu.\n\nUNTUK PENCINTA MAKANAN\n• Temukan dapur di dekatmu dan ikuti juru masak favoritmu\n• Lihat apa yang dimasak hari ini dan pesan menu mingguan lebih awal\n• Susun rencana makan dari juru masak favoritmu\n• Cek bahan dan alergen sebelum memesan\n• Pilih antar atau ambil sendiri, dan pantau pesananmu secara langsung\n• Pesan koki pribadi atau katering untuk acaramu\n• Kirim makanan dan kartu hadiah untuk orang tersayang\n\nPESANAN TERLINDUNGI\nKami menahan pembayaran sampai makanan tiba. Laporkan masalah dalam 24 jam, kami akan turun tangan.\n\nUNTUK KREATOR\nMemasak adalah pekerjaanmu? Buka dapurmu di FOODSbyme. Tokomu berfungsi seperti halaman kreator, dengan pengikut, postingan, dan jadwal mingguan yang jadi patokan pelangganmu. Terima pesanan satuan, menu mingguan, rencana makan, katering, dan pemesanan makan malam pribadi. Kamu juga bisa menjual kelas memasak dan resep digital.\n\nDIBUAT UNTUK TEMPATMU\nFOODSbyme tersedia dalam 24 bahasa, menampilkan harga dalam mata uangmu, dan mendukung metode pembayaran lokal.\n\nAda pertanyaan? Tulis ke kami: support@foodsbyme.com",
+    "releaseNotes": "Selamat datang di FOODSbyme. Ikuti kreator kuliner independen di dekatmu, pesan masakan mereka, dan undang mereka ke mejamu."
+  },
+  "screenshotCaptions": [
+    "Di balik setiap hidangan, ada kreatornya.",
+    "Pesan langsung dari dapurnya",
+    "Tahu isi setiap hidangan",
+    "Rencanakan minggumu dengan rencana makan",
+    "Pesan koki untuk mejamu",
+    "Memasak itu kerjamu? Buka dapurmu"
+  ],
+  "source": {
+    "subtitle": "Masakan rumahan & koki pribadi",
+    "playTitle": "FOODSbyme: Masakan Rumahan",
+    "playShort": "Pesan dari juru masak rumahan, pembuat roti, dan koki pribadi di dekatmu.",
+    "promo": "Ikuti juru masak rumahan, pembuat roti, dan koki pribadi di dekatmu. Lihat apa yang dimasak hari ini, pesan masakan mereka, dan undang mereka ke mejamu.",
+    "keywords": "masakan rumahan,pesan makanan,koki pribadi,katering,rencana makan,toko roti,antar makanan,homemade",
+    "headline": "Di balik setiap hidangan, ada kreatornya. Ikuti kreator favoritmu.",
+    "intro": "FOODSbyme adalah rumah bagi kreator kuliner independen: juru masak rumahan, pembuat roti, dan koki pribadi. Ikuti dapur mereka, pesan masakan mereka, dan undang mereka memasak untuk mejamu.",
+    "eaterHeading": "UNTUK PENCINTA MAKANAN",
+    "bullets": [
+      "Temukan dapur di dekatmu dan ikuti juru masak favoritmu",
+      "Lihat apa yang dimasak hari ini dan pesan menu mingguan lebih awal",
+      "Susun rencana makan dari juru masak favoritmu",
+      "Cek bahan dan alergen sebelum memesan",
+      "Pilih antar atau ambil sendiri, dan pantau pesananmu secara langsung",
+      "Pesan koki pribadi atau katering untuk acaramu",
+      "Kirim makanan dan kartu hadiah untuk orang tersayang"
+    ],
+    "protectedHeading": "PESANAN TERLINDUNGI",
+    "protectedBody": "Kami menahan pembayaran sampai makanan tiba. Laporkan masalah dalam 24 jam, kami akan turun tangan.",
+    "creatorHeading": "UNTUK KREATOR",
+    "creatorBody": "Memasak adalah pekerjaanmu? Buka dapurmu di FOODSbyme. Tokomu berfungsi seperti halaman kreator, dengan pengikut, postingan, dan jadwal mingguan yang jadi patokan pelangganmu. Terima pesanan satuan, menu mingguan, rencana makan, katering, dan pemesanan makan malam pribadi.",
+    "playCreatorExtra": "Kamu juga bisa menjual kelas memasak dan resep digital.",
+    "localHeading": "DIBUAT UNTUK TEMPATMU",
+    "localBody": "FOODSbyme tersedia dalam 24 bahasa, menampilkan harga dalam mata uangmu, dan mendukung metode pembayaran lokal.",
+    "help": "Ada pertanyaan? Tulis ke kami:",
+    "releaseNotes": "Selamat datang di FOODSbyme. Ikuti kreator kuliner independen di dekatmu, pesan masakan mereka, dan undang mereka ke mejamu.",
+    "captions": [
+      "Di balik setiap hidangan, ada kreatornya.",
+      "Pesan langsung dari dapurnya",
+      "Tahu isi setiap hidangan",
+      "Rencanakan minggumu dengan rencana makan",
+      "Pesan koki untuk mejamu",
+      "Memasak itu kerjamu? Buka dapurmu"
+    ]
+  }
+}

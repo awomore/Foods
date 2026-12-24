@@ -1,0 +1,69 @@
+{
+  "appLanguage": "ro",
+  "appStoreLocales": [
+    "ro"
+  ],
+  "playLocales": [
+    "ro"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Bucătari de acasă și chefi",
+    "promotionalText": "Urmărește bucătarii de acasă, brutarii și bucătarii privați din apropiere. Vezi ce se gătește azi, comandă ce pregătesc și rezervă-i pentru masa ta.",
+    "keywords": "mâncare de casă,gătit acasă,livrare mâncare,bucătar privat,catering,plan de mese,brutar,comandă",
+    "description": "Fiecare fel de mâncare are un creator. Urmărește-l pe al tău.\n\nFOODSbyme este casa creatorilor culinari independenți: bucătari de acasă, brutari și bucătari privați. Urmărește-le bucătăriile, comandă ce pregătesc și rezervă-i pentru masa ta.\n\nPENTRU IUBITORII DE MÂNCARE\n• Descoperă bucătării din apropiere și urmărește-ți bucătarii preferați\n• Vezi ce se gătește azi și precomandă meniurile săptămânii\n• Alcătuiește un plan de mese cu bucătarii tăi preferați\n• Verifică ingredientele și alergenii înainte să comanzi\n• Alege livrare sau ridicare și urmărește comanda în timp real\n• Rezervă un bucătar privat sau un catering pentru evenimentul tău\n• Oferă mese și carduri cadou celor dragi\n\nCOMENZI PROTEJATE\nPlata este reținută până ajunge mâncarea. Raportează o problemă în 24 de ore și intervenim noi.\n\nPENTRU CREATORI\nGătești din pasiune și profesie? Deschide-ți bucătăria pe FOODSbyme. Magazinul tău funcționează ca o pagină de creator, cu urmăritori, postări și un program săptămânal după care clienții se organizează. Primește comenzi individuale, meniuri săptămânale, planuri de mese, catering și rezervări pentru cine private.\n\nGÂNDIT PENTRU LOCUL TĂU\nFOODSbyme vorbește 24 de limbi, afișează prețurile în moneda ta și acceptă metode de plată locale.\n\nÎntrebări? Scrie-ne: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Mâncare de casă",
+    "shortDescription": "Comandă de la bucătari de acasă, brutari și bucătari privați. Urmărește-i.",
+    "fullDescription": "Fiecare fel de mâncare are un creator. Urmărește-l pe al tău.\n\nFOODSbyme este casa creatorilor culinari independenți: bucătari de acasă, brutari și bucătari privați. Urmărește-le bucătăriile, comandă ce pregătesc și rezervă-i pentru masa ta.\n\nPENTRU IUBITORII DE MÂNCARE\n• Descoperă bucătării din apropiere și urmărește-ți bucătarii preferați\n• Vezi ce se gătește azi și precomandă meniurile săptămânii\n• Alcătuiește un plan de mese cu bucătarii tăi preferați\n• Verifică ingredientele și alergenii înainte să comanzi\n• Alege livrare sau ridicare și urmărește comanda în timp real\n• Rezervă un bucătar privat sau un catering pentru evenimentul tău\n• Oferă mese și carduri cadou celor dragi\n\nCOMENZI PROTEJATE\nPlata este reținută până ajunge mâncarea. Raportează o problemă în 24 de ore și intervenim noi.\n\nPENTRU CREATORI\nGătești din pasiune și profesie? Deschide-ți bucătăria pe FOODSbyme. Magazinul tău funcționează ca o pagină de creator, cu urmăritori, postări și un program săptămânal după care clienții se organizează. Primește comenzi individuale, meniuri săptămânale, planuri de mese, catering și rezervări pentru cine private. Poți vinde și cursuri de gătit și rețete digitale.\n\nGÂNDIT PENTRU LOCUL TĂU\nFOODSbyme vorbește 24 de limbi, afișează prețurile în moneda ta și acceptă metode de plată locale.\n\nÎntrebări? Scrie-ne: support@foodsbyme.com",
+    "releaseNotes": "Bine ai venit pe FOODSbyme. Urmărește creatori culinari independenți din apropiere, comandă ce pregătesc și rezervă-i pentru masa ta."
+  },
+  "screenshotCaptions": [
+    "Fiecare fel are un creator. Urmărește-l.",
+    "Comandă direct din bucătărie",
+    "Știi ce conține fiecare fel",
+    "Planifică-ți săptămâna cu planuri de mese",
+    "Rezervă un bucătar pentru masa ta",
+    "Gătești pentru alții? Deschide-ți bucătăria"
+  ],
+  "source": {
+    "subtitle": "Bucătari de acasă și chefi",
+    "playTitle": "FOODSbyme: Mâncare de casă",
+    "playShort": "Comandă de la bucătari de acasă, brutari și bucătari privați. Urmărește-i.",
+    "promo": "Urmărește bucătarii de acasă, brutarii și bucătarii privați din apropiere. Vezi ce se gătește azi, comandă ce pregătesc și rezervă-i pentru masa ta.",
+    "keywords": "mâncare de casă,gătit acasă,livrare mâncare,bucătar privat,catering,plan de mese,brutar,comandă",
+    "headline": "Fiecare fel de mâncare are un creator. Urmărește-l pe al tău.",
+    "intro": "FOODSbyme este casa creatorilor culinari independenți: bucătari de acasă, brutari și bucătari privați. Urmărește-le bucătăriile, comandă ce pregătesc și rezervă-i pentru masa ta.",
+    "eaterHeading": "PENTRU IUBITORII DE MÂNCARE",
+    "bullets": [
+      "Descoperă bucătării din apropiere și urmărește-ți bucătarii preferați",
+      "Vezi ce se gătește azi și precomandă meniurile săptămânii",
+      "Alcătuiește un plan de mese cu bucătarii tăi preferați",
+      "Verifică ingredientele și alergenii înainte să comanzi",
+      "Alege livrare sau ridicare și urmărește comanda în timp real",
+      "Rezervă un bucătar privat sau un catering pentru evenimentul tău",
+      "Oferă mese și carduri cadou celor dragi"
+    ],
+    "protectedHeading": "COMENZI PROTEJATE",
+    "protectedBody": "Plata este reținută până ajunge mâncarea. Raportează o problemă în 24 de ore și intervenim noi.",
+    "creatorHeading": "PENTRU CREATORI",
+    "creatorBody": "Gătești din pasiune și profesie? Deschide-ți bucătăria pe FOODSbyme. Magazinul tău funcționează ca o pagină de creator, cu urmăritori, postări și un program săptămânal după care clienții se organizează. Primește comenzi individuale, meniuri săptămânale, planuri de mese, catering și rezervări pentru cine private.",
+    "playCreatorExtra": "Poți vinde și cursuri de gătit și rețete digitale.",
+    "localHeading": "GÂNDIT PENTRU LOCUL TĂU",
+    "localBody": "FOODSbyme vorbește 24 de limbi, afișează prețurile în moneda ta și acceptă metode de plată locale.",
+    "help": "Întrebări? Scrie-ne:",
+    "releaseNotes": "Bine ai venit pe FOODSbyme. Urmărește creatori culinari independenți din apropiere, comandă ce pregătesc și rezervă-i pentru masa ta.",
+    "captions": [
+      "Fiecare fel are un creator. Urmărește-l.",
+      "Comandă direct din bucătărie",
+      "Știi ce conține fiecare fel",
+      "Planifică-ți săptămâna cu planuri de mese",
+      "Rezervă un bucătar pentru masa ta",
+      "Gătești pentru alții? Deschide-ți bucătăria"
+    ]
+  }
+}

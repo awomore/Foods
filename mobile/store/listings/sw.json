@@ -1,0 +1,67 @@
+{
+  "appLanguage": "sw",
+  "appStoreLocales": [],
+  "playLocales": [
+    "sw"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Wapishi wa nyumbani na mashefu",
+    "promotionalText": "Fuatilia wapishi wa nyumbani, waokaji na wapishi binafsi walio karibu nawe. Ona kinachopikwa leo, agiza wanachopika na uwaalike wakupikie mezani kwako.",
+    "keywords": "chakula cha nyumbani,agiza chakula,mpishi binafsi,upishi wa sherehe,mpango wa milo,mwokaji",
+    "description": "Kila mlo una mbunifu wake. Mfuatilie unayempenda.\n\nFOODSbyme ni nyumbani kwa wabunifu huru wa vyakula: wapishi wa nyumbani, waokaji na wapishi binafsi. Fuatilia jikoni zao, agiza wanachopika na uwaalike wakupikie mezani kwako.\n\nKWA WAPENZI WA CHAKULA\n• Gundua jikoni zilizo karibu nawe na ufuatilie wapishi unaowapenda\n• Ona kinachopikwa leo na uagize mapema menyu za wiki\n• Tengeneza mpango wa milo kutoka kwa wapishi unaowapenda\n• Angalia viungo na vizio kabla ya kuagiza\n• Chagua kuletewa au kuchukua mwenyewe, na ufuatilie oda yako moja kwa moja\n• Mwalike mpishi binafsi au mhudumu wa sherehe kwa tukio lako\n• Tuma milo na kadi za zawadi kwa wapendwa wako\n\nODA ZILIZOLINDWA\nTunashikilia malipo hadi chakula kifike. Ripoti tatizo ndani ya saa 24, nasi tutaingilia kati.\n\nKWA WABUNIFU\nUnapika kama kazi yako? Fungua jiko lako kwenye FOODSbyme. Duka lako linafanya kazi kama ukurasa wa mbunifu, lenye wafuasi, machapisho na ratiba ya wiki ambayo wateja wako hupanga kwayo. Pokea oda za kawaida, menyu za wiki, mipango ya milo, upishi wa sherehe na nafasi za chakula cha jioni binafsi.\n\nIMETENGENEZWA KWA MAHALI ULIPO\nFOODSbyme inazungumza lugha 24, inaonyesha bei kwa sarafu yako na inakubali njia za malipo za ndani.\n\nUna swali? Tuandikie: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Wapishi wa Nyumbani",
+    "shortDescription": "Agiza kwa wapishi wa nyumbani, waokaji na wapishi binafsi walio karibu nawe.",
+    "fullDescription": "Kila mlo una mbunifu wake. Mfuatilie unayempenda.\n\nFOODSbyme ni nyumbani kwa wabunifu huru wa vyakula: wapishi wa nyumbani, waokaji na wapishi binafsi. Fuatilia jikoni zao, agiza wanachopika na uwaalike wakupikie mezani kwako.\n\nKWA WAPENZI WA CHAKULA\n• Gundua jikoni zilizo karibu nawe na ufuatilie wapishi unaowapenda\n• Ona kinachopikwa leo na uagize mapema menyu za wiki\n• Tengeneza mpango wa milo kutoka kwa wapishi unaowapenda\n• Angalia viungo na vizio kabla ya kuagiza\n• Chagua kuletewa au kuchukua mwenyewe, na ufuatilie oda yako moja kwa moja\n• Mwalike mpishi binafsi au mhudumu wa sherehe kwa tukio lako\n• Tuma milo na kadi za zawadi kwa wapendwa wako\n\nODA ZILIZOLINDWA\nTunashikilia malipo hadi chakula kifike. Ripoti tatizo ndani ya saa 24, nasi tutaingilia kati.\n\nKWA WABUNIFU\nUnapika kama kazi yako? Fungua jiko lako kwenye FOODSbyme. Duka lako linafanya kazi kama ukurasa wa mbunifu, lenye wafuasi, machapisho na ratiba ya wiki ambayo wateja wako hupanga kwayo. Pokea oda za kawaida, menyu za wiki, mipango ya milo, upishi wa sherehe na nafasi za chakula cha jioni binafsi. Unaweza pia kuuza madarasa ya upishi na mapishi ya kidijitali.\n\nIMETENGENEZWA KWA MAHALI ULIPO\nFOODSbyme inazungumza lugha 24, inaonyesha bei kwa sarafu yako na inakubali njia za malipo za ndani.\n\nUna swali? Tuandikie: support@foodsbyme.com",
+    "releaseNotes": "Karibu FOODSbyme. Fuatilia wabunifu huru wa vyakula walio karibu nawe, agiza wanachopika na uwaalike wakupikie mezani kwako."
+  },
+  "screenshotCaptions": [
+    "Kila mlo una mbunifu wake.",
+    "Agiza moja kwa moja kutoka jikoni",
+    "Jua kilichomo kwenye kila mlo",
+    "Panga wiki yako kwa mipango ya milo",
+    "Mwalike mpishi mezani kwako",
+    "Unaishi kwa kupika? Fungua jiko lako"
+  ],
+  "source": {
+    "subtitle": "Wapishi wa nyumbani na mashefu",
+    "playTitle": "FOODSbyme: Wapishi wa Nyumbani",
+    "playShort": "Agiza kwa wapishi wa nyumbani, waokaji na wapishi binafsi walio karibu nawe.",
+    "promo": "Fuatilia wapishi wa nyumbani, waokaji na wapishi binafsi walio karibu nawe. Ona kinachopikwa leo, agiza wanachopika na uwaalike wakupikie mezani kwako.",
+    "keywords": "chakula cha nyumbani,agiza chakula,mpishi binafsi,upishi wa sherehe,mpango wa milo,mwokaji",
+    "headline": "Kila mlo una mbunifu wake. Mfuatilie unayempenda.",
+    "intro": "FOODSbyme ni nyumbani kwa wabunifu huru wa vyakula: wapishi wa nyumbani, waokaji na wapishi binafsi. Fuatilia jikoni zao, agiza wanachopika na uwaalike wakupikie mezani kwako.",
+    "eaterHeading": "KWA WAPENZI WA CHAKULA",
+    "bullets": [
+      "Gundua jikoni zilizo karibu nawe na ufuatilie wapishi unaowapenda",
+      "Ona kinachopikwa leo na uagize mapema menyu za wiki",
+      "Tengeneza mpango wa milo kutoka kwa wapishi unaowapenda",
+      "Angalia viungo na vizio kabla ya kuagiza",
+      "Chagua kuletewa au kuchukua mwenyewe, na ufuatilie oda yako moja kwa moja",
+      "Mwalike mpishi binafsi au mhudumu wa sherehe kwa tukio lako",
+      "Tuma milo na kadi za zawadi kwa wapendwa wako"
+    ],
+    "protectedHeading": "ODA ZILIZOLINDWA",
+    "protectedBody": "Tunashikilia malipo hadi chakula kifike. Ripoti tatizo ndani ya saa 24, nasi tutaingilia kati.",
+    "creatorHeading": "KWA WABUNIFU",
+    "creatorBody": "Unapika kama kazi yako? Fungua jiko lako kwenye FOODSbyme. Duka lako linafanya kazi kama ukurasa wa mbunifu, lenye wafuasi, machapisho na ratiba ya wiki ambayo wateja wako hupanga kwayo. Pokea oda za kawaida, menyu za wiki, mipango ya milo, upishi wa sherehe na nafasi za chakula cha jioni binafsi.",
+    "playCreatorExtra": "Unaweza pia kuuza madarasa ya upishi na mapishi ya kidijitali.",
+    "localHeading": "IMETENGENEZWA KWA MAHALI ULIPO",
+    "localBody": "FOODSbyme inazungumza lugha 24, inaonyesha bei kwa sarafu yako na inakubali njia za malipo za ndani.",
+    "help": "Una swali? Tuandikie:",
+    "releaseNotes": "Karibu FOODSbyme. Fuatilia wabunifu huru wa vyakula walio karibu nawe, agiza wanachopika na uwaalike wakupikie mezani kwako.",
+    "captions": [
+      "Kila mlo una mbunifu wake.",
+      "Agiza moja kwa moja kutoka jikoni",
+      "Jua kilichomo kwenye kila mlo",
+      "Panga wiki yako kwa mipango ya milo",
+      "Mwalike mpishi mezani kwako",
+      "Unaishi kwa kupika? Fungua jiko lako"
+    ]
+  }
+}

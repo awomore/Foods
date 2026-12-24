@@ -1,0 +1,71 @@
+{
+  "appLanguage": "es",
+  "appStoreLocales": [
+    "es-ES",
+    "es-MX"
+  ],
+  "playLocales": [
+    "es-ES",
+    "es-419"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Cocineros caseros y chefs",
+    "promotionalText": "Sigue a los cocineros caseros, panaderos y chefs privados cerca de ti. Mira qué se cocina hoy, pide lo que preparan y resérvalos para tu mesa.",
+    "keywords": "comida casera,pedir comida,chef privado,catering,plan de comidas,panadero,a domicilio,hecho en casa",
+    "description": "Cada plato tiene un creador. Sigue al tuyo.\n\nFOODSbyme es el hogar de los creadores gastronómicos independientes: cocineros caseros, panaderos y chefs privados. Sigue sus cocinas, pide lo que preparan y resérvalos para tu mesa.\n\nPARA LOS AMANTES DE LA COMIDA\n• Descubre cocinas cerca de ti y sigue a tus cocineros favoritos\n• Mira qué se cocina hoy y reserva menús semanales\n• Arma un plan de comidas con tus cocineros favoritos\n• Consulta ingredientes y alérgenos antes de pedir\n• Elige entrega o recogida y sigue tu pedido en directo\n• Reserva un chef privado o un catering para tu evento\n• Regala comidas y tarjetas regalo a quienes quieres\n\nPEDIDOS PROTEGIDOS\nEl pago se retiene hasta que llega la comida. Informa de un problema en 24 horas y nosotros intervenimos.\n\nPARA CREADORES\n¿Cocinas para ganarte la vida? Abre tu cocina en FOODSbyme. Tu tienda funciona como una página de creador, con seguidores, publicaciones y un horario semanal con el que tus clientes se organizan. Recibe pedidos sueltos, menús semanales, planes de comidas, catering y reservas de cenas privadas.\n\nHECHO PARA DONDE VIVES\nFOODSbyme habla 24 idiomas, muestra los precios en tu moneda y funciona con métodos de pago locales.\n\n¿Preguntas? Escríbenos: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Cocina casera",
+    "shortDescription": "Pide a cocineros caseros, panaderos y chefs privados cerca de ti.",
+    "fullDescription": "Cada plato tiene un creador. Sigue al tuyo.\n\nFOODSbyme es el hogar de los creadores gastronómicos independientes: cocineros caseros, panaderos y chefs privados. Sigue sus cocinas, pide lo que preparan y resérvalos para tu mesa.\n\nPARA LOS AMANTES DE LA COMIDA\n• Descubre cocinas cerca de ti y sigue a tus cocineros favoritos\n• Mira qué se cocina hoy y reserva menús semanales\n• Arma un plan de comidas con tus cocineros favoritos\n• Consulta ingredientes y alérgenos antes de pedir\n• Elige entrega o recogida y sigue tu pedido en directo\n• Reserva un chef privado o un catering para tu evento\n• Regala comidas y tarjetas regalo a quienes quieres\n\nPEDIDOS PROTEGIDOS\nEl pago se retiene hasta que llega la comida. Informa de un problema en 24 horas y nosotros intervenimos.\n\nPARA CREADORES\n¿Cocinas para ganarte la vida? Abre tu cocina en FOODSbyme. Tu tienda funciona como una página de creador, con seguidores, publicaciones y un horario semanal con el que tus clientes se organizan. Recibe pedidos sueltos, menús semanales, planes de comidas, catering y reservas de cenas privadas. También puedes vender clases de cocina y recetas digitales.\n\nHECHO PARA DONDE VIVES\nFOODSbyme habla 24 idiomas, muestra los precios en tu moneda y funciona con métodos de pago locales.\n\n¿Preguntas? Escríbenos: support@foodsbyme.com",
+    "releaseNotes": "Bienvenido a FOODSbyme. Sigue a creadores gastronómicos independientes cerca de ti, pide lo que preparan y resérvalos para tu mesa."
+  },
+  "screenshotCaptions": [
+    "Cada plato tiene un creador. Sigue al tuyo.",
+    "Pide directo a la cocina",
+    "Sabe qué lleva cada plato",
+    "Planea tu semana con planes de comidas",
+    "Reserva un chef para tu mesa",
+    "¿Cocinas para vivir? Abre tu cocina"
+  ],
+  "source": {
+    "subtitle": "Cocineros caseros y chefs",
+    "playTitle": "FOODSbyme: Cocina casera",
+    "playShort": "Pide a cocineros caseros, panaderos y chefs privados cerca de ti.",
+    "promo": "Sigue a los cocineros caseros, panaderos y chefs privados cerca de ti. Mira qué se cocina hoy, pide lo que preparan y resérvalos para tu mesa.",
+    "keywords": "comida casera,pedir comida,chef privado,catering,plan de comidas,panadero,a domicilio,hecho en casa",
+    "headline": "Cada plato tiene un creador. Sigue al tuyo.",
+    "intro": "FOODSbyme es el hogar de los creadores gastronómicos independientes: cocineros caseros, panaderos y chefs privados. Sigue sus cocinas, pide lo que preparan y resérvalos para tu mesa.",
+    "eaterHeading": "PARA LOS AMANTES DE LA COMIDA",
+    "bullets": [
+      "Descubre cocinas cerca de ti y sigue a tus cocineros favoritos",
+      "Mira qué se cocina hoy y reserva menús semanales",
+      "Arma un plan de comidas con tus cocineros favoritos",
+      "Consulta ingredientes y alérgenos antes de pedir",
+      "Elige entrega o recogida y sigue tu pedido en directo",
+      "Reserva un chef privado o un catering para tu evento",
+      "Regala comidas y tarjetas regalo a quienes quieres"
+    ],
+    "protectedHeading": "PEDIDOS PROTEGIDOS",
+    "protectedBody": "El pago se retiene hasta que llega la comida. Informa de un problema en 24 horas y nosotros intervenimos.",
+    "creatorHeading": "PARA CREADORES",
+    "creatorBody": "¿Cocinas para ganarte la vida? Abre tu cocina en FOODSbyme. Tu tienda funciona como una página de creador, con seguidores, publicaciones y un horario semanal con el que tus clientes se organizan. Recibe pedidos sueltos, menús semanales, planes de comidas, catering y reservas de cenas privadas.",
+    "playCreatorExtra": "También puedes vender clases de cocina y recetas digitales.",
+    "localHeading": "HECHO PARA DONDE VIVES",
+    "localBody": "FOODSbyme habla 24 idiomas, muestra los precios en tu moneda y funciona con métodos de pago locales.",
+    "help": "¿Preguntas? Escríbenos:",
+    "releaseNotes": "Bienvenido a FOODSbyme. Sigue a creadores gastronómicos independientes cerca de ti, pide lo que preparan y resérvalos para tu mesa.",
+    "captions": [
+      "Cada plato tiene un creador. Sigue al tuyo.",
+      "Pide directo a la cocina",
+      "Sabe qué lleva cada plato",
+      "Planea tu semana con planes de comidas",
+      "Reserva un chef para tu mesa",
+      "¿Cocinas para vivir? Abre tu cocina"
+    ]
+  }
+}

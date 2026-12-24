@@ -1,0 +1,69 @@
+{
+  "appLanguage": "pl",
+  "appStoreLocales": [
+    "pl"
+  ],
+  "playLocales": [
+    "pl-PL"
+  ],
+  "appStore": {
+    "name": "FOODSbyme",
+    "subtitle": "Domowi kucharze i szefowie",
+    "promotionalText": "Obserwuj domowych kucharzy, piekarzy i prywatnych szefów kuchni w okolicy. Zobacz, co dziś gotują, zamawiaj ich dania i rezerwuj ich do swojego stołu.",
+    "keywords": "domowe jedzenie,domowa kuchnia,dostawa jedzenia,prywatny kucharz,catering,plan posiłków,piekarz",
+    "description": "Każde danie ma swojego twórcę. Obserwuj swojego.\n\nFOODSbyme to dom niezależnych twórców kulinarnych: domowych kucharzy, piekarzy i prywatnych szefów kuchni. Obserwuj ich kuchnie, zamawiaj to, co przygotowują, i rezerwuj ich do swojego stołu.\n\nDLA MIŁOŚNIKÓW JEDZENIA\n• Odkrywaj kuchnie w okolicy i obserwuj ulubionych kucharzy\n• Zobacz, co dziś gotują, i zamawiaj z wyprzedzeniem menu na tydzień\n• Ułóż plan posiłków u ulubionych kucharzy\n• Sprawdź składniki i alergeny przed zamówieniem\n• Wybierz dostawę lub odbiór i śledź zamówienie na żywo\n• Zarezerwuj prywatnego szefa kuchni lub catering na swoje wydarzenie\n• Podaruj posiłki i karty podarunkowe bliskim\n\nCHRONIONE ZAMÓWIENIA\nPłatność jest wstrzymywana, aż jedzenie dotrze. Zgłoś problem w ciągu 24 godzin, a my się tym zajmiemy.\n\nDLA TWÓRCÓW\nGotujesz zawodowo? Otwórz swoją kuchnię w FOODSbyme. Twój sklep działa jak strona twórcy: z obserwującymi, postami i tygodniowym harmonogramem, wokół którego klienci planują posiłki. Przyjmuj pojedyncze zamówienia, menu tygodniowe, plany posiłków, catering i rezerwacje prywatnych kolacji.\n\nSTWORZONE DLA TWOJEGO MIEJSCA\nFOODSbyme mówi w 24 językach, pokazuje ceny w Twojej walucie i obsługuje lokalne metody płatności.\n\nPytania? Napisz do nas: support@foodsbyme.com",
+    "supportUrl": "https://foodsbyme.com/support",
+    "marketingUrl": "https://foodsbyme.com",
+    "privacyPolicyUrl": "https://foodsbyme.com/privacy"
+  },
+  "googlePlay": {
+    "title": "FOODSbyme: Domowa kuchnia",
+    "shortDescription": "Zamawiaj u domowych kucharzy, piekarzy i prywatnych szefów kuchni w okolicy.",
+    "fullDescription": "Każde danie ma swojego twórcę. Obserwuj swojego.\n\nFOODSbyme to dom niezależnych twórców kulinarnych: domowych kucharzy, piekarzy i prywatnych szefów kuchni. Obserwuj ich kuchnie, zamawiaj to, co przygotowują, i rezerwuj ich do swojego stołu.\n\nDLA MIŁOŚNIKÓW JEDZENIA\n• Odkrywaj kuchnie w okolicy i obserwuj ulubionych kucharzy\n• Zobacz, co dziś gotują, i zamawiaj z wyprzedzeniem menu na tydzień\n• Ułóż plan posiłków u ulubionych kucharzy\n• Sprawdź składniki i alergeny przed zamówieniem\n• Wybierz dostawę lub odbiór i śledź zamówienie na żywo\n• Zarezerwuj prywatnego szefa kuchni lub catering na swoje wydarzenie\n• Podaruj posiłki i karty podarunkowe bliskim\n\nCHRONIONE ZAMÓWIENIA\nPłatność jest wstrzymywana, aż jedzenie dotrze. Zgłoś problem w ciągu 24 godzin, a my się tym zajmiemy.\n\nDLA TWÓRCÓW\nGotujesz zawodowo? Otwórz swoją kuchnię w FOODSbyme. Twój sklep działa jak strona twórcy: z obserwującymi, postami i tygodniowym harmonogramem, wokół którego klienci planują posiłki. Przyjmuj pojedyncze zamówienia, menu tygodniowe, plany posiłków, catering i rezerwacje prywatnych kolacji. Możesz też sprzedawać kursy gotowania i cyfrowe przepisy.\n\nSTWORZONE DLA TWOJEGO MIEJSCA\nFOODSbyme mówi w 24 językach, pokazuje ceny w Twojej walucie i obsługuje lokalne metody płatności.\n\nPytania? Napisz do nas: support@foodsbyme.com",
+    "releaseNotes": "Witamy w FOODSbyme. Obserwuj niezależnych twórców kulinarnych w okolicy, zamawiaj ich dania i rezerwuj ich do swojego stołu."
+  },
+  "screenshotCaptions": [
+    "Każde danie ma swojego twórcę.",
+    "Zamawiaj prosto z kuchni",
+    "Wiedz, co jest w każdym daniu",
+    "Zaplanuj tydzień z planem posiłków",
+    "Zarezerwuj kucharza do swojego stołu",
+    "Gotujesz zawodowo? Otwórz swoją kuchnię"
+  ],
+  "source": {
+    "subtitle": "Domowi kucharze i szefowie",
+    "playTitle": "FOODSbyme: Domowa kuchnia",
+    "playShort": "Zamawiaj u domowych kucharzy, piekarzy i prywatnych szefów kuchni w okolicy.",
+    "promo": "Obserwuj domowych kucharzy, piekarzy i prywatnych szefów kuchni w okolicy. Zobacz, co dziś gotują, zamawiaj ich dania i rezerwuj ich do swojego stołu.",
+    "keywords": "domowe jedzenie,domowa kuchnia,dostawa jedzenia,prywatny kucharz,catering,plan posiłków,piekarz",
+    "headline": "Każde danie ma swojego twórcę. Obserwuj swojego.",
+    "intro": "FOODSbyme to dom niezależnych twórców kulinarnych: domowych kucharzy, piekarzy i prywatnych szefów kuchni. Obserwuj ich kuchnie, zamawiaj to, co przygotowują, i rezerwuj ich do swojego stołu.",
+    "eaterHeading": "DLA MIŁOŚNIKÓW JEDZENIA",
+    "bullets": [
+      "Odkrywaj kuchnie w okolicy i obserwuj ulubionych kucharzy",
+      "Zobacz, co dziś gotują, i zamawiaj z wyprzedzeniem menu na tydzień",
+      "Ułóż plan posiłków u ulubionych kucharzy",
+      "Sprawdź składniki i alergeny przed zamówieniem",
+      "Wybierz dostawę lub odbiór i śledź zamówienie na żywo",
+      "Zarezerwuj prywatnego szefa kuchni lub catering na swoje wydarzenie",
+      "Podaruj posiłki i karty podarunkowe bliskim"
+    ],
+    "protectedHeading": "CHRONIONE ZAMÓWIENIA",
+    "protectedBody": "Płatność jest wstrzymywana, aż jedzenie dotrze. Zgłoś problem w ciągu 24 godzin, a my się tym zajmiemy.",
+    "creatorHeading": "DLA TWÓRCÓW",
+    "creatorBody": "Gotujesz zawodowo? Otwórz swoją kuchnię w FOODSbyme. Twój sklep działa jak strona twórcy: z obserwującymi, postami i tygodniowym harmonogramem, wokół którego klienci planują posiłki. Przyjmuj pojedyncze zamówienia, menu tygodniowe, plany posiłków, catering i rezerwacje prywatnych kolacji.",
+    "playCreatorExtra": "Możesz też sprzedawać kursy gotowania i cyfrowe przepisy.",
+    "localHeading": "STWORZONE DLA TWOJEGO MIEJSCA",
+    "localBody": "FOODSbyme mówi w 24 językach, pokazuje ceny w Twojej walucie i obsługuje lokalne metody płatności.",
+    "help": "Pytania? Napisz do nas:",
+    "releaseNotes": "Witamy w FOODSbyme. Obserwuj niezależnych twórców kulinarnych w okolicy, zamawiaj ich dania i rezerwuj ich do swojego stołu.",
+    "captions": [
+      "Każde danie ma swojego twórcę.",
+      "Zamawiaj prosto z kuchni",
+      "Wiedz, co jest w każdym daniu",
+      "Zaplanuj tydzień z planem posiłków",
+      "Zarezerwuj kucharza do swojego stołu",
+      "Gotujesz zawodowo? Otwórz swoją kuchnię"
+    ]
+  }
+}

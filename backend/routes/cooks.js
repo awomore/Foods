@@ -195,6 +195,14 @@ router.get('/:id', optionalAuth, async (req, res) => {
           WHERE lower(cp.username) = lower(${id})
         `;
     if (!cooks.length) return res.status(404).json({ error: 'Cook not found' });
+    // A kitchen that blocked the viewer is gone for them; one the viewer blocked
+    // still opens, flagged, so they can unblock it (migration 080).
+    const blockRows = req.user ? await sql`
+      SELECT blocker_id FROM user_blocks
+      WHERE (blocker_id = ${cooks[0].user_id} AND blocked_id = ${req.user.id})
+         OR (blocker_id = ${req.user.id} AND blocked_id = ${cooks[0].user_id})` : [];
+    if (blockRows.some(r => r.blocker_id === cooks[0].user_id)) return res.status(404).json({ error: 'Cook not found' });
+    const viewerBlocked = blockRows.length > 0;
     const {
       instagram_handle, tiktok_handle, youtube_url, twitter_handle,
       social_oauth_data, ...cook
@@ -234,6 +242,7 @@ router.get('/:id', optionalAuth, async (req, res) => {
         health_specialisations: specs.map(s => s.specialisation),
         active_discounts: discounts,
         has_story: parseInt(storyRows[0]?.cnt ?? 0) > 0,
+        viewer_blocked: viewerBlocked,
       },
       today_items:    todayItems,
       realtime_items: realtimeItems,

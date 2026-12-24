@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 const { stripOwnerOnly } = require('../utils/cookPrivacy');
 const { optionalAuth } = require('../middleware/auth');
 const { resolveFeedScope, widen, publicScope } = require('../utils/feedScope');
@@ -34,11 +35,20 @@ router.get('/', optionalAuth, async (req, res) => {
     const radKm = parseFloat(radius) || 50;
     let scope = resolveFeedScope(req, { hasGeo });
 
-    let { cooks, dishes } = await run(scope);
+    // Drop people the viewer blocked, or who blocked them (migration 080), from
+    // both the local and the widened search.
+    const hidden = await hiddenUserIds(req.user?.id);
+    const hiddenCooks = await hiddenCookIds(hidden);
+    const visible = (r) => (hidden.length ? {
+      cooks: r.cooks.filter(c => !hidden.includes(c.user_id)),
+      dishes: r.dishes.filter(d => !hiddenCooks.includes(d.cook_id)),
+    } : r);
+
+    let { cooks, dishes } = visible(await run(scope));
     // Nothing near the viewer, or in their country: widen to worldwide, and say so.
     if (!cooks.length && !dishes.length && (scope.type === 'country' || scope.type === 'nearby')) {
       scope = widen(scope);
-      ({ cooks, dishes } = await run(scope));
+      ({ cooks, dishes } = visible(await run(scope)));
     }
 
     async function run(sc) {

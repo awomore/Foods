@@ -1,13 +1,15 @@
 const express = require('express');
 const router = express.Router();
 const { sql } = require('../supabase/db');
-const { authenticate: auth } = require('../middleware/auth');
+const { authenticate: auth, optionalAuth: softAuth } = require('../middleware/auth');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 const optionalAuth = auth;
 
 // ── GET /api/customer-posts?cook_id=&limit=&offset= ──────────────────────────
-router.get('/', async (req, res) => {
+router.get('/', softAuth, async (req, res) => {
   try {
     const { cook_id, user_id, limit = 20, offset = 0 } = req.query;
+    const hidden = await hiddenUserIds(req.user?.id);
     const lim = Math.min(+limit, 50);
     const off = +offset;
 
@@ -25,6 +27,7 @@ router.get('/', async (req, res) => {
         JOIN users u ON u.id = cp.user_id
         WHERE cp.status = 'published'
           AND ${cook_id} = ANY(cp.tagged_cook_ids)
+          AND NOT (cp.user_id = ANY(${hidden}::uuid[]))
         ORDER BY cp.created_at DESC
         LIMIT ${lim} OFFSET ${off}
       `;
@@ -38,6 +41,7 @@ router.get('/', async (req, res) => {
         FROM customer_posts cp
         JOIN users u ON u.id = cp.user_id
         WHERE cp.status = 'published' AND cp.user_id = ${user_id}
+          AND NOT (cp.user_id = ANY(${hidden}::uuid[]))
         ORDER BY cp.created_at DESC
         LIMIT ${lim} OFFSET ${off}
       `;
@@ -52,6 +56,7 @@ router.get('/', async (req, res) => {
         FROM customer_posts cp
         JOIN users u ON u.id = cp.user_id
         WHERE cp.status = 'published'
+          AND NOT (cp.user_id = ANY(${hidden}::uuid[]))
         ORDER BY cp.created_at DESC
         LIMIT ${lim} OFFSET ${off}
       `;

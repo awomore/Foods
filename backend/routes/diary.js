@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 const { sql } = require('../supabase/db');
 const { notifyAndPush, insertNotification } = require('../services/push');
 const { msg, diaryTitle } = require('../notifications/i18n');
@@ -10,7 +11,8 @@ function resolveUserId(req) {
   try {
     const jwt = require('jsonwebtoken');
     const token = req.headers.authorization.replace('Bearer ', '');
-    return jwt.verify(token, process.env.JWT_SECRET).id;
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    return payload.userId ?? payload.id ?? null;
   } catch { return null; }
 }
 
@@ -45,6 +47,7 @@ router.get('/global', async (req, res) => {
       LEFT JOIN menu_items mi ON mi.id = cdp.linked_item_id
       WHERE cdp.status = 'published'
         AND (cdp.scheduled_at IS NULL OR cdp.scheduled_at <= NOW())
+        AND NOT (cp.user_id = ANY(${await hiddenUserIds(userId)}::uuid[]))
       ORDER BY cdp.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
     `;
@@ -207,6 +210,7 @@ router.get('/cook/:cookId', async (req, res) => {
       LEFT JOIN menu_items mi ON mi.id = cdp.linked_item_id
       WHERE cdp.cook_id = ${req.params.cookId}
         AND cdp.status = 'published'
+        AND NOT (cp.user_id = ANY(${await hiddenUserIds(userId)}::uuid[]))
         AND (cdp.scheduled_at IS NULL OR cdp.scheduled_at <= NOW())
       ORDER BY cdp.is_pinned DESC, cdp.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
@@ -399,6 +403,7 @@ router.get('/:postId/comments', async (req, res) => {
       JOIN users u ON u.id = dc.user_id
       WHERE dc.post_id = ${req.params.postId}
         AND dc.deleted_at IS NULL
+        AND NOT (dc.user_id = ANY(${await hiddenUserIds(userId)}::uuid[]))
       ORDER BY dc.created_at ASC
       LIMIT 100
     `;
@@ -412,6 +417,8 @@ router.get('/:postId/comments', async (req, res) => {
 router.post('/:postId/comments', authenticate, async (req, res) => {
   try {
     const { body, mentions } = req.body;
+    const [owner] = await sql`SELECT cp.user_id FROM cook_diary_posts cdp JOIN cook_profiles cp ON cp.id = cdp.cook_id WHERE cdp.id::text = ${String(req.params.postId)}`;
+    if (owner && await isBlockedBetween(req.user.id, owner.user_id)) return res.status(403).json({ error: 'You can’t comment here' });
     if (!body?.trim()) return res.status(400).json({ error: 'Comment body required' });
 
     const [comment] = await sql`
@@ -530,6 +537,7 @@ router.get('/', async (req, res) => {
       WHERE cdp.status = 'published'
         AND (cdp.scheduled_at IS NULL OR cdp.scheduled_at <= NOW())
         AND (${cook_id ? sql`cdp.cook_id = ${cook_id}` : sql`TRUE`})
+        AND NOT (cp.user_id = ANY(${await hiddenUserIds(userId)}::uuid[]))
       ORDER BY cdp.is_pinned DESC, cdp.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
     `;

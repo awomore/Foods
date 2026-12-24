@@ -1,12 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 
 // ── GET /api/chop-talk/cook/:cookId ─────────────────────────────────────────
-router.get('/cook/:cookId', async (req, res) => {
+router.get('/cook/:cookId', optionalAuth, async (req, res) => {
   try {
     const { limit = 20, offset = 0 } = req.query;
+    const hidden = await hiddenUserIds(req.user?.id);
 
     const posts = await sql`
       SELECT ctp.*,
@@ -17,6 +19,7 @@ router.get('/cook/:cookId', async (req, res) => {
       JOIN users u ON u.id = ctp.customer_id
       JOIN cook_profiles cp_cook ON cp_cook.id = ctp.cook_id
       WHERE ctp.cook_id = ${req.params.cookId}
+        AND NOT (ctp.customer_id = ANY(${hidden}::uuid[]))
       ORDER BY ctp.is_pinned DESC, ctp.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
     `;
@@ -43,6 +46,7 @@ router.post('/cook/:cookId', authenticate, async (req, res) => {
     const { body, photo_urls } = req.body;
 
     if (!body?.trim()) return res.status(400).json({ error: 'Post body required' });
+    if (await isBlockedBetween(req.user.id, await cookUserId(cookId))) return res.status(403).json({ error: 'You can’t post here' });
 
     // Cooks can always post in their own community (e.g. pinned announcements)
     const ownProfile = await sql`SELECT id FROM cook_profiles WHERE id = ${cookId} AND user_id = ${req.user.id}`;
@@ -76,13 +80,15 @@ router.post('/cook/:cookId', authenticate, async (req, res) => {
 });
 
 // ── GET /api/chop-talk/:postId/replies ──────────────────────────────────────
-router.get('/:postId/replies', async (req, res) => {
+router.get('/:postId/replies', optionalAuth, async (req, res) => {
   try {
+    const hidden = await hiddenUserIds(req.user?.id);
     const replies = await sql`
       SELECT ctr.*, u.full_name AS author_name, u.avatar_url AS author_avatar
       FROM chop_talk_replies ctr
       JOIN users u ON u.id = ctr.author_id
       WHERE ctr.post_id = ${req.params.postId}
+        AND NOT (ctr.author_id = ANY(${hidden}::uuid[]))
       ORDER BY ctr.created_at ASC
     `;
     res.json({ replies });
@@ -100,9 +106,12 @@ router.post('/:postId/reply', authenticate, async (req, res) => {
 
     if (!body?.trim()) return res.status(400).json({ error: 'Reply body required' });
 
-    const posts = await sql`SELECT cook_id FROM chop_talk_posts WHERE id = ${postId}`;
+    const posts = await sql`SELECT cook_id, customer_id FROM chop_talk_posts WHERE id = ${postId}`;
     if (!posts.length) return res.status(404).json({ error: 'Post not found' });
     const cookId = posts[0].cook_id;
+    if (await isBlockedBetween(req.user.id, await cookUserId(cookId)) || await isBlockedBetween(req.user.id, posts[0].customer_id)) {
+      return res.status(403).json({ error: 'You can’t reply here' });
+    }
 
     // Check if replying user is the cook themselves
     const cooks = await sql`SELECT id FROM cook_profiles WHERE user_id = ${req.user.id} AND id = ${cookId}`;

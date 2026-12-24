@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 
 // ── GET /api/community ──────────────────────────────────────────────────────
 router.get('/', authenticate, async (req, res) => {
@@ -16,6 +17,7 @@ router.get('/', authenticate, async (req, res) => {
       JOIN cook_profiles cp ON cp.id = ccp.cook_id
       JOIN users u ON u.id = cp.user_id
       WHERE (${category ?? null}::text IS NULL OR ccp.category = ${category ?? null})
+        AND NOT (cp.user_id = ANY(${await hiddenUserIds(req.user.id)}::uuid[]))
       ORDER BY ccp.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
     `;
@@ -55,6 +57,7 @@ router.get('/:id/replies', authenticate, async (req, res) => {
       JOIN cook_profiles cp ON cp.id = ccr.cook_id
       JOIN users u ON u.id = cp.user_id
       WHERE ccr.post_id = ${req.params.id}
+        AND NOT (cp.user_id = ANY(${await hiddenUserIds(req.user.id)}::uuid[]))
       ORDER BY ccr.created_at ASC
     `;
     res.json({ replies });

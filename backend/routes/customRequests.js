@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 const { cookCurrency } = require('../utils/currency');
 
 // ── POST /api/custom-requests ────────────────────────────────────────────────
@@ -11,6 +12,7 @@ router.post('/', authenticate, async (req, res) => {
     if (!cook_id || !description) {
       return res.status(400).json({ error: 'cook_id and description required' });
     }
+    if (await isBlockedBetween(req.user.id, await cookUserId(cook_id))) return res.status(403).json({ error: 'You can’t send a request to this kitchen' });
 
     const req_ = await sql`
       INSERT INTO custom_requests (customer_id, cook_id, description, photos, serving_count, preferred_date, budget_range, currency_code)
@@ -152,6 +154,8 @@ router.post('/:id/messages', authenticate, async (req, res) => {
     const cookId = cookRow[0]?.id;
     const isParty = req_.customer_id === req.user.id || req_.cook_id === cookId;
     if (!isParty) return res.status(403).json({ error: 'Access denied' });
+    const otherUser = req_.customer_id === req.user.id ? await cookUserId(req_.cook_id) : req_.customer_id;
+    if (await isBlockedBetween(req.user.id, otherUser)) return res.status(403).json({ error: 'You can’t message this person' });
 
     // Label the sender by their side of this request, not by account type.
     const role = cookId && req_.cook_id === cookId ? 'cook' : 'customer';

@@ -1,18 +1,21 @@
 const express = require('express');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 
 // ── GET /api/reviews/cook/:cookId ───────────────────────────────────────────
-router.get('/cook/:cookId', async (req, res) => {
+router.get('/cook/:cookId', optionalAuth, async (req, res) => {
   try {
     const { limit = 20, offset = 0 } = req.query;
+    const hidden = await hiddenUserIds(req.user?.id);
 
     const reviews = await sql`
       SELECT r.*, u.full_name AS customer_name, u.avatar_url AS customer_avatar
       FROM reviews r
       JOIN users u ON u.id = r.customer_id
       WHERE r.cook_id = ${req.params.cookId} AND r.is_visible = true
+        AND NOT (r.customer_id = ANY(${hidden}::uuid[]))
       ORDER BY r.created_at DESC
       LIMIT ${Math.min(parseInt(limit), 100)} OFFSET ${parseInt(offset)}
     `;

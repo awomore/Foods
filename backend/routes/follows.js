@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate } = require('../middleware/auth');
 const { sql } = require('../supabase/db');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 const analytics = require('../services/analytics');
 const { notifyAndPush, notifyMany } = require('../services/push');
 const { msg } = require('../notifications/i18n');
@@ -145,8 +146,9 @@ router.post('/:cookId', authenticate, async (req, res) => {
     const { cookId } = req.params;
     const { notify_new_menu = true, notify_diary_post = true, notify_flash_sale = true, notify_surprise_drop = true } = req.body;
 
-    const cooks = await sql`SELECT id FROM cook_profiles WHERE id = ${cookId}`;
+    const cooks = await sql`SELECT id, user_id FROM cook_profiles WHERE id = ${cookId}`;
     if (!cooks.length) return res.status(404).json({ error: 'Cook not found' });
+    if (await isBlockedBetween(req.user.id, cooks[0].user_id)) return res.status(403).json({ error: 'You can’t follow this kitchen' });
 
     const follow = await sql`
       INSERT INTO follows (customer_id, cook_id, notify_new_menu, notify_diary_post, notify_flash_sale, notify_surprise_drop)

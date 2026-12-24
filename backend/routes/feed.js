@@ -8,6 +8,7 @@ const ranking          = require('../services/ranking');
 const ig               = require('../services/interestGraph');
 const { stripOwnerOnly } = require('../utils/cookPrivacy');
 const { resolveFeedScope, widen, publicScope } = require('../utils/feedScope');
+const { hiddenUserIds, hiddenCookIds, isBlockedBetween, cookUserId } = require('../utils/blocks');
 
 // The menu_items columns a home-feed card reads (mobile app/(customer)/index.tsx,
 // released and current), plus a few cheap descriptive ones.
@@ -33,6 +34,9 @@ router.get('/home', optionalAuth, async (req, res) => {
     const lngN   = hasGeo ? parseFloat(lng) : null;
     const pageLimit = Math.min(parseInt(limit) || 30, 60);
     let scope = resolveFeedScope(req, { hasGeo });
+    // People the viewer blocked, or who blocked them (migration 080).
+    const hidden = await hiddenUserIds(userId);
+    const hiddenCooks = await hiddenCookIds(hidden);
 
     // ── 1. Load user interest graph (authenticated only) ──────────────────
     let userGraph = null;
@@ -72,6 +76,7 @@ router.get('/home', optionalAuth, async (req, res) => {
       JOIN users u ON u.id = cp.user_id
       LEFT JOIN creator_score_dimensions csd ON csd.cook_id = cp.id
       WHERE cp.verification_status = 'approved'
+        AND NOT (cp.user_id = ANY(${hidden}::uuid[]))
         AND (
           ${!nearby}
           OR (
@@ -207,7 +212,7 @@ router.get('/home', optionalAuth, async (req, res) => {
           WHERE enrolled_at >= NOW() - INTERVAL '90 days'
           GROUP BY course_id
         )
-        SELECT c.id, c.title, c.cover_image, c.price, c.is_free,
+        SELECT c.id, c.cook_id, c.title, c.cover_image, c.price, c.is_free,
                c.enrollment_count, c.lesson_count,
                cp.display_name AS cook_name,
                COALESCE(csd.creator_score, 0) AS creator_score
@@ -239,8 +244,8 @@ router.get('/home', optionalAuth, async (req, res) => {
       trending:     trendingCooks.map(stripHandles),
       new_this_week: newThisWeek.map(stripHandles),
       order_again:  orderAgainCooks.map(stripHandles),
-      weekly_menus: weeklyMenusRows,
-      courses:      coursesRows,
+      weekly_menus: weeklyMenusRows.filter(w => !hiddenCooks.includes(w.cook_id)),
+      courses:      coursesRows.filter(c => !hiddenCooks.includes(c.cook_id)),
       scope:        publicScope(scope),
     });
   } catch (err) {

@@ -3893,5 +3893,8 @@
     "failed_body": "Probeer het opnieuw of kies een andere foto.",
     "camera_denied_title": "Cameratoegang staat uit",
     "camera_denied_body": "Sta FOODS in de instellingen van je telefoon toe de camera te gebruiken om een foto te maken. Je kunt ook een foto uit je bibliotheek kiezen."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Niet te koop op iPhone."
   }
 }

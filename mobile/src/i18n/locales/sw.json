@@ -3893,5 +3893,8 @@
     "failed_body": "Tafadhali jaribu tena, au uchague picha nyingine.",
     "camera_denied_title": "Ruhusa ya kamera imezimwa",
     "camera_denied_body": "Ili kupiga picha, ruhusu FOODS kutumia kamera kwenye Mipangilio ya simu yako. Unaweza pia kuchagua picha kutoka kwenye maktaba yako."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Haipatikani kununuliwa kwenye iPhone."
   }
 }

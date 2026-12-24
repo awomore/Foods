@@ -3951,5 +3951,8 @@
     "failed_body": "Spróbuj ponownie lub wybierz inne zdjęcie.",
     "camera_denied_title": "Dostęp do aparatu jest wyłączony",
     "camera_denied_body": "Aby zrobić zdjęcie, zezwól FOODS na używanie aparatu w Ustawieniach telefonu. Możesz też wybrać zdjęcie z galerii."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Niedostępne do kupienia na iPhonie."
   }
 }

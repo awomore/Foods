@@ -3893,5 +3893,8 @@
     "failed_body": "Please try again, or choose a different photo.",
     "camera_denied_title": "Camera access is off",
     "camera_denied_body": "To take a photo, allow FOODS to use the camera in your phone's Settings. You can also choose a photo from your library."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Not available to buy on iPhone."
   }
 }

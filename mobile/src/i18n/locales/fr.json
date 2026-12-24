@@ -3922,5 +3922,8 @@
     "failed_body": "Veuillez réessayer ou choisir une autre photo.",
     "camera_denied_title": "L'accès à l'appareil photo est désactivé",
     "camera_denied_body": "Pour prendre une photo, autorisez FOODS à utiliser l'appareil photo dans les Réglages de votre téléphone. Vous pouvez aussi choisir une photo dans votre galerie."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Non disponible à l'achat sur iPhone."
   }
 }

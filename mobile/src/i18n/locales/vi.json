@@ -3893,5 +3893,8 @@
     "failed_body": "Vui lòng thử lại hoặc chọn ảnh khác.",
     "camera_denied_title": "Quyền truy cập máy ảnh đang tắt",
     "camera_denied_body": "Để chụp ảnh, hãy cho phép FOODS sử dụng máy ảnh trong Cài đặt của điện thoại. Bạn cũng có thể chọn ảnh từ thư viện."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Không thể mua trên iPhone."
   }
 }

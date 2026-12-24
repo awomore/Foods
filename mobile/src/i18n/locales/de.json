@@ -3893,5 +3893,8 @@
     "failed_body": "Bitte versuche es erneut oder wähle ein anderes Foto.",
     "camera_denied_title": "Kamerazugriff ist aus",
     "camera_denied_body": "Um ein Foto aufzunehmen, erlaube FOODS in den Einstellungen deines Handys, die Kamera zu nutzen. Du kannst auch ein Foto aus deiner Mediathek wählen."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Auf dem iPhone nicht käuflich erhältlich."
   }
 }

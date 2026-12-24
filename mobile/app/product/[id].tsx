@@ -19,6 +19,7 @@ import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import Avatar from '../../src/components/ui/Avatar';
 import { useTranslation } from 'react-i18next';
 import { fmtMoney } from '../../src/utils/fx';
+import { DIGITAL_SALES_ON_THIS_DEVICE } from '../../src/utils/digitalSales';
 
 const TYPE_ICONS: Record<string, string> = {
   recipe_book:      'book-outline',
@@ -98,7 +99,8 @@ export default function ProductDetailScreen() {
       return;
     }
 
-    // Paid — Flutterwave
+    // Paid — Flutterwave (never on iPhone, see digitalSales.ts)
+    if (!DIGITAL_SALES_ON_THIS_DEVICE) return;
     router.push({
       pathname: '/checkout',
       params: { mode: 'product', product_id: product.id, amount: price, title: product.title, currency },
@@ -329,6 +331,8 @@ export default function ProductDetailScreen() {
           <View style={[styles.buyBtn, { opacity: 0.5 }]} accessibilityState={{ disabled: true }}>
             <Text style={styles.buyBtnText}>{t('product.coming_soon')}</Text>
           </View>
+        ) : !DIGITAL_SALES_ON_THIS_DEVICE && !isFree ? (
+          <Text style={styles.notOnDeviceText}>{t('digital_sales.not_on_iphone')}</Text>
         ) : (
           <TouchableOpacity
             style={[styles.buyBtn, purchasing && { opacity: 0.6 }]}
@@ -390,6 +394,7 @@ function makeStyles(C: AppColors) {
     perkIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: C.honey, alignItems: 'center', justifyContent: 'center' },
     perkText: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body },
     stickyFooter: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm, padding: Spacing.lg, paddingBottom: 34 },
+    notOnDeviceText: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft, textAlign: 'center', paddingVertical: 16 },
     buyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: C.ink, borderRadius: Radius.lg, paddingVertical: 16 },
     buyBtnText: { fontFamily: Fonts.sansMedium, fontSize: FontSize.lg, color: C.canvas },
     purchasedRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },

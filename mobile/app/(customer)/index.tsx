@@ -33,6 +33,7 @@ import StoriesBar from '../../src/components/stories/StoriesBar';
 import { useTranslation } from 'react-i18next';
 import { CREATOR_TYPE_LABELS, type CreatorType } from '../../src/types';
 import { fmtMoney } from '../../src/utils/fx';
+import { sellableDigital } from '../../src/utils/digitalSales';
 
 const NOTIF_ASKED_KEY = '@notif_rationale_shown_v1';
 
@@ -136,7 +137,7 @@ export default function HomeScreen() {
       setNewThisWeekServer(feedRes.new_this_week ?? []);
       setOrderAgainServer(feedRes.order_again ?? []);
       setWeeklyMenus(feedRes.weekly_menus ?? []);
-      setCourses(feedRes.courses ?? []);
+      setCourses(sellableDigital(feedRes.courses ?? []));
       setScope(feedRes.scope ?? null);
       // Keep allCooks for sections still driven by the old /api/cooks endpoint
       setAllCooks(feedRes.for_you ?? []);

@@ -13,6 +13,7 @@ import DishPhoto from '../../src/components/ui/DishPhoto';
 import Avatar from '../../src/components/ui/Avatar';
 import { useTranslation } from 'react-i18next';
 import { fmtMoney } from '../../src/utils/fx';
+import { sellableDigital } from '../../src/utils/digitalSales';
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   beginner: '#2E8B3F', intermediate: '#FF6B35', advanced: '#DC2626',
@@ -67,7 +68,7 @@ export default function CourseMarketplace() {
     if (!silent) setLoading(true);
     try {
       const { courses: data } = await coursesApi.list({ q: q.trim() || undefined, sort: s, difficulty: d || undefined, limit: 30 });
-      setCourses(data ?? []);
+      setCourses(sellableDigital(data ?? []));
     } catch (e) {
     } finally {
       setLoading(false);

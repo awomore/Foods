@@ -25,6 +25,7 @@ import {
   addPending, completePending, markInFlight, clearInFlight, isUnpaidError, type PendingPurchase,
 } from '../src/utils/pendingPurchases';
 import { fmtMoney } from '../src/utils/fx';
+import { DIGITAL_SALES_ON_THIS_DEVICE } from '../src/utils/digitalSales';
 
 const FLUTTERWAVE_PK = process.env.EXPO_PUBLIC_FLUTTERWAVE_PK ?? 'FLWPUBK_TEST-XXXX';
 
@@ -147,6 +148,8 @@ function DirectPurchase() {
   }
 
   async function initPay() {
+    // Belt and braces: the course and product screens never send an iPhone here.
+    if (!DIGITAL_SALES_ON_THIS_DEVICE) { feedback.info(t('digital_sales.not_on_iphone')); return; }
     if (!curr) { feedback.error(t('checkout.payment_failed_title'), t('checkout.start_failed')); return; }
     setPaying(true);
     try {

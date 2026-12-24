@@ -19,6 +19,7 @@ import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import Avatar from '../../src/components/ui/Avatar';
 import { useTranslation } from 'react-i18next';
 import { fmtMoney } from '../../src/utils/fx';
+import { DIGITAL_SALES_ON_THIS_DEVICE } from '../../src/utils/digitalSales';
 
 const DIFFICULTY_COLORS: Record<string, string> = {
   beginner:     '#2D6A4F',
@@ -129,6 +130,8 @@ export default function CourseDetailScreen() {
       return;
     }
 
+    // Paid courses are never sold on iPhone, see digitalSales.ts.
+    if (!DIGITAL_SALES_ON_THIS_DEVICE) return;
     router.push({
       pathname: '/checkout',
       params: { mode: 'course', course_id: course.id, amount: price, title: course.title, currency },
@@ -386,6 +389,8 @@ export default function CourseDetailScreen() {
               </TouchableOpacity>
             )}
           </View>
+        ) : !DIGITAL_SALES_ON_THIS_DEVICE && !isFree ? (
+          <Text style={styles.notOnDeviceText}>{t('digital_sales.not_on_iphone')}</Text>
         ) : (
           <TouchableOpacity
             style={[styles.enrolBtn, enrolling && { opacity: 0.6 }]}
@@ -488,6 +493,7 @@ function makeStyles(C: AppColors) {
       backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm,
       padding: Spacing.lg, paddingBottom: 34,
     },
+    notOnDeviceText: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.bodySoft, textAlign: 'center', paddingVertical: 16 },
     enrolBtn: {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
       backgroundColor: C.ink, borderRadius: Radius.lg, paddingVertical: 16,

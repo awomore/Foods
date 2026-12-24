@@ -10,6 +10,7 @@ import { useColors, type AppColors } from '../../context/ThemeContext';
 import { useFeedback } from '../feedback';
 import { Fonts, Spacing, Radius } from '../../constants/theme';
 import { fmtCurrency } from '../../utils/format';
+import { sellableDigital } from '../../utils/digitalSales';
 
 /**
  * A creator's membership tiers on their storefront: what each includes, and a
@@ -34,7 +35,7 @@ export default function MembershipSection({ cookId, cookName, ownerUserId }: {
 
   // Reload on focus: coming back from checkout shows the new membership.
   useFocusEffect(useCallback(() => {
-    subscriptionsApi.tiers(cookId).then(r => setTiers(r.tiers ?? [])).catch(() => {});
+    subscriptionsApi.tiers(cookId).then(r => setTiers(sellableDigital(r.tiers ?? []))).catch(() => {});
     if (isAuthenticated) {
       subscriptionsApi.mySubscriptions()
         .then(r => setMine((r.subscriptions ?? []).filter(s => s.cook_id === cookId)))

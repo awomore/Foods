@@ -3922,5 +3922,8 @@
     "failed_body": "Încearcă din nou sau alege altă fotografie.",
     "camera_denied_title": "Accesul la cameră este dezactivat",
     "camera_denied_body": "Pentru a face o fotografie, permite aplicației FOODS să folosească camera din Setările telefonului. Poți alege și o fotografie din galerie."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Nu se poate cumpăra pe iPhone."
   }
 }

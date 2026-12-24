@@ -36,6 +36,7 @@ import type { CreatorType } from '../../src/types';
 import { CREATOR_TYPE_LABELS, CREATOR_TYPE_TABS } from '../../src/types';
 import { fmtMoney } from '../../src/utils/fx';
 import { galleryApi, type GalleryAlbum, type GalleryPhoto } from '../../src/api/gallery';
+import { sellableDigital } from '../../src/utils/digitalSales';
 
 const SOCIAL_ICONS: Record<string, any> = {
   instagram: 'logo-instagram',
@@ -159,8 +160,8 @@ export default function StorefrontScreen() {
       storiesApi.forCook(c.id).then(res => setCookStories(res.stories ?? [])).catch(() => {});
       certificationsApi.forCook(c.id).then(res => setCertifications(res.submissions ?? [])).catch(() => {});
       reviewsApi.byCook(c.id).then(res => setReviews(res.reviews ?? [])).catch(() => {});
-      coursesApi.list({ cook_id: c.id }).then(res => setCourses(res.courses ?? [])).catch(() => {});
-      digitalProductsApi.list({ cook_id: c.id }).then(res => setProducts(res.products ?? [])).catch(() => {});
+      coursesApi.list({ cook_id: c.id }).then(res => setCourses(sellableDigital(res.courses ?? []))).catch(() => {});
+      digitalProductsApi.list({ cook_id: c.id }).then(res => setProducts(sellableDigital(res.products ?? []))).catch(() => {});
       weeklyMenusApi.forCook(c.id).then(res => setWeeklyMenus(res.menus ?? [])).catch(() => {});
       cooksApi.getMenu(c.id).then(res => setArchiveItems(res.items ?? [])).catch(() => {});
     } catch {

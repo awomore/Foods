@@ -3922,5 +3922,8 @@
     "failed_body": "Riprova oppure scegli un'altra foto.",
     "camera_denied_title": "L'accesso alla fotocamera è disattivato",
     "camera_denied_body": "Per scattare una foto, consenti a FOODS di usare la fotocamera nelle Impostazioni del telefono. Puoi anche scegliere una foto dalla tua libreria."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Non acquistabile su iPhone."
   }
 }

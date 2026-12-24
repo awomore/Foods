@@ -3893,5 +3893,8 @@
     "failed_body": "請再試一次，或選擇其他照片。",
     "camera_denied_title": "相機權限已關閉",
     "camera_denied_body": "如需拍照，請在手機「設定」中允許 FOODS 使用相機。你也可以從相簿中選擇照片。"
+  },
+  "digital_sales": {
+    "not_on_iphone": "無法在 iPhone 上購買。"
   }
 }

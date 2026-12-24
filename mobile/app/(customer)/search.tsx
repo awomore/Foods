@@ -22,6 +22,7 @@ import { type CreatorType, CREATOR_TYPE_LABELS } from '../../src/types';
 import { discoverApi } from '../../src/api/discover';
 import type { CookCard, MenuItem } from '../../src/api/cooks';
 import { fmtMoney } from '../../src/utils/fx';
+import { sellableSearchResults } from '../../src/utils/digitalSales';
 
 const FILTER_TABS: { key: SearchEntityType | 'all'; i18nKey: string; icon: string }[] = [
   { key: 'all',            i18nKey: 'search.all',      icon: 'apps-outline' },
@@ -284,7 +285,7 @@ export default function SearchScreen() {
       const arr = (results as any)[key];
       if (Array.isArray(arr)) all.push(...arr);
     }
-    return all;
+    return sellableSearchResults(all);
   }, [results, filter]);
 
   function navigateToResult(item: SearchResult) {

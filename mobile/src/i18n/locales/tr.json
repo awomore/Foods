@@ -3893,5 +3893,8 @@
     "failed_body": "Lütfen tekrar dene ya da başka bir fotoğraf seç.",
     "camera_denied_title": "Kamera erişimi kapalı",
     "camera_denied_body": "Fotoğraf çekmek için telefonunun Ayarlar'ından FOODS'un kamerayı kullanmasına izin ver. Arşivinden bir fotoğraf da seçebilirsin."
+  },
+  "digital_sales": {
+    "not_on_iphone": "iPhone'da satın alınamaz."
   }
 }

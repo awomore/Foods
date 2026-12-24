@@ -3893,5 +3893,8 @@
     "failed_body": "もう一度お試しいただくか、別の写真を選んでください。",
     "camera_denied_title": "カメラへのアクセスがオフです",
     "camera_denied_body": "写真を撮るには、スマートフォンの「設定」で FOODS にカメラの使用を許可してください。ライブラリから写真を選ぶこともできます。"
+  },
+  "digital_sales": {
+    "not_on_iphone": "iPhoneでは購入できません。"
   }
 }

@@ -3893,5 +3893,8 @@
     "failed_body": "Silakan coba lagi, atau pilih foto lain.",
     "camera_denied_title": "Akses kamera nonaktif",
     "camera_denied_body": "Untuk mengambil foto, izinkan FOODS menggunakan kamera di Pengaturan ponsel Anda. Anda juga bisa memilih foto dari galeri."
+  },
+  "digital_sales": {
+    "not_on_iphone": "Tidak tersedia untuk dibeli di iPhone."
   }
 }

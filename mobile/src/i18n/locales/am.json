@@ -3893,5 +3893,8 @@
     "failed_body": "እባክዎ እንደገና ይሞክሩ፣ ወይም ሌላ ፎቶ ይምረጡ።",
     "camera_denied_title": "የካሜራ ፈቃድ ጠፍቷል",
     "camera_denied_body": "ፎቶ ለማንሳት በስልክዎ ቅንብሮች ውስጥ FOODS ካሜራውን እንዲጠቀም ይፍቀዱ። እንዲሁም ከቤተ-መጻሕፍትዎ ፎቶ መምረጥ ይችላሉ።"
+  },
+  "digital_sales": {
+    "not_on_iphone": "በiPhone ላይ ለመግዛት አይገኝም።"
   }
 }

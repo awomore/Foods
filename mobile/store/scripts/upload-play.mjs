@@ -32,7 +32,7 @@ async function call(method, url, body, type = 'application/json') {
     let r;
     try {
       r = await fetch(url, { method, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': type }, body: body === undefined ? undefined : type === 'application/json' ? JSON.stringify(body) : body });
-    } catch (e) { if (attempt < 5) { await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt)); continue; } throw e; }
+    } catch (e) { if (attempt < 8) { await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt)); continue; } throw e; }
     const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch { d = t; }
     if ((r.status === 429 || r.status >= 500) && attempt < 5) { await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt)); continue; }
     if (r.status >= 400) throw new Error(`${method} ${url.replace(B, '').replace(U, '')} → ${r.status} ${JSON.stringify(d?.error?.message ?? d).slice(0, 300)}`);

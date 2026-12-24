@@ -6,7 +6,6 @@
     "NSCameraUsageDescription": "FOODS потрібна камера, щоб фотографувати ваші страви.",
     "NSPhotoLibraryUsageDescription": "FOODS потрібен доступ до фото для знімків страв і профілю.",
     "NSContactsUsageDescription": "FOODS потрібен доступ до контактів, щоб швидко надсилати рахунки та пропозиції.",
-    "NSMicrophoneUsageDescription": "FOODS потрібен мікрофон для запису відео.",
-    "NSUserTrackingUsageDescription": "FOODS використовує аналітику, щоб персоналізувати стрічку та покращувати рекомендації."
+    "NSMicrophoneUsageDescription": "FOODS потрібен мікрофон для запису відео."
   }
 }

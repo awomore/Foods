@@ -6,7 +6,6 @@
     "NSCameraUsageDescription": "FOODS benötigt die Kamera, um Fotos deiner Gerichte aufzunehmen.",
     "NSPhotoLibraryUsageDescription": "FOODS benötigt Zugriff auf deine Fotos für Gerichts- und Profilbilder.",
     "NSContactsUsageDescription": "FOODS benötigt Zugriff auf deine Kontakte, damit du schnell Rechnungen und Angebote senden kannst.",
-    "NSMicrophoneUsageDescription": "FOODS benötigt das Mikrofon für Videoaufnahmen.",
-    "NSUserTrackingUsageDescription": "FOODS nutzt Analysen, um deinen Feed zu personalisieren und Empfehlungen zu verbessern."
+    "NSMicrophoneUsageDescription": "FOODS benötigt das Mikrofon für Videoaufnahmen."
   }
 }

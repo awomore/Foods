@@ -22,7 +22,6 @@
       "infoPlist": {
         "CFBundleDisplayName": "FOODS",
         "ITSAppUsesNonExemptEncryption": false,
-        "NSUserTrackingUsageDescription": "FOODS uses analytics to personalise your feed and improve recommendations.",
         "NSMicrophoneUsageDescription": "Allow FOODS to access your microphone for video recordings.",
         "CFBundleURLTypes": [
           {

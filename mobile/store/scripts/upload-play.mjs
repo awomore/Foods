@@ -27,10 +27,17 @@ const tok = (await (await fetch('https://oauth2.googleapis.com/token', { method:
 const B = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PKG}`;
 const U = `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${PKG}`;
 async function call(method, url, body, type = 'application/json') {
-  const r = await fetch(url, { method, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': type }, body: body === undefined ? undefined : type === 'application/json' ? JSON.stringify(body) : body });
-  const t = await r.text(); const d = t ? JSON.parse(t) : null;
-  if (r.status >= 400) throw new Error(`${method} ${url.replace(B, '').replace(U, '')} → ${r.status} ${JSON.stringify(d?.error?.message ?? d).slice(0, 300)}`);
-  return d;
+  // Google answers 429/5xx now and then mid-run; retry those with backoff.
+  for (let attempt = 0; ; attempt++) {
+    let r;
+    try {
+      r = await fetch(url, { method, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': type }, body: body === undefined ? undefined : type === 'application/json' ? JSON.stringify(body) : body });
+    } catch (e) { if (attempt < 5) { await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt)); continue; } throw e; }
+    const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch { d = t; }
+    if ((r.status === 429 || r.status >= 500) && attempt < 5) { await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt)); continue; }
+    if (r.status >= 400) throw new Error(`${method} ${url.replace(B, '').replace(U, '')} → ${r.status} ${JSON.stringify(d?.error?.message ?? d).slice(0, 300)}`);
+    return d;
+  }
 }
 
 const edit = await call('POST', `${B}/edits`, {});

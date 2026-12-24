@@ -27,10 +27,13 @@ let TOKEN = token(); let tokenAt = Date.now();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function api(method, p, body) {
   if (Date.now() - tokenAt > 15 * 60e3) { TOKEN = token(); tokenAt = Date.now(); }
-  for (let i = 0; i < 5; i++) {
-    const r = await fetch(`https://api.appstoreconnect.apple.com${p}`, { method, headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-    if (r.status === 401 && i < 4) { await sleep(1500); continue; }
-    const t = await r.text(); const d = t ? JSON.parse(t) : null;
+  for (let i = 0; i < 6; i++) {
+    let r;
+    try {
+      r = await fetch(`https://api.appstoreconnect.apple.com${p}`, { method, headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    } catch (e) { if (i < 5) { await sleep(2000 * 2 ** i); continue; } throw e; }
+    if ((r.status === 401 || r.status === 429 || r.status >= 500) && i < 5) { await sleep(1500 * 2 ** i); continue; }
+    const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch { d = t; }
     if (r.status >= 400) throw new Error(`${method} ${p} → ${r.status} ${JSON.stringify(d?.errors?.[0] ?? d).slice(0, 400)}`);
     return d;
   }
@@ -53,7 +56,9 @@ async function uploadShot(setId, file) {
 }
 
 const version = (await api('GET', `/v1/apps/${APP_ID}/appStoreVersions?filter[appStoreState]=PREPARE_FOR_SUBMISSION&limit=1`)).data[0];
-const appInfo = (await api('GET', `/v1/apps/${APP_ID}/appInfos`)).data.find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION') ;
+const infos = (await api('GET', `/v1/apps/${APP_ID}/appInfos`)).data;
+const live = (i) => [i.attributes.state, i.attributes.appStoreState].includes('READY_FOR_DISTRIBUTION');
+const appInfo = infos.find((i) => !live(i)) ?? infos[0];
 console.log('version', version.attributes.versionString, version.id, 'appInfo', appInfo.id);
 const vLocs = (await api('GET', `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=50`)).data;
 const iLocs = (await api('GET', `/v1/appInfos/${appInfo.id}/appInfoLocalizations?limit=50`)).data;
@@ -71,7 +76,9 @@ for (const f of fs.readdirSync(LISTINGS).filter((x) => x.endsWith('.json'))) {
       else await api('POST', '/v1/appInfoLocalizations', { data: { type: 'appInfoLocalizations', attributes: { locale, ...ia }, relationships: { appInfo: { data: { type: 'appInfos', id: appInfo.id } } } } });
       // Description, keywords, promo text, URLs live on the version.
       const va = { description: a.description, keywords: a.keywords, promotionalText: a.promotionalText, supportUrl: a.supportUrl, marketingUrl: a.marketingUrl };
-      let vl = vLocs.find((x) => x.attributes.locale === locale);
+      // Adding a locale to the app info makes Apple create it on the version too, so look again.
+      let vl = vLocs.find((x) => x.attributes.locale === locale)
+        ?? (await api('GET', `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=50`)).data.find((x) => x.attributes.locale === locale);
       if (vl) await api('PATCH', `/v1/appStoreVersionLocalizations/${vl.id}`, { data: { type: 'appStoreVersionLocalizations', id: vl.id, attributes: va } });
       else vl = (await api('POST', '/v1/appStoreVersionLocalizations', { data: { type: 'appStoreVersionLocalizations', attributes: { locale, ...va }, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } } })).data;
       console.log('text  ', locale);

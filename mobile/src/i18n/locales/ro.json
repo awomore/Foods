@@ -3925,5 +3925,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Nu se poate cumpăra pe iPhone."
+  },
+  "blocks": {
+    "title": "Conturi blocate",
+    "more": "Mai multe opțiuni",
+    "block": "Blochează {{name}}",
+    "block_short": "Blochează",
+    "unblock": "Deblochează",
+    "confirm_title": "Blochezi {{name}}?",
+    "confirm_body": "Nu veți mai vedea bucătăria, postările sau recenziile celuilalt, iar această persoană nu te va putea urmări, nu îți va putea scrie și nu îți va putea trimite cereri. Poți debloca oricând din Cont → Conturi blocate.",
+    "blocked_toast": "Blocat",
+    "unblocked_toast": "Deblocat",
+    "failed": "Nu s-a putut actualiza. Încearcă din nou.",
+    "banner": "Ai blocat această bucătărie.",
+    "empty": "Nu ai blocat pe nimeni."
   }
 }

@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "iPhone'da satın alınamaz."
+  },
+  "blocks": {
+    "title": "Engellenen hesaplar",
+    "more": "Diğer seçenekler",
+    "block": "{{name}} adlı hesabı engelle",
+    "block_short": "Engelle",
+    "unblock": "Engeli kaldır",
+    "confirm_title": "{{name}} engellensin mi?",
+    "confirm_body": "Birbirinizin mutfağını, gönderilerini veya yorumlarını görmezsiniz; bu kişi sizi takip edemez, size mesaj veya istek gönderemez. Engeli istediğiniz zaman Hesap → Engellenen hesaplar bölümünden kaldırabilirsiniz.",
+    "blocked_toast": "Engellendi",
+    "unblocked_toast": "Engel kaldırıldı",
+    "failed": "Güncellenemedi. Lütfen tekrar deneyin.",
+    "banner": "Bu mutfağı engellediniz.",
+    "empty": "Kimseyi engellemediniz."
   }
 }

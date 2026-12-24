@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Tidak tersedia untuk dibeli di iPhone."
+  },
+  "blocks": {
+    "title": "Akun yang diblokir",
+    "more": "Opsi lainnya",
+    "block": "Blokir {{name}}",
+    "block_short": "Blokir",
+    "unblock": "Buka blokir",
+    "confirm_title": "Blokir {{name}}?",
+    "confirm_body": "Kalian tidak akan melihat dapur, postingan, atau ulasan satu sama lain, dan orang ini tidak bisa mengikuti, mengirim pesan, atau permintaan kepada Anda. Anda bisa membuka blokir kapan saja di Akun → Akun yang diblokir.",
+    "blocked_toast": "Diblokir",
+    "unblocked_toast": "Blokir dibuka",
+    "failed": "Gagal memperbarui. Silakan coba lagi.",
+    "banner": "Anda memblokir dapur ini.",
+    "empty": "Anda belum memblokir siapa pun."
   }
 }

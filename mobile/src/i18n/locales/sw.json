@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Haipatikani kununuliwa kwenye iPhone."
+  },
+  "blocks": {
+    "title": "Akaunti zilizozuiwa",
+    "more": "Chaguo zaidi",
+    "block": "Zuia {{name}}",
+    "block_short": "Zuia",
+    "unblock": "Ondoa kizuizi",
+    "confirm_title": "Zuia {{name}}?",
+    "confirm_body": "Hamtaona jiko, machapisho wala maoni ya mwingine, na mtu huyu hataweza kukufuata, kukutumia ujumbe wala maombi. Unaweza kuondoa kizuizi wakati wowote kwenye Akaunti → Akaunti zilizozuiwa.",
+    "blocked_toast": "Amezuiwa",
+    "unblocked_toast": "Kizuizi kimeondolewa",
+    "failed": "Imeshindwa kusasisha. Tafadhali jaribu tena.",
+    "banner": "Umezuia jiko hili.",
+    "empty": "Hujamzuia mtu yeyote."
   }
 }

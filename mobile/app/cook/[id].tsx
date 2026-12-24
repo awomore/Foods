@@ -23,6 +23,7 @@ import { useColors, type AppColors } from '../../src/context/ThemeContext';
 import { useFeedback } from '../../src/components/feedback';
 import { relativeTime, fmtCurrency } from '../../src/utils/format';
 import Avatar from '../../src/components/ui/Avatar';
+import { blocksApi } from '../../src/api/blocks';
 import StatusDot from '../../src/components/ui/StatusDot';
 import DishPhoto from '../../src/components/ui/DishPhoto';
 import { SkeletonProfile } from '../../src/components/ui/Skeleton';
@@ -105,6 +106,8 @@ export default function StorefrontScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
+  // The viewer blocked this kitchen (GET /cooks/:id viewer_blocked): hide its content, offer unblock.
+  const [blocked, setBlocked] = useState(false);
   const [followLoading, setFollowLoading] = useState(false);
   const [viewingStories, setViewingStories] = useState(false);
   const [galleryPhoto, setGalleryPhoto] = useState<string | null>(null);
@@ -225,6 +228,51 @@ export default function StorefrontScreen() {
     }, 350);
   };
 
+  useEffect(() => { setBlocked(!!(cook as any)?.viewer_blocked); }, [cook]);
+
+  const unblock = async () => {
+    if (!cook) return;
+    try {
+      await blocksApi.unblock(cook.user_id);
+      setBlocked(false);
+      feedback.success(t('blocks.unblocked_toast'));
+    } catch {
+      feedback.error(t('blocks.failed'));
+    }
+  };
+
+  // Header "more" menu: block or unblock this kitchen.
+  const openMore = () => {
+    if (!isAuthenticated) { router.push('/(auth)/phone' as any); return; }
+    if (!cook) return;
+    const name = cook.display_name;
+    feedback.actionSheet({
+      title: name,
+      actions: [blocked
+        ? { label: t('blocks.unblock'), onPress: () => { void unblock(); } }
+        : {
+            label: t('blocks.block', { name }),
+            destructive: true,
+            onPress: () => { setTimeout(() => feedback.confirm({
+              title: t('blocks.confirm_title', { name }),
+              message: t('blocks.confirm_body'),
+              confirmLabel: t('blocks.block_short'),
+              danger: true,
+              onConfirm: async () => {
+                try {
+                  await blocksApi.blockCook(cook.id);
+                  setBlocked(true);
+                  setIsFollowing(false);
+                  feedback.success(t('blocks.blocked_toast'));
+                } catch {
+                  feedback.error(t('blocks.failed'));
+                }
+              },
+            }), 350); },
+          }],
+    });
+  };
+
   const handleFollow = async () => {
     if (!isAuthenticated) { router.push('/(auth)/phone' as any); return; }
     if (!cook) return;
@@ -324,6 +372,11 @@ export default function StorefrontScreen() {
               onPress={() => router.push('/creator-branding' as any)}
             >
               <Ionicons name="color-palette-outline" size={20} color={C.ink} />
+            </TouchableOpacity>
+          )}
+          {!isOwnProfile && (
+            <TouchableOpacity style={styles.headerBtn} onPress={openMore} accessibilityRole="button" accessibilityLabel={t('blocks.more')}>
+              <Ionicons name="ellipsis-horizontal" size={22} color={C.ink} />
             </TouchableOpacity>
           )}
           <TouchableOpacity style={styles.headerBtn} onPress={() => setShowShareModal(true)}>
@@ -571,6 +624,15 @@ export default function StorefrontScreen() {
         </ScrollView>
 
         {/* Tab content */}
+        {blocked ? (
+          <View style={[styles.tabContent, { alignItems: 'center', paddingVertical: 32, gap: 12 }]}>
+            <Ionicons name="ban-outline" size={32} color={C.bodySoft} />
+            <Text style={{ color: C.body, fontSize: 15, textAlign: 'center' }}>{t('blocks.banner')}</Text>
+            <TouchableOpacity onPress={unblock} accessibilityRole="button" style={{ borderWidth: 1, borderColor: C.borderWarm, borderRadius: 12, paddingHorizontal: 18, paddingVertical: 10 }}>
+              <Text style={{ color: C.ink, fontSize: 15, fontWeight: '600' }}>{t('blocks.unblock')}</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
         <View style={styles.tabContent}>
           {tab === 'today' && <TodayTab items={todayItems} currency={cook.currency_code} cookId={cook.id} router={router} C={C} styles={styles} t={t} />}
           {tab === 'gallery' && (
@@ -621,6 +683,7 @@ export default function StorefrontScreen() {
           )}
           {tab === 'reviews' && <ReviewsTab reviews={reviews} cook={cook} C={C} styles={styles} t={t} />}
         </View>
+        )}
       </ScrollView>
 
       {/* Story viewer */}

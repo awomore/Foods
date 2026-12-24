@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "无法在 iPhone 上购买。"
+  },
+  "blocks": {
+    "title": "已屏蔽的账号",
+    "more": "更多选项",
+    "block": "屏蔽 {{name}}",
+    "block_short": "屏蔽",
+    "unblock": "取消屏蔽",
+    "confirm_title": "要屏蔽 {{name}} 吗？",
+    "confirm_body": "你们将看不到彼此的厨房、帖子或评价，对方也无法关注你、给你发消息或发送请求。你可以随时在“账户 → 已屏蔽的账号”中取消屏蔽。",
+    "blocked_toast": "已屏蔽",
+    "unblocked_toast": "已取消屏蔽",
+    "failed": "更新失败，请重试。",
+    "banner": "你已屏蔽这个厨房。",
+    "empty": "你还没有屏蔽任何人。"
   }
 }

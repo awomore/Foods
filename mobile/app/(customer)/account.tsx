@@ -813,6 +813,8 @@ export default function AccountScreen() {
                 <SettingsRow C={C} icon="language-outline" label={t('account.language')} value={SUPPORTED_LANGS[i18n.language]?.nativeLabel ?? SUPPORTED_LANGS[i18n.language]?.label ?? 'English'} onPress={() => setShowLanguageModal(true)} />
                 <View style={S.divider} />
                 <SettingsRow C={C} icon="globe-outline" label={t('content_location.title')} value={contentCountry ? countryName(contentCountry, i18n.language) : t('content_location.automatic')} onPress={() => router.push('/content-location' as any)} />
+                <View style={S.divider} />
+                <SettingsRow C={C} icon="ban-outline" label={t('blocks.title')} onPress={() => router.push('/blocked-accounts' as any)} />
               </View>
             </View>
 

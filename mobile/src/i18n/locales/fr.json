@@ -3925,5 +3925,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Non disponible à l'achat sur iPhone."
+  },
+  "blocks": {
+    "title": "Comptes bloqués",
+    "more": "Plus d'options",
+    "block": "Bloquer {{name}}",
+    "block_short": "Bloquer",
+    "unblock": "Débloquer",
+    "confirm_title": "Bloquer {{name}} ?",
+    "confirm_body": "Vous ne verrez plus la cuisine, les publications ni les avis l'un de l'autre, et cette personne ne pourra plus vous suivre, vous écrire ni vous envoyer de demandes. Vous pouvez débloquer à tout moment dans Compte → Comptes bloqués.",
+    "blocked_toast": "Bloqué",
+    "unblocked_toast": "Débloqué",
+    "failed": "Mise à jour impossible. Veuillez réessayer.",
+    "banner": "Vous avez bloqué cette cuisine.",
+    "empty": "Vous n'avez bloqué personne."
   }
 }

@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Không thể mua trên iPhone."
+  },
+  "blocks": {
+    "title": "Tài khoản đã chặn",
+    "more": "Tùy chọn khác",
+    "block": "Chặn {{name}}",
+    "block_short": "Chặn",
+    "unblock": "Bỏ chặn",
+    "confirm_title": "Chặn {{name}}?",
+    "confirm_body": "Hai bên sẽ không thấy bếp, bài đăng hay đánh giá của nhau, và người này không thể theo dõi, nhắn tin hay gửi yêu cầu cho bạn. Bạn có thể bỏ chặn bất cứ lúc nào trong Tài khoản → Tài khoản đã chặn.",
+    "blocked_toast": "Đã chặn",
+    "unblocked_toast": "Đã bỏ chặn",
+    "failed": "Không thể cập nhật. Vui lòng thử lại.",
+    "banner": "Bạn đã chặn bếp này.",
+    "empty": "Bạn chưa chặn ai."
   }
 }

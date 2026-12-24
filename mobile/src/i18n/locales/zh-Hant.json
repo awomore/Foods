@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "無法在 iPhone 上購買。"
+  },
+  "blocks": {
+    "title": "已封鎖的帳號",
+    "more": "更多選項",
+    "block": "封鎖 {{name}}",
+    "block_short": "封鎖",
+    "unblock": "解除封鎖",
+    "confirm_title": "要封鎖 {{name}} 嗎？",
+    "confirm_body": "你們將看不到彼此的廚房、貼文或評價，對方也無法追蹤你、傳訊息給你或送出請求。你可以隨時在「帳戶 → 已封鎖的帳號」中解除封鎖。",
+    "blocked_toast": "已封鎖",
+    "unblocked_toast": "已解除封鎖",
+    "failed": "更新失敗，請再試一次。",
+    "banner": "你已封鎖這個廚房。",
+    "empty": "你尚未封鎖任何人。"
   }
 }

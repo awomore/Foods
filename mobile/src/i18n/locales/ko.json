@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "iPhone에서는 구매할 수 없습니다."
+  },
+  "blocks": {
+    "title": "차단한 계정",
+    "more": "더보기",
+    "block": "{{name}} 차단",
+    "block_short": "차단",
+    "unblock": "차단 해제",
+    "confirm_title": "{{name}}님을 차단할까요?",
+    "confirm_body": "서로의 키친, 게시물, 리뷰가 보이지 않으며 이 사람은 회원님을 팔로우하거나 메시지·요청을 보낼 수 없습니다. 언제든지 계정 → 차단한 계정에서 차단을 해제할 수 있습니다.",
+    "blocked_toast": "차단했습니다",
+    "unblocked_toast": "차단을 해제했습니다",
+    "failed": "업데이트하지 못했습니다. 다시 시도해 주세요.",
+    "banner": "이 키친을 차단했습니다.",
+    "empty": "차단한 사람이 없습니다."
   }
 }

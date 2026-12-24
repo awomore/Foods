@@ -3925,5 +3925,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Não disponível para compra no iPhone."
+  },
+  "blocks": {
+    "title": "Contas bloqueadas",
+    "more": "Mais opções",
+    "block": "Bloquear {{name}}",
+    "block_short": "Bloquear",
+    "unblock": "Desbloquear",
+    "confirm_title": "Bloquear {{name}}?",
+    "confirm_body": "Vocês não verão a cozinha, as publicações nem as avaliações um do outro, e essa pessoa não poderá seguir você, enviar mensagens ou pedidos. Você pode desbloquear a qualquer momento em Conta → Contas bloqueadas.",
+    "blocked_toast": "Bloqueado",
+    "unblocked_toast": "Desbloqueado",
+    "failed": "Não foi possível atualizar. Tente novamente.",
+    "banner": "Você bloqueou esta cozinha.",
+    "empty": "Você não bloqueou ninguém."
   }
 }

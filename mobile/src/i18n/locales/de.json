@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Auf dem iPhone nicht käuflich erhältlich."
+  },
+  "blocks": {
+    "title": "Blockierte Konten",
+    "more": "Weitere Optionen",
+    "block": "{{name}} blockieren",
+    "block_short": "Blockieren",
+    "unblock": "Blockierung aufheben",
+    "confirm_title": "{{name}} blockieren?",
+    "confirm_body": "Ihr seht gegenseitig keine Küche, Beiträge oder Bewertungen mehr, und diese Person kann dir nicht folgen, schreiben oder Anfragen senden. Du kannst die Blockierung jederzeit unter Konto → Blockierte Konten aufheben.",
+    "blocked_toast": "Blockiert",
+    "unblocked_toast": "Blockierung aufgehoben",
+    "failed": "Konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+    "banner": "Du hast diese Küche blockiert.",
+    "empty": "Du hast niemanden blockiert."
   }
 }

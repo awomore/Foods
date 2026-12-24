@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Not available to buy on iPhone."
+  },
+  "blocks": {
+    "title": "Blocked accounts",
+    "more": "More options",
+    "block": "Block {{name}}",
+    "block_short": "Block",
+    "unblock": "Unblock",
+    "confirm_title": "Block {{name}}?",
+    "confirm_body": "You won't see each other's kitchen, posts or reviews, and they can't follow you, message you or send you requests. You can unblock any time in Account → Blocked accounts.",
+    "blocked_toast": "Blocked",
+    "unblocked_toast": "Unblocked",
+    "failed": "Couldn't update. Please try again.",
+    "banner": "You blocked this kitchen.",
+    "empty": "You haven't blocked anyone."
   }
 }

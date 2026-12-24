@@ -3954,5 +3954,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Niedostępne do kupienia na iPhonie."
+  },
+  "blocks": {
+    "title": "Zablokowane konta",
+    "more": "Więcej opcji",
+    "block": "Zablokuj {{name}}",
+    "block_short": "Zablokuj",
+    "unblock": "Odblokuj",
+    "confirm_title": "Zablokować {{name}}?",
+    "confirm_body": "Nie będziecie widzieć swojej kuchni, postów ani opinii, a ta osoba nie będzie mogła cię obserwować, pisać do ciebie ani wysyłać próśb. Możesz odblokować w każdej chwili w Konto → Zablokowane konta.",
+    "blocked_toast": "Zablokowano",
+    "unblocked_toast": "Odblokowano",
+    "failed": "Nie udało się zaktualizować. Spróbuj ponownie.",
+    "banner": "Zablokowałeś tę kuchnię.",
+    "empty": "Nikogo nie zablokowałeś."
   }
 }

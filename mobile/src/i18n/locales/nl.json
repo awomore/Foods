@@ -3896,5 +3896,19 @@
   },
   "digital_sales": {
     "not_on_iphone": "Niet te koop op iPhone."
+  },
+  "blocks": {
+    "title": "Geblokkeerde accounts",
+    "more": "Meer opties",
+    "block": "{{name}} blokkeren",
+    "block_short": "Blokkeren",
+    "unblock": "Deblokkeren",
+    "confirm_title": "{{name}} blokkeren?",
+    "confirm_body": "Jullie zien elkaars keuken, berichten en beoordelingen niet meer, en deze persoon kan je niet volgen, berichten sturen of aanvragen doen. Je kunt altijd deblokkeren via Account → Geblokkeerde accounts.",
+    "blocked_toast": "Geblokkeerd",
+    "unblocked_toast": "Gedeblokkeerd",
+    "failed": "Bijwerken mislukt. Probeer het opnieuw.",
+    "banner": "Je hebt deze keuken geblokkeerd.",
+    "empty": "Je hebt niemand geblokkeerd."
   }
 }

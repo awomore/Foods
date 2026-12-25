@@ -3,7 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { menuApi } from '../../src/api/menu';
@@ -72,7 +72,12 @@ export default function ItemDetailScreen() {
   const [deliveryTiming, setDeliveryTiming] = useState<'now' | 'scheduled'>('now');
   const [selectedWindow, setSelectedWindow] = useState<string | null>(null);
   const [liked, setLiked] = useState(false);
-  const [craved, setCraved] = useState(false);
+  // The signed-in person's craving for this dish, if any (null = not craved).
+  const [cravingId, setCravingId] = useState<string | null>(null);
+  const craved = cravingId !== null;
+  // Height of the bottom action bar, so the page can scroll clear of it.
+  const [barHeight, setBarHeight] = useState(160);
+  const insets = useSafeAreaInsets();
   const feedback = useFeedback();
   const [craving, setCraving] = useState(false);
   const [watching, setWatching] = useState(false);
@@ -103,6 +108,9 @@ export default function ItemDetailScreen() {
   useEffect(() => {
     if (!user || !id) return;
     notifyAvailableApi.check(id).then(r => setWatching(r.watching)).catch(() => {});
+    cravingsApi.list()
+      .then(r => setCravingId(r.cravings?.find(c => c.menu_item_id === id && !c.is_fulfilled)?.id ?? null))
+      .catch(() => {});
   }, [user, id]);
 
   async function handleLike() {
@@ -124,13 +132,21 @@ export default function ItemDetailScreen() {
       return;
     }
     if (!item) return;
-    if (craved) {
-      feedback.info(t('item_detail.already_craved'), t('item_detail.already_craved_body'));
+    setCraving(true);
+    // Tapping again takes the craving back.
+    if (cravingId) {
+      try {
+        await cravingsApi.remove(cravingId);
+        setCravingId(null);
+        feedback.info(t('item_detail.removed_from_cravings'));
+      } catch (e: any) {
+        feedback.error(t('common.error'), e.error ?? t('item_detail.remove_craving_failed'));
+      }
+      setCraving(false);
       return;
     }
-    setCraving(true);
     try {
-      await cravingsApi.add({
+      const { craving: added } = await cravingsApi.add({
         menu_item_id: item.id,
         cook_id: item.cook_id,
         dish_title: item.title,
@@ -138,7 +154,7 @@ export default function ItemDetailScreen() {
         dish_photo: item.photos?.[0] ?? null,
         currency_code: item.currency_code,
       });
-      setCraved(true);
+      setCravingId(added?.id ?? null);
       feedback.success(t('item_detail.added_to_cravings'), t('item_detail.added_to_cravings_body'));
     } catch (e: any) {
       feedback.error(t('common.error'), e.error ?? t('item_detail.add_craving_failed'));
@@ -263,7 +279,7 @@ export default function ItemDetailScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: barHeight + 24 }}>
         {/* Hero photo */}
         <View style={{ position: 'relative' }}>
           <DishPhoto
@@ -510,36 +526,36 @@ export default function ItemDetailScreen() {
       </ScrollView>
 
       {/* Sticky CTA */}
-      <View style={styles.stickyBar}>
-        {/* Price + delivery fee disclosure */}
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 2, marginBottom: 10 }}>
-          <Text style={{ fontFamily: Fonts.serif, fontSize: 18, color: C.textInk }}>
-            {fmtMoney(item.unit_price * qty, item.currency_code)}
-          </Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Ionicons name="bicycle-outline" size={13} color={C.bodySoft} />
-            <Text style={{ fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft }}>
-              {t('item_detail.delivery_shown_at_checkout')}
-            </Text>
-          </View>
+      <View
+        style={[styles.stickyBar, { paddingBottom: Math.max(insets.bottom, 12) + 4 }]}
+        onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}
+      >
+        {/* Delivery fee disclosure */}
+        <View style={styles.deliveryNote}>
+          <Ionicons name="bicycle-outline" size={13} color={C.bodySoft} />
+          <Text style={styles.deliveryNoteText}>{t('item_detail.delivery_shown_at_checkout')}</Text>
         </View>
         <View style={styles.stickyActions}>
           <TouchableOpacity
             style={[styles.craveBtn, craved && styles.craveBtnActive]}
             onPress={handleCrave}
-            disabled={craving || craved}
+            disabled={craving}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityState={{ selected: craved }}
+            accessibilityLabel={craved ? t('item_detail.craved') : t('item_detail.crave')}
+            accessibilityHint={craved ? t('item_detail.tap_to_uncrave') : undefined}
           >
             {craving
-              ? <ActivityIndicator size="small" color={craved ? C.spice : C.canvas} />
+              ? <ActivityIndicator size="small" color={craved ? C.spice : C.textInk} />
               : <>
-                  <Ionicons name={craved ? 'bookmark' : 'bookmark-outline'} size={15} color={craved ? C.spice : C.canvas} />
+                  <Ionicons name={craved ? 'bookmark' : 'bookmark-outline'} size={17} color={craved ? C.spice : C.textInk} />
                   <Text style={[styles.craveBtnText, craved && { color: C.spiceText }]}>
                     {craved ? t('item_detail.craved') : t('item_detail.crave')}
                   </Text>
                 </>}
           </TouchableOpacity>
-        </View>
+          <View style={{ flex: 1 }}>
         {slotsLeft <= 0 ? (
           <TouchableOpacity
             onPress={handleNotifyMe}
@@ -575,6 +591,8 @@ export default function ItemDetailScreen() {
             <Text style={styles.claimPrice}>{fmtMoney(item.unit_price * qty, item.currency_code)}</Text>
           </TouchableOpacity>
         )}
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -616,11 +634,13 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   qtyBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.bgCook, borderWidth: 0.5, borderColor: C.borderWarm, alignItems: 'center', justifyContent: 'center' },
   qtyBtnActive: { backgroundColor: C.ink, borderWidth: 0 },
   qtyNum: { fontFamily: Fonts.serif, fontSize: 22, color: C.spiceText, minWidth: 22, textAlign: 'center' },
-  stickyBar: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 16, paddingBottom: 36, backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm, gap: 10 },
-  stickyActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  craveBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.ink, borderRadius: 40, paddingHorizontal: 16, paddingVertical: 9 },
+  stickyBar: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 16, paddingTop: 10, backgroundColor: C.bg, borderTopWidth: 0.5, borderTopColor: C.borderWarm, gap: 8 },
+  deliveryNote: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  deliveryNoteText: { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft },
+  stickyActions: { flexDirection: 'row', alignItems: 'stretch', gap: 10 },
+  craveBtn: { alignItems: 'center', justifyContent: 'center', gap: 2, width: 64, alignSelf: 'stretch', backgroundColor: C.bgCard, borderRadius: Radius.lg, borderWidth: 1, borderColor: C.borderWarm },
   craveBtnActive: { backgroundColor: C.bgCard, borderWidth: 1, borderColor: C.spice },
-  craveBtnText: { fontFamily: Fonts.sansMedium, fontSize: 13, color: C.canvas },
+  craveBtnText: { fontFamily: Fonts.sansMedium, fontSize: 11, color: C.textInk },
   claimBtn: { backgroundColor: C.ink, borderRadius: Radius.lg, paddingVertical: 16, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   claimLabel: { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
   claimPrice: { fontFamily: Fonts.serif, fontSize: 18, color: C.ember },

@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Fonts } from '../../src/constants/theme';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import SpinTabIcon from '../../src/components/ui/SpinTabIcon';
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function CustomerLayout() {
@@ -57,12 +58,9 @@ export default function CustomerLayout() {
         name="spin"
         options={{
           title: '',
-          tabBarIcon: () => (
-            <View style={[styles.exploreBtn, { backgroundColor: colors.ink, shadowColor: colors.ink }]}>
-              <Ionicons name="compass" size={24} color={colors.ember} />
-            </View>
-          ),
+          tabBarIcon: ({ focused }) => <SpinTabIcon focused={focused} />,
           tabBarLabel: () => null,
+          tabBarAccessibilityLabel: t('tabs.spin'),
         }}
       />
       <Tabs.Screen
@@ -97,13 +95,4 @@ export default function CustomerLayout() {
 
 const styles = StyleSheet.create({
   label: { fontFamily: Fonts.sans, fontSize: 10, marginTop: 2 },
-  exploreBtn: {
-    width: 52, height: 52, borderRadius: 26,
-    alignItems: 'center', justifyContent: 'center',
-    marginTop: -12,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.28,
-    shadowRadius: 12,
-    elevation: 8,
-  },
 });

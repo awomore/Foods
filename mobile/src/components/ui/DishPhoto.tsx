@@ -15,6 +15,7 @@ import React, { memo } from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { Fonts, Radius } from '../../constants/theme';
 import { useColors } from '../../context/ThemeContext';
+import { LinearGradient } from 'expo-linear-gradient';
 import AppImage from '../media/AppImage';
 import { dishPhoto } from '../../utils/cloudinary';
 
@@ -110,8 +111,9 @@ function DishPhoto({
       />
 
       {/* Cinematic gradient overlays — add editorial depth without obscuring the photo. */}
-      <View style={styles.topGradient} pointerEvents="none" />
-      <View style={styles.bottomGradient} pointerEvents="none" />
+      {/* Real fades: flat translucent boxes here drew hard-edged dark bands across every photo. */}
+      <LinearGradient colors={['rgba(0,0,0,0.18)', 'rgba(0,0,0,0)']} style={styles.topGradient} pointerEvents="none" />
+      <LinearGradient colors={['rgba(17,24,39,0)', 'rgba(17,24,39,0.28)']} style={styles.bottomGradient} pointerEvents="none" />
 
       {/* SOLD OUT: dim overlay + centred pill */}
       {isSoldOut && (
@@ -161,12 +163,10 @@ export default memo(DishPhoto);
 const styles = StyleSheet.create({
   // Gradients add editorial cinematic depth.
   topGradient: {
-    position: 'absolute', top: 0, left: 0, right: 0, height: 52,
-    backgroundColor: 'rgba(0,0,0,0.10)',
+    position: 'absolute', top: 0, left: 0, right: 0, height: 64,
   },
   bottomGradient: {
-    position: 'absolute', bottom: 0, left: 0, right: 0, height: 72,
-    backgroundColor: 'rgba(17, 24, 39,0.34)',
+    position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%',
   },
 
   // SOLD OUT

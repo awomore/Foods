@@ -13,9 +13,12 @@ import { Fonts, Shadow } from '../../constants/theme';
 import { fmtMoney } from '../../utils/fx';
 
 const HIDDEN_ROUTES = ['/checkout', '/confirmation', '/tracking'];
+// Screens with their own bottom action bar: keep the bubble above it.
+const BOTTOM_BAR_ROUTES = ['/item/', '/product/', '/course/'];
+const BOTTOM_BAR_CLEARANCE = 230;
 
 const { width: SW, height: SH } = Dimensions.get('window');
-const BW   = 100;
+const BW   = 124;
 const BH   = 48;
 const EDGE = 20;
 
@@ -45,6 +48,16 @@ export default function CartTray() {
   }, []);
 
   const hidden  = HIDDEN_ROUTES.some(r => pathname?.startsWith(r) ?? false);
+  // Lowest the bubble may sit on this screen (read by the drag handler too).
+  const maxYFor = (p: string | null | undefined) =>
+    BOTTOM_BAR_ROUTES.some(r => p?.startsWith(r) ?? false) ? SH - BH - BOTTOM_BAR_CLEARANCE : SH - BH - 120;
+  const maxY = useRef(maxYFor(pathname));
+  useEffect(() => {
+    maxY.current = maxYFor(pathname);
+    if (currentY.current > maxY.current) {
+      Animated.spring(pos.y, { toValue: maxY.current, useNativeDriver: false, tension: 65, friction: 8 }).start();
+    }
+  }, [pathname]);
   const visible = count > 0 && !hidden && !dismissed;
 
   // Un-dismiss when new items arrive
@@ -82,7 +95,7 @@ export default function CartTray() {
         const cy = currentY.current;
         // Snap to nearest edge
         const snapX = cx + BW / 2 < SW / 2 ? EDGE : SW - BW - EDGE;
-        const clampY = Math.max(100, Math.min(cy, SH - BH - 120));
+        const clampY = Math.max(100, Math.min(cy, maxY.current));
         Animated.parallel([
           Animated.spring(pos.x, { toValue: snapX, useNativeDriver: false, tension: 65, friction: 8 }),
           Animated.spring(pos.y, { toValue: clampY, useNativeDriver: false, tension: 65, friction: 8 }),

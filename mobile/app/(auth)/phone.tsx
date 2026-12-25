@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import {
   View, Text, StyleSheet, TextInput, TouchableOpacity,
   ActivityIndicator, KeyboardAvoidingView,
-  Platform, Modal, FlatList,
+  Platform, Modal, FlatList, ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -211,8 +211,15 @@ export default function PhoneScreen() {
           <Ionicons name="chevron-back" size={22} color={C.textInk} />
         </TouchableOpacity>
 
-        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-          <View style={styles.content}>
+        {/* The form scrolls; Send code stays pinned just above the keyboard so the
+            keyboard can never cover it. */}
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
             <Text style={styles.title}>{t('auth.sign_in_title')}</Text>
             <Text style={styles.subtitle}>{t('auth.sign_in_sub')}</Text>
 
@@ -267,12 +274,16 @@ export default function PhoneScreen() {
                 keyboardType="phone-pad"
                 value={phone}
                 onChangeText={setPhone}
-                onSubmitEditing={handleSendOtp}
-                returnKeyType="send"
                 maxLength={12}
+                textContentType="telephoneNumber"
+                autoComplete="tel"
               />
             </View>
 
+            <Text style={styles.note}>{t('auth.sms_note')}</Text>
+          </ScrollView>
+
+          <View style={styles.footer}>
             <TouchableOpacity
               style={[styles.btn, !isValid && styles.btnDisabled]}
               onPress={handleSendOtp}
@@ -284,8 +295,6 @@ export default function PhoneScreen() {
                 : <Text style={styles.btnText}>{t('auth.send_code')}</Text>
               }
             </TouchableOpacity>
-
-            <Text style={styles.note}>{t('auth.sms_note')}</Text>
           </View>
         </KeyboardAvoidingView>
       </SafeAreaView>
@@ -340,7 +349,8 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   root:    { flex: 1, backgroundColor: C.bg },
   safe:    { flex: 1 },
   back:    { margin: Spacing.md, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  content: { flex: 1, padding: Spacing.lg, paddingTop: Spacing.xl },
+  content: { flexGrow: 1, padding: Spacing.lg, paddingTop: Spacing.xl },
+  footer:  { paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm, paddingBottom: Spacing.md },
   title:   { fontFamily: Fonts.serif, fontSize: 28, color: C.textInk, marginBottom: 8 },
   subtitle:{ fontFamily: Fonts.sans, fontSize: 15, color: C.bodySoft, marginBottom: Spacing.xl, lineHeight: 22 },
   socialRow:   { gap: 10, marginBottom: Spacing.lg },
@@ -355,7 +365,7 @@ function makeStyles(C: AppColors) { return StyleSheet.create({
   dialText:  { fontFamily: Fonts.sans, fontSize: 15, color: C.textInk },
   input:     { flex: 1, padding: 16, fontFamily: Fonts.sans, fontSize: 16, color: C.textInk },
 
-  btn:        { backgroundColor: C.ink, borderRadius: Radius.full, paddingVertical: 16, alignItems: 'center', marginBottom: Spacing.md },
+  btn:        { backgroundColor: C.ink, borderRadius: Radius.full, paddingVertical: 16, alignItems: 'center' },
   btnDisabled:{ opacity: 0.45 },
   btnText:    { fontFamily: Fonts.sansMedium, fontSize: 15, color: C.canvas },
   note:       { fontFamily: Fonts.sans, fontSize: 12, color: C.bodySoft, textAlign: 'center', lineHeight: 18 },

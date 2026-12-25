@@ -111,7 +111,7 @@
         ],
         "NSPrivacyTracking": false
       },
-      "buildNumber": "28"
+      "buildNumber": "29"
     },
     "android": {
       "adaptiveIcon": {
@@ -127,7 +127,7 @@
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.READ_CONTACTS"
       ],
-      "versionCode": 22
+      "versionCode": 23
     },
     "web": {
       "bundler": "metro",

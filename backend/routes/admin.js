@@ -506,7 +506,7 @@ router.patch('/verifications/:id/reject', ...guard, async (req, res) => {
 router.get('/moderation', ...guard, async (req, res) => {
   try {
     const { limit = 50, offset = 0 } = req.query;
-    const [flaggedReviews, reportedPosts, galleryReports] = await Promise.all([
+    const [flaggedReviews, reportedPosts, galleryReports, contentReports] = await Promise.all([
       sql`
         SELECT r.id, r.body AS comment, r.rating, r.report_reason, r.reported,
                r.created_at, 'review' AS entity_type,
@@ -545,8 +545,30 @@ router.get('/moderation', ...guard, async (req, res) => {
         GROUP BY gr.album_id, gr.photo_id, a.name, pa.name, p.url, a.id, cp.display_name
         ORDER BY max(gr.created_at) DESC LIMIT ${Math.min(+limit, 100)} OFFSET ${+offset}
       `.catch(() => []),
+      // Open reports on kitchens, users, posts, replies, reviews and stories
+      // (routes/reports.js), one row per reported item.
+      sql`
+        SELECT cr.target_type, cr.target_id,
+               count(*)::int AS report_count,
+               array_agg(cr.reason ORDER BY cr.created_at DESC) AS reasons,
+               array_remove(array_agg(cr.details ORDER BY cr.created_at DESC), NULL) AS details,
+               max(cr.created_at) AS created_at,
+               (array_agg(cr.owner_id))[1] AS owner_id,
+               (SELECT full_name FROM users WHERE id = (array_agg(cr.owner_id))[1]) AS owner_name
+        FROM content_reports cr
+        WHERE cr.resolved_at IS NULL
+        GROUP BY cr.target_type, cr.target_id
+        ORDER BY max(cr.created_at) DESC LIMIT ${Math.min(+limit, 100)} OFFSET ${+offset}
+      `.catch(() => []),
     ]);
-    res.json({ flagged_reviews: flaggedReviews, reported_posts: reportedPosts, gallery_reports: galleryReports });
+    // A preview of each reported item; removed = it no longer exists.
+    const { TARGETS } = require('./reports');
+    await Promise.all(contentReports.map(async (r) => {
+      const rows = await TARGETS[r.target_type](r.target_id).catch(() => []);
+      r.preview = rows[0]?.preview ?? null;
+      r.removed = !rows.length;
+    }));
+    res.json({ flagged_reviews: flaggedReviews, reported_posts: reportedPosts, gallery_reports: galleryReports, content_reports: contentReports });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch moderation queue' });
   }
@@ -601,6 +623,38 @@ router.patch('/moderation/gallery/:type/:id/:action', ...guard, async (req, res)
     if (err.status) return res.status(err.status).json({ error: err.message });
     console.error('PATCH /admin/moderation/gallery:', err);
     res.status(500).json({ error: 'Failed to moderate gallery item' });
+  }
+});
+
+// Content reports (routes/reports.js): dismiss closes the item's open reports;
+// remove takes the content down first (posts hidden, replies/reviews/stories
+// deleted). Kitchens and users can only be dismissed here.
+router.patch('/moderation/reports/:type/:id/:action', ...guard, async (req, res) => {
+  const { type, id, action } = req.params;
+  const { TARGETS, REMOVE } = require('./reports');
+  if (!TARGETS[type] || !['dismiss', 'remove'].includes(action)
+      || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return res.status(400).json({ error: 'Invalid moderation action' });
+  }
+  if (action === 'remove' && !REMOVE[type]) {
+    return res.status(400).json({ error: 'This can only be dismissed here' });
+  }
+  try {
+    await sql.begin(async (tx) => {
+      if (action === 'remove') {
+        await REMOVE[type](tx, id);
+        await tx`INSERT INTO admin_actions (admin_user_id, target_type, target_id, action, reason)
+                 VALUES (${req.user.id}, ${type}, ${id}, 'remove', ${req.body?.reason ?? null})
+                 ON CONFLICT DO NOTHING`;
+      }
+      await tx`UPDATE content_reports
+               SET resolved_at = NOW(), resolution = ${action === 'remove' ? 'removed' : 'dismissed'}, resolved_by = ${req.user.id}
+               WHERE target_type = ${type} AND target_id = ${id} AND resolved_at IS NULL`;
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('PATCH /admin/moderation/reports:', err);
+    res.status(500).json({ error: 'Failed to moderate report' });
   }
 });
 

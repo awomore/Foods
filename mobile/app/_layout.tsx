@@ -27,6 +27,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import { CartProvider } from '../src/context/CartContext';
+import { AccountScopedReset } from '../src/components/AccountScopedReset';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { FeedbackProvider, useFeedback } from '../src/components/feedback';
 import { useTranslation } from 'react-i18next';
@@ -194,6 +195,7 @@ export default function RootLayout() {
             <AnalyticsSync />
             <CurrencyProvider>
             <CartProvider>
+              <AccountScopedReset />
               <FeedbackProvider>
                 <Stack screenOptions={{ headerShown: false }}>
                   <Stack.Screen name="select-language" options={{ animation: 'fade', gestureEnabled: false }} />

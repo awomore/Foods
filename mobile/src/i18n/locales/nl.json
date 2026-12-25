@@ -2396,7 +2396,10 @@
     "only_left": "Nog maar {{count}} over",
     "removed_body": "Je krijgt geen meldingen meer over dit gerecht.",
     "sign_in_required_crave": "Log in om gerechten aan je verlanglijst toe te voegen.",
-    "cook_fallback": "Kok"
+    "cook_fallback": "Kok",
+    "removed_from_cravings": "Verwijderd uit verlanglijst",
+    "remove_craving_failed": "Kon dit niet verwijderen.",
+    "tap_to_uncrave": "Tik om te verwijderen uit je verlanglijst"
   },
   "product": {
     "load_error": "Product laden mislukt",
@@ -3521,7 +3524,8 @@
     "you": "Jij",
     "studio": "Studio",
     "menu": "Menu",
-    "inbox": "Inbox"
+    "inbox": "Inbox",
+    "spin": "Draaien: kies een gerecht voor me"
   },
   "time": {
     "just_now": "zojuist",
@@ -3910,5 +3914,26 @@
     "failed": "Bijwerken mislukt. Probeer het opnieuw.",
     "banner": "Je hebt deze keuken geblokkeerd.",
     "empty": "Je hebt niemand geblokkeerd."
+  },
+  "report": {
+    "title": "Melden",
+    "subtitle": "Waarom meld je dit? Ons team bekijkt elke melding.",
+    "action": "Melden",
+    "report_kitchen": "Deze keuken melden",
+    "report_post": "Bericht melden",
+    "report_reply": "Reactie melden",
+    "report_review": "Recensie melden",
+    "report_story": "Story melden",
+    "reason_spam": "Spam",
+    "reason_harassment": "Intimidatie of pesten",
+    "reason_hate": "Haatzaaiende taal",
+    "reason_sexual": "Naakt of seksuele inhoud",
+    "reason_violence": "Geweld of bedreigingen",
+    "reason_scam": "Oplichting of fraude",
+    "reason_food_safety": "Zorg over voedselveiligheid",
+    "reason_other": "Iets anders",
+    "sent_title": "Bedankt voor je melding",
+    "sent_body": "Ons team bekijkt het. Je kunt dit account ook blokkeren via het ⋯-menu.",
+    "failed": "Je melding kon niet worden verzonden. Probeer het opnieuw."
   }
 }

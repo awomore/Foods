@@ -14,6 +14,8 @@ import { useColors } from '../../context/ThemeContext';
 import { Fonts, Spacing, Radius } from '../../constants/theme';
 import { useFeedback } from '../feedback';
 import Avatar from '../ui/Avatar';
+import { useReport } from '../../hooks/useReport';
+import { useAuth } from '../../context/AuthContext';
 
 const { width: SW } = Dimensions.get('window');
 const STORY_DURATION = 5000;
@@ -26,6 +28,8 @@ interface Props {
 }
 
 export default function StoryViewer({ entry, startIndex, onClose, onViewed }: Props) {
+  const report = useReport();
+  const { user } = useAuth();
   const C       = useColors();
   const insets  = useSafeAreaInsets();
   const router  = useRouter();
@@ -213,6 +217,18 @@ export default function StoryViewer({ entry, startIndex, onClose, onViewed }: Pr
             {story.type === 'live' && <View style={styles.liveDot} />}
             <Text style={styles.typeLabel}>{STORY_TYPE_LABELS[story.type]}</Text>
           </View>
+          {user?.cook_id !== entry.cook.id && (
+            <TouchableOpacity
+              // The viewer covers the screen, so close it before the report sheet opens.
+              onPress={() => { const id = story.id; onClose(); report('story', id, { afterSheet: true }); }}
+              style={styles.closeBtn}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel={i18n.t('report.report_story')}
+            >
+              <Ionicons name="flag-outline" size={20} color="#fff" />
+            </TouchableOpacity>
+          )}
           <TouchableOpacity onPress={onClose} style={styles.closeBtn} hitSlop={12}>
             <Ionicons name="close" size={24} color="#fff" />
           </TouchableOpacity>

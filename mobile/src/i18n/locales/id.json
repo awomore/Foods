@@ -2396,7 +2396,10 @@
     "only_left": "Tinggal {{count}}",
     "removed_body": "Kamu tidak akan lagi diberi tahu tentang menu ini.",
     "sign_in_required_crave": "Masuk untuk menambah menu ke ngidammu.",
-    "cook_fallback": "Koki"
+    "cook_fallback": "Koki",
+    "removed_from_cravings": "Dihapus dari ngidam",
+    "remove_craving_failed": "Tidak bisa menghapus ini.",
+    "tap_to_uncrave": "Ketuk untuk menghapus dari ngidam"
   },
   "product": {
     "load_error": "Gagal memuat produk",
@@ -3521,7 +3524,8 @@
     "you": "Kamu",
     "studio": "Studio",
     "menu": "Menu",
-    "inbox": "Kotak masuk"
+    "inbox": "Kotak masuk",
+    "spin": "Putar: pilihkan hidangan untukku"
   },
   "time": {
     "just_now": "baru saja",
@@ -3910,5 +3914,26 @@
     "failed": "Gagal memperbarui. Silakan coba lagi.",
     "banner": "Anda memblokir dapur ini.",
     "empty": "Anda belum memblokir siapa pun."
+  },
+  "report": {
+    "title": "Laporkan",
+    "subtitle": "Mengapa kamu melaporkan ini? Tim kami meninjau setiap laporan.",
+    "action": "Laporkan",
+    "report_kitchen": "Laporkan dapur ini",
+    "report_post": "Laporkan postingan",
+    "report_reply": "Laporkan balasan",
+    "report_review": "Laporkan ulasan",
+    "report_story": "Laporkan cerita",
+    "reason_spam": "Spam",
+    "reason_harassment": "Pelecehan atau perundungan",
+    "reason_hate": "Ujaran kebencian",
+    "reason_sexual": "Ketelanjangan atau konten seksual",
+    "reason_violence": "Kekerasan atau ancaman",
+    "reason_scam": "Penipuan",
+    "reason_food_safety": "Masalah keamanan pangan",
+    "reason_other": "Hal lain",
+    "sent_title": "Terima kasih sudah memberi tahu",
+    "sent_body": "Tim kami akan meninjaunya. Kamu juga bisa memblokir akun ini dari menu ⋯.",
+    "failed": "Laporan tidak terkirim. Silakan coba lagi."
   }
 }

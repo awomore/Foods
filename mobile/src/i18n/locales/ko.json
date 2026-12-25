@@ -2396,7 +2396,10 @@
     "only_left": "{{count}}개만 남았어요",
     "removed_body": "이제 이 메뉴에 대한 알림을 받지 않아요.",
     "sign_in_required_crave": "메뉴를 찜하려면 로그인하세요.",
-    "cook_fallback": "요리사"
+    "cook_fallback": "요리사",
+    "removed_from_cravings": "찜 목록에서 삭제됐어요",
+    "remove_craving_failed": "삭제하지 못했습니다.",
+    "tap_to_uncrave": "탭하여 찜 목록에서 삭제"
   },
   "product": {
     "load_error": "상품을 불러오지 못했어요",
@@ -3521,7 +3524,8 @@
     "you": "나",
     "studio": "스튜디오",
     "menu": "메뉴",
-    "inbox": "받은편지함"
+    "inbox": "받은편지함",
+    "spin": "돌리기: 메뉴를 골라 줘"
   },
   "time": {
     "just_now": "방금",
@@ -3910,5 +3914,26 @@
     "failed": "업데이트하지 못했습니다. 다시 시도해 주세요.",
     "banner": "이 키친을 차단했습니다.",
     "empty": "차단한 사람이 없습니다."
+  },
+  "report": {
+    "title": "신고",
+    "subtitle": "신고하는 이유가 무엇인가요? 팀이 모든 신고를 검토합니다.",
+    "action": "신고",
+    "report_kitchen": "이 주방 신고",
+    "report_post": "게시물 신고",
+    "report_reply": "답글 신고",
+    "report_review": "리뷰 신고",
+    "report_story": "스토리 신고",
+    "reason_spam": "스팸",
+    "reason_harassment": "괴롭힘 또는 따돌림",
+    "reason_hate": "혐오 발언",
+    "reason_sexual": "나체 또는 성적인 콘텐츠",
+    "reason_violence": "폭력 또는 위협",
+    "reason_scam": "사기",
+    "reason_food_safety": "식품 안전 우려",
+    "reason_other": "기타",
+    "sent_title": "알려 주셔서 감사합니다",
+    "sent_body": "팀이 검토할 예정입니다. ⋯ 메뉴에서 이 계정을 차단할 수도 있습니다.",
+    "failed": "신고를 보내지 못했습니다. 다시 시도해 주세요."
   }
 }

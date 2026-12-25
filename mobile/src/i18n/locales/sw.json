@@ -2396,7 +2396,10 @@
     "only_left": "Zimebaki {{count}} tu",
     "removed_body": "Hutajulishwa tena kuhusu sahani hii.",
     "sign_in_required_crave": "Ingia ili kuongeza sahani kwenye hamu zako.",
-    "cook_fallback": "Mpishi"
+    "cook_fallback": "Mpishi",
+    "removed_from_cravings": "Imeondolewa kwenye hamu",
+    "remove_craving_failed": "Haikuweza kuondolewa.",
+    "tap_to_uncrave": "Gusa ili kuondoa kwenye hamu zako"
   },
   "product": {
     "load_error": "Imeshindwa kupakia bidhaa",
@@ -3521,7 +3524,8 @@
     "you": "Wewe",
     "studio": "Studio",
     "menu": "Menyu",
-    "inbox": "Kikasha"
+    "inbox": "Kikasha",
+    "spin": "Zungusha: nichagulie chakula"
   },
   "time": {
     "just_now": "sasa hivi",
@@ -3910,5 +3914,26 @@
     "failed": "Imeshindwa kusasisha. Tafadhali jaribu tena.",
     "banner": "Umezuia jiko hili.",
     "empty": "Hujamzuia mtu yeyote."
+  },
+  "report": {
+    "title": "Ripoti",
+    "subtitle": "Kwa nini unaripoti hili? Timu yetu hukagua kila ripoti.",
+    "action": "Ripoti",
+    "report_kitchen": "Ripoti jiko hili",
+    "report_post": "Ripoti chapisho",
+    "report_reply": "Ripoti jibu",
+    "report_review": "Ripoti tathmini",
+    "report_story": "Ripoti hadithi",
+    "reason_spam": "Barua taka",
+    "reason_harassment": "Unyanyasaji au uonevu",
+    "reason_hate": "Matamshi ya chuki",
+    "reason_sexual": "Uchi au maudhui ya ngono",
+    "reason_violence": "Vurugu au vitisho",
+    "reason_scam": "Utapeli au ulaghai",
+    "reason_food_safety": "Wasiwasi kuhusu usalama wa chakula",
+    "reason_other": "Kitu kingine",
+    "sent_title": "Asante kwa kutujulisha",
+    "sent_body": "Timu yetu italikagua. Unaweza pia kuzuia akaunti hii kupitia menyu ya ⋯.",
+    "failed": "Ripoti yako haikutumwa. Tafadhali jaribu tena."
   }
 }

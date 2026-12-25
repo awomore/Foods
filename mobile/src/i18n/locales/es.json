@@ -2400,7 +2400,10 @@
     "only_left": "Solo quedan {{count}}",
     "removed_body": "Ya no recibirás avisos sobre este plato.",
     "sign_in_required_crave": "Inicia sesión para agregar platos a tus antojos.",
-    "cook_fallback": "Cocinero"
+    "cook_fallback": "Cocinero",
+    "removed_from_cravings": "Eliminado de tus antojos",
+    "remove_craving_failed": "No se pudo eliminar este antojo.",
+    "tap_to_uncrave": "Toca para quitarlo de tus antojos"
   },
   "product": {
     "load_error": "Error al cargar el producto",
@@ -3544,7 +3547,8 @@
     "you": "Tú",
     "studio": "Estudio",
     "menu": "Menú",
-    "inbox": "Mensajes"
+    "inbox": "Mensajes",
+    "spin": "Girar: elige un plato por mí"
   },
   "time": {
     "just_now": "ahora mismo",
@@ -3939,5 +3943,26 @@
     "failed": "No se pudo actualizar. Inténtalo de nuevo.",
     "banner": "Has bloqueado esta cocina.",
     "empty": "No has bloqueado a nadie."
+  },
+  "report": {
+    "title": "Denunciar",
+    "subtitle": "¿Por qué denuncias esto? Nuestro equipo revisa cada denuncia.",
+    "action": "Denunciar",
+    "report_kitchen": "Denunciar esta cocina",
+    "report_post": "Denunciar publicación",
+    "report_reply": "Denunciar respuesta",
+    "report_review": "Denunciar reseña",
+    "report_story": "Denunciar historia",
+    "reason_spam": "Spam",
+    "reason_harassment": "Acoso o intimidación",
+    "reason_hate": "Discurso de odio",
+    "reason_sexual": "Desnudos o contenido sexual",
+    "reason_violence": "Violencia o amenazas",
+    "reason_scam": "Estafa o fraude",
+    "reason_food_safety": "Problema de seguridad alimentaria",
+    "reason_other": "Otra cosa",
+    "sent_title": "Gracias por avisarnos",
+    "sent_body": "Nuestro equipo lo revisará. También puedes bloquear esta cuenta desde su menú ⋯.",
+    "failed": "No se pudo enviar tu denuncia. Inténtalo de nuevo."
   }
 }

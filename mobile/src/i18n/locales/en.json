@@ -2396,7 +2396,10 @@
     "only_left": "Only {{count}} left",
     "removed_body": "You'll no longer be notified about this dish.",
     "sign_in_required_crave": "Sign in to add dishes to your cravings.",
-    "cook_fallback": "Cook"
+    "cook_fallback": "Cook",
+    "removed_from_cravings": "Removed from cravings",
+    "remove_craving_failed": "Couldn't remove this craving.",
+    "tap_to_uncrave": "Tap to remove from your cravings"
   },
   "product": {
     "load_error": "Failed to load product",
@@ -3521,7 +3524,8 @@
     "you": "You",
     "studio": "Studio",
     "menu": "Menu",
-    "inbox": "Inbox"
+    "inbox": "Inbox",
+    "spin": "Spin: pick a dish for me"
   },
   "creator_types": {
     "home_cook": "Home Cook",
@@ -3910,5 +3914,26 @@
     "failed": "Couldn't update. Please try again.",
     "banner": "You blocked this kitchen.",
     "empty": "You haven't blocked anyone."
+  },
+  "report": {
+    "title": "Report",
+    "subtitle": "Why are you reporting this? Our team reviews every report.",
+    "action": "Report",
+    "report_kitchen": "Report this kitchen",
+    "report_post": "Report post",
+    "report_reply": "Report reply",
+    "report_review": "Report review",
+    "report_story": "Report story",
+    "reason_spam": "Spam",
+    "reason_harassment": "Harassment or bullying",
+    "reason_hate": "Hate speech",
+    "reason_sexual": "Nudity or sexual content",
+    "reason_violence": "Violence or threats",
+    "reason_scam": "Scam or fraud",
+    "reason_food_safety": "Food safety concern",
+    "reason_other": "Something else",
+    "sent_title": "Thanks for telling us",
+    "sent_body": "Our team will review it. You can also block this account from its ⋯ menu.",
+    "failed": "Couldn't send your report. Please try again."
   }
 }

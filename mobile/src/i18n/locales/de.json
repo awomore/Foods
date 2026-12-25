@@ -2396,7 +2396,10 @@
     "only_left": "Nur noch {{count}} übrig",
     "removed_body": "Du wirst über dieses Gericht nicht mehr benachrichtigt.",
     "sign_in_required_crave": "Melde dich an, um Gerichte zu deinen Gelüsten hinzuzufügen.",
-    "cook_fallback": "Koch"
+    "cook_fallback": "Koch",
+    "removed_from_cravings": "Aus deinen Gelüsten entfernt",
+    "remove_craving_failed": "Dieses Gelüst konnte nicht entfernt werden.",
+    "tap_to_uncrave": "Tippen, um es aus deinen Gelüsten zu entfernen"
   },
   "product": {
     "load_error": "Produkt konnte nicht geladen werden",
@@ -3521,7 +3524,8 @@
     "you": "Du",
     "studio": "Studio",
     "menu": "Speisekarte",
-    "inbox": "Posteingang"
+    "inbox": "Posteingang",
+    "spin": "Drehen: such mir ein Gericht aus"
   },
   "creator_types": {
     "home_cook": "Hobbykoch",
@@ -3910,5 +3914,26 @@
     "failed": "Konnte nicht aktualisiert werden. Bitte versuche es erneut.",
     "banner": "Du hast diese Küche blockiert.",
     "empty": "Du hast niemanden blockiert."
+  },
+  "report": {
+    "title": "Melden",
+    "subtitle": "Warum meldest du das? Unser Team prüft jede Meldung.",
+    "action": "Melden",
+    "report_kitchen": "Diese Küche melden",
+    "report_post": "Beitrag melden",
+    "report_reply": "Antwort melden",
+    "report_review": "Bewertung melden",
+    "report_story": "Story melden",
+    "reason_spam": "Spam",
+    "reason_harassment": "Belästigung oder Mobbing",
+    "reason_hate": "Hassrede",
+    "reason_sexual": "Nacktheit oder sexuelle Inhalte",
+    "reason_violence": "Gewalt oder Drohungen",
+    "reason_scam": "Betrug",
+    "reason_food_safety": "Bedenken zur Lebensmittelsicherheit",
+    "reason_other": "Etwas anderes",
+    "sent_title": "Danke für deinen Hinweis",
+    "sent_body": "Unser Team prüft das. Du kannst dieses Konto auch über das ⋯-Menü blockieren.",
+    "failed": "Deine Meldung konnte nicht gesendet werden. Bitte versuche es erneut."
   }
 }

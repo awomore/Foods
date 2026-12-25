@@ -24,6 +24,7 @@ import { useFeedback } from '../../src/components/feedback';
 import { relativeTime, fmtCurrency } from '../../src/utils/format';
 import Avatar from '../../src/components/ui/Avatar';
 import { blocksApi } from '../../src/api/blocks';
+import { useReport } from '../../src/hooks/useReport';
 import StatusDot from '../../src/components/ui/StatusDot';
 import DishPhoto from '../../src/components/ui/DishPhoto';
 import { SkeletonProfile } from '../../src/components/ui/Skeleton';
@@ -125,6 +126,7 @@ export default function StorefrontScreen() {
   const [viewing, setViewing] = useState<GalleryPhoto | null>(null);
 
   const feedback = useFeedback();
+  const report = useReport();
 
   // Determine if this is the cook's own storefront
   const isOwnProfile = isAuthenticated && user?.cook_id === cook?.id;
@@ -248,7 +250,11 @@ export default function StorefrontScreen() {
     const name = cook.display_name;
     feedback.actionSheet({
       title: name,
-      actions: [blocked
+      actions: [{
+        label: t('report.report_kitchen'),
+        icon: 'flag-outline',
+        onPress: () => report('cook', cook.id, { afterSheet: true }),
+      }, blocked
         ? { label: t('blocks.unblock'), onPress: () => { void unblock(); } }
         : {
             label: t('blocks.block', { name }),
@@ -405,10 +411,14 @@ export default function StorefrontScreen() {
       )}
 
       <ScrollView
-        stickyHeaderIndices={cook.cover_image ? [2] : [1]}
+        // Child 0 is everything above the tabs, child 1 is the tab bar, which
+        // sticks. (The index used to count the bio as child 1, so the bio
+        // stuck to the top and slid over the Follow button and the tabs.)
+        stickyHeaderIndices={[1]}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.spice} />}
       >
+        <View>
         {/* Hero section */}
         <View style={styles.heroSection}>
           {/* Avatar: overlaps bottom of cover image */}
@@ -591,6 +601,7 @@ export default function StorefrontScreen() {
 
         {/* Membership tiers: renders only when the creator offers some */}
         <MembershipSection cookId={cook.id} cookName={cook.display_name} ownerUserId={cook.user_id} />
+        </View>
 
         {/* Tab bar (sticky) */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabBar} contentContainerStyle={styles.tabBarContent}>
@@ -653,6 +664,8 @@ export default function StorefrontScreen() {
             <ContentTab
               creatorPosts={contentPosts}
               customerPosts={customerPosts}
+              onReport={isOwnProfile ? undefined : report}
+              myUserId={user?.id}
               cookId={cook.id}
               router={router}
               C={C} styles={styles} t={t}
@@ -661,6 +674,8 @@ export default function StorefrontScreen() {
           {tab === 'community' && (
             <CommunityTab
               posts={talkPosts}
+              onReport={report}
+              myUserId={user?.id}
               cookId={cook.id}
               newPostBody={newPostBody}
               setNewPostBody={setNewPostBody}
@@ -681,7 +696,7 @@ export default function StorefrontScreen() {
               C={C} styles={styles} t={t}
             />
           )}
-          {tab === 'reviews' && <ReviewsTab reviews={reviews} cook={cook} C={C} styles={styles} t={t} />}
+          {tab === 'reviews' && <ReviewsTab reviews={reviews} cook={cook} onReport={report} myUserId={user?.id} C={C} styles={styles} t={t} />}
         </View>
         )}
       </ScrollView>
@@ -1024,7 +1039,7 @@ function CoursesTab({ courses, currency, router, C, styles, t }: any) {
   );
 }
 
-function ContentTab({ creatorPosts, customerPosts, cookId, router, C, styles, t }: any) {
+function ContentTab({ creatorPosts, customerPosts, cookId, onReport, myUserId, router, C, styles, t }: any) {
   const [activeView, setActiveView] = useState<'creator' | 'customers'>('creator');
 
   const allPosts = activeView === 'creator' ? creatorPosts : customerPosts;
@@ -1098,6 +1113,17 @@ function ContentTab({ creatorPosts, customerPosts, cookId, router, C, styles, t 
                 {activeView === 'customers' && post.author_name && (
                   <Text style={styles.contentAuthor} numberOfLines={1}>· {post.author_name}</Text>
                 )}
+                {onReport && (activeView === 'creator' || post.user_id !== myUserId) && (
+                  <TouchableOpacity
+                    style={styles.reportLink}
+                    hitSlop={10}
+                    onPress={() => onReport(activeView === 'creator' ? 'diary_post' : 'customer_post', post.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('report.report_post')}
+                  >
+                    <Ionicons name="flag-outline" size={13} color={C.bodySoft} />
+                  </TouchableOpacity>
+                )}
               </View>
             </TouchableOpacity>
           ))}
@@ -1108,7 +1134,7 @@ function ContentTab({ creatorPosts, customerPosts, cookId, router, C, styles, t 
 }
 
 function CommunityTab({
-  posts, cookId, newPostBody, setNewPostBody, onPost, posting,
+  posts, cookId, onReport, myUserId, newPostBody, setNewPostBody, onPost, posting,
   expandedPost, setExpandedPost, replies, replyBody, setReplyBody,
   replyingTo, setReplyingTo, onReply, isAuthenticated, C, styles, t,
 }: any) {
@@ -1146,7 +1172,15 @@ function CommunityTab({
           <View key={post.id} style={styles.talkPost}>
             <View style={styles.talkPostHeader}>
               <Text style={styles.talkAuthor}>{post.author_name ?? t('cook_public.default_customer_name')}</Text>
-              <Text style={styles.talkTime}>{relativeTime(post.created_at)}</Text>
+              <View style={styles.talkMetaRight}>
+                <Text style={styles.talkTime}>{relativeTime(post.created_at)}</Text>
+                {post.customer_id !== myUserId && (
+                  <TouchableOpacity hitSlop={10} onPress={() => onReport('chop_talk_post', post.id)}
+                    accessibilityRole="button" accessibilityLabel={t('report.report_post')}>
+                    <Ionicons name="flag-outline" size={14} color={C.bodySoft} />
+                  </TouchableOpacity>
+                )}
+              </View>
             </View>
             <Text style={styles.talkBody}>{post.body}</Text>
             <TouchableOpacity
@@ -1162,7 +1196,15 @@ function CommunityTab({
               <View style={styles.repliesContainer}>
                 {(replies[post.id] ?? []).map((r: ChopTalkReply) => (
                   <View key={r.id} style={styles.reply}>
-                    <Text style={styles.replyAuthor}>{r.author_name ?? t('cook_public.default_user_name')}</Text>
+                    <View style={styles.replyHeader}>
+                      <Text style={styles.replyAuthor}>{r.author_name ?? t('cook_public.default_user_name')}</Text>
+                      {r.author_id !== myUserId && (
+                        <TouchableOpacity hitSlop={10} onPress={() => onReport('chop_talk_reply', r.id)}
+                          accessibilityRole="button" accessibilityLabel={t('report.report_reply')}>
+                          <Text style={styles.reportText}>{t('report.action')}</Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
                     <Text style={styles.replyBody}>{r.body}</Text>
                   </View>
                 ))}
@@ -1193,7 +1235,7 @@ function CommunityTab({
   );
 }
 
-function ReviewsTab({ reviews, cook, C, styles, t }: any) {
+function ReviewsTab({ reviews, cook, onReport, myUserId, C, styles, t }: any) {
   return (
     <View style={{ gap: Spacing.md }}>
       {cook.average_rating > 0 && (
@@ -1220,7 +1262,15 @@ function ReviewsTab({ reviews, cook, C, styles, t }: any) {
               <Text style={styles.reviewStars}>{'★'.repeat(r.rating)}</Text>
             </View>
             {r.body && <Text style={styles.reviewComment}>{r.body}</Text>}
-            <Text style={styles.reviewTime}>{relativeTime(r.created_at)}</Text>
+            <View style={styles.reviewFooter}>
+              <Text style={styles.reviewTime}>{relativeTime(r.created_at)}</Text>
+              {r.customer_id !== myUserId && cook.user_id !== myUserId && (
+                <TouchableOpacity hitSlop={10} onPress={() => onReport('review', r.id)}
+                  accessibilityRole="button" accessibilityLabel={t('report.report_review')}>
+                  <Text style={styles.reportText}>{t('report.action')}</Text>
+                </TouchableOpacity>
+              )}
+            </View>
             {r.cook_reply && (
               <View style={styles.cookReply}>
                 <Text style={styles.cookReplyLabel}>{t('cook_public.creators_reply')}</Text>
@@ -1424,6 +1474,11 @@ function makeStyles(C: AppColors) {
     reviewStars: { fontSize: FontSize.sm, color: C.ember },
     reviewComment: { fontFamily: Fonts.sans, fontSize: FontSize.body, color: C.body, lineHeight: 22 },
     reviewTime: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft, marginTop: 4 },
+    reviewFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    replyHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    talkMetaRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    reportText: { fontFamily: Fonts.sans, fontSize: FontSize.xs, color: C.bodySoft, textDecorationLine: 'underline' },
+    reportLink: { marginLeft: 'auto', paddingLeft: 6 },
     cookReply: { backgroundColor: C.bgCook, borderRadius: Radius.md, padding: Spacing.sm, marginTop: 8 },
     cookReplyLabel: { fontFamily: Fonts.sansMedium, fontSize: FontSize.xs, color: C.spiceText, marginBottom: 2 },
     cookReplyText: { fontFamily: Fonts.sans, fontSize: FontSize.sm, color: C.body },

@@ -2396,7 +2396,10 @@
     "only_left": "残り{{count}}個のみ",
     "removed_body": "この料理についての通知は届かなくなります。",
     "sign_in_required_crave": "料理を食べたいものに追加するにはサインインしてください。",
-    "cook_fallback": "料理人"
+    "cook_fallback": "料理人",
+    "removed_from_cravings": "食べたいものから削除しました",
+    "remove_craving_failed": "削除できませんでした。",
+    "tap_to_uncrave": "タップして食べたいものから削除"
   },
   "product": {
     "load_error": "商品を読み込めませんでした",
@@ -3521,7 +3524,8 @@
     "you": "あなた",
     "studio": "スタジオ",
     "menu": "メニュー",
-    "inbox": "受信箱"
+    "inbox": "受信箱",
+    "spin": "スピン：料理を選んで"
   },
   "time": {
     "just_now": "たった今",
@@ -3910,5 +3914,26 @@
     "failed": "更新できませんでした。もう一度お試しください。",
     "banner": "このキッチンをブロックしています。",
     "empty": "ブロックしている人はいません。"
+  },
+  "report": {
+    "title": "報告",
+    "subtitle": "報告する理由は何ですか？チームがすべての報告を確認します。",
+    "action": "報告",
+    "report_kitchen": "このキッチンを報告",
+    "report_post": "投稿を報告",
+    "report_reply": "返信を報告",
+    "report_review": "レビューを報告",
+    "report_story": "ストーリーを報告",
+    "reason_spam": "スパム",
+    "reason_harassment": "嫌がらせ・いじめ",
+    "reason_hate": "ヘイトスピーチ",
+    "reason_sexual": "ヌード・性的なコンテンツ",
+    "reason_violence": "暴力・脅迫",
+    "reason_scam": "詐欺",
+    "reason_food_safety": "食品の安全性に関する懸念",
+    "reason_other": "その他",
+    "sent_title": "お知らせいただきありがとうございます",
+    "sent_body": "チームが確認します。⋯ メニューからこのアカウントをブロックすることもできます。",
+    "failed": "報告を送信できませんでした。もう一度お試しください。"
   }
 }

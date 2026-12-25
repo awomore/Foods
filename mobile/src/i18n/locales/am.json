@@ -2396,7 +2396,10 @@
     "only_left": "{{count}} ብቻ ቀርቷል",
     "removed_body": "ስለዚህ ምግብ ከእንግዲህ አይነገርህም።",
     "sign_in_required_crave": "ምግቦችን ወደ ጉጉቶችህ ለመጨመር ግባ።",
-    "cook_fallback": "አብሳይ"
+    "cook_fallback": "አብሳይ",
+    "removed_from_cravings": "ከጉጉቶች ተወግዷል",
+    "remove_craving_failed": "ሊወገድ አልቻለም።",
+    "tap_to_uncrave": "ከጉጉቶችህ ለማስወገድ ንካ"
   },
   "product": {
     "load_error": "ምርቱን መጫን አልተቻለም",
@@ -3521,7 +3524,8 @@
     "you": "እርስዎ",
     "studio": "ስቱዲዮ",
     "menu": "ምናሌ",
-    "inbox": "የገቢ መልዕክት"
+    "inbox": "የገቢ መልዕክት",
+    "spin": "አሽከርክር፦ ምግብ ምረጥልኝ"
   },
   "time": {
     "just_now": "አሁን",
@@ -3910,5 +3914,26 @@
     "failed": "ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
     "banner": "ይህን ኩሽና አግደዋል።",
     "empty": "ማንንም አላገዱም።"
+  },
+  "report": {
+    "title": "ሪፖርት አድርግ",
+    "subtitle": "ይህን ለምን ሪፖርት ታደርጋለህ? ቡድናችን እያንዳንዱን ሪፖርት ይገመግማል።",
+    "action": "ሪፖርት",
+    "report_kitchen": "ይህን ማእድ ቤት ሪፖርት አድርግ",
+    "report_post": "ልጥፉን ሪፖርት አድርግ",
+    "report_reply": "ምላሹን ሪፖርት አድርግ",
+    "report_review": "ግምገማውን ሪፖርት አድርግ",
+    "report_story": "ታሪኩን ሪፖርት አድርግ",
+    "reason_spam": "አይፈለጌ መልእክት",
+    "reason_harassment": "ትንኮሳ ወይም ማስፈራራት",
+    "reason_hate": "የጥላቻ ንግግር",
+    "reason_sexual": "እርቃን ወይም ወሲባዊ ይዘት",
+    "reason_violence": "ዓመፅ ወይም ዛቻ",
+    "reason_scam": "ማጭበርበር",
+    "reason_food_safety": "የምግብ ደህንነት ስጋት",
+    "reason_other": "ሌላ ነገር",
+    "sent_title": "ስለነገሩን እናመሰግናለን",
+    "sent_body": "ቡድናችን ይገመግመዋል። ይህን መለያ ከ⋯ ምናሌው ማገድም ትችላለህ።",
+    "failed": "ሪፖርትህ ሊላክ አልቻለም። እባክህ እንደገና ሞክር።"
   }
 }

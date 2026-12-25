@@ -2404,7 +2404,10 @@
     "only_left": "Zostało tylko {{count}}",
     "removed_body": "Nie będziesz już otrzymywać powiadomień o tym daniu.",
     "sign_in_required_crave": "Zaloguj się, aby dodawać dania do ulubionych.",
-    "cook_fallback": "Kucharz"
+    "cook_fallback": "Kucharz",
+    "removed_from_cravings": "Usunięto z ulubionych",
+    "remove_craving_failed": "Nie udało się usunąć tej zachcianki.",
+    "tap_to_uncrave": "Stuknij, aby usunąć z ulubionych"
   },
   "product": {
     "load_error": "Nie udało się wczytać produktu",
@@ -3567,7 +3570,8 @@
     "you": "Ty",
     "studio": "Studio",
     "menu": "Menu",
-    "inbox": "Wiadomości"
+    "inbox": "Wiadomości",
+    "spin": "Losuj: wybierz danie za mnie"
   },
   "time": {
     "just_now": "przed chwilą",
@@ -3968,5 +3972,26 @@
     "failed": "Nie udało się zaktualizować. Spróbuj ponownie.",
     "banner": "Zablokowałeś tę kuchnię.",
     "empty": "Nikogo nie zablokowałeś."
+  },
+  "report": {
+    "title": "Zgłoś",
+    "subtitle": "Dlaczego to zgłaszasz? Nasz zespół sprawdza każde zgłoszenie.",
+    "action": "Zgłoś",
+    "report_kitchen": "Zgłoś tę kuchnię",
+    "report_post": "Zgłoś post",
+    "report_reply": "Zgłoś odpowiedź",
+    "report_review": "Zgłoś opinię",
+    "report_story": "Zgłoś relację",
+    "reason_spam": "Spam",
+    "reason_harassment": "Nękanie lub zastraszanie",
+    "reason_hate": "Mowa nienawiści",
+    "reason_sexual": "Nagość lub treści seksualne",
+    "reason_violence": "Przemoc lub groźby",
+    "reason_scam": "Oszustwo",
+    "reason_food_safety": "Problem z bezpieczeństwem żywności",
+    "reason_other": "Coś innego",
+    "sent_title": "Dziękujemy za zgłoszenie",
+    "sent_body": "Nasz zespół to sprawdzi. Możesz też zablokować to konto w menu ⋯.",
+    "failed": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie."
   }
 }

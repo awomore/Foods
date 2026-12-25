@@ -2400,7 +2400,10 @@
     "only_left": "Doar {{count}} rămase",
     "removed_body": "Nu vei mai fi notificat despre acest preparat.",
     "sign_in_required_crave": "Autentifică-te pentru a adăuga preparate în lista de dorințe.",
-    "cook_fallback": "Bucătar"
+    "cook_fallback": "Bucătar",
+    "removed_from_cravings": "Eliminat din lista de dorințe",
+    "remove_craving_failed": "Nu am putut elimina această poftă.",
+    "tap_to_uncrave": "Atinge pentru a elimina din lista de dorințe"
   },
   "product": {
     "load_error": "Produsul nu a putut fi încărcat",
@@ -3544,7 +3547,8 @@
     "you": "Tu",
     "studio": "Studio",
     "menu": "Meniu",
-    "inbox": "Mesaje"
+    "inbox": "Mesaje",
+    "spin": "Învârte: alege un fel de mâncare pentru mine"
   },
   "time": {
     "just_now": "chiar acum",
@@ -3939,5 +3943,26 @@
     "failed": "Nu s-a putut actualiza. Încearcă din nou.",
     "banner": "Ai blocat această bucătărie.",
     "empty": "Nu ai blocat pe nimeni."
+  },
+  "report": {
+    "title": "Raportează",
+    "subtitle": "De ce raportezi asta? Echipa noastră verifică fiecare raport.",
+    "action": "Raportează",
+    "report_kitchen": "Raportează această bucătărie",
+    "report_post": "Raportează postarea",
+    "report_reply": "Raportează răspunsul",
+    "report_review": "Raportează recenzia",
+    "report_story": "Raportează povestea",
+    "reason_spam": "Spam",
+    "reason_harassment": "Hărțuire sau bullying",
+    "reason_hate": "Discurs instigator la ură",
+    "reason_sexual": "Nuditate sau conținut sexual",
+    "reason_violence": "Violență sau amenințări",
+    "reason_scam": "Înșelătorie sau fraudă",
+    "reason_food_safety": "Problemă de siguranță alimentară",
+    "reason_other": "Altceva",
+    "sent_title": "Mulțumim că ne-ai spus",
+    "sent_body": "Echipa noastră va verifica. Poți bloca acest cont și din meniul ⋯.",
+    "failed": "Raportul nu a putut fi trimis. Încearcă din nou."
   }
 }

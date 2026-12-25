@@ -17,8 +17,13 @@ import StoriesBar from '../../src/components/stories/StoriesBar';
 import { SkeletonFeedPost } from '../../src/components/ui/Skeleton';
 import { relativeTime } from '../../src/utils/format';
 import { useTranslation } from 'react-i18next';
+import { useFeedback } from '../../src/components/feedback';
+import { useReport } from '../../src/hooks/useReport';
+import { blocksApi } from '../../src/api/blocks';
 
 export default function CustomerFeedScreen() {
+  const report = useReport();
+  const feedback = useFeedback();
   const router = useRouter();
   const { user, isAuthenticated } = useAuth();
   const C = useColors();
@@ -82,6 +87,37 @@ export default function CustomerFeedScreen() {
     }
   };
 
+  // Others' posts: report the post, or block its author (their posts leave the feed).
+  const openPostMenu = (post: CustomerPost) => {
+    if (!isAuthenticated) { router.push('/(auth)/phone' as any); return; }
+    const name = post.author_name ?? t('feed.customer');
+    feedback.actionSheet({
+      actions: [
+        { label: t('report.report_post'), icon: 'flag-outline', onPress: () => report('customer_post', post.id, { afterSheet: true }) },
+        {
+          label: t('blocks.block', { name }),
+          icon: 'ban-outline',
+          destructive: true,
+          onPress: () => { setTimeout(() => feedback.confirm({
+            title: t('blocks.confirm_title', { name }),
+            message: t('blocks.confirm_body'),
+            confirmLabel: t('blocks.block_short'),
+            danger: true,
+            onConfirm: async () => {
+              try {
+                await blocksApi.blockUser(post.user_id);
+                setPosts(prev => prev.filter(p => p.user_id !== post.user_id));
+                feedback.success(t('blocks.blocked_toast'));
+              } catch {
+                feedback.error(t('blocks.failed'));
+              }
+            },
+          }), 350); },
+        },
+      ],
+    });
+  };
+
   function renderPost({ item }: { item: CustomerPost }) {
     const liked = likedPosts.has(item.id);
     const hasMedia = item.video_url || item.video_thumbnail || (item.photo_urls?.length ?? 0) > 0;
@@ -94,12 +130,17 @@ export default function CustomerFeedScreen() {
             <Text style={styles.authorName}>{item.author_name ?? t('feed.customer')}</Text>
             <Text style={styles.postTime}>{relativeTime(item.created_at)}</Text>
           </View>
-          {item.user_id === user?.id && (
+          {item.user_id === user?.id ? (
             <TouchableOpacity onPress={async () => {
               await customerPostsApi.remove(item.id);
               setPosts(prev => prev.filter(p => p.id !== item.id));
             }}>
               <Ionicons name="trash-outline" size={18} color={C.errorFg} />
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity hitSlop={10} onPress={() => openPostMenu(item)}
+              accessibilityRole="button" accessibilityLabel={t('blocks.more')}>
+              <Ionicons name="ellipsis-horizontal" size={18} color={C.bodySoft} />
             </TouchableOpacity>
           )}
         </View>

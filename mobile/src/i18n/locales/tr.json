@@ -1762,7 +1762,10 @@
     "only_left": "Sadece {{count}} kaldı",
     "removed_body": "Artık bu yemek hakkında bildirim almayacaksın.",
     "sign_in_required_crave": "Yemekleri canın çekiyorlara eklemek için giriş yap.",
-    "cook_fallback": "Aşçı"
+    "cook_fallback": "Aşçı",
+    "removed_from_cravings": "Canım çekiyorlardan kaldırıldı",
+    "remove_craving_failed": "Bu kaldırılamadı.",
+    "tap_to_uncrave": "Canım çekiyorlardan kaldırmak için dokun"
   },
   "product": {
     "load_error": "Ürün yüklenemedi",
@@ -3521,7 +3524,8 @@
     "you": "Sen",
     "studio": "Stüdyo",
     "menu": "Menü",
-    "inbox": "Gelen kutusu"
+    "inbox": "Gelen kutusu",
+    "spin": "Çevir: benim için bir yemek seç"
   },
   "time": {
     "just_now": "az önce",
@@ -3910,5 +3914,26 @@
     "failed": "Güncellenemedi. Lütfen tekrar deneyin.",
     "banner": "Bu mutfağı engellediniz.",
     "empty": "Kimseyi engellemediniz."
+  },
+  "report": {
+    "title": "Şikayet et",
+    "subtitle": "Bunu neden şikayet ediyorsun? Ekibimiz her şikayeti inceler.",
+    "action": "Şikayet et",
+    "report_kitchen": "Bu mutfağı şikayet et",
+    "report_post": "Gönderiyi şikayet et",
+    "report_reply": "Yanıtı şikayet et",
+    "report_review": "Yorumu şikayet et",
+    "report_story": "Hikayeyi şikayet et",
+    "reason_spam": "Spam",
+    "reason_harassment": "Taciz veya zorbalık",
+    "reason_hate": "Nefret söylemi",
+    "reason_sexual": "Çıplaklık veya cinsel içerik",
+    "reason_violence": "Şiddet veya tehdit",
+    "reason_scam": "Dolandırıcılık",
+    "reason_food_safety": "Gıda güvenliği endişesi",
+    "reason_other": "Başka bir şey",
+    "sent_title": "Bildirdiğin için teşekkürler",
+    "sent_body": "Ekibimiz inceleyecek. Bu hesabı ⋯ menüsünden engelleyebilirsin de.",
+    "failed": "Şikayetin gönderilemedi. Lütfen tekrar dene."
   }
 }

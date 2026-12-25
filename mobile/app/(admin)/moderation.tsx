@@ -32,7 +32,30 @@ interface GalleryReport {
   created_at: string;
 }
 
+// Reports on kitchens, people, posts, replies, reviews and stories (routes/reports.js).
+interface ContentReport {
+  target_type: string;
+  target_id: string;
+  report_count: number;
+  reasons: string[];
+  details: string[];
+  created_at: string;
+  owner_name: string | null;
+  preview: string | null;
+  removed: boolean;
+}
+
+const TARGET_LABELS: Record<string, string> = {
+  cook: 'Kitchen', user: 'Person', diary_post: 'Creator post', diary_comment: 'Comment',
+  chop_talk_post: 'Community post', chop_talk_reply: 'Community reply', community_post: 'Creator community post',
+  community_reply: 'Creator community reply', customer_post: 'Customer post', review: 'Review', story: 'Story',
+};
+// Kitchens and people can only be dismissed here; suspending an account is separate.
+const REMOVABLE = new Set(['diary_post', 'diary_comment', 'chop_talk_post', 'chop_talk_reply', 'community_post', 'community_reply', 'customer_post', 'review', 'story']);
+
 const REASON_LABELS: Record<string, string> = {
+  spam: 'Spam', harassment: 'Harassment', hate: 'Hate speech', sexual: 'Sexual content',
+  violence: 'Violence', scam: 'Scam', food_safety: 'Food safety', impersonation: 'Impersonation', false_info: 'False information',
   not_their_work: 'Not their work',
   inappropriate: 'Inappropriate',
   misleading_price: 'Misleading price',
@@ -46,14 +69,19 @@ export default function ModerationScreen() {
   const feedback = useFeedback();
   const [flaggedReviews, setFlaggedReviews] = useState<FlaggedReview[]>([]);
   const [galleryReports, setGalleryReports] = useState<GalleryReport[]>([]);
+  const [contentReports, setContentReports] = useState<ContentReport[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [actioning, setActioning] = useState<string | null>(null);
 
   const load = useCallback((isRefresh = false) => {
     if (!isRefresh) setLoading(true);
-    api.get<{ flagged_reviews: FlaggedReview[]; gallery_reports?: GalleryReport[] }>('/admin/moderation')
-      .then(res => { setFlaggedReviews(res.flagged_reviews ?? []); setGalleryReports(res.gallery_reports ?? []); })
+    api.get<{ flagged_reviews: FlaggedReview[]; gallery_reports?: GalleryReport[]; content_reports?: ContentReport[] }>('/admin/moderation')
+      .then(res => {
+        setFlaggedReviews(res.flagged_reviews ?? []);
+        setGalleryReports(res.gallery_reports ?? []);
+        setContentReports(res.content_reports ?? []);
+      })
       .catch(() => {})
       .finally(() => { setLoading(false); setRefreshing(false); });
   }, []);
@@ -64,6 +92,17 @@ export default function ModerationScreen() {
       await api.patch(`/admin/moderation/gallery/${g.entity_type === 'gallery_album' ? 'album' : 'photo'}/${g.id}/${action}`, {});
       setGalleryReports(prev => prev.filter(x => x.id !== g.id));
       feedback.success(action === 'hide' ? 'Hidden from the profile' : 'Reports dismissed');
+    } catch { feedback.error('Failed'); }
+    finally { setActioning(null); }
+  };
+
+  const moderateReport = async (r: ContentReport, action: 'remove' | 'dismiss') => {
+    const key = r.target_type + r.target_id;
+    setActioning(key);
+    try {
+      await api.patch(`/admin/moderation/reports/${r.target_type}/${r.target_id}/${action}`, {});
+      setContentReports(prev => prev.filter(x => x.target_type + x.target_id !== key));
+      feedback.success(action === 'remove' ? 'Removed' : 'Reports dismissed');
     } catch { feedback.error('Failed'); }
     finally { setActioning(null); }
   };
@@ -108,6 +147,41 @@ export default function ModerationScreen() {
         </View>
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} />}>
+          {contentReports.map(r => {
+            const key = r.target_type + r.target_id;
+            return (
+              <View key={key} style={styles.reviewCard}>
+                <View style={styles.reviewMeta}>
+                  <Text style={styles.cookLabel}>
+                    {TARGET_LABELS[r.target_type] ?? r.target_type}{r.owner_name ? ` · ${r.owner_name}` : ''}
+                  </Text>
+                  <Text style={styles.reviewTime}>{relativeTime(r.created_at)}</Text>
+                </View>
+                <Text style={styles.reviewText} numberOfLines={4}>
+                  {r.removed ? 'Already deleted' : (r.preview || '(no text)')}
+                </Text>
+                <View style={styles.flagReason}>
+                  <Ionicons name="flag" size={14} color={C.errorFg} />
+                  <Text style={styles.flagReasonText}>
+                    {r.report_count} report{r.report_count !== 1 ? 's' : ''}: {r.reasons.map(x => REASON_LABELS[x] ?? x).join(', ')}
+                  </Text>
+                </View>
+                <View style={styles.actionRow}>
+                  <TouchableOpacity style={styles.dismissBtn} onPress={() => moderateReport(r, 'dismiss')} disabled={actioning === key}>
+                    <Text style={styles.dismissBtnText}>Dismiss</Text>
+                  </TouchableOpacity>
+                  {REMOVABLE.has(r.target_type) && !r.removed && (
+                    <TouchableOpacity style={styles.removeBtn} onPress={() => moderateReport(r, 'remove')} disabled={actioning === key}>
+                      {actioning === key
+                        ? <ActivityIndicator size="small" color={C.canvas} />
+                        : <Text style={styles.removeBtnText}>Remove</Text>}
+                    </TouchableOpacity>
+                  )}
+                </View>
+              </View>
+            );
+          })}
+
           {galleryReports.map(g => (
             <View key={g.id} style={styles.reviewCard}>
               <View style={{ flexDirection: 'row', gap: 12 }}>
@@ -143,7 +217,7 @@ export default function ModerationScreen() {
             </View>
           ))}
 
-          {!flaggedReviews.length && !galleryReports.length ? (
+          {!flaggedReviews.length && !galleryReports.length && !contentReports.length ? (
             <View style={styles.empty}>
               <Ionicons name="checkmark-circle" size={48} color={C.leaf} />
               <Text style={styles.emptyTitle}>Queue is clear</Text>

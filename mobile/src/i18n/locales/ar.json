@@ -2412,7 +2412,10 @@
     "removed_body": "لن يتم إشعارك بعد الآن بشأن هذا الطبق.",
     "sign_in_required_crave": "سجّل الدخول لإضافة الأطباق إلى رغباتك.",
     "craving_count": "{{count}} يرغب في هذا",
-    "cook_fallback": "طاهٍ"
+    "cook_fallback": "طاهٍ",
+    "removed_from_cravings": "أُزيل من الرغبات",
+    "remove_craving_failed": "تعذّرت الإزالة.",
+    "tap_to_uncrave": "اضغط للإزالة من الرغبات"
   },
   "product": {
     "load_error": "فشل تحميل المنتج",
@@ -3613,7 +3616,8 @@
     "you": "أنت",
     "studio": "الاستوديو",
     "menu": "القائمة",
-    "inbox": "الرسائل"
+    "inbox": "الرسائل",
+    "spin": "لُفّ: اختر لي طبقًا"
   },
   "time": {
     "just_now": "الآن",
@@ -4026,5 +4030,26 @@
     "failed": "تعذّر التحديث. حاول مرة أخرى.",
     "banner": "لقد حظرت هذا المطبخ.",
     "empty": "لم تحظر أحدًا."
+  },
+  "report": {
+    "title": "إبلاغ",
+    "subtitle": "لماذا تبلّغ عن هذا؟ يراجع فريقنا كل بلاغ.",
+    "action": "إبلاغ",
+    "report_kitchen": "الإبلاغ عن هذا المطبخ",
+    "report_post": "الإبلاغ عن المنشور",
+    "report_reply": "الإبلاغ عن الرد",
+    "report_review": "الإبلاغ عن التقييم",
+    "report_story": "الإبلاغ عن القصة",
+    "reason_spam": "رسائل مزعجة",
+    "reason_harassment": "تحرّش أو تنمّر",
+    "reason_hate": "خطاب كراهية",
+    "reason_sexual": "عُري أو محتوى جنسي",
+    "reason_violence": "عنف أو تهديد",
+    "reason_scam": "احتيال",
+    "reason_food_safety": "مشكلة في سلامة الغذاء",
+    "reason_other": "شيء آخر",
+    "sent_title": "شكرًا لإخبارنا",
+    "sent_body": "سيراجع فريقنا البلاغ. يمكنك أيضًا حظر هذا الحساب من قائمة ⋯.",
+    "failed": "تعذّر إرسال البلاغ. يُرجى المحاولة مرة أخرى."
   }
 }

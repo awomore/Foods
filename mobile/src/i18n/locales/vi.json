@@ -2396,7 +2396,10 @@
     "only_left": "Chỉ còn {{count}}",
     "removed_body": "Bạn sẽ không còn nhận thông báo về món này nữa.",
     "sign_in_required_crave": "Đăng nhập để thêm món vào danh sách thèm ăn.",
-    "cook_fallback": "Đầu bếp"
+    "cook_fallback": "Đầu bếp",
+    "removed_from_cravings": "Đã xóa khỏi danh sách thèm ăn",
+    "remove_craving_failed": "Không xóa được.",
+    "tap_to_uncrave": "Chạm để xóa khỏi danh sách thèm ăn"
   },
   "product": {
     "load_error": "Không tải được sản phẩm",
@@ -3521,7 +3524,8 @@
     "you": "Bạn",
     "studio": "Studio",
     "menu": "Thực đơn",
-    "inbox": "Hộp thư"
+    "inbox": "Hộp thư",
+    "spin": "Quay: chọn món giúp tôi"
   },
   "time": {
     "just_now": "vừa xong",
@@ -3910,5 +3914,26 @@
     "failed": "Không thể cập nhật. Vui lòng thử lại.",
     "banner": "Bạn đã chặn bếp này.",
     "empty": "Bạn chưa chặn ai."
+  },
+  "report": {
+    "title": "Báo cáo",
+    "subtitle": "Vì sao bạn báo cáo nội dung này? Đội ngũ của chúng tôi xem xét mọi báo cáo.",
+    "action": "Báo cáo",
+    "report_kitchen": "Báo cáo bếp này",
+    "report_post": "Báo cáo bài viết",
+    "report_reply": "Báo cáo câu trả lời",
+    "report_review": "Báo cáo đánh giá",
+    "report_story": "Báo cáo tin",
+    "reason_spam": "Spam",
+    "reason_harassment": "Quấy rối hoặc bắt nạt",
+    "reason_hate": "Ngôn từ thù ghét",
+    "reason_sexual": "Khỏa thân hoặc nội dung tình dục",
+    "reason_violence": "Bạo lực hoặc đe dọa",
+    "reason_scam": "Lừa đảo",
+    "reason_food_safety": "Lo ngại về an toàn thực phẩm",
+    "reason_other": "Lý do khác",
+    "sent_title": "Cảm ơn bạn đã cho chúng tôi biết",
+    "sent_body": "Đội ngũ của chúng tôi sẽ xem xét. Bạn cũng có thể chặn tài khoản này từ menu ⋯.",
+    "failed": "Không gửi được báo cáo. Vui lòng thử lại."
   }
 }

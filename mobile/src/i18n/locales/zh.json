@@ -2396,7 +2396,10 @@
     "only_left": "仅剩{{count}}份",
     "removed_body": "你将不再收到这道菜的通知。",
     "sign_in_required_crave": "登录后即可将菜品加入心愿单。",
-    "cook_fallback": "厨师"
+    "cook_fallback": "厨师",
+    "removed_from_cravings": "已从心愿单移除",
+    "remove_craving_failed": "无法移除。",
+    "tap_to_uncrave": "轻点即可从心愿单移除"
   },
   "product": {
     "load_error": "加载产品失败",
@@ -3521,7 +3524,8 @@
     "you": "我",
     "studio": "工作室",
     "menu": "菜单",
-    "inbox": "消息"
+    "inbox": "消息",
+    "spin": "转一转：帮我选道菜"
   },
   "time": {
     "just_now": "刚刚",
@@ -3910,5 +3914,26 @@
     "failed": "更新失败，请重试。",
     "banner": "你已屏蔽这个厨房。",
     "empty": "你还没有屏蔽任何人。"
+  },
+  "report": {
+    "title": "举报",
+    "subtitle": "你为什么要举报？我们的团队会审核每一条举报。",
+    "action": "举报",
+    "report_kitchen": "举报这个厨房",
+    "report_post": "举报帖子",
+    "report_reply": "举报回复",
+    "report_review": "举报评价",
+    "report_story": "举报快拍",
+    "reason_spam": "垃圾信息",
+    "reason_harassment": "骚扰或欺凌",
+    "reason_hate": "仇恨言论",
+    "reason_sexual": "裸露或色情内容",
+    "reason_violence": "暴力或威胁",
+    "reason_scam": "诈骗",
+    "reason_food_safety": "食品安全问题",
+    "reason_other": "其他",
+    "sent_title": "感谢你告诉我们",
+    "sent_body": "我们的团队会进行审核。你也可以通过 ⋯ 菜单屏蔽此账号。",
+    "failed": "举报发送失败，请重试。"
   }
 }

@@ -6,6 +6,7 @@ const { sql } = require('../supabase/db');
 const { phoneKey } = require('../utils/phone');
 const { deletionBlockers, requestDeletion, PENDING_DELETION_MESSAGE } = require('../services/accountDeletion');
 const { createRemoteJWKSet, jwtVerify } = require('jose');
+const appleSignIn = require('../services/appleSignIn');
 
 // Apple public keys — cached in-process; jose refreshes on key rotation
 const APPLE_JWKS = createRemoteJWKSet(new URL('https://appleid.apple.com/auth/keys'));
@@ -541,6 +542,8 @@ router.post('/delete-account', require('../middleware/auth').authenticate, async
       return res.status(409).json({ error: blockers.join('\n\n'), code: 'DELETION_BLOCKED', blockers });
     }
     await requestDeletion(sql, req.user.id, reason);
+    // Sign in with Apple: revoke the person's Apple tokens now (guideline 5.1.1(v)).
+    await appleSignIn.revokeForUser(sql, req.user.id);
     res.json({ message: 'Account deletion scheduled. Your account will be permanently removed within 30 days.' });
   } catch (err) {
     console.error('Delete account error:', err);
@@ -557,7 +560,7 @@ router.post('/delete-account', require('../middleware/auth').authenticate, async
  */
 router.post('/social', async (req, res) => {
   try {
-    const { provider, access_token, full_name } = req.body;
+    const { provider, access_token, full_name, authorization_code } = req.body;
 
     if (!provider || !access_token) {
       return res.status(400).json({ error: 'provider and access_token are required' });
@@ -658,6 +661,9 @@ router.post('/social', async (req, res) => {
       }
       return res.status(403).json({ error: 'Account is inactive. Contact support.' });
     }
+
+    // Keep Apple's refresh token so deleting the account can revoke it.
+    if (provider === 'apple') await appleSignIn.storeRefreshToken(sql, provider_id, authorization_code);
 
     const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '30d' });
 

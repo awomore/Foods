@@ -184,6 +184,8 @@ export default function PhoneScreen() {
         identityToken,
         credential.email ?? undefined,
         full_name,
+        // One-time code the server swaps for a token it can revoke on account deletion.
+        credential.authorizationCode ?? undefined,
       );
       await signIn(token, user);
       if (is_new_user || !user.role) {

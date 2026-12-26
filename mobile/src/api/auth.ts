@@ -19,8 +19,8 @@ export interface SocialAuthResponse {
 }
 
 export const authApi = {
-  socialAuth: (provider: 'google' | 'apple', access_token: string, email?: string, full_name?: string) =>
-    api.post<SocialAuthResponse>('/auth/social', { provider, access_token, email, full_name }),
+  socialAuth: (provider: 'google' | 'apple', access_token: string, email?: string, full_name?: string, authorization_code?: string) =>
+    api.post<SocialAuthResponse>('/auth/social', { provider, access_token, email, full_name, authorization_code }),
 
   setRole: (role: 'customer' | 'cook') =>
     api.post<{ user: User }>('/auth/set-role', { role }),

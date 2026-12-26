@@ -557,13 +557,17 @@ router.post('/delete-account', require('../middleware/auth').authenticate, async
  */
 router.post('/social', async (req, res) => {
   try {
-    const { provider, access_token, email, full_name } = req.body;
+    const { provider, access_token, full_name } = req.body;
 
     if (!provider || !access_token) {
       return res.status(400).json({ error: 'provider and access_token are required' });
     }
 
-    let verified_email = email ?? null;
+    // The email only ever comes from the provider's verified answer. The body's
+    // `email` used to fill in when the provider gave none, and an account found
+    // by email gets this social identity linked to it: anyone could send someone
+    // else's address with their own Apple or Google token and take the account.
+    let verified_email = null;
     let verified_name  = full_name ?? null;
     let provider_id    = null;
 
@@ -574,7 +578,7 @@ router.post('/social', async (req, res) => {
       const data = await resp.json();
       if (!data.id) return res.status(401).json({ error: 'Could not verify Google identity' });
       provider_id    = data.id;
-      verified_email = data.email ?? email ?? null;
+      verified_email = data.email && data.verified_email !== false ? data.email : null;
       verified_name  = data.name  ?? full_name ?? null;
 
     } else if (provider === 'apple') {
@@ -585,7 +589,8 @@ router.post('/social', async (req, res) => {
           audience: process.env.APPLE_BUNDLE_ID ?? 'com.foodsbyme.app',
         });
         provider_id    = payload.sub;             // stable Apple user ID
-        verified_email = payload.email ?? email ?? null;
+        const appleVerified = payload.email_verified === true || payload.email_verified === 'true';
+        verified_email = payload.email && appleVerified ? payload.email : null;
       } catch (appleErr) {
         console.error('[Apple Auth] Identity token verification failed:', appleErr.message);
         return res.status(401).json({ error: 'Apple identity verification failed. Please try again.' });

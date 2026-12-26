@@ -52,7 +52,7 @@ export default function AdminFleetScreen() {
         setRiders(res.riders ?? []);
       }
     } catch {
-      feedback.toast('Failed to load fleet data', 'error');
+      feedback.error('Failed to load fleet data');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -64,7 +64,7 @@ export default function AdminFleetScreen() {
   const reviewOperator = async (decision: 'approved' | 'rejected' | 'suspended') => {
     if (!selectedOp) return;
     if (decision === 'rejected' && !rejectReason.trim()) {
-      feedback.toast('Provide a rejection reason', 'error');
+      feedback.warn('Provide a rejection reason');
       return;
     }
     setActioning(true);
@@ -73,12 +73,12 @@ export default function AdminFleetScreen() {
         status: decision,
         rejection_reason: rejectReason.trim() || undefined,
       });
-      feedback.toast(`Fleet operator ${decision}`, 'success');
+      feedback.success(`Fleet operator ${decision}`);
       setSelectedOp(null);
       setRejectReason('');
       load();
     } catch {
-      feedback.toast('Action failed. Try again.', 'error');
+      feedback.error('Action failed. Try again.');
     } finally {
       setActioning(false);
     }
@@ -87,7 +87,7 @@ export default function AdminFleetScreen() {
   const reviewRider = async (decision: 'approved' | 'rejected' | 'suspended') => {
     if (!selectedRider) return;
     if (decision === 'rejected' && !rejectReason.trim()) {
-      feedback.toast('Provide a rejection reason', 'error');
+      feedback.warn('Provide a rejection reason');
       return;
     }
     setActioning(true);
@@ -96,12 +96,12 @@ export default function AdminFleetScreen() {
         status: decision,
         rejection_reason: rejectReason.trim() || undefined,
       });
-      feedback.toast(`Rider ${decision}`, 'success');
+      feedback.success(`Rider ${decision}`);
       setSelectedRider(null);
       setRejectReason('');
       load();
     } catch {
-      feedback.toast('Action failed. Try again.', 'error');
+      feedback.error('Action failed. Try again.');
     } finally {
       setActioning(false);
     }

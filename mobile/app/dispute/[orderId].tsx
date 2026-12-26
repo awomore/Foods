@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -65,7 +66,7 @@ export default function FileDisputeScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      <FormScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <View style={styles.banner}>
           <Ionicons name="shield-half-outline" size={24} color={C.infoFg} />
           <View style={{ flex: 1 }}>
@@ -121,7 +122,7 @@ export default function FileDisputeScreen() {
             {t('dispute.resolution')}
           </Text>
         </View>
-      </ScrollView>
+      </FormScrollView>
 
       <View style={styles.footer}>
         <TouchableOpacity

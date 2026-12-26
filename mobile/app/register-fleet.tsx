@@ -5,6 +5,7 @@ import {
   Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -16,6 +17,8 @@ import { launchLibrary, uploadImage } from '../src/utils/imageUpload';
 import { useTranslation } from 'react-i18next';
 
 export default function RegisterFleetScreen() {
+  // Android draws under its nav bar: a fixed 16 left Continue behind a 48dp bar.
+  const barBottom = useBottomSpace(0, 16);
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -132,7 +135,7 @@ export default function RegisterFleetScreen() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setStep(STEPS.length - 1);
     } catch (err: any) {
-      feedback.toast(err?.error ?? t('register_fleet.registration_failed'), 'error');
+      feedback.error(err?.error ?? t('register_fleet.registration_failed'));
     } finally {
       setSubmitting(false);
     }
@@ -254,7 +257,7 @@ export default function RegisterFleetScreen() {
                   onPress={addAreaTag}
                   style={{ backgroundColor: C.spice, paddingHorizontal: 14, borderRadius: 10, justifyContent: 'center' }}
                 >
-                  <Text style={{ color: '#fff', fontFamily: Fonts.semiBold, fontSize: 13 }}>{t('register_fleet.add_button')}</Text>
+                  <Text style={{ color: '#fff', fontFamily: Fonts.sansMedium, fontSize: 13 }}>{t('register_fleet.add_button')}</Text>
                 </Pressable>
               </View>
               {selectedAreas.length > 0 && (
@@ -295,7 +298,7 @@ export default function RegisterFleetScreen() {
       </KeyboardAvoidingView>
 
       {/* Bottom CTA */}
-      <View style={[styles.bottomBar, { backgroundColor: C.bg, borderTopColor: C.borderWarm }]}>
+      <View style={[styles.bottomBar, { backgroundColor: C.bg, borderTopColor: C.borderWarm, paddingBottom: barBottom }]}>
         <TouchableOpacity
           style={[styles.primaryBtn, { backgroundColor: canNext ? C.spice : C.borderWarm }]}
           onPress={handleNext}

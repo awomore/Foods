@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, Switch, ActivityIndicator, RefreshControl,
 } from 'react-native';
+import FormScrollView from '../../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -179,7 +180,7 @@ export default function ProductEditScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView
+      <FormScrollView
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} />}
         contentContainerStyle={{ padding: Spacing.lg, gap: 20, paddingBottom: 50 }}
         showsVerticalScrollIndicator={false}
@@ -312,7 +313,7 @@ export default function ProductEditScreen() {
             ))
           )}
         </View>
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   );
 }

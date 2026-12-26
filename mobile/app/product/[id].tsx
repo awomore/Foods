@@ -4,6 +4,7 @@ import {
   Image, ActivityIndicator, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -37,6 +38,8 @@ export default function ProductDetailScreen() {
   const { isAuthenticated } = useAuth();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  // Bottom bar clears the system nav bar / home indicator; the scroll ends above the bar.
+  const barBottom = useBottomSpace(0, 16);
   const feedback = useFeedback();
   const { t } = useTranslation();
 
@@ -195,7 +198,7 @@ export default function ProductDetailScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 + barBottom }}>
         {/* Cover */}
         {product.cover_image ? (
           <Image source={{ uri: product.cover_image }} style={styles.cover} resizeMode="cover" />
@@ -292,7 +295,7 @@ export default function ProductDetailScreen() {
       </ScrollView>
 
       {/* Sticky CTA */}
-      <View style={styles.stickyFooter}>
+      <View style={[styles.stickyFooter, { paddingBottom: barBottom }]}>
         {purchased ? (
           <View style={styles.purchasedRow}>
             <View style={styles.purchasedBadge}>

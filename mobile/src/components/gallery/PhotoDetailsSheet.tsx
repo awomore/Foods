@@ -92,7 +92,7 @@ export default function PhotoDetailsSheet({
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onCancel}>
-      <KeyboardAvoidingView style={styles.backdrop} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={styles.backdrop} behavior="padding">
         <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={saving ? undefined : onCancel} />
         <View style={[styles.sheet, { paddingBottom: insets.bottom + Spacing.md }]}>
           <View style={styles.handle} />

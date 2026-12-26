@@ -5,6 +5,7 @@ import {
   Modal, TextInput, KeyboardAvoidingView, Pressable, Switch, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -38,6 +39,7 @@ const relayAvailableFor = (order: Order | null) =>
 const TABS = ['Active', 'Done'];
 
 export default function CookOrders() {
+  const sheetBottom = useBottomSpace(12, 24);
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -209,7 +211,7 @@ export default function CookOrders() {
         <Pressable style={styles.modalOverlay} onPress={() => setAcceptModal(m => ({ ...m, visible: false }))}>
           <KeyboardAvoidingView behavior="padding" style={{ width: '100%' }}>
             <Pressable>
-              <View style={[styles.modalSheet, { backgroundColor: C.bgCard }]}>
+              <View style={[styles.modalSheet, { backgroundColor: C.bgCard, paddingBottom: sheetBottom }]}>
                 <Text style={[styles.modalTitle, { color: C.textInk }]}>{tl('cook_orders.accept')}</Text>
 
                 <Text style={[styles.modalLabel, { color: C.bodySoft }]}>{tl('cook_orders.prep_time')}</Text>
@@ -268,7 +270,7 @@ export default function CookOrders() {
         <Pressable style={styles.modalOverlay} onPress={() => setDispatchModal(m => ({ ...m, visible: false }))}>
           <KeyboardAvoidingView behavior="padding" style={{ width: '100%' }}>
             <Pressable>
-              <View style={[styles.modalSheet, { backgroundColor: C.bgCard }]}>
+              <View style={[styles.modalSheet, { backgroundColor: C.bgCard, paddingBottom: sheetBottom }]}>
                 <Text style={[styles.modalTitle, { color: C.textInk }]}>{tl('cook_orders.rider_details')}</Text>
                 <Text style={[styles.modalLabel, { color: C.bodySoft }]}>{tl('cook_orders.rider_name')}</Text>
                 <TextInput

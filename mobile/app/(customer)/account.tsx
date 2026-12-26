@@ -30,6 +30,8 @@ import { Fonts, Spacing, Radius, Shadow } from '../../src/constants/theme';
 import Avatar from '../../src/components/ui/Avatar';
 import { useFeedback } from '../../src/components/feedback';
 import GooglePlacesInput from '../../src/components/ui/GooglePlacesInput';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import GuestWall from '../../src/components/ui/GuestWall';
 import { fmtCurrency, relativeTime } from '../../src/utils/format';
 import { useCurrency } from '../../src/context/CurrencyContext';
@@ -49,6 +51,7 @@ function AllergenModal({ visible, current, onClose, onSave }: { visible: boolean
   const { t } = useTranslation();
   const C = useColors();
   const S = useMemo(() => makeStyles(C), [C]);
+  const sheetBottom = useBottomSpace(12, 24);
   const [selected, setSelected] = useState<string[]>(current);
   const [custom, setCustom] = useState('');
   const [saving, setSaving] = useState(false);
@@ -74,8 +77,8 @@ function AllergenModal({ visible, current, onClose, onSave }: { visible: boolean
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
-        <View style={S.modalSheet}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+        <View style={[S.modalSheet, { paddingBottom: sheetBottom }]}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('account.allergen_profile')}</Text>
           <Text style={S.modalSub}>{t('account.allergen_note')}</Text>
@@ -125,7 +128,7 @@ function AllergenModal({ visible, current, onClose, onSave }: { visible: boolean
             <Text style={S.cancelModalText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }
@@ -149,6 +152,7 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
   const { t } = useTranslation();
   const C = useColors();
   const S = useMemo(() => makeStyles(C), [C]);
+  const sheetBottom = useBottomSpace(12, 24);
   const { user } = useAuth();
   const feedback = useFeedback();
   const fmt = (n: number) => fmtCurrency(n, currencyCode);
@@ -239,8 +243,8 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
 
   return (
     <Modal visible animationType="slide" transparent onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
-        <View style={[S.modalSheet, { paddingBottom: 40 }]}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+        <View style={[S.modalSheet, { paddingBottom: sheetBottom }]}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('account.top_up_wallet')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -253,7 +257,7 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
               </TouchableOpacity>
             ))}
           </View>
-          <TextInput style={[S.input, { color: C.textInk }]} placeholder={`Or enter custom amount (${currencyCode})`} placeholderTextColor={C.stone} keyboardType="numeric" value={custom} onChangeText={v => { setCustom(v); setPreset(null); }} />
+          <TextInput style={[S.input, { color: C.textInk }]} placeholder={t('gifting.custom_amount', { symbol: currencyCode })} placeholderTextColor={C.stone} keyboardType="numeric" value={custom} onChangeText={v => { setCustom(v); setPreset(null); }} />
           <TouchableOpacity style={[S.saveBtn, (!amount || amount < minTopup || loading) && { opacity: 0.45 }]} onPress={handlePay} disabled={!amount || amount < minTopup || loading}>
             {loading ? <ActivityIndicator color={C.white} /> : <Text style={S.saveBtnText}>{amount && amount >= minTopup ? t('account.pay_amount', { amount: fmt(amount) }) : t('account.top_up_wallet')}</Text>}
           </TouchableOpacity>
@@ -261,14 +265,16 @@ function WalletTopupModal({ visible, userEmail, userName, userPhone, currencyCod
             <Text style={S.cancelModalText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
       <Modal visible={showFW} animationType="slide" onRequestClose={() => setShowFW(false)}>
-        <View style={{ flex: 1 }}>
-          <TouchableOpacity style={{ padding: 16, paddingTop: 52, backgroundColor: C.bg }} onPress={() => setShowFW(false)}>
-            <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 14, color: C.bodySoft }}>← Cancel</Text>
-          </TouchableOpacity>
+        <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.borderWarm }}>
+            <TouchableOpacity onPress={() => setShowFW(false)} accessibilityLabel={t('common.close')}><Ionicons name="close" size={22} color={C.textInk} /></TouchableOpacity>
+            <Text style={{ flex: 1, textAlign: 'center', fontFamily: Fonts.sansMedium, fontSize: 16, color: C.textInk }}>{t('checkout.secure_payment')}</Text>
+            <View style={{ width: 22 }} />
+          </View>
           <GatewayWebView paymentLink={paymentLink} html={fwHtml} onMessage={handleFWMessage} />
-        </View>
+        </SafeAreaView>
       </Modal>
     </Modal>
   );
@@ -317,6 +323,7 @@ export default function AccountScreen() {
   const { user, signOut, setActiveMode, refreshUser, isAuthenticated } = useAuth();
   const C = useColors();
   const S = useMemo(() => makeStyles(C), [C]);
+  const sheetBottom = useBottomSpace(12, 24);
   const router = useRouter();
   const feedback = useFeedback();
   const { setCurrencyOverride, isOverridden, currency } = useCurrency();
@@ -878,8 +885,8 @@ export default function AccountScreen() {
       <ConditionsModal visible={showConditionsModal} current={conditions} onClose={() => setShowConditionsModal(false)} onSave={saveConditions} />
 
       <Modal visible={showAddressModal} transparent animationType="slide" onRequestClose={() => setShowAddressModal(false)}>
-        <View style={S.modalOverlay}>
-          <View style={[S.modalSheet, { flex: 1, maxHeight: '85%' }]}>
+        <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+          <View style={[S.modalSheet, { flex: 1, maxHeight: '85%', paddingBottom: sheetBottom }]}>
             <View style={S.modalHandle} />
             <Text style={S.modalTitle}>{editAddressIdx === null ? 'Add address' : 'Edit address'}</Text>
             <GooglePlacesInput
@@ -897,12 +904,12 @@ export default function AccountScreen() {
               onCancel={() => setShowAddressModal(false)}
             />
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       <Modal visible={showEditName} transparent animationType="slide" onRequestClose={() => setShowEditName(false)}>
-        <View style={S.modalOverlay}>
-          <View style={S.modalSheet}>
+        <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+          <View style={[S.modalSheet, { paddingBottom: sheetBottom }]}>
             <View style={S.modalHandle} />
             <Text style={S.modalTitle}>{t('account.edit_name')}</Text>
             <TextInput style={[S.input, { color: C.textInk }]} value={editNameValue} onChangeText={setEditNameValue} placeholder={t('account.full_name')} placeholderTextColor={C.stone} autoFocus returnKeyType="done" onSubmitEditing={saveEditName} />
@@ -913,12 +920,12 @@ export default function AccountScreen() {
               <Text style={S.cancelModalText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       <Modal visible={showEditUsername} transparent animationType="slide" onRequestClose={() => setShowEditUsername(false)}>
-        <View style={S.modalOverlay}>
-          <View style={S.modalSheet}>
+        <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+          <View style={[S.modalSheet, { paddingBottom: sheetBottom }]}>
             <View style={S.modalHandle} />
             <Text style={S.modalTitle}>{user?.username ? t('account.change_username') : t('account.set_username')}</Text>
             <Text style={S.modalSub}>{t('account.username_hint')}</Text>
@@ -933,7 +940,7 @@ export default function AccountScreen() {
               <Text style={S.cancelModalText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       {/* ── Language & Region modal ── */}
@@ -959,6 +966,7 @@ function ConditionsModal({ visible, current, onClose, onSave }: { visible: boole
   const { t } = useTranslation();
   const C = useColors();
   const S = useMemo(() => makeStyles(C), [C]);
+  const sheetBottom = useBottomSpace(12, 24);
   const [selected, setSelected] = useState<string[]>(current);
   const [saving, setSaving] = useState(false);
 
@@ -976,8 +984,8 @@ function ConditionsModal({ visible, current, onClose, onSave }: { visible: boole
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
-        <View style={[S.modalSheet, { maxHeight: '80%' }]}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={sheetBottom}>
+        <View style={[S.modalSheet, { maxHeight: '80%', paddingBottom: sheetBottom }]}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('account.health_conditions')}</Text>
           <Text style={S.modalSub}>{t('account.health_conditions_hint')}</Text>
@@ -1002,7 +1010,7 @@ function ConditionsModal({ visible, current, onClose, onSave }: { visible: boole
             <Text style={S.cancelModalText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }
@@ -1028,6 +1036,7 @@ function LanguageRegionModal({ C, currentCurrency, isOverridden, onSelectCurrenc
   const router = useRouter();
   const countryCurrencies = useMemo(() => getCountryCurrencies(t), [t]);
   const [search, setSearch] = useState('');
+  const sheetBottom = useBottomSpace(12, 24);
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
     if (!q) return countryCurrencies;
@@ -1039,7 +1048,7 @@ function LanguageRegionModal({ C, currentCurrency, isOverridden, onSelectCurrenc
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}>
-        <View style={{ backgroundColor: C.bgCard, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '90%', paddingBottom: 34 }}>
+        <View style={{ backgroundColor: C.bgCard, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '90%', paddingBottom: sheetBottom }}>
           {/* Header */}
           <View style={{ flexDirection: 'row', alignItems: 'center', padding: Spacing.lg, paddingBottom: 12 }}>
             <View style={{ width: 40, height: 4, borderRadius: 2, backgroundColor: C.borderWarm, position: 'absolute', top: 10, alignSelf: 'center', left: '50%', marginLeft: -20 }} />

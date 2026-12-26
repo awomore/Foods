@@ -4,8 +4,10 @@ import {
   ActivityIndicator, TextInput, FlatList, Image,
   Modal, Linking, RefreshControl, useWindowDimensions,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -83,6 +85,8 @@ function getTabsForCreatorTypes(types: CreatorType[]): Tab[] {
 }
 
 export default function StorefrontScreen() {
+  // The scroll ends above the Android nav bar / iPhone home indicator.
+  const tailSpace = useBottomSpace(24, 40);
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { isAuthenticated, user } = useAuth();
@@ -410,12 +414,13 @@ export default function StorefrontScreen() {
         </View>
       )}
 
-      <ScrollView
+      <FormScrollView
         // Child 0 is everything above the tabs, child 1 is the tab bar, which
         // sticks. (The index used to count the bio as child 1, so the bio
         // stuck to the top and slid over the Follow button and the tabs.)
         stickyHeaderIndices={[1]}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: tailSpace }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.spice} />}
       >
         <View>
@@ -699,7 +704,7 @@ export default function StorefrontScreen() {
           {tab === 'reviews' && <ReviewsTab reviews={reviews} cook={cook} onReport={report} myUserId={user?.id} C={C} styles={styles} t={t} />}
         </View>
         )}
-      </ScrollView>
+      </FormScrollView>
 
       {/* Story viewer */}
       {viewingStories && cookStories.length > 0 && (
@@ -712,7 +717,7 @@ export default function StorefrontScreen() {
       )}
 
       {/* Gallery modal */}
-      <Modal visible={!!galleryPhoto} transparent animationType="fade">
+      <Modal visible={!!galleryPhoto} transparent animationType="fade" onRequestClose={() => setGalleryPhoto(null)}>
         <TouchableOpacity style={styles.galleryOverlay} onPress={() => setGalleryPhoto(null)}>
           {galleryPhoto && (
             <Image source={{ uri: galleryPhoto }} style={styles.galleryImage} resizeMode="contain" />

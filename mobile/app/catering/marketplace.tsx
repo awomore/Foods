@@ -3,7 +3,9 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   RefreshControl, Modal, TextInput, ActivityIndicator,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { cateringApi, cateringTypeLabel, type CateringEventType } from '../../src/api/catering';
@@ -49,6 +51,8 @@ type Brief = {
 };
 
 export default function CateringMarketplaceScreen() {
+  // The scroll ends above the Android nav bar / iPhone home indicator.
+  const tailSpace = useBottomSpace(24, 40);
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -124,8 +128,8 @@ export default function CateringMarketplaceScreen() {
   return (
     <View style={styles.root}>
       {/* Bid modal */}
-      <Modal visible={!!bidModal} transparent animationType="slide">
-        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }}>
+      <Modal visible={!!bidModal} transparent animationType="slide" onRequestClose={() => setBidModal(null)}>
+        <SheetOverlay style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }} sheetColor={C.bgCard} sheetPadding={24}>
           <View style={{ backgroundColor: C.bgCard, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, gap: 14 }}>
             <Text style={{ fontFamily: Fonts.serif, fontSize: 20, color: C.textInk }}>{t('catering.marketplace.submit_bid_title')}</Text>
             {bidModal && (
@@ -182,7 +186,7 @@ export default function CateringMarketplaceScreen() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       <SafeAreaView edges={['top']} style={{ backgroundColor: C.bg }}>
@@ -209,7 +213,7 @@ export default function CateringMarketplaceScreen() {
 
       <ScrollView
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(true); }} />}
-        contentContainerStyle={{ padding: Spacing.lg, gap: 14, paddingBottom: 40 }}
+        contentContainerStyle={{ padding: Spacing.lg, gap: 14, paddingBottom: tailSpace }}
       >
         {loading ? (
           <View style={{ alignItems: 'center', paddingTop: 40 }}>

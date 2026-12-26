@@ -213,7 +213,7 @@ export default function PhoneScreen() {
 
         {/* The form scrolls; Send code stays pinned just above the keyboard so the
             keyboard can never cover it. */}
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
           <ScrollView
             style={{ flex: 1 }}
             contentContainerStyle={styles.content}

@@ -4,6 +4,7 @@ import {
   RefreshControl, ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { coursesApi, type Course } from '../../src/api/courses';
@@ -48,6 +49,8 @@ function useDifficultyOptions(): { key: string; label: string }[] {
 }
 
 export default function CourseMarketplace() {
+  // The scroll ends above the Android nav bar / iPhone home indicator.
+  const tailSpace = useBottomSpace(24, 40);
   const router = useRouter();
   const { t } = useTranslation();
   const C = useColors();
@@ -154,7 +157,7 @@ export default function CourseMarketplace() {
 
       <ScrollView
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(query, sort, difficulty, true); }} />}
-        contentContainerStyle={{ padding: Spacing.lg, gap: 14, paddingBottom: 40 }}
+        contentContainerStyle={{ padding: Spacing.lg, gap: 14, paddingBottom: tailSpace }}
       >
         {loading ? (
           <View style={{ alignItems: 'center', paddingTop: 40 }}>

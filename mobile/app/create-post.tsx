@@ -3,6 +3,7 @@ import {
   View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator,
   Image, KeyboardAvoidingView, ScrollView, Modal, FlatList,
 } from 'react-native';
+import SheetOverlay from '../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -432,7 +433,7 @@ export default function CreatePostScreen() {
         animationType="slide"
         onRequestClose={() => setShowItemPicker(false)}
       >
-        <View style={styles.modalOverlay}>
+        <SheetOverlay style={styles.modalOverlay} sheetColor={C.bg} sheetPadding={20}>
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <View style={styles.modalHeader}>
@@ -470,7 +471,7 @@ export default function CreatePostScreen() {
               />
             )}
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </KeyboardAvoidingView>
   );

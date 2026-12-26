@@ -4,7 +4,9 @@ import {
   ScrollView, Image, ActivityIndicator, KeyboardAvoidingView,
   FlatList, Modal,
 } from 'react-native';
+import SheetOverlay from '../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
@@ -23,6 +25,8 @@ import { useTranslation } from 'react-i18next';
 type MediaItem = { uri: string; type: 'photo' | 'video'; width?: number; height?: number };
 
 export default function CustomerPostScreen() {
+  // The scroll ends above the Android nav bar / iPhone home indicator.
+  const tailSpace = useBottomSpace(24, 40);
   const router = useRouter();
   const { user, isAuthenticated } = useAuth();
   const C = useColors();
@@ -160,7 +164,7 @@ export default function CustomerPostScreen() {
       )}
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={{ paddingBottom: tailSpace }} keyboardShouldPersistTaps="handled">
           {/* Author */}
           <View style={styles.authorRow}>
             <Avatar name={user?.full_name ?? t('post.you')} avatarUrl={user?.avatar_url} size={42} />
@@ -257,7 +261,7 @@ export default function CustomerPostScreen() {
 
       {/* Tag Modal */}
       <Modal visible={showTagModal} animationType="slide" transparent onRequestClose={() => setShowTagModal(false)}>
-        <View style={styles.modalBg}>
+        <SheetOverlay style={styles.modalBg} sheetColor={C.bgCard} sheetPadding={36}>
           <View style={styles.modalSheet}>
             <View style={styles.sheetHandle} />
             <Text style={styles.sheetTitle}>{t('post.tag_a_creator')}</Text>
@@ -318,7 +322,7 @@ export default function CustomerPostScreen() {
               <Text style={styles.doneBtnText}>{t('post.done_tagged', { count: taggedCooks.length })}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </SafeAreaView>
   );

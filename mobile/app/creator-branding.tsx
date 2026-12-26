@@ -3,11 +3,13 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator, Clipboard,
 } from 'react-native';
+import FormScrollView from '../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
+import i18next from 'i18next';
 import { useAuth } from '../src/context/AuthContext';
 import { creatorBrandingApi, type BrandingProfile } from '../src/api/creatorBranding';
 import { useFeedback } from '../src/components/feedback';
@@ -235,7 +237,7 @@ export default function CreatorBrandingScreen() {
         ))}
       </ScrollView>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 }}>
+      <FormScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 }}>
 
         {/* ── IDENTITY ─────────────────────────────────────────── */}
         {activeSection === 'identity' && (
@@ -366,7 +368,7 @@ export default function CreatorBrandingScreen() {
                       }}
                     >
                       <View style={[styles.colorDot, { backgroundColor: p.primary }]} />
-                      <Text style={styles.colorLabel}>{p.label}</Text>
+                      <Text style={styles.colorLabel}>{t(p.labelKey)}</Text>
                       {isActive && <Ionicons name="checkmark-circle" size={14} color={C.successFg} />}
                     </TouchableOpacity>
                   );
@@ -424,8 +426,8 @@ export default function CreatorBrandingScreen() {
                     onPress={() => setTypographyTheme(t.key)}
                   >
                     <View style={{ flex: 1 }}>
-                      <Text style={[styles.themeLabel, typographyTheme === t.key && styles.themeLabelActive]}>{t.label}</Text>
-                      <Text style={styles.themeDesc}>{t.desc}</Text>
+                      <Text style={[styles.themeLabel, typographyTheme === t.key && styles.themeLabelActive]}>{i18next.t(t.labelKey)}</Text>
+                      <Text style={styles.themeDesc}>{i18next.t(t.descKey)}</Text>
                     </View>
                     {typographyTheme === t.key && <Ionicons name="checkmark-circle" size={18} color={C.spice} />}
                   </TouchableOpacity>
@@ -527,7 +529,7 @@ export default function CreatorBrandingScreen() {
             )}
           </View>
         )}
-      </ScrollView>
+      </FormScrollView>
 
       <CreatorShareSheet
         visible={showShareSheet}

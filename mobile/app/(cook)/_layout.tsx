@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Fonts } from '../../src/constants/theme';
 import { useColors } from '../../src/context/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { useTabBarMetrics } from '../../src/hooks/useBottomSpace';
 
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -15,6 +16,7 @@ function TabIcon({ name, focused }: { name: IoniconsName; focused: boolean }) {
 export default function CookLayout() {
   const C = useColors();
   const { t } = useTranslation();
+  const tabBar = useTabBarMetrics();
   return (
     <Tabs
       // The twenty hidden tabs below are opened from Studio or Profile; with
@@ -29,8 +31,8 @@ export default function CookLayout() {
           backgroundColor: C.bgCard,
           borderTopWidth: 0.5,
           borderTopColor: C.borderWarm,
-          height: 84,
-          paddingBottom: 24,
+          height: tabBar.height,
+          paddingBottom: tabBar.paddingBottom,
           paddingTop: 8,
         },
         tabBarLabelStyle: { fontFamily: Fonts.sans, fontSize: 10, marginTop: 2 },

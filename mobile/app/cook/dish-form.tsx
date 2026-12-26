@@ -4,6 +4,7 @@ import {
   StyleSheet, ActivityIndicator, Switch, Modal,
   KeyboardAvoidingView, Image,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { pickImage, takePhoto, uploadImage } from '../../src/utils/imageUpload';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -110,7 +111,7 @@ function DatePickerModal({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }}>
+      <SheetOverlay style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }} sheetColor={C.bg} sheetPadding={32}>
         <View style={{ backgroundColor: C.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 32 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             <TouchableOpacity onPress={prevMonth} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: C.bgCard, alignItems: 'center', justifyContent: 'center' }}>
@@ -169,7 +170,7 @@ function DatePickerModal({
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }
@@ -215,7 +216,7 @@ function TimePickerModal({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }}>
+      <SheetOverlay style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' }} sheetColor={C.bg} sheetPadding={36}>
         <View style={{ backgroundColor: C.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 24, paddingBottom: 36 }}>
           <Text style={{ fontFamily: Fonts.sansMedium, fontSize: 16, color: C.ink, textAlign: 'center', marginBottom: 28 }}>
             {t('dish_form.set_time')}
@@ -287,7 +288,7 @@ function TimePickerModal({
             </TouchableOpacity>
           </View>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }

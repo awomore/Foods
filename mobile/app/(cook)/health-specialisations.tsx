@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -92,7 +93,7 @@ export default function HealthSpecialisationsScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+      <FormScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
 
         <View style={styles.infoBanner}>
           <Ionicons name="leaf" size={18} color={C.successFg} />
@@ -179,7 +180,7 @@ export default function HealthSpecialisationsScreen() {
             : <Text style={styles.saveBtnText}>{t('health_specs.save_profile')}</Text>
           }
         </TouchableOpacity>
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   );
 }

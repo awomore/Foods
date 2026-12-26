@@ -2,7 +2,7 @@ import i18n from 'i18next';
 import React, { useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, TextInput,
-  Modal, ScrollView, ActivityIndicator, KeyboardAvoidingView,
+  Modal, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform,
   } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -168,13 +168,13 @@ export default function StoryCreator({ visible, onClose, onCreated }: Props) {
   }
 
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet">
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <KeyboardAvoidingView
         style={[styles.container, { backgroundColor: C.bg }]}
         behavior="padding"
       >
         {/* Header */}
-        <View style={[styles.header, { paddingTop: insets.top + Spacing.sm, borderBottomColor: C.borderWarm }]}>
+        <View style={[styles.header, { paddingTop: Platform.OS === 'ios' ? Spacing.md : insets.top + Spacing.sm, borderBottomColor: C.borderWarm }]}>
           <TouchableOpacity onPress={onClose} hitSlop={12}>
             <Ionicons name="close" size={24} color={C.ink} />
           </TouchableOpacity>

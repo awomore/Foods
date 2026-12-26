@@ -245,7 +245,7 @@ export default function CookStudio() {
   return (
     <View style={styles.root}>
       {/* Milestone celebration modal */}
-      <Modal visible={!!milestone} transparent animationType="fade">
+      <Modal visible={!!milestone} transparent animationType="fade" onRequestClose={() => setMilestone(null)}>
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', alignItems: 'center', padding: 32 }}>
           <View style={{ backgroundColor: C.bgCard, borderRadius: 24, padding: 32, alignItems: 'center', gap: 12, width: '100%' }}>
             <Ionicons name={(milestone?.icon ?? 'trophy-outline') as any} size={52} color={C.spice} />

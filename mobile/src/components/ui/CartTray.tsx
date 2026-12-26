@@ -11,11 +11,14 @@ import { useCart } from '../../context/CartContext';
 import { useColors } from '../../context/ThemeContext';
 import { Fonts, Shadow } from '../../constants/theme';
 import { fmtMoney } from '../../utils/fx';
+import { useTabBarMetrics } from '../../hooks/useBottomSpace';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const HIDDEN_ROUTES = ['/checkout', '/confirmation', '/tracking'];
 // Screens with their own bottom action bar: keep the bubble above it.
-const BOTTOM_BAR_ROUTES = ['/item/', '/product/', '/course/'];
-const BOTTOM_BAR_CLEARANCE = 230;
+const BOTTOM_BAR_ROUTES = ['/item/', '/product/', '/course/', '/booking/'];
+// Above the screen's own bar (sized from the system inset on top of this).
+const BOTTOM_BAR_CLEARANCE = 200;
 
 const { width: SW, height: SH } = Dimensions.get('window');
 const BW   = 124;
@@ -27,6 +30,8 @@ export default function CartTray() {
   const pathname = usePathname();
   const { count, total, currencyCode } = useCart();
   const C = useColors();
+  const tabBar = useTabBarMetrics();
+  const insets = useSafeAreaInsets();
 
   const [dismissed, setDismissed] = useState(false);
 
@@ -48,16 +53,20 @@ export default function CartTray() {
   }, []);
 
   const hidden  = HIDDEN_ROUTES.some(r => pathname?.startsWith(r) ?? false);
-  // Lowest the bubble may sit on this screen (read by the drag handler too).
+  // Lowest the bubble may sit on this screen (read by the drag handler too):
+  // above the tab bar (whose height follows the system nav bar), or above a
+  // screen's own bottom bar.
   const maxYFor = (p: string | null | undefined) =>
-    BOTTOM_BAR_ROUTES.some(r => p?.startsWith(r) ?? false) ? SH - BH - BOTTOM_BAR_CLEARANCE : SH - BH - 120;
+    BOTTOM_BAR_ROUTES.some(r => p?.startsWith(r) ?? false)
+      ? SH - BH - BOTTOM_BAR_CLEARANCE - insets.bottom
+      : SH - BH - Math.max(120, tabBar.height + 20);
   const maxY = useRef(maxYFor(pathname));
   useEffect(() => {
     maxY.current = maxYFor(pathname);
     if (currentY.current > maxY.current) {
       Animated.spring(pos.y, { toValue: maxY.current, useNativeDriver: false, tension: 65, friction: 8 }).start();
     }
-  }, [pathname]);
+  }, [pathname, insets.bottom, tabBar.height]);
   const visible = count > 0 && !hidden && !dismissed;
 
   // Un-dismiss when new items arrive

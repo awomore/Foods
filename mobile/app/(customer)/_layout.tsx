@@ -7,11 +7,13 @@ import { Fonts } from '../../src/constants/theme';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import SpinTabIcon from '../../src/components/ui/SpinTabIcon';
+import { useTabBarMetrics } from '../../src/hooks/useBottomSpace';
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function CustomerLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const tabBar = useTabBarMetrics();
 
   function TabIcon({ name, focused }: { name: IoniconsName; focused: boolean }) {
     return <Ionicons name={name} size={23} color={focused ? colors.spice : colors.bodySoft} />;
@@ -31,8 +33,8 @@ export default function CustomerLayout() {
           backgroundColor: colors.bgCard,
           borderTopWidth: 0.5,
           borderTopColor: colors.borderWarm,
-          height: 84,
-          paddingBottom: 24,
+          height: tabBar.height,
+          paddingBottom: tabBar.paddingBottom,
           paddingTop: 8,
         },
         tabBarActiveTintColor: colors.spice,

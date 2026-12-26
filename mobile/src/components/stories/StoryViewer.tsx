@@ -150,7 +150,7 @@ export default function StoryViewer({ entry, startIndex, onClose, onViewed }: Pr
   const typeColor = STORY_TYPE_COLORS[story.type] ?? C.spice;
 
   return (
-    <Modal visible animationType="fade" statusBarTranslucent>
+    <Modal visible animationType="fade" statusBarTranslucent onRequestClose={onClose}>
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
       <KeyboardAvoidingView
         style={styles.container}

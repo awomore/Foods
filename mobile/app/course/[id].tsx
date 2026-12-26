@@ -4,6 +4,7 @@ import {
   Image, ActivityIndicator, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LessonPlayer from '../../src/components/courses/LessonPlayer';
@@ -33,6 +34,8 @@ export default function CourseDetailScreen() {
   const { isAuthenticated } = useAuth();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  // Bottom bar clears the system nav bar / home indicator; the scroll ends above the bar.
+  const barBottom = useBottomSpace(0, 16);
   const feedback = useFeedback();
   const { t } = useTranslation();
   const videoRef = useRef<any>(null);
@@ -187,7 +190,7 @@ export default function CourseDetailScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 + barBottom }}>
         {/* Cover / Promo video */}
         {course.promo_video_url ? (
           <Video
@@ -366,7 +369,7 @@ export default function CourseDetailScreen() {
       </ScrollView>
 
       {/* Sticky CTA */}
-      <View style={styles.stickyFooter}>
+      <View style={[styles.stickyFooter, { paddingBottom: barBottom }]}>
         {course.is_owner ? (
           <TouchableOpacity
             style={styles.enrolBtn}

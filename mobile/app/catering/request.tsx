@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator, Switch,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -86,7 +87,7 @@ export default function CateringRequestScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      <FormScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <Text style={styles.sectionTitle}>{t('catering.request.occasion_question')}</Text>
         <View style={styles.eventTypeGrid}>
           {EVENT_TYPES.map(et => (
@@ -221,7 +222,7 @@ export default function CateringRequestScreen() {
             {t('catering.request.submit_note')}
           </Text>
         </View>
-      </ScrollView>
+      </FormScrollView>
 
       <View style={styles.footer}>
         <TouchableOpacity

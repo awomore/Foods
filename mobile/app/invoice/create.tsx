@@ -3,6 +3,8 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator, Modal, FlatList,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -242,7 +244,7 @@ export default function InvoiceCreateScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <FormScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 
         {/* Invoice meta */}
         <View style={styles.metaCard}>
@@ -531,7 +533,7 @@ export default function InvoiceCreateScreen() {
             )}
           </TouchableOpacity>
         </View>
-      </ScrollView>
+      </FormScrollView>
 
       {/* Contact Picker Modal */}
       <Modal
@@ -540,7 +542,7 @@ export default function InvoiceCreateScreen() {
         transparent
         onRequestClose={() => setShowContactPicker(false)}
       >
-        <View style={styles.contactOverlay}>
+        <SheetOverlay style={styles.contactOverlay} sheetColor={C.bg} sheetPadding={20}>
           <View style={styles.contactSheet}>
             <View style={styles.contactHandle} />
             <View style={styles.contactHeader}>
@@ -586,7 +588,7 @@ export default function InvoiceCreateScreen() {
               />
             )}
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </SafeAreaView>
   );

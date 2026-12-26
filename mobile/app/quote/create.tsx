@@ -3,6 +3,8 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator, Modal, FlatList,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -146,7 +148,7 @@ export default function QuoteCreateScreen() {
 
       feedback.success(
         asDraft ? t('quote.create.draft_saved_title') : t('quote.create.quote_sent_title'),
-        t('quote.create.quote_created_message', { quoteNumber: quote.quote_number })
+        t('quote.create.quote_created_message', { number: quote.quote_number })
       );
       router.replace({ pathname: '/quote/[id]', params: { id: quote.id } } as any);
     } catch (e: any) {
@@ -166,7 +168,7 @@ export default function QuoteCreateScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <FormScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 
         <Text style={styles.sectionLabel}>{t('quote.create.customer')}</Text>
         <View style={styles.lookupRow}>
@@ -309,7 +311,7 @@ export default function QuoteCreateScreen() {
             {saving ? <ActivityIndicator size="small" color={C.canvas} /> : <Text style={styles.sendBtnText}>{t('quote.create.send_quote')}</Text>}
           </TouchableOpacity>
         </View>
-      </ScrollView>
+      </FormScrollView>
 
       {/* Contact Picker Modal */}
       <Modal
@@ -318,7 +320,7 @@ export default function QuoteCreateScreen() {
         transparent
         onRequestClose={() => setShowContactPicker(false)}
       >
-        <View style={styles.contactOverlay}>
+        <SheetOverlay style={styles.contactOverlay} sheetColor={C.bg} sheetPadding={20}>
           <View style={styles.contactSheet}>
             <View style={styles.contactHandle} />
             <View style={styles.contactHeader}>
@@ -364,7 +366,7 @@ export default function QuoteCreateScreen() {
               />
             )}
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </SafeAreaView>
   );

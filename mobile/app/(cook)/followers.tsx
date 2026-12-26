@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, RefreshControl, Modal,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -217,8 +218,8 @@ export default function FollowerAnalytics() {
   return (
     <View style={styles.root}>
       {/* Segment message modal */}
-      <Modal visible={showMessageModal} transparent animationType="slide">
-        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }}>
+      <Modal visible={showMessageModal} transparent animationType="slide" onRequestClose={() => setShowMessageModal(false)}>
+        <SheetOverlay style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' }} sheetColor={C.bgCard} sheetPadding={24}>
           <View style={{ backgroundColor: C.bgCard, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, gap: 14 }}>
             <Text style={{ fontFamily: Fonts.serif, fontSize: 20, color: C.textInk }}>{t('cook_followers.message_segment')}</Text>
             {SEGMENT_OPTIONS.map(s => (
@@ -266,7 +267,7 @@ export default function FollowerAnalytics() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       <SafeAreaView edges={['top']} style={{ backgroundColor: C.bg }}>

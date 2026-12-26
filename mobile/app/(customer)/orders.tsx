@@ -4,6 +4,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator,
   RefreshControl, Modal, TextInput, Linking, Animated,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -82,7 +83,7 @@ function TipModal({ order, onClose, onDone }: { order: Order; onClose: () => voi
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={40}>
         <View style={S.modalSheet}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('orders.tip_title')}</Text>
@@ -124,7 +125,7 @@ function TipModal({ order, onClose, onDone }: { order: Order; onClose: () => voi
             <Text style={S.ghostBtnText}>{t('orders.tip_skip')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }
@@ -178,7 +179,7 @@ function ReviewModal({ order, onClose, onSubmitted }: { order: Order; onClose: (
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={40}>
         <View style={S.modalSheet}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('orders.review_title')}</Text>
@@ -215,7 +216,7 @@ function ReviewModal({ order, onClose, onSubmitted }: { order: Order; onClose: (
             <Text style={S.ghostBtnText}>{t('home.not_now')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }
@@ -249,7 +250,7 @@ function ReportIssueModal({ order, onClose, onSubmitted }: { order: Order; onClo
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-      <View style={S.modalOverlay}>
+      <SheetOverlay style={S.modalOverlay} sheetColor={C.bgCard} sheetPadding={40}>
         <View style={S.modalSheet}>
           <View style={S.modalHandle} />
           <Text style={S.modalTitle}>{t('orders.report_title')}</Text>
@@ -289,7 +290,7 @@ function ReportIssueModal({ order, onClose, onSubmitted }: { order: Order; onClo
             <Text style={S.ghostBtnText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }

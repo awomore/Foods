@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   TextInput, ActivityIndicator, Switch,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -135,7 +136,7 @@ export default function SubscriptionTiersScreen() {
           <Text style={styles.title}>{editTier ? t('subscription.edit_tier') : t('subscription.new_tier')}</Text>
           <View style={{ width: 40 }} />
         </View>
-        <ScrollView contentContainerStyle={styles.formContent} keyboardShouldPersistTaps="handled">
+        <FormScrollView contentContainerStyle={styles.formContent} keyboardShouldPersistTaps="handled">
           <Text style={styles.fieldLabel}>{t('subscription.tier_name')}</Text>
           <TextInput
             style={styles.input}
@@ -213,7 +214,7 @@ export default function SubscriptionTiersScreen() {
               <Text style={styles.submitBtnText}>{editTier ? t('subscription.save_changes') : t('subscription.create_tier')}</Text>
             )}
           </TouchableOpacity>
-        </ScrollView>
+        </FormScrollView>
       </SafeAreaView>
     );
   }

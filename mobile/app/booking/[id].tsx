@@ -4,6 +4,7 @@ import {
   ActivityIndicator, Share, Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../../src/hooks/useBottomSpace';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -61,6 +62,8 @@ export default function BookingDetailScreen() {
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  // Bottom bar clears the system nav bar / home indicator; the scroll ends above the bar.
+  const barBottom = useBottomSpace(0, 16);
   const feedback = useFeedback();
   const { t } = useTranslation();
   const STATUS_CONFIG = useStatusConfig();
@@ -95,6 +98,25 @@ export default function BookingDetailScreen() {
     } finally {
       setAccepting(false);
     }
+  };
+
+  // Decline had no onPress: tapping it did nothing, so a customer could not turn a quote down.
+  const handleDeclineQuote = () => {
+    if (!booking) return;
+    feedback.confirm({
+      title: t('booking_detail.decline_confirm_title'),
+      message: t('booking_detail.decline_confirm_body'),
+      confirmLabel: t('booking_detail.decline'),
+      danger: true,
+      onConfirm: async () => {
+        try {
+          const res = await privateChefApi.cancel(booking.id);
+          setBooking(res.booking);
+        } catch (e: any) {
+          feedback.error(t('booking_detail.decline_failed'), e?.error);
+        }
+      },
+    });
   };
 
   const handlePayDeposit = () => {
@@ -158,7 +180,7 @@ export default function BookingDetailScreen() {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 120, gap: Spacing.lg }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 + barBottom, gap: Spacing.lg }}>
         {/* Status card */}
         <View style={styles.statusCard}>
           <StatusBadge status={booking.status} C={C} />
@@ -255,10 +277,10 @@ export default function BookingDetailScreen() {
 
       {/* Sticky action bar */}
       {(booking.status === 'quoted' || booking.status === 'deposit_paid') && (
-        <View style={styles.footer}>
+        <View style={[styles.footer, { paddingBottom: barBottom }]}>
           {booking.status === 'quoted' && (
             <View style={{ flexDirection: 'row', gap: 10 }}>
-              <TouchableOpacity style={styles.declineBtn}>
+              <TouchableOpacity style={styles.declineBtn} onPress={handleDeclineQuote} disabled={accepting}>
                 <Text style={styles.declineBtnText}>{t('booking_detail.decline')}</Text>
               </TouchableOpacity>
               <TouchableOpacity

@@ -5,6 +5,7 @@ import {
   Pressable, Modal, FlatList,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -17,6 +18,8 @@ import { launchLibrary, uploadImage, shrinkImageToDataUri } from '../src/utils/i
 import { useTranslation } from 'react-i18next';
 
 export default function RegisterRiderScreen() {
+  // Android draws under its nav bar: a fixed 16 left Continue behind a 48dp bar.
+  const barBottom = useBottomSpace(0, 16);
   const router = useRouter();
   const C = useColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -515,7 +518,7 @@ export default function RegisterRiderScreen() {
       </KeyboardAvoidingView>
 
       {/* Bottom CTA */}
-      <View style={[styles.bottomBar, { backgroundColor: C.bg, borderTopColor: C.borderWarm }]}>
+      <View style={[styles.bottomBar, { backgroundColor: C.bg, borderTopColor: C.borderWarm, paddingBottom: barBottom }]}>
         <TouchableOpacity
           style={[styles.primaryBtn, { backgroundColor: canNext ? C.spice : C.borderWarm }]}
           onPress={handleNext}

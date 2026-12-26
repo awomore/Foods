@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, TextInput, Modal, Share,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../src/context/AuthContext';
@@ -77,7 +78,7 @@ function QuoteModal({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.modalOverlay}>
+      <SheetOverlay style={styles.modalOverlay} sheetColor={C.bgCard} sheetPadding={36}>
         <View style={styles.modalSheet}>
           <View style={styles.modalHandle} />
           <Text style={styles.modalTitle}>{t('cook_enquiries.for')} {title}</Text>
@@ -121,7 +122,7 @@ function QuoteModal({
             <Text style={styles.cancelText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }

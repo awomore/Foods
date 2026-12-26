@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, TextInput, RefreshControl, Modal, Share,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -268,7 +269,7 @@ export default function ReviewCenterScreen() {
 
       {/* Reply modal */}
       <Modal visible={!!replyModal} transparent animationType="slide" onRequestClose={() => setReplyModal(null)}>
-        <View style={styles.modalOverlay}>
+        <SheetOverlay style={styles.modalOverlay} sheetColor={C.bgCard} sheetPadding={40}>
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('cook_reviews.reply_to_review')}</Text>
@@ -298,12 +299,12 @@ export default function ReviewCenterScreen() {
               <Text style={styles.cancelBtnText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
       {/* Report modal */}
       <Modal visible={!!reportModal} transparent animationType="slide" onRequestClose={() => setReportModal(null)}>
-        <View style={styles.modalOverlay}>
+        <SheetOverlay style={styles.modalOverlay} sheetColor={C.bgCard} sheetPadding={40}>
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('cook_reviews.report_review')}</Text>
@@ -336,7 +337,7 @@ export default function ReviewCenterScreen() {
               <Text style={styles.cancelBtnText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </View>
   );

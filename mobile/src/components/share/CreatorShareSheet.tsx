@@ -13,6 +13,7 @@ import {
   View, Text, Modal, TouchableOpacity, StyleSheet,
   ActivityIndicator, Share, Clipboard, Platform, Linking,
 } from 'react-native';
+import SheetOverlay from '../ui/SheetOverlay';
 import { Ionicons } from '@expo/vector-icons';
 import QRCode from 'react-native-qrcode-svg';
 import { captureRef } from 'react-native-view-shot';
@@ -113,7 +114,7 @@ export default function CreatorShareSheet({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.overlay}>
+      <SheetOverlay style={styles.overlay} sheetColor={C.bg} sheetPadding={32}>
         <View style={styles.sheet}>
           <View style={styles.handleBar} />
           <Text style={styles.title}>{t('share_sheet.title')}</Text>
@@ -182,7 +183,7 @@ export default function CreatorShareSheet({
             <Text style={styles.cancelText}>{t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </SheetOverlay>
     </Modal>
   );
 }

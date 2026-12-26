@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, TextInput,
 } from 'react-native';
+import FormScrollView from '../../src/components/ui/FormScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -290,7 +291,7 @@ export default function HealthPlansScreen() {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={{ padding: Spacing.lg, gap: 8, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
+      <FormScrollView contentContainerStyle={{ padding: Spacing.lg, gap: 8, paddingBottom: 50 }} keyboardShouldPersistTaps="handled">
 
         {/* Plan metadata */}
         <Text style={styles.sectionLabel}>{t('cook_health.plan_details')}</Text>
@@ -426,7 +427,7 @@ export default function HealthPlansScreen() {
             })}
           </>
         )}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   );
 }

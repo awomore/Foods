@@ -4,6 +4,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   Modal, ActivityIndicator, TextInput,
 } from 'react-native';
+import SheetOverlay from '../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -1380,7 +1381,7 @@ window.onload=function(){FlutterwaveCheckout({
 
       {/* Address picker modal */}
       <Modal visible={showAddressPicker} transparent animationType="slide" onRequestClose={() => setShowAddressPicker(false)}>
-        <View style={styles.modalOverlay}>
+        <SheetOverlay style={styles.modalOverlay} sheetColor={C.bgCard} sheetPadding={36}>
           <View style={styles.modalSheet}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('checkout.select_addr_title')}</Text>
@@ -1415,7 +1416,7 @@ window.onload=function(){FlutterwaveCheckout({
               <Text style={styles.cancelModalText}>{t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
 
 

@@ -3,6 +3,7 @@ import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
   RefreshControl, Modal, TextInput,
 } from 'react-native';
+import SheetOverlay from '../../src/components/ui/SheetOverlay';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -312,8 +313,8 @@ export default function FraudDashboardScreen() {
       )}
 
       {/* Resolve modal */}
-      <Modal visible={!!noteModal} transparent animationType="slide">
-        <View style={styles.modalOverlay}>
+      <Modal visible={!!noteModal} transparent animationType="slide" onRequestClose={() => setNoteModal(null)}>
+        <SheetOverlay style={styles.modalOverlay} sheetColor={C.bg} sheetPadding={24}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Resolve Signal</Text>
             <TextInput
@@ -333,7 +334,7 @@ export default function FraudDashboardScreen() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </SheetOverlay>
       </Modal>
     </SafeAreaView>
   );

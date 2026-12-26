@@ -5,6 +5,7 @@ import {
   ActivityIndicator, KeyboardAvoidingView, Modal, FlatList,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomSpace } from '../src/hooks/useBottomSpace';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Linking } from 'react-native';
@@ -68,6 +69,9 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 }
 
 export default function CookOnboardingScreen() {
+  // Clears the Android nav bar / iPhone home indicator under the bar and the sheets.
+  const barBottom = useBottomSpace(0, 16);
+  const sheetBottom = useBottomSpace(12, 24);
   const router = useRouter();
   const { refreshUser, isAuthenticated, isLoading: authLoading } = useAuth();
 
@@ -619,7 +623,7 @@ export default function CookOnboardingScreen() {
         </ScrollView>
 
         {/* Sticky bottom bar */}
-        <View style={styles.stickyBar}>
+        <View style={[styles.stickyBar, { paddingBottom: barBottom }]}>
           {step > 1 && (
             <TouchableOpacity style={styles.backBtn} onPress={() => setStep(s => s - 1)}>
               <Ionicons name="arrow-back" size={18} color={C.textInk} />
@@ -675,7 +679,7 @@ export default function CookOnboardingScreen() {
       {/* Currency picker modal */}
       <Modal visible={showCurrencyPicker} animationType="slide" transparent onRequestClose={() => setShowCurrencyPicker(false)}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { paddingBottom: sheetBottom }]}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('currency.onboarding_label')}</Text>
             <View style={styles.bankSearchWrap}>
@@ -716,7 +720,7 @@ export default function CookOnboardingScreen() {
       {/* Bank picker modal */}
       <Modal visible={showBankPicker} animationType="slide" transparent onRequestClose={() => setShowBankPicker(false)}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { paddingBottom: sheetBottom }]}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('cook_onboarding.select_bank')}</Text>
             <View style={styles.bankSearchWrap}>
@@ -756,7 +760,7 @@ export default function CookOnboardingScreen() {
       {/* Social verification modal */}
       <Modal visible={showVerifyModal} animationType="slide" transparent onRequestClose={() => setShowVerifyModal(false)}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { paddingBottom: sheetBottom }]}>
             <View style={styles.modalHandle} />
             <Text style={styles.modalTitle}>{t('cook_onboarding.verify_handle', { handle: verifyHandle })}</Text>
             {verifyPlatform === 'tiktok' && (
